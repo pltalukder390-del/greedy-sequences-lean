@@ -1,0 +1,295 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{notes}
+\newcommand{\seriesname}{Greedy sequences\quad 06}
+\newcommand{\running}{Backward pairs and a binary triangle}
+\hypersetup{pdftitle={Least periods of backward greedy pairs and a binary triangle},pdfsubject={Thanh's Section~6.7 and Section~6.9, Questions 1 and 4},pdflang={en}}
+
+\newcommand{\T}{\mathcal T}
+\newcommand{\B}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\comp}{\mathcal C}
+\begin{document}
+\notetitle{Least periods of backward greedy pairs\\and a binary triangle}{Thanh's Section~6.7 and Section~6.9, Questions 1 and 4}
+
+\lead{Abstract}
+For each integer \(p\ge2\) we study the greedy sequence avoiding \(p a_i+(1-p)a_{i+1}\). We prove that its gaps are periodic from the beginning. The least period is twice the first return time of a permutation of compositions, and only the last gap in each period equals \(p\). The least period and span are bounded by \(2^{p-1}\) and \(2^p-1\), respectively, with equality under the same condition. For \(p=2^e\) and \(2^e+1\), containment of binary digits describes every selected point and gives least periods \(3^e-1\) and \(3^e+1\), respectively. We conclude with a method for computing the data for \(2\le p\le40\) and supply the nine entries missing from the original table.
+
+\section{Original question and main results}
+Put \(H=p-1\). Start at \(a_0=1\) and after \(a_i\) try \(x=a_i+g\). The trial value is
+\[
+ v_i(x)=p a_i+(1-p)x=a_i-Hg.
+\]
+For \(g\ge1\) this lies strictly below the current term, as do all previous forbidden values. Thus the three tests in Definition~1.1 of~\cite{thanh} reduce exactly to
+\begin{equation}\label{rule}
+ g_i=a_{i+1}-a_i=\min\{g\ge1:a_i-Hg\notin A\},\qquad A=\{a_j:j\ge0\}.
+\end{equation}
+The right side inspects only the past. For sufficiently large \(g\) the target is nonpositive, so the sequence exists and is unique. Section~6.7 of the book gives numerical observations. Section~6.9 asks about boundedness and period formulas.
+
+\lead{Theorem~1 (All parameters)}
+Let \(E\) be the first return time defined in Section~2. Starting at \(g_0\), the gaps have least positive period \(L=2E\). Write \(V=\sum_{i<L}g_i\). Then for every \(i\ge0\),
+\[
+ a_{i+L}=a_i+V,\qquad g_i\le p,\qquad g_i=p\iff L\mid i+1 .
+\]
+Moreover, \(L\le2^{p-1},\ V+1\le L+2^{p-1}\), and \(V=2^p-1\) if and only if \(L=2^{p-1}\).
+
+\lead{Theorem~2 (Two closed-form families)}
+For \(Q=2^e,\ e\ge1\) the parameters are
+\[
+\begin{array}{c|cc}
+p & L & V\\ \hline
+Q & 3^e-1 & Q^2-1\\
+Q+1 & 3^e+1 & Q^2+Q+1
+\end{array}
+\]
+Thus the natural density \(L/V\) tends to zero in both families as \(e\) increases.
+
+\newpage
+\section{An invertible transformation on compositions}
+Let \(\comp_H\) be the set of ordered lists of positive integers with sum \(H\), called compositions of \(H\). Between \(H\) units we may choose separators in any of the \(H-1\) spaces, giving \(\#\comp_H=2^{H-1}\). Write \(\one^s\) for the list of \(s\) copies of \(1\). The tail \(w\) in the following definition may be empty. Define
+\begin{equation}\label{move}
+ \T([H])=\one^H,\qquad
+ \T([x,y]\,w)=w\,[x+1]\,\one^{y-1}.
+\end{equation}
+Juxtaposition denotes concatenation. Both updates preserve the sum and the positivity of every part.
+
+\lead{Lemma~3}
+The map \(\T\) is a permutation of \(\comp_H\).
+
+\lead{Proof}
+If the output consists entirely of \(1\)s, the input must be \([H]\). Otherwise count the trailing \(1\)s, say \(s\), and let \(z\ge2\) be the part immediately preceding them. Remove this entire suffix, leaving a list \(w\). The input must be \([z-1,s+1]\,w\), which indeed maps to the given output. Thus the inverse exists everywhere and is unique.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{First return}
+Starting at \(w_0=\one^H\), put \(w_{j+1}=\T(w_j)\). Since \(\T\) permutes a finite set, the first return time exists and satisfies
+\[
+ E=\min\{j\ge1:w_j=w_0\}\le2^{H-1}.
+\]
+The states before the first return are distinct and \(w_{E-1}=[H]\). This includes the singleton orbit for \(H=1\).
+
+\subsection{Example with \texorpdfstring{\(p=5\)}{p=5}}
+Here \(H=4\). The next section justifies the gap pairs in the table.
+\begin{center}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}rclcr@{}}
+\toprule
+\(j\) & Composition \(w_j\) & Next composition & Gap pair & Span so far\\
+\midrule
+0 & \([1,1,1,1]\) & \([1,1,2]\) & \((1,1)\) & 2\\
+1 & \([1,1,2]\) & \([2,2]\) & \((1,1)\) & 4\\
+2 & \([2,2]\) & \([3,1]\) & \((2,2)\) & 8\\
+3 & \([3,1]\) & \([4]\) & \((3,1)\) & 12\\
+4 & \([4]\) & \([1,1,1,1]\) & \((4,5)\) & 21\\
+\bottomrule
+\end{tabular*}
+\end{center}
+There are \(E=5\) updates, so \(L=10,V=21\). Of the \(8\) compositions, \(3\) lie outside this orbit. The general formula needs only the orbit starting from the list of ones.
+\leanitem{Greedy.Orbit.advance / advance_injective / return_bound / time_cycle / last_singleton}
+
+\newpage
+\section{Each update gives exactly two gaps}
+\lead{Lemma~4 (Backward search)}
+By~\eqref{rule}, if \(a_i-H\notin A\) then \(g_i=1\). If \(a_i-H=a_j\), then
+\begin{equation}\label{back}
+ g_i=1+g_j.
+\end{equation}
+Indeed, the first backward step hits \(a_j\). From the second step on, the points inspected are exactly those of the search starting at \(a_j\).
+
+\lead{Lemma~5 (The gap list)}
+For every \(j\ge0\), starting at \(g_{2j}\), the next \(\abs{w_j}\) gaps are the successive parts of \(w_j\). Here \(\abs w\) denotes list length.
+
+\lead{Proof}
+Initially \(a_i=i+1\) for \(0\le i\le H\), since for \(i<H\) we have \(a_i-H\le0\). Thus \(w_0\) gives the first \(H\) unit gaps.
+
+Suppose the current composition starts at \(g_i\), where \(i=2j\). Write \(n=i+\abs{w_j}\), so \(a_n=a_i+H\). First suppose \(w_j=[x,y]w\). By~\eqref{back} we have \(g_n=x+1\), and hence
+\[
+ a_{n+1}=a_{i+1}+H+1 .
+\]
+For \(1\le t<y\), if \(a_{n+t}=a_{i+1}+H+t\), then \(a_{n+t}-H\) lies strictly between the consecutive terms \(a_{i+1}\) and \(a_{i+2}\), so \(g_{n+t}=1\). This yields \(y-1\) unit gaps. Reading from index \(i+2\) gives the unused tail \(w\) followed by \(x+1\) and then \(y-1\) copies of \(1\), precisely as in~\eqref{move}.
+
+If \(w_j=[H]\), then \(n=i+1\) and \(g_{i+1}=H+1\). Starting at \(a_{i+2}\), the next \(H\) backward probes fall successively at \(a_{i+1}+1,\ldots,a_{i+1}+H\), all in the interval just skipped. Thus starting at \(g_{i+2}\) we have \(H\) unit gaps. This completes the induction.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Periodicity in Theorem~1}
+Define
+\[
+ (X_j,Y_j)=
+ \begin{cases}
+ (x,y),&w_j=[x,y]w,\\
+ (H,H+1),&w_j=[H].
+ \end{cases}
+\]
+By Lemma~5 and its singleton case, \((g_{2j},g_{2j+1})=(X_j,Y_j)\). Hence \(2E\) is a period of span \(\sum_{j<E}(X_j+Y_j)\). Only the second gap of the step immediately before the return attains \(p\). All other gaps are at most \(H\). Thus \(g_i=p\) occurs exactly when \(2E\mid i+1\), and every gap period is a multiple of \(2E\). Summing the gaps gives the translation formula.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Orbit.occupied / advance_chain / chain_time / gap_pair / backward_exact}
+
+\newpage
+\section{Maximum span and counts at even and odd indices}
+\lead{Bounds in Theorem~1}
+Put \(\ell_j=\abs{w_j}\). By~\eqref{move},
+\[
+ \ell_{j+1}-\ell_j=Y_j-2 .
+\]
+Even when \(w_j=[H]\), both sides equal \(H-1\). Summing over one cycle cancels all changes in list length, so
+\begin{equation}\label{sum}
+ \sum_{j<E}Y_j=2E,\qquad V=2E+\sum_{j<E}X_j.
+\end{equation}
+
+Denote the sum of the first parts of all compositions in \(\comp_H\) by \(D_H\). Every composition obtained in passing from \(\comp_H\) to \(\comp_{H+1}\) arises uniquely by one of two operations. Either prepend a \(1\) or increase the first part by one. Hence
+\[
+ D_1=1,\qquad D_{H+1}=D_H+2\cdot2^{H-1},\qquad D_H=2^H-1 .
+\]
+The \(E\) compositions on the orbit are distinct, so \(\sum_{j<E}X_j\le D_H\). Substituting into~\eqref{sum} gives
+\[
+ V+1\le L+2^H\le2^{H+1}.
+\]
+If \(L=2^H\), the orbit visits every composition and both inequalities are equalities. Conversely, if \(V+1=2^{H+1}\), both must again be equalities. This proves Theorem~1.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Corollary~6}
+Whenever the orbit visits every composition, \(V=2L-1=2^p-1\). For instance, the data for \(p=2,3,4,6,7,15,22\) meet this condition. The argument applies specifically to orbits covering all compositions.
+
+\subsection{Even and odd indices}
+\lead{Theorem~7}
+For any positive integer \(k\),
+\[
+ \#\{j<E:g_{2j}=k\}=\#\{j<E:g_{2j+1}>k\}.
+\]
+
+\lead{Proof}
+Let \(N_k(w)\) count the parts of the list strictly greater than \(k\). In an ordinary update the first part \(X_j\) becomes \(X_j+1\), the second part \(Y_j\) disappears, and the appended ones contribute nothing to \(N_k\). Thus
+\[
+ N_k(w_{j+1})-N_k(w_j)=[X_j=k]-[Y_j>k],
+\]
+where brackets denote indicator values. When the current list consists solely of \(H\), the right side is \([H=k]-[H+1>k]=-[H>k]\), again giving the identity. Summing around the cycle proves the assertion.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Orbit.cover_stats / span_sum / periodSpan_bound / gap_frequencies}
+
+\newpage
+\section{Placing a binary triangle on the integer line}
+Take \(Q=2^e,\ e\ge1,\ b\in\{0,1\},\ p=Q+b,\ H=Q+b-1\). Write \(r\preceq k\) if every bit of \(r\) that equals \(1\) corresponds to a bit of \(k\) that also equals \(1\). Consider the array
+\[
+ \mathcal P_e=\{(r,k):0\le r,k<Q,\ r\preceq k\}.
+\]
+At each position the digit pair of \((r,k)\) has only the three possibilities \((0,0),(0,1),(1,1)\), so there are \(3^e\) points. These are exactly the odd entries \(\binom{k}{r}\) of Pascal's triangle. Indeed, modulo \(2\) we have \((1+z)^{2^i}=1+z^{2^i}\). Factoring \((1+z)^k\) according to the binary digits of \(k\) gives the claim.
+
+\begin{center}
+\begin{tikzpicture}[x=.62cm,y=-.62cm,font=\small]
+ \foreach \i in {0,...,7} {
+   \node[muted] at (-.87,\i) {\(\i\)};
+   \node[muted] at (\i,-.87) {\(\i\)};
+   \foreach \j in {0,...,7} \fill[light!65] (\i,\j) circle (1pt);
+ }
+ \node[muted] at (-.85,-.87) {\(r\backslash k\)};
+ \foreach \x/\y in {0/0,1/0,1/1,2/0,2/2,3/0,3/1,3/2,3/3,4/0,4/4,5/0,5/1,5/4,5/5,6/0,6/2,6/4,6/6,7/0,7/1,7/2,7/3,7/4,7/5,7/6,7/7}
+ \fill[accent] (\x,\y) circle (2.4pt);
+ \draw[rust,thick,-{Stealth[length=4pt]}] (5.18,5)--(6.78,5);
+ \draw[rust,thick,-{Stealth[length=4pt]}] (5,4.82)--(5,3.23);
+ \draw[rust,thick] (5,3) circle (3pt);
+ \draw[rust] (5,5) circle (4pt);
+ \node[anchor=west,text width=6.3cm,align=left] at (8.8,3.25) {
+ \textcolor{accent}{\sffamily\bfseries The grid for \(Q=8\)}\\[4pt]
+ The circled point is \((r,k)=(5,5)\). Moving two places right gives the next point \((5,7)\). Up column \(5\), the cell \((4,5)\) is occupied and \((3,5)\) is empty. The first empty cell is again two steps away.};
+\end{tikzpicture}
+\end{center}
+
+\lead{Coordinates in one period}
+Subtract \(1\) from all terms to put the starting point at \(0\). Retain the grid points with \(k+b\ge1\) and map them to
+\[
+ z(r,k)=b+rH+(k+b-1).
+\]
+When \(b=1\) add the coordinate \(0\) separately. Call the resulting set \(\B\) and put \(V=(Q+1)H+b\). Since \(0\le k+b-1<H\), the rows occupy disjoint integer intervals. For \(b=0\) only \((0,0)\) is removed. For \(b=1\) every point is retained and one point added. Thus
+\[
+ \#\B=3^e+2b-1,\quad \min\B=0,\quad \max\B=QH+b-1=V-H-1 .
+\]
+We shall prove that the translated set of selected points is exactly \(\bigcup_{m\ge0}(mV+\B)\). The distance from the largest point of one block to the first point of the next is \(H+1\), the distinguishing gap of Theorem~1.
+\leanitem{Greedy.Pascal.mem_triangle / triangle_card / Grid.position_unique / Grid.length}
+\newpage
+\section{Equal horizontal and vertical distances}
+\lead{Lemma~8}
+If \((r,k)\in\mathcal P_e\) and \(k<Q-1\), there exists \(1\le g\le r+1\) with \(k+g<Q\) such that
+\begin{align}
+ (r,k+t)\in\mathcal P_e&\iff t=g&& (1\le t\le g),\label{row}\\
+ (r-t,k)\in\mathcal P_e&\iff t<g&& (0\le t\le g).\label{col}
+\end{align}
+In other words, the number of steps to the next point on the right equals the number of steps upward to the first empty cell. Cells outside the grid count as empty.
+
+\lead{Proof}
+Induct on the number \(e\) of binary digits. For \(e=0\) no point satisfies the hypotheses. If \(k\) is even then \(r\) is even, and \(k+1\) merely sets the low bit to \(1\). Thus \((r,k+1)\) is occupied while \((r-1,k)\) is empty. Take \(g=1\).
+
+If \(k=2K+1,\ r=2R+\varepsilon,\ \varepsilon\in\{0,1\}\), deleting the low bit gives \((R,K)\in\mathcal P_{e-1}\). Since \(k<Q-1\), the column \(K\) is not the last one either. Suppose induction gives length \(m\) in the smaller grid. The high bits of the first available column to the right in the original grid must represent \(K+m\). Choosing the smallest allowed low bit \(\varepsilon\) gives the horizontal distance
+\[
+ g=2(K+m)+\varepsilon-(2K+1)=2m-1+\varepsilon .
+\]
+Moving upward, both low bits of the row index are allowed because the column ends in \(1\). From \(2R+\varepsilon\) down in index to \(2R\) we find \(1+\varepsilon\) occupied cells, followed by \(m-1\) complete pairs of occupied cells. One step farther up, the high part of the row index is \(R-m\), which is empty by induction. Thus the run of occupied cells has length \(1+\varepsilon+2(m-1)=g\). From \(m\le R+1\) and \(K+m<Q/2\) we get \(g\le r+1,\ k+g<Q\).\nobreak\hspace{.35em}\hfill\(\square\)
+
+\subsection{Backward search away from the last column}
+For a retained point \(z=z(r,k)\), moving right and moving up correspond respectively to
+\[
+ z+t=z(r,k+t),\qquad z-Ht=z(r-t,k).
+\]
+For \(k<Q-1\), identity~\eqref{row} gives the horizontal gap \(g\), and~\eqref{col} shows that the backward search in steps of \(H\) first misses on probe \(g\). Here \(g\le Q-1-k\le H\), so this cannot be the distinguishing gap. Even if \(r-g=-1\), we have \(z-Hg\ge-H\). For \(b=1\) the extra point \(0\) has only the last-column representation \(z(-1,Q-1)\) and does not affect this test.
+\leanitem{Greedy.Pascal.staircase / Grid.cell_iff / Grid.interior}
+
+\newpage
+\section{Row ends, period boundaries and minimality}
+\lead{Last column}
+Now \(k=Q-1\), with every bit equal to \(1\), so the entire column from row \(0\) through row \(Q-1\) is occupied. For \(b=1\) row \(-1\) also contains the point \(0\). From
+\[
+ z=z(r,Q-1)=(r+1)H+b-1
+\]
+we see that the first empty cell upward occurs after \(g=r+1+b\) steps, at coordinate \(z-Hg=b-1-bH\ge-H\).
+
+If \(r<Q-1\), the next row starts on the diagonal \(k'=r+1\), since digit containment forces \(k'\ge r+1\) and equality is always possible. Its distance from \(z\) is exactly \(r+1+b\). If \(r=Q-1\), the next point is \(V\), at distance \(H+1=Q+b\). Thus only the last column of the last row gives the distinguishing gap. For \(b=1\) we must also check the point \(0\) itself. Its forward successor is \(1\), and the first backward probe at \(-H\) does miss.
+
+\subsection{From the local pattern to all selected terms}
+Define
+\[
+ \mathcal U=\bigcup_{m\ge0}(mV+\B).
+\]
+Every backward search in this and the preceding section stays at or above \(-H\). Since \(\max\B=V-H-1\), the last point of the preceding period, if present, lies at \(-H-1\) relative to the beginning of the current period. Thus the local search has the same outcome in every period, with no extra hypothesis at the boundaries.
+
+List \(\mathcal U\) in increasing order. Starting at \(0\), suppose the initial terms agree with the corresponding \(a_i-1\). Each backward search examines strictly smaller positions whose membership is known by induction. Our checks at every grid point show that the next gap prescribed by~\eqref{rule} leads exactly to the next occupied point. Hence
+\begin{equation}\label{all}
+ \{a_i-1:i\ge0\}=\mathcal U .
+\end{equation}
+Translation by \(V\) advances exactly \(3^e+2b-1\) gaps, and the final maximum gap \(p\) occurs just once in the block. Hence the resulting period of the gaps is minimal. Substituting \(b=0,1\) gives the two formulas in Theorem~2.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Example}
+Take \(Q=8\). Deleting the top left point gives \(p=8,L=26,V=63\). Retaining all points and adding coordinate \(0\) gives \(p=9,L=28,V=73\). Both periods are far smaller than \(2^{p-1}\).
+\leanitem{Greedy.Pascal.Grid.row_end / Grid.occurs_iff / exact_grid / backward_power / backward_successor}
+
+\newpage
+\section{Computation and verification}
+Pages 74--75 of~\cite{thanh} list period certificates for \(30\) parameters in the range \(2\le p\le40\). Enumeration in both directions agrees on all \(30\) entries. The table below gives the nine rows for which that edition provides no certificate. The full data are in \code{checks/orbits.csv}.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+\(p\) & First return \(E\) & Least period \(L\) & Span \(V\)\\
+\midrule
+27 & 31\,457\,276 & 62\,914\,552 & 125\,829\,105\\
+29 & 100\,663\,295 & 201\,326\,590 & 402\,653\,181\\
+34 & 63\,921\,220 & 127\,842\,440 & 255\,652\,815\\
+35 & 920\,335\,433 & 1\,840\,670\,866 & 3\,681\,400\,539\\
+36 & 5\,709\,813\,200 & 11\,419\,626\,400 & 22\,839\,252\,821\\
+37 & 34\,359\,541\,760 & 68\,719\,083\,520 & 137\,438\,167\,041\\
+38 & 6\,442\,500\,973 & 12\,885\,001\,946 & 25\,769\,803\,773\\
+39 & 44\,744\,845\,328 & 89\,489\,690\,656 & 178\,979\,337\,621\\
+40 & 80\,079\,764\,058 & 160\,159\,528\,116 & 320\,319\,056\,211\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent In particular, for \(p=27,34\) both periods are below \(1.5\cdot10^8\). Failure of the original method to produce a certificate within a given number of terms does not by itself put the period above that number.
+
+\lead{Bit encoding}
+Encode the separators of a composition in an \(H\)-bit integer. Bit \(s-1\) is \(1\) exactly when \(s\) is a positive partial sum, and the top bit is always \(1\). Read the lengths \(x,y\) of the first two parts from the two lowest set bits, shift right by \(x+y\) bits and set the highest \(y\) bits to \(1\). This implements the ordinary update in~\eqref{move}. The inverse program reverses bit order, counts the initial run of \(1\)s at the low end and then the following \(0\)s, and recovers the two removed parts by Lemma~3. Both programs handle the step from \([H]\) separately and accumulate \(E,V\) independently.
+
+\lead{Scope of the proof and data}
+The theorem \code{Greedy.Orbit.periodSpan_correct} proves correctness of the Lean function \code{periodSpan} for every \(p\ge2\), and \code{periodSpan_bound} characterizes equality in both bounds. The entries above agree in the forward and inverse runs of \code{checks/orbits.c}. The nine large numerical identities have not been proved individually in Lean, and the C implementation has not been formalized.
+
+\lead{Reproduction}
+The first command evaluates three examples with the Lean algorithm. The second compares backward greedy search, compositions and grid coordinates, then recompiles and runs both C traversals.
+\par\noindent\small\code{lake env lean --run checks/Orbit.lean 5 16 33}
+\par\noindent\code{python checks/check_backward.py --full}
+
+\begingroup\footnotesize
+\begin{thebibliography}{1}
+\bibitem{thanh} \basecite
+\end{thebibliography}
+\endgroup
+\end{document}

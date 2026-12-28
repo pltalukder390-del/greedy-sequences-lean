@@ -1,0 +1,200 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{notes}
+\newcommand{\seriesname}{Greedy sequences\quad 09}
+\newcommand{\running}{Windows and word frequencies}
+\newcommand{\Win}[2]{W_{#1}(#2)}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\Rc}{\mathrel{\rightsquigarrow}}
+\hypersetup{pdftitle={Final classes and word frequencies under window enlargement},pdfsubject={Thanh's Appendix~A.2, Question~5 and the length restriction in Proposition~5.1},pdflang={en}}
+\begin{document}
+\notetitle{Final classes and word frequencies\\under window enlargement}{Thanh's Appendix~A.2, Question~5 and the length restriction in Proposition~5.1}
+
+\lead{Abstract}
+For windows on the integers with exact digit transitions, we prove that increasing the radius induces a bijection between final communicating classes and preserves their periods. A common suffix turns agreement of two small windows into agreement of the corresponding larger windows. Integer counting estimates then give uniform frequencies for words of every length on the positive and negative sides whenever the joint machine has a unique final class of period one. The proof allows transient states, finitely many exceptional centers and starting points arbitrarily far from the origin.
+
+\section{Problem and results}
+Let \(b\ge2,\ \chi:\Int\to\{0,1\}\). Suppose a nonempty set of centers \(\calD\subseteq\Int\) is closed under the map \(x\mapsto bx+r\) for each digit \(0\le r<b\). The window of radius \(H\ge0\) is
+\[
+ \Win Hx=\big(\chi(x-H),\ldots,\chi(x+H)\big).
+\]
+Use only windows that actually occur in \(\calD\) as states. Write \(x\sim_H y\) for equality of the two windows. Call the rule exact if for all \(x,y\in\calD\),
+\begin{equation}\label{exact}
+ x\sim_H y\ \Longrightarrow\ bx+r\sim_H by+r\quad (0\le r<b).
+\end{equation}
+Thus the windows admit digit transitions. A final class is a strongly connected component with no edge to another component. Its period is the greatest common divisor of all positive return lengths at any one of its vertices.
+
+On page~61, Thanh~\cite{thanh} notes that counting longer words by widening the window requires knowing whether a unique final class remains unique. Question~5 of Appendix~A.2 asks this explicitly.
+
+\lead{Theorem~1}
+If \(K\ge H\) and the rules at both radii are exact on \(\calD\), projection onto the central subwindow induces a bijection of final classes and preserves their periods. If only exactness at radius \(H\) is given, the rule at radius \(K\) is automatically exact on the slightly smaller set of centers defined below. This change preserves both uniqueness of the final class and the property of having a unique final class of period one.
+
+\lead{Theorem~2}
+Suppose further that \(\calD\) contains every sufficiently distant integer on both sides of zero. If the radius-\(H\) machine has just one final class and its period is \(1\), the frequency of any fixed finite word \(w\) converges uniformly over long integer intervals. In particular, using one sequence's indicator on the positive side and the reflection of another on the negative side gives equal frequencies for a word on one side and its reversal on the other.
+
+\newpage
+\section{A common suffix}
+Write \(L_{k,r}(x)=b^kx+r\) for \(0\le r<b^k\). This appends \(k\) digits, allowing leading zeros. Write \(x\xrightarrow{k}_H y\) if some \(r\) satisfies \(L_{k,r}(x)\sim_H y\), and write \(x\Rc_H y\) when the length is immaterial. We have
+\[
+ L_{\ell,s}(L_{k,r}(x))=L_{k+\ell,b^\ell r+s}(x).
+\]
+By~\eqref{exact} we can concatenate paths. When \(x\sim_H y\), all corresponding successors are equivalent.
+
+\lead{Lemma~3}
+Fix a suffix satisfying \(K\le s,\ s+K<b^\ell\). Write \(y^*=L_{\ell,s}(y)\). If the smaller window rule is exact, then
+\begin{equation}\label{lift}
+ x\xrightarrow{k}_H y\quad\Longrightarrow\quad x\xrightarrow{k+\ell}_K y^* .
+\end{equation}
+For instance, take \(s=K,\ \ell=2K\) since \(2K<2^{2K}\).
+
+\lead{Proof}
+It suffices to show that \(u\sim_H y\) implies \(L_{\ell,s}(u)\sim_K L_{\ell,s}(y)\). For each \(-K\le j\le K\), the integer \(s+j\) is still an admissible suffix. Equality of the smaller windows and exactness give equal center bits at \(L_{\ell,s+j}(u)\) and \(L_{\ell,s+j}(y)\). Taken together these bits give equality of the larger windows. Taking \(u=L_{k,r}(x)\) proves~\eqref{lift}.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\begin{center}
+\begin{tikzpicture}[x=.66cm,y=.81cm,font=\small]
+\foreach \u/\v in {0/u,-1.45/y}{
+ \foreach \i in {0,...,15}{
+  \ifnum\i<4 \def\bg{black!4}\else\ifnum\i>10 \def\bg{black!4}\else\def\bg{accent!15}\fi\fi
+  \draw[draw=muted!55,fill=\bg] (\i,\u) rectangle ++(1,.7);
+  \node at (\i+.5,\u+.35) {\scriptsize\(\i\)};}
+  \node[anchor=east] at (-.25,\u+.35) {\(16\v+r\)};
+  \draw[accent,thick] (4,\u) rectangle ++(7,.7);
+  \draw[rust,thick] (7,\u) rectangle ++(1,.7);
+}
+\foreach \i in {4,...,10}\draw[{Stealth}-{Stealth},accent] (\i+.5,-.07)--(\i+.5,-.68);
+\end{tikzpicture}
+
+\parbox{.92\linewidth}{\small\color{muted}Figure~1\quad Append four binary digits with \(s=7,\ K=3\). The cells display \(r\). Equal small windows give matching center bits in the two rows. The red cell and its three neighbors on either side give the full larger window.}
+\end{center}
+
+\lead{Correspondence of final classes}
+If \(x\) is final in the smaller graph, \(x^*\) is final in the larger one. Indeed, for any successor \(z\) of \(x^*\) in the larger graph, projection gives \(x\Rc_H x^*\Rc_H z\) in the smaller graph. Finality gives \(z\Rc_H x\), hence \(z\Rc_K x^*\). This also shows that every final class of the smaller graph is covered.
+
+Conversely, if \(x\) is final in the larger graph and \(x\Rc_H y\), then \(x\Rc_K y^*\Rc_K x\). Projection gives \(y\Rc_H y^*\Rc_H x\), so \(x\) is final in the smaller graph as well. Finally, if \(y\) is final in the larger graph, then \(x\Rc_H y\) implies \(x\Rc_K y^*\Rc_K y\). Applying this in both directions rules out splitting of a single final class.
+\leanitem{Greedy.Strip.Exact.interior / Path.lift / Final.lift / Final.proj / Final.reflect}
+
+\newpage
+\section{Periods and boundaries}
+\lead{Periods}
+Choose a final vertex \(x\) of the larger graph. Every return path there is also a return path in the smaller graph. Conversely, fix a path \(x^*\xrightarrow{j}_K x\) in the larger graph, which exists by finality of \(x\). For each return length \(k\) in the smaller graph apply~\eqref{lift} to the empty path and to that return path, then append the fixed path. This gives two return lengths in the larger graph,
+\[
+ \ell+j,\qquad k+\ell+j .
+\]
+Every common divisor of the return lengths in the larger graph therefore divides \(k\). The periods coincide.
+
+\lead{Exactness after enlargement}
+Put \(m=K-H\) and restrict the set of centers to
+\[
+ \calD_m=\{x\in\Int:\ x+i\in\calD\ \text{for every}\ |i|\le m\}.
+\]
+If the original domain consists of two tails, this moves each endpoint outward by just \(m\) places. For \(x\in\calD_m,\ 0\le r<b,\ |u|\le m\), write \(r+u=bi+s'\) with \(0\le s'<b\). From \(-m\le r+u\le b-1+m\) we obtain \(|i|\le m\), so
+\[
+ bx+r+u=b(x+i)+s'\in\calD.
+\]
+This proves closure of \(\calD_m\) under the digit maps. It is also nonempty. In~\eqref{lift} take a suffix at least \(m\) places from either end. From any center this leads into \(\calD_m\).
+
+Suppose \(x,y\in\calD_m\) and \(x\sim_K y\). For \(|j|\le K\), truncate \(j\) to \([-H,H]\) to obtain \(v\) and set \(u=j-v\). Then \(|u|\le m\). The same division gives \(|i|\le m\), so \(x+i\sim_H y+i\). Applying the digit transition for \(s'\) and reading the bit at offset \(v\) gives
+\[
+ \chi(bx+r+j)=\chi(by+r+j).
+\]
+Thus the larger graph has exact transitions.
+
+\lead{Uniqueness}
+A nonempty finite graph has just one final class if and only if it has a common target \(y\) reachable from every vertex. Append the fixed suffix to the paths to \(y\) in the smaller graph. The resulting paths in the larger graph have common target \(y^*\in\calD_m\). Conversely, in the smaller graph first use a common suffix to move each starting point into \(\calD_m\) and then project the paths to the common target from the larger graph. Both operations preserve the possibility of choosing paths of equal length from all starting points. The next section shows that this property is equivalent to having a unique final class of period \(1\), completing the argument for Theorem~1.
+\leanitem{Greedy.Strip.Final.period / Exact.enlarge / single_core / mixing_core}
+
+
+\newpage
+\section{From period one to contraction of counts}
+Suppose \(y\) is reachable from every vertex. Then \(y\) lies in the unique final class. Its set \(R\) of return lengths contains \(0\) and is closed under addition. It contains a positive length since we may take a step from \(y\) and return. Let \(D\) be the set of nonnegative differences of elements of \(R\). If \(u,v\in D,\ u\ge v\), cross-adding the two pairs of return lengths gives \(u-v\in D\). Repeated subtraction of the least positive element of \(D\) shows that it divides every element of \(D\) and hence of \(R\). If the period is \(1\), then \(1\in D\). Choose \(t,t+1\in R\).
+
+Fix a path from each vertex to \(y\) of length at most \(M\). After a path of length \(k\) reaches \(y\), traverse \(k\) loops of length \(t\) and then \(M-k\) loops of length \(t+1\). The total length
+\[
+ k+kt+(M-k)(t+1)=M(t+1)
+\]
+is independent of the starting point. Conversely, if every vertex can reach the target in the same number \(h\) of steps, say with target \(y\), then \(y\) has loops of lengths \(h\) and \(h+1\). For the latter, take any one step first. This proves the equivalence and completes Theorem~1.
+\leanitem{Greedy.Strip.consecutive / mixing_of_aperiodic / aperiodic_of_mixing / aperiodic_core}
+
+\lead{Counts in aligned blocks}
+Fix a finite word \(w\). Increase the radius to \(H+|w|\) and change the center domain to \(\calD_{|w|}\). Reading \(|w|\) bits to the right starting at the center now determines whether \(w\) occurs there. Write \(f\) for this indicator. By the preceding argument there is a common length \(h\) and a common target \(y\). Put \(v=b^h\) and let \(C_j(x)\) be the sum of \(f\) over
+\[
+ [v^jx,\ v^j(x+1))
+\]
+We show by induction on \(j\) that there is a bound \(A_j\) independent of the center such that
+\begin{equation}\label{con}
+ 0\le A_j\le C_j(x)\le A_j+(v-1)^j\le v^j
+ \qquad (x\in\calD_{|w|}).
+\end{equation}
+
+Take \(A_0=0\). Split \(C_{j+1}(x)\) into \(v\) subblocks. One subblock starts in the same state as \(y\), so its count is exactly \(C_j(y)\). Apply induction to the other \(v-1\) subblocks. The new lower bound is
+\[
+ A_{j+1}=(v-1)A_j+C_j(y).
+\]
+After removal of the common subblock, the width of the count interval grows by a factor of at most \(v-1\), giving~\eqref{con}. The common subblock may be reached by different suffixes from different starting points.
+\leanitem{Greedy.Strip.Observable.blocks / contraction}
+
+\newpage
+\section{Frequencies on arbitrary integer intervals}
+Write \(C(x,n)=\sum_{i=0}^{n-1}f(x+i)\). Choose \(N\ge0\) so that \(|q|\ge N\) implies \(q\in\calD_{|w|}\). Fix \(j\) and abbreviate \(B=v^j,\ A=A_j,\ W=(v-1)^j\). For every \(x\in\Int,\ n\ge0\) we have
+\begin{equation}\label{bound}
+ |B C(x,n)-An|\le Wn+(2N+7)B^2 .
+\end{equation}
+
+\lead{Proof}
+On \(t\) consecutive aligned blocks, \eqref{con} bounds the absolute difference between the count and \(tA\) by \(tW+(2N+1)B\). We allow an extra error of \(B\) for each potentially exceptional block. Extend both ends of the desired interval to multiples of \(B\). Write \(tB=n+s\) with total added length \(0\le s<2B\). Removing the added positions gives
+\[
+ |C(x,n)-tA|\le tW+(2N+3)B.
+\]
+Multiply by \(B\), replace \(tB\) by \(n+s\), and use \(0\le A,W\le B\) to bound both extra terms due to the extension. This gives~\eqref{bound}.\nobreak\hspace{.35em}\hfill\(\square\)
+
+Given a positive integer \(M\), choose \(j\) so that \(4MW\le B\). If \(v=1\) take \(j=1\). Otherwise use the inductive inequality
+\[
+ (u+j)u^j\le u(u+1)^j,\qquad u=v-1>0
+\]
+and take \(j=4Mu\). Put \(E=(2N+7)B^2\). Whenever \(n\ge4ME+1\), bound~\eqref{bound} gives
+\[
+ \left|\frac{C(x,n)}n-\frac AB\right|
+ \le\frac WB+\frac E{nB}\le\frac1{2M}.
+\]
+Thus for any two integer intervals of lengths \(n,m\ge4ME+1\),
+\begin{equation}\label{cauchy}
+ M\,|m C(x,n)-n C(y,m)|\le nm .
+\end{equation}
+First set \(x=y=0\). Completeness of the reals gives a limiting frequency. Then fix \(x,n\) and let \(y=0,\ m\to\infty\) to obtain convergence uniform in the starting point. This proves Theorem~2.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Formal statement}
+Lean defines uniform frequency by the integer Cauchy criterion~\eqref{cauchy} for every positive integer \(M\), avoiding floating-point operations. Intervals count starting positions. Requiring the entire word to lie inside would discard at most \(|w|-1\) starts, with none discarded for the empty word.
+\leanitem{Greedy.Strip.interval_bound / geometric_small / Observable.uniform / word_frequencies}
+
+\newpage
+\section{The joint machine and reflection symmetry}
+For the value sets \(A,\widetilde A\) of two sequences of positive integers, define
+\[
+ \chi(z)=
+ \begin{cases}
+ [z\in A],& z>0,\\
+ [-z\in\widetilde A],& z<0 .
+ \end{cases}
+\]
+The value at the origin is arbitrary. Take two sufficiently distant tails as the center domain. Suppose the joint machine of radius \(H\) satisfies~\eqref{exact} and has exactly one final class, of period \(1\). Let \(w^R\) be the reversal of \(w\), and let \(C_A(w,n)\) count occurrences starting at \(1,\ldots,n\). Put \(L=|w|\). Then
+\[
+ C_A(w,n)=C(1,n),\qquad
+ C_{\widetilde A}(w^R,m)=C(1-m-L,m).
+\]
+For the second identity, positive starting position \(i\) maps to negative starting position \(1-i-L\). Letter \(j\) corresponds to letter \(L-1-j\) of the reversed word, including both endpoints. By~\eqref{cauchy} the two frequencies exist and agree, with no upper bound on \(L\).
+\leanitem{Greedy.Strip.left_flag / left_count / right_count / reversal}
+
+\lead{Application to greedy sequences}
+In Chapter~4 of Thanh~\cite{thanh}, the two coefficient vectors are reversals of each other and have sum \(b\ge2\). Far enough out, holes in the greedy sequence are precisely the values of the linear form on consecutive terms. Negating the positions while reversing both the terms and the coefficients negates each output. Thus the two sides can use the same local rule. Given an exact joint machine built from the actual windows on both sides, it suffices to check final classes and period once at the original radius to extend Proposition~5.1 to words of every length.
+
+\lead{Scope}
+Uniqueness concerns the graph obtained by combining all seeds. Each side may separately have one final class while their union has two. For example, take constant \(1\) on the positive side and constant \(0\) on the negative side. At radius zero both states are absorbing. This example illustrates only the logical distinction. We leave Conjecture~3.10 under the separate-tests interpretation undecided and do not infer exactness from finite prefixes.
+
+Using longer words as new letters is standard in the study of substitution sequences. See, for example, Durand~\cite{durand}, Section~3.3. Here we allow transients and use the common target directly to obtain~\eqref{bound} without requiring the entire window graph to be strongly connected.
+
+\begin{thebibliography}{9}\small
+\bibitem{thanh} \basecite
+\bibitem{durand} F. Durand. \emph{Cobham--Semenov theorem and \(\mathbb N^d\)-subshifts}.
+Section~3.3, substitutions and frequencies of words.
+\href{https://www.mathinfo.u-picardie.fr/fdurand/Papiers/du19.pdf}{Author's manuscript}.
+\end{thebibliography}
+\end{document}

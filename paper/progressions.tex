@@ -1,0 +1,409 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{notes}
+\newcommand{\seriesname}{Greedy sequences\quad 03}
+\newcommand{\running}{Sums along arithmetic progressions}
+\hypersetup{pdftitle={Discrepancy and automaticity for greedy sums along arithmetic progressions},pdfsubject={Thanh's Conjectures 1.21, 2.20(a), 2.20(b) and 1.24},pdflang={en}}
+
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\#\{#1\}}
+\begin{document}
+\notetitle{Discrepancy and automaticity for\\greedy sums along arithmetic progressions}{Thanh's Conjectures 1.21, 2.20(a), 2.20(b) and 1.24}
+
+\lead{Abstract}
+Fix \(s\ge2,d\ge1\) and greedily select positive integers in increasing order so that the sum of any \(s\) terms \(a(k),a(k+d),\ldots,a(k+(s-1)d)\) is never selected. We determine the maxima of the discrepancies for forbidden values and for terms, and give a single base-\(s\) finite automaton that outputs both. Summing over \(d\) consecutive starting indices makes the sampled positions fill an interval. An area inequality for a discrete inverse then shows that no block exceeds the initial block. For \(s=d=3\) all three positions agree modulo \(3\), yet the forbidden-value discrepancy stays between \(3\) and \(8\).
+
+\section{Results and original questions}
+In this section we use the positive indices of~\cite{thanh}. Set
+\[
+ D=(s-1)d,\qquad P=\sum_{j=0}^{s-1}jd=\frac{s(s-1)d}{2},\qquad
+ f(k)=\sum_{j=0}^{s-1}a(k+jd).
+\]
+The first \(D\) terms are \(1,\ldots,D\). Then choose the least integer exceeding the previous term and distinct from every sum \(f(k)\) already formed. Each new sum strictly exceeds the new term, so this is exactly the three-part rule in Definition~1.1 of the book. Write
+\[
+ \Lambda(k)=f(k)-(s+1)k,\qquad
+ \Delta(n)=\floor{\frac{(s+1)n-1}{s}}-a(n).
+\]
+
+\lead{Theorem~1 (Two maxima)}
+For all \(s\ge2,d\ge1\) the sequence exists and is unique. For \(k,n\ge1\) we have
+\[
+ 0\le\Lambda(k)\le P-1,\qquad
+ 0\le\Delta(n)\le\floor{\frac{P+s-2}{s}}.
+\]
+The upper bounds are attained at \(k=1\) and \(n=P+s-1\), respectively. For \(s\ge3\) we also have \(2\Lambda(k)\ge(s-1)(d-1)\). Extend both discrepancies by zero at index \(0\). One finite automaton can output both by reading the index in base \(s\), most significant digit first.
+
+\lead{Theorem~2 (Two summands)}
+For \(s=2\) we have \(P=d\) and
+\[
+ \floor{\frac{d-1}{2}}\le\Lambda(k)\le d-1,\qquad
+ 0\le\Delta(n)\le\floor{\frac d2}.
+\]
+This proves Conjecture~1.21 on page~16 and Conjecture~2.20(a) on page~32 of~\cite{thanh}. The book treats odd steps, steps congruent to \(2\) modulo \(4\), and multiples of \(4\) up to \(32\). Section~6 also yields both upper bounds in Conjecture~1.24.
+
+\lead{Theorem~3 (Counterexample)}
+For \(s=d=3\) we have \(3\le\Lambda(k)\le8-((k-1)\bmod3)\). The extremes \(8,3\) occur at \(k=1,7\), respectively. This disproves the assertion in Conjecture~2.20(b) that failure to form a complete residue system forces unbounded discrepancy.
+
+\newpage
+\section{Holes and the discrete inverse}
+We now use zero-based indices, writing \(a_i=a(i+1)\), \(f_i=f(i+1)\) and \(\lambda_i=\Lambda(i+1)\). Define
+\begin{equation}\label{inverse}
+ \eta(n)=a_n-(n+1),\qquad \rho(i)=f_i-(i+1),\qquad
+ \lambda_i=\rho(i)-s(i+1) .
+\end{equation}
+Thus \(\eta(n)\) counts the missing positive integers below \(a_n\). We also use \(w=sd=D+d\).
+
+\lead{Lemma~4}
+The holes are precisely the values \(f_i\), and the sequence of \(f_i\) is strictly increasing. Every gap belongs to \(\{1,2\}\). The function \(\rho\) is strictly increasing and satisfies
+\begin{equation}\label{duality}
+ i<\eta(n)\quad\Longleftrightarrow\quad \rho(i)\le n .
+\end{equation}
+
+\lead{Proof}
+At each step there are only finitely many old sums to avoid, so the process always continues. Each new sum exceeds the current term, which prevents any previous selection from equalling it, and it remains forbidden thereafter. Conversely, every skipped integer equals an earlier sum, since otherwise the rule would have chosen it first. The selected terms and the sums therefore partition the positive integers.
+
+From \(i\) to \(i+1\) each summand increases by at least \(1\), so \(f_{i+1}-f_i\ge s\ge2\). Thus no two holes are consecutive and \(\rho(i+1)-\rho(i)\ge1\). Up to and including the hole \(f_i\) of rank \(i+1\) there are exactly \(f_i-(i+1)=\rho(i)\) selected terms. Hence \(f_i<a_n\) is equivalent to \(\rho(i)\le n\), which is~\eqref{duality}.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\subsection{Index bounds for induction}
+Keeping just the first and last terms of \(f_i\) gives
+\[
+ \rho(i)\ge a_i+a_{i+D}-(i+1)\ge i+1+D .
+\]
+Together with~\eqref{duality} this yields
+\begin{equation}\label{descent}
+ \eta(k)<k\ (k>0),\qquad \eta(k+w-1)<k+d\ (k\ge0).
+\end{equation}
+The first inequality uses \(\rho(k-1)>k\) and the second uses \(\rho(k+d-1)\ge k+w\). Their strictness ensures that both directions of the induction below refer back to smaller indices.
+
+\subsection{A sum of translates}
+Substitution of \(a_n=n+1+\eta(n)\) into~\eqref{inverse} gives
+\begin{equation}\label{rank}
+ \rho(i)=(s-1)(i+1)+P+\sum_{j=0}^{s-1}\eta(i+jd).
+\end{equation}
+This describes the ranks of the holes. Estimating \(\eta\) at one index at a time can accumulate rounding errors through the recursion. Summing over \(d\) consecutive indices allows us to use an area identity directly.
+\leanitem{Greedy.AP.Shape.value / infinite_run / inverse / eta_right / rank_formula}
+
+\newpage
+\section{A discrete area inequality and block sums}
+Put \(Y(n)=\sum_{j<n}\eta(j)\) and \(Z(m)=\sum_{i<m}\rho(i)\), with empty sums equal to zero.
+
+\lead{Lemma~5}
+For integers \(n,m\ge0\) we have
+\begin{equation}\label{young}
+ Y(n)+Z(m)\ge nm .
+\end{equation}
+Equality holds at \(m=\eta(n)\). For \(n>0\) it also holds at \(m=\eta(n-1)\).
+
+\lead{Proof}
+By~\eqref{duality} we may interchange the finite sums to get
+\[
+ Y(n)=\sum_{j<n}\card{i:\rho(i)\le j}
+     =\sum_{i\ge0}\max(0,n-\rho(i)).
+\]
+Only finitely many terms are nonzero. The right side is at least \(\sum_{i<m}(n-\rho(i))=nm-Z(m)\). Taking all positive terms and optionally including the zero term gives equality at the two stated endpoints.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\subsection{Assembling progressions into an interval}
+Define
+\begin{align}
+ A&=\sum_{i=0}^{d-1}\bigl((s-1)(i+1)+P\bigr)
+    =(s-1)d(d+1)/2+dP,\qquad M=A+dw,\notag\\
+ X(k)&=Z(k+d)-Z(k)-wk
+      =\sum_{i=0}^{d-1}\bigl(\rho(k+i)-sk\bigr).\label{block}
+\end{align}
+In~\eqref{rank} take starting indices \(k,\ldots,k+d-1\) in turn. The indices \(k+i+jd\) for \(0\le i<d,\,0\le j<s\) run through every integer of \([k,k+w)\) exactly once. Thus
+\begin{equation}\label{rectangle}
+ X(k)=A-dk+Y(k+w)-Y(k).
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=.73cm]
+  \foreach \i in {0,1,2,3}{
+    \node[anchor=east,font=\footnotesize,text=muted] at (-.65,-\i){\(i=\i\)};
+    \foreach \j/\colorname in {0/accent,1/ink,2/rust}{
+      \pgfmathtruncatemacro{\u}{\i+4*\j}
+      \node[font=\small,text=\colorname] at (1.6*\j,-\i){\(\u\)};
+    }
+  }
+  \foreach \j in {0,1,2}{
+    \node[font=\footnotesize,text=muted] at (1.6*\j,.82){\(j=\j\)};
+  }
+  \draw[-{Stealth[length=2.2mm]},muted] (4,-1.5)--(5.1,-1.5);
+  \foreach \j/\colorname in {0/accent,1/ink,2/rust}{
+    \foreach \i in {0,1,2,3}{
+      \pgfmathtruncatemacro{\u}{\i+4*\j}
+      \node[font=\small,text=\colorname] at (5.85+.67*\u,-1.5){\(\u\)};
+    }
+    \draw[\colorname,line width=1.2pt] (5.59+2.68*\j,-2)--(8.12+2.68*\j,-2);
+  }
+  \node[text=muted,font=\small] at (9.6,-.52){Offsets \(i+jd\) in column order};
+\end{tikzpicture}
+
+\parbox{.93\linewidth}{\small\color{muted}Figure~1\quad For \(s=3,d=4\) the four rows at left correspond to four starting indices. Summation by columns covers each position exactly once. The sum on the right is \(Y(k+12)-Y(k)\).}
+\end{center}
+\leanitem{Greedy.AP.rectangle / Shape.young / young_eq / young_prev / block_formula}
+
+\newpage
+\begingroup\linespread{1.0}\selectfont
+\section{Global bounds by simultaneous induction}
+\lead{Lemma~6 (Endpoint comparisons)}
+For every \(k\ge0\) put \(m=\eta(k)\). Then
+\begin{equation}\label{lower}
+ X(k)+X(m)\ge M .
+\end{equation}
+If \(\eta(k+w-1)\ge d\), put \(l=\eta(k+w-1)-d\). Then
+\begin{equation}\label{upper}
+ X(k)+X(l)\le M .
+\end{equation}
+
+\lead{Proof}
+Apply~\eqref{young} at \((k+w,m+d)\) and subtract the equality at \((k,m)\) to obtain
+\[
+ Y(k+w)-Y(k)\ge wm+dk+dw-\bigl(Z(m+d)-Z(m)\bigr)
+                  = dk+dw-X(m).
+\]
+Substitution into~\eqref{rectangle} gives~\eqref{lower}. Conversely, take equality at \((k+w,l+d)\) and subtract the inequality at \((k,l)\). This gives
+\[
+ Y(k+w)-Y(k)\le dk+dw-X(l).
+\]
+Substitution into~\eqref{rectangle} now gives~\eqref{upper}. Here we used the smaller equality index \(\eta(k+w-1)\) at the right endpoint.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Proposition~7 (The initial block is maximal)}
+Write \(X_0=X(0)\). For every \(k\ge0\) we have
+\begin{equation}\label{extrema}
+ M-X_0\le X(k)\le X_0.
+\end{equation}
+
+\lead{Proof}
+We use strong induction on \(k\). At \(k=0\) the lower bound follows from \(\eta(0)=0\) and~\eqref{lower}. For \(k>0\), \eqref{descent} gives \(m<k\), so~\eqref{lower} and \(X(m)\le X_0\) imply the lower bound.
+
+If \(\eta(k+w-1)\ge d\), then~\eqref{descent} gives \(0\le l<k\), and the upper bound follows from~\eqref{upper} and \(X(l)\ge M-X_0\). If \(\eta(k+w-1)<d\), monotonicity of \(\eta\) gives
+\[
+ Y(w+k)-Y(w)=\sum_{j=w}^{w+k-1}\eta(j)\le dk.
+\]
+By~\eqref{rectangle} and \(Y(k)\ge0\), we again obtain \(X(k)\le A+Y(w)=X_0\). This argument also covers \(k=0\).\nobreak\hspace{.35em}\hfill\(\square\)
+
+\subsection{Three or more summands}
+For \(s\ge3\) we have \(P\ge w\), so \(\rho(0)\ge s-1+P>w\). Hence~\eqref{duality} gives \(Y(w)=0\), and~\eqref{extrema} reduces to
+\[
+ dw\le X(k)\le A .
+\]
+Combining~\eqref{rectangle} with the monotonicity of \(\eta\) yields
+\[
+ d\sum_{j=0}^{s-1}\eta(k+jd)\le Y(k+w)-Y(k)\le dk .
+\]
+By~\eqref{rank} we obtain \(\lambda_k=P-k-1+\sum_j\eta(k+jd)\le P-1\).
+
+For the lower bound, if \(k+1\ge d\), apply the estimate \(X(b)\ge dw\) at \(b=k+1-d\). By~\eqref{rank}, the function \(\rho\) increases by at least \(s-1\) per step, so
+\[
+ dw\le X(b)\le d(\rho(k)-sb)-(s-1)d(d-1)/2.
+\]
+Cancelling \(dw\) yields \(\lambda_k\ge(s-1)(d-1)/2\). For \(k+1<d\) it suffices to use \(\lambda_k\ge P-(k+1)\ge sd-d\) directly.
+\leanitem{Greedy.AP.Shape.block_left / block_right / block_extrema / many_deviation}
+
+\newpage
+\endgroup
+\section{The sharp upper bound for two summands}
+Take \(s=2\). Then \(P=d,\ w=2d\), and~\eqref{rank} gives
+\begin{equation}\label{pairrank}
+ \rho(i)=i+1+d+\eta(i)+\eta(i+d).
+\end{equation}
+Since \(\rho(i)\ge i+1+d\), we have \(\eta(n)\le\max(0,n-d)\). In particular \(\rho(0)=d+1\). Although \(Y(2d)\) can now be positive, the initial block still controls every later block.
+
+\lead{Lemma~8 (Initial column)}
+Put \(\beta(j)=\eta(d+j)\). For \(0\le j<d\) we have
+\[
+ j\le 2\beta(j),\qquad 3\beta(j)\le 2j+1 .
+\]
+
+\lead{Proof}
+Set \(m=\beta(j)\le j<d\). By~\eqref{duality} and~\eqref{pairrank},
+\[
+ d+j<\rho(m)=d+m+1+\beta(m)\le d+2m+1 .
+\]
+This gives the first inequality. If \(m>0\), applying it at \(m-1\) yields
+\[
+ d+j\ge\rho(m-1)=d+m+\beta(m-1)\ge d+m+(m-1)/2.
+\]
+Thus \(3m\le2j+1\). The case \(m=0\) is immediate.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Lemma~9 (Every third step)}
+If \(k\ge d,\ j\ge0\), then \(\eta(k+j)\ge\eta(k)+\lfloor j/3\rfloor\).
+
+\lead{Proof}
+Each summand increases by at most \(2\), so \(\rho(i+1)-\rho(i)\le3\). Put \(m=\eta(k)\). If \(m>0\), then \(\rho(m-1)\le k\) and consequently \(\rho(m)\le k+3\). When \(m=0\) the same conclusion follows from \(\rho(0)=d+1\). Set \(q=\lfloor j/3\rfloor\). If \(q>0\) then \(\rho(m+q-1)\le k+3q\le k+j\), giving \(\eta(k+j)\ge m+q\). For \(q=0\) use monotonicity.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{The upper bound for forbidden values in Theorem~2}
+If \(k<d\), then \(\eta(k)=0,\ \eta(k+d)\le k\), and~\eqref{pairrank} gives \(\lambda_k\le d-1\) immediately. If \(k\ge d\) and \(\lambda_k>d-1\), integrality implies
+\[
+ \rho(k)\ge \rho(0)+2k+1 .
+\]
+For \(0\le j<d\), Lemma~8 gives \(\beta(j)\le 2\lfloor j/3\rfloor+1\). Applying Lemma~9 at both \(k\) and \(k+d\) yields
+\begin{align*}
+ \rho(k+j)&\ge\rho(k)+j+2\lfloor j/3\rfloor\\
+ &\ge \rho(0)+2k+j+\beta(j)=\rho(j)+2k.
+\end{align*}
+The comparison is strict at \(j=0\). Summing over \(j=0,\ldots,d-1\) gives \(X(k)>X(0)\), contradicting Proposition~7. This proves the upper bound for every step size without a divisibility assumption on \(d\).\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.AP.Shape.initial_column / two_rank_rise / third / two_upper}
+
+\newpage
+\section{Indices attaining the maxima}
+Define \(\sigma(n)=n-s\eta(n)\) and \(B=P+s-2\). We first complete the pointwise bounds, then identify indices attaining both maxima.
+
+\lead{The lower bound for two summands}
+When \(s=2\), for all \(n\), \eqref{duality} and the preceding upper bound give
+\[
+ n<\rho(\eta(n))\le 2\eta(n)+2+d-1 .
+\]
+Thus \(\sigma(n)\le d\). By~\eqref{pairrank},
+\[
+ 2\lambda_k=3d-2-\sigma(k)-\sigma(k+d)\ge d-2.
+\]
+Since \(\lambda_k\) is an integer, \(\lambda_k\ge \lfloor(d-1)/2\rfloor\), including the lower bound zero when \(d=1\).
+
+\lead{From forbidden values to terms}
+For every \(s\ge2\) we now have \(0\le\lambda_i\le P-1\). Write \(m=\eta(n)\). If \(m>0\), then \(\rho(m-1)\le n\) implies \(sm\le n\). The latter holds trivially if \(m=0\). On the other hand, \(n<\rho(m)\le s(m+1)+P-1\). Therefore
+\begin{equation}\label{sigma}
+ 0\le\sigma(n)\le B,\qquad
+ \Delta(n+1)=\floor{\frac{n}{s}}-\eta(n)=\floor{\frac{\sigma(n)}{s}} .
+\end{equation}
+The last identity uses the positive indices of the book. It gives the upper bound for \(\Delta\). With two summands, \(B=d\), so \(\Delta(n+1)\le\lfloor d/2\rfloor\).
+
+\lead{Attainment of both maxima}
+All the \(\eta\) terms in~\eqref{rank} are nonnegative, so \(\lambda_0\ge P-1\), attaining the upper bound. Thus \(\rho(0)=P+s-1=B+1\). By~\eqref{duality} we have \(\eta(B)=0\), hence \(\sigma(B)=B\). Returning to positive indices gives
+\[
+ \Lambda(1)=P-1,\qquad \Delta(P+s-1)=\floor{\frac{P+s-2}{s}}.
+\]
+This proves the pointwise bounds and the equality assertions in Theorems 1 and 2.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Corollary (Conjecture~1.24)}
+From \(\Delta(n)\ge0\) with \(s=2\) we obtain \(a(n)\le\floor{(3n-1)/2}\). Taking \(d=1,s=m\) gives \(a(n)\le n+\floor{(n-1)/m}=B_{m+1}(n)\), which also follows from Theorem~2.14 of~\cite{thanh}.
+
+\subsection{An example and the residue condition}
+Take \(s=2,d=36\). The first forbidden value is \(1+37=38\), so the first \(37\) terms are consecutive. We have proved that \(\Lambda(1)=35\) and \(\Delta(37)=18\) and that neither value is exceeded later.
+
+Theorem~2.14 of~\cite{thanh} gives the upper bound \(P-1\) for vectors whose nonzero positions are pairwise distinct modulo \(s\). For arithmetic progressions this condition is equivalent to \(\gcd(s,d)=1\). Here the same upper bound holds for every \(d\). Thus each choice with \(s\ge3\) and \(\gcd(s,d)>1\) supplies a counterexample to Conjecture~2.20(b). Section~8 determines the exact lower bound in one example.
+\leanitem{Greedy.AP.Shape.two_deviation / sharp_deviation / sharp_sigma / sharp_delta / maxima}
+
+\newpage
+\section{A single machine for both discrepancies}
+For each center \(p\ge0\) store the tag \(\min(p,L)\) and the window of values \(\sigma(p+z)\), where
+\[
+ L=\floor{\frac{B}{s-1}}+1,\qquad -L\le z\le w.
+\]
+Pad negative indices with \(\sigma(0)=0\). Start at \(p=0\). By~\eqref{sigma} the number of states is at most \((L+1)(B+1)^{L+w+1}\). Reading a digit \(0\le r<s\) moves the center to \(sp+r\).
+
+\lead{Small centers}
+If \(p<L\), the tag determines \(p\). The largest index in the new window is at most \(sL+w\), so we can read it from a precomputed finite prefix. To compute that prefix, use \(\eta(n+1)=0\) when \(n<D\). For \(n\ge D\) we have \(\eta(n)+D\le n\). By~\eqref{duality} and the gap bound \(2\), testing whether \(\rho(\eta(n))\le n+1\) tells us whether the next gap is \(2\). This test reads only terms already generated.
+
+\lead{General centers}
+If \(p\ge L\), set \(u=r+z,\ x=sp+u,\ v=\eta(x)-p\). Since \(sv=u-\sigma(x)\),
+\[
+ -L-B\le sv\le w+s-1,\qquad -L<v\le d .
+\]
+The second pair of bounds follows from \((s-1)L>B\), \(w=sd\) and integrality. We therefore need thresholds only at relative indices \(j=-L,\ldots,d\). Replacing \(\eta\) by \(\sigma\) in~\eqref{rank} gives
+\begin{equation}\label{localrho}
+ s\bigl(\rho(p+j)-sp\bigr)=s^2j+s(s-1)+(s+1)P-\sum_{i=0}^{s-1}\sigma(p+j+id).
+\end{equation}
+All indices on the right lie in the parent window since \(d+D=w\). By~\eqref{duality} the left side is at most \(su\) exactly when \(j<v\). Counting such indices and subtracting \(L\) gives \(v\). The corresponding new window entry is \(u-sv\). This defines a deterministic transition on a finite state space.
+
+\lead{Reading the output}
+After reading the index \(n\ge1\), use~\eqref{sigma} to read the cell at offset \(-1\). The identity~\eqref{localrho} at \(p=n,j=-1\) gives the second output at the same time,
+\[
+ \Delta(n)=\floor{\frac{\sigma(n-1)}{s}},\qquad
+ \Lambda(n)=\frac{(s+1)P-s-\sum_{i=0}^{s-1}\sigma(n-1+id)}{s}.
+\]
+At \(n=0\) set both outputs to zero. The empty string and any number of leading zeros leave the initial state unchanged. Induction on the length of the input proves the automaticity assertion of Theorem~1.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Implementation}
+Lean stores the window as a fixed-length vector. Each transition computes all relative thresholds before counting for each cell. The theorem \code{machine_eval} proves correctness for arbitrary digit strings. Three evaluation theorems identify the outputs \(\Delta(n)\), \(\Lambda(n)\) and \(a(n)\) with those of the greedy definition.
+\leanitem{Greedy.AP.Shape.initial_eq / offset_eq / step_eq / machine_eval / evalTerm_eq}
+\newpage
+\section{A counterexample with three equal residues modulo 3}
+Take \(s=3,d=3\). Then \(f_i=a_i+a_{i+3}+a_{i+6}\) and the coefficient vector is \((1,0,0,1,0,0,1)\). Its nonzero positions \(0,3,6\) are all congruent to \(0\bmod 3\). Theorem~1 already refutes the claim that an incomplete residue system forces unbounded discrepancy. We now determine the exact range of this counterexample independently.
+
+\lead{Proof of Theorem~3}
+Here \(P=9,\ D=6\), and~\eqref{rank} gives
+\begin{align}
+ \rho(i)&=3(i+1)+\lambda_i,\notag\\
+ \lambda_k&=8-k+\eta(k)+\eta(k+3)+\eta(k+6).\label{triple}
+\end{align}
+We prove by strong induction on \(k\ge0\) that \(3\le\lambda_k\le8-(k\bmod3)\).
+
+\lead{Upper bound}
+Since \(\rho(0)\ge11\), we have \(\eta(n)=0\) for \(n<11\), so the result holds directly for \(k<3\). If \(k\ge3\) and \(k\le n\le k+6\), then \(\eta(n)\le\max(0,n-6)\le k\). If \(m=\eta(n)>0\), then
+\[
+ n\ge\rho(m-1)=3m+\lambda_{m-1}\ge3m+3 .
+\]
+For \(m=0\) the last bound still holds. Substituting into~\eqref{triple} gives
+\[
+ \lambda_k\le8-k+\sum_{l=0}^{2}\floor{\frac{k+3l-3}{3}}=8-(k\bmod3).
+\]
+
+\lead{Lower bound}
+Write \(k=3b+r\), where \(0\le r<3\). For \(l=0,1,2\) put
+\[
+ c_l=\floor{\frac{r+((b+l)\bmod3)+1}{3}}\in\{0,1\},
+ \qquad t_l=b-3+l+c_l .
+\]
+We claim that \(\eta(k+3l)\ge t_l\). This is immediate for \(t_l\le0\). Otherwise set \(j=t_l-1\). Since \(t_l\le b\), we have \(0\le j<k\). The inductive upper bound gives
+\[
+ \rho(j)=3t_l+\lambda_j\le3t_l+8-(j\bmod3)\le k+3l.
+\]
+When \(c_l=0\) the last inequality follows from \(3t_l+8=3b+3l-1\). When \(c_l=1\) we have \(j=b+l-3\) and \(r+((b+l)\bmod3)\ge2\), so it still holds. Our claim follows from~\eqref{duality}. Each of the three residues occurs once, so \(\sum_l c_l=r+1\) and hence \(\sum_l t_l=k-5\). Now~\eqref{triple} gives \(\lambda_k\ge3\).
+
+Finally \(\lambda_0=8,\lambda_1=7\), so \(\rho(0)=11,\rho(1)=13\), giving \(\eta(12)=1\). Substituting into~\eqref{triple} yields \(\lambda_6=3\). Both endpoints are attained.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.AP.triple_sharp / triple_endpoints / counterexample_2_20_b}
+
+\newpage
+\section{Formalization and reproducible automata}
+The declarations below belong to namespace \code{Greedy.AP}. Term \(n\) corresponds to \code{a (n-1)}.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Declaration & Result\\
+\midrule
+\code{progression} & Existence, uniqueness, both maxima and automaticity for both discrepancies\\
+\code{conjecture_1_21} & A binary machine for \(\Delta(n)\) and attainment of its maximum at \(n=d+1\)\\
+\code{conjecture_1_24} & Pointwise upper bounds for two summands and for \(m\) consecutive summands\\
+\code{conjecture_2_20_a} & The two-sided bound of Theorem~2 for forbidden values\\
+\code{counterexample_2_20_b} & Coefficients, residues, sharp bounds and equality indices for the triple\\
+\code{noncoprime_family} & Repeated residues and bounded discrepancy for \(s\ge3\) and \(\gcd(s,d)>1\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{From transitions to finite tables}
+Enumerate all reachable windows from the initial state. Group states by their output \(\Delta\), then repeatedly refine the partition according to the target classes of the digit transitions until it stabilizes. The table retains only the output \(\Delta\).
+
+\begin{center}
+\small
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+\(s\) & \(d\) & Reachable windows & Minimal states & \(\max\Delta\) & \(\Delta(10^{30})\)\\
+\midrule
+2 & 2  & 18 & 5 & 1 & 0\\
+2 & 4  & 90 & 29 & 2 & 1\\
+2 & 8  & 1\,003 & 279 & 4 & 3\\
+2 & 36 & 282\,479 & 78\,226 & 18 & 14\\
+3 & 3  & 344 & 80 & 3 & 2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent Each machine agrees with the first \(131\,072\) directly generated terms. Recursive inverse counting also checks four large indices per machine. The formal proof is independent of these tables. The verification script is \code{checks/check_progressions.py}.
+
+\lead{Evaluation at a large index}
+Take \(s=2,d=36,n=10^{30}\). The window algorithm yields \(\Delta(n)=14,\ \Lambda(n)=24\), hence
+\[
+ a(n)=15\cdot10^{29}-15=1\,499\,999\,999\,999\,999\,999\,999\,999\,999\,985 .
+\]
+Run the following Lean command from the project root to recompute the term and both discrepancies.
+\par\noindent{\footnotesize\code{lake env lean --run checks/Eval.lean 2 36 1000000000000000000000000000000}}
+
+\begingroup\footnotesize
+\begin{thebibliography}{1}
+\bibitem{thanh} \basecite
+\end{thebibliography}
+\endgroup
+\end{document}

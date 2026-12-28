@@ -1,0 +1,362 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{notes}
+\newcommand{\seriesname}{Greedy sequences\quad 08}
+\newcommand{\running}{Two spectral counterexamples}
+\hypersetup{pdftitle={Two counterexamples to a spectral criterion for greedy sequences},pdfsubject={Both implications in Thanh's Conjecture~1.19},pdflang={en}}
+
+\newcommand{\act}{\mathsf M}
+\newcommand{\spc}{\operatorname{Spec}}
+\newcommand{\rk}{\operatorname{rank}}
+\begin{document}
+\notetitle{Two counterexamples to a spectral criterion\\for greedy sequences}{Both implications in Thanh's Conjecture~1.19}
+
+\lead{Abstract}
+We give two counterexamples using only nonnegative coefficients. In the first family the minimal automaton has three states and its only eigenvalues apart from the leading one are \(1,-1\). Yet the largest absolute discrepancy grows linearly in the number of digits, and even the increasing enumeration modulo \(2\) fails to be automatic in the given base. The second example has a minimal fifteen-state automaton with subleading eigenvalue \(3\) and leading eigenvalue \(5\), yet the discrepancy stays bounded. Lean 4 verifies recognition, minimality, the eigenvalue sets and the discrepancy results for both machines.
+
+\section{The question and two answers}
+Fix a nonnegative integer vector \(c=(c_0,\ldots,c_d)\) with \(d\ge1,\ c_0c_d>0\). Begin with \(a_i=i+1\) for \(0\le i<d\). At step \(k+d\) select the least integer exceeding the previous term that is distinct from all old outputs \(f_j\) with \(j<k\), and record
+\[
+ f_k=\sum_{j=0}^dc_j a_{k+j},\quad b=\sum_{j=0}^dc_j,\quad
+ \chi(x)=[x\in A],\qquad A=\{a_i:i\ge0\}.
+\]
+The new output strictly exceeds the new term, so both remaining tests in Definition~1.1 of~\cite{thanh} hold automatically. The outputs are precisely the unselected positive integers, called holes. Moreover \(f_{k+1}-f_k\ge b\), so consecutive selected terms have gaps in \(1,2\).
+
+Let the machine read base-\(b\) digits most significant first, allowing leading zeros, and output \(\chi\). The empty word represents \(0\), with \(\chi(0)=0\). The transition sum matrix counts by rows, so \((\act v)(q)=\sum_{r=0}^{b-1}v(\delta(q,r))\). Conjecture~1.19 on page~16 of~\cite{thanh} predicts enumeration error and regularity from the modulus of the subleading eigenvalue. We use the integer discrepancy
+\[
+ D(i)=(b+1)(i+1)-ba_i .
+\]
+
+\lead{Theorem~1}
+For \(c=(t,t),\ t\ge2\) we have \(b=2t\), and the minimal machine has spectrum \(\{b,1,-1\}\). Nevertheless,
+\[
+ \max_{a_i\le X}|D(i)|=\Theta(\log X).
+\]
+Furthermore, neither \(a_i\bmod2\) nor the gaps are \(b\)-automatic, and \(a_i\) is not \(b\)-regular.
+
+\lead{Theorem~2}
+For \(c=(1,0,1,1,1,0,1)\) we have \(b=5\), and the minimal machine has spectrum \(\{5,3,1,0,-1\}\). Yet \(1\le D(i)\le19\) for all \(i\ge0\), with both endpoints attained.
+
+These theorems refute the two predictions on either side of the unit-circle threshold. Here the spectrum means the set of eigenvalues. Section~9 examines how using wider fixed windows affects the examples.
+
+\newpage
+\section{The minimal machine for equal coefficients}
+Take \(c=(t,t)\) with \(t\ge2\). The outputs are \(f_i=t(a_i+a_{i+1})\). Since each gap is \(1\) or \(2\), consecutive terms sum to \(2x\) precisely when they are \(x-1,x+1\), and sum to \(2x+1\) precisely when they are \(x,x+1\). For positive \(x\), the former case means exactly that \(x\) is a hole. Thus for every \(x\ge0\) we have
+\begin{equation}\label{bit}
+\begin{aligned}
+ \chi(bx)&=\chi(x),\\
+ \chi(bx+t)&=1-\chi(x)\chi(x+1),\\
+ \chi(bx+r)&=1\quad(0<r<b,\ r\ne t).
+\end{aligned}
+\end{equation}
+The first identity at \(x=0\) follows by convention. The last uses divisibility of every output by \(t\).
+
+\lead{States}
+Use the pair \((\chi(x),\chi(x+1))\). Since no two holes are adjacent, only \(A=11,\ B=10,\ C=01\) remain. In the state table alone, the letter \(A\) denotes \(11\). The initial state is \(C\), and \(A,B\) are accepting. Formula~\eqref{bit} gives the successor word of each state in order of digits from \(0\) to \(b-1\).
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+State & Successor word & Input reaching the state\\
+\midrule
+ \(A\)& \(A^{t-1}BC A^{t-1}\)& \(1\)\\
+ \(B\)& \(A^{b-1}B\)& \(1,\ t-1\)\\
+\(C\) & \(C A^{b-1}\) & Empty word\\
+\bottomrule
+\end{tabular}
+\end{center}
+State \(C\) has an output different from the other two. Appending the single digit \(t\) sends \(A\) to \(C\) and \(B\) to \(A\), again producing different outputs. Hence the machine is minimal. All states belong to a single aperiodic strongly connected component.
+
+\lead{Spectrum}
+In the order \(A,B,C\) we have
+\[
+ \act=\begin{pmatrix}
+ b-2&1&1\\
+ b-1&1&0\\
+ b-1&0&1
+ \end{pmatrix}.
+\]
+The vectors \((1,1,1)^\mathsf{T}\), \((0,1,-1)^\mathsf{T}\) and \((2,1-b,1-b)^\mathsf{T}\) correspond respectively to \(b,1,-1\). The three eigenvalues are distinct, so there are no nontrivial Jordan blocks.
+\leanitem{Greedy.Spectral.scale / middle / other / recognizes / minimal / rows / spectrum}
+
+\lead{Smallest example}
+For \(t=2\) the base is four. The sequence starts with \(1,2,3,4,5,7,8,9,11,12,13,15\). As we shall see, simple two-digit suffixes can accumulate discrepancy indefinitely.
+
+\newpage
+\section{Changing the discrepancy by one with two digits}
+If \(x=a_i\), then~\eqref{bit} shows that \(bx\) is selected as well. Exactly \(i\) holes are at most \(bx\), since
+\[
+ f_k\le bx\quad\Longleftrightarrow\quad a_k+a_{k+1}\le2a_i
+ \quad\Longleftrightarrow\quad k<i.
+\]
+If \(bx=a_j\) then \(j+1+i=bx\). Write \(E(a_i)=D(i)\). Substitution gives
+\begin{equation}\label{reflect}
+ E(bx)=b+1-E(x),\qquad E(bx+1)=b+2-E(x).
+\end{equation}
+The second equality uses the fact that \(bx+1\) is selected immediately after \(bx\). Composing these operations gives
+\[
+ E(b^2x)=E(x),\quad E(b^2x+1)=E(x)+1,\quad
+ E(b^2x+b)=E(x)-1 .
+\]
+The arguments in all three identities remain in the selected set. In particular, applying each of the two directed changes \(\ell\) times gives, in the interval
+\begin{equation}\label{interval}
+ [b^{2\ell}x,\ b^{2\ell}(x+1))
+\end{equation}
+selected integers with discrepancies \(E(x)+\ell\) and \(E(x)-\ell\), respectively. Starting from \(x=1\) with \(E(1)=1\) proves the logarithmic lower bound in Theorem~1. Indeed, if an affine function approximated \(a_i\) with bounded error, then \(E(b^{2\ell})=1\) would force its slope to be \((b+1)/b\), while the excursions in both directions rule out that slope.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.73cm,font=\small]
+\node[draw=accent,rounded corners,inner sep=5pt] (o) at (0,0) {\(1\quad E=1\)};
+\foreach \k/\a/\b/\c/\d in {1/17/2/20/0,2/273/3/324/-1,3/4369/4/5188/-2}{
+ \node[draw=accent,rounded corners,inner sep=4pt] (u\k) at (3.15*\k,1) {\(\a\quad E=\b\)};
+ \node[draw=rust,rounded corners,inner sep=4pt] (v\k) at (3.15*\k,-1) {\(\c\quad E=\d\)};}
+\draw[-{Stealth},accent] (o)--(u1);\draw[-{Stealth},rust] (o)--(v1);
+\foreach \i/\j in {1/2,2/3}{
+ \draw[-{Stealth},accent] (u\i)--node[above]{\scriptsize 01} (u\j);
+ \draw[-{Stealth},rust] (v\i)--node[below]{\scriptsize 10} (v\j);}
+\end{tikzpicture}
+
+\parbox{.92\linewidth}{\small\color{muted}Figure~1\quad With \(b=4\), the boxed integers are in decimal. Edge labels show the appended base-four digits. The upper path repeats \(x\mapsto16x+1\) and the lower path repeats \(x\mapsto16x+4\).}
+\end{center}
+
+\lead{Upper bound}
+At consecutive selected positions the discrepancy changes by \(1\) or \(1-b\). Given a selected integer \(y\ge b\), choose \(x=a_i\le y/b<a_{i+1}\). Then \(0\le y-bx<2b\), so
+\[
+ |E(y)|\le |E(bx)|+2b^2\le |E(x)|+2b^2+b+1 .
+\]
+Induction on the digit bound \(y<b^\ell\) yields \(|E(y)|\le\ell(2b^2+b+1)\). In the initial range \(1\le y<b\) every integer is selected and \(E(y)=y\). This gives the logarithmic upper bound for the maximum absolute discrepancy.
+\leanitem{Greedy.Spectral.rank / excursions / both_signs / no_line / logarithmic}
+
+\newpage
+\section{Two ways to locate the same gap block}
+We now prove the regularity assertions of Theorem~1. Write \(g_i=a_{i+1}-a_i\).
+
+\lead{Lemma~3}
+If \(g_i\) is \(b\)-automatic, or the parity sequence is \(b\)-automatic, or \(a_i\) is \(b\)-regular, then there exist a finite-valued function \(s\) and a constant \(c\ge0\) such that whenever \(s(p)=s(q)\),
+\begin{equation}\label{align}
+ g_{b^kp+r}=g_{b^kq+r}\quad(k,r\ge0,\ r+c<b^k).
+\end{equation}
+The conclusion also holds if an arbitrary finite word is prepended to the sequence in question.
+
+\lead{Proof}
+For an automatic sequence take \(s\) to be the state after the prefix. Appending the same \(k\) digits gives identical outputs. For parity, comparing consecutive outputs tells us whether the gap is \(1\) or \(2\), at the cost of increasing \(c\) by one. If a finite prefix has been prepended, include its length in \(c\) as well.
+
+By the definition of Allouche and Shallit~\cite{as}, if the integer sequence \(f\) is \(b\)-regular, every member of its \(b\)-kernel, of the form \(n\mapsto f(b^kn+r)\), is an integer linear combination of a fixed finite family of integer sequences \(v_j(n)\). Taking \(s(n)=(v_j(n)\bmod2)_j\) gives agreement of the parities for identical suffixes directly.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Lemma~4}
+For each nonnegative integer \(u\) there exists an integer \(p_u\ge0\) such that, with \(X_u=(b+1)p_u\), for every even \(k\ge0\) we have
+\begin{equation}\label{anchor}
+ a_{b^k(bp_u)+u}=b^kX_u .
+\end{equation}
+
+\lead{Proof}
+Section~3 gives a selected position with discrepancy exactly \((b+1)(u+1)\). To obtain this position \(x=a_i\), start from \(1\) and append \(01\) a total of \((b+1)(u+1)-1\) times. We have
+\[
+ (b+1)(i+1)-bx=(b+1)(u+1).
+\]
+Thus \(x=(b+1)p_u,\ i=bp_u+u\). Multiplication by \(b\) an even number of times leaves the discrepancy unchanged, proving~\eqref{anchor}.\nobreak\hspace{.35em}\hfill\(\square\)
+
+Formula~\eqref{align} places a block at index \(b^k(bp_u)\). On the value axis, however, reading selected positions starting at \(b^kX_u\) adds an offset of \(u\) to the corresponding index. These arbitrarily large offsets will contradict automaticity.
+\leanitem{Greedy.Regular.binary / AutomaticOutput.blocks / Spectral.anchor / Spectral.scaled_anchor}
+
+
+\newpage
+\section{Automaticity would force an impossible short period}
+Suppose~\eqref{align} of Lemma~3 holds. For each \(u\) take \(p_u\) from Lemma~4. Write \(\mu(x)\) for the state at position \(x\) in the machine of Section~2. Among the finitely many possible pairs
+\[
+ \big(s(bp_u),\mu(X_u)\big)
+\]
+some pair must repeat, say at indices \(u<v\). Write
+\[
+ d=v-u,\qquad \ell=bd+v+c+1,\qquad
+ M=b^{2\ell},\quad k=2(\ell+1),\quad B=b^k=b^2 M.
+\]
+Here \(1\le d<\ell<M\). Put
+\[
+ I=Bbp_u+u,\qquad J=Bbp_v+v.
+\]
+By~\eqref{anchor} we have \(a_I=BX_u,\ a_J=BX_v\).
+
+\lead{Alignment by value}
+From the identical states \(\mu(X_u)=\mu(X_v)\) read the same \(k\)-digit suffixes. For \(0\le z<B\) this gives
+\[
+ \chi(a_I+z)=\chi(a_J+z).
+\]
+Enumerate selected positions from the two starting points. After \(h\) steps each is at most \(2h\) from its start, and the next bit tells us whether to advance by \(1\) or \(2\). Hence whenever \(2h+1<B\) we have \(g_{I+h}=g_{J+h}\).
+
+\lead{Alignment by index}
+For \(0\le r<M\) we have \(v+r+c<B\), so~\eqref{align} applies to the suffix \(v+r\). This gives \(g_{I+d+r}=g_{J+r}\). Also \(2(d+r)+1<B\), so we can take \(h=d+r\) in the preceding argument. Together these give
+\begin{equation}\label{short}
+ g_{J+r}=g_{J+r+d}\qquad(0\le r<M).
+\end{equation}
+
+\lead{A short period limits discrepancy in one direction}
+Since \(D(i+1)-D(i)=b+1-bg_i\), relation~\eqref{short} makes \(D(J+r+d)-D(J+r)\) constant on \(0\le r<M\), say equal to \(L\). Writing \(r=qd+s,\ 0\le s<d\) gives
+\[
+ D(J+r)=D(J+s)+qL,\qquad |D(J+s)-D(J)|\le bd .
+\]
+If \(L\ge0\), every discrepancy in the interval is at least \(D(J)-bd\). If \(L<0\), every discrepancy is at most \(D(J)+bd\).
+
+Now take the selected integer \(x=b^2X_v\). Since \(a_J=Mx\), we have \(E(x)=D(J)\). The interval~\eqref{interval} of Section~3 is exactly \([a_J,a_J+M)\), and both discrepancies \(D(J)\pm\ell\) occur in it. All selected terms in this interval have indices of the form \(J+r,\ 0\le r<M\), yet \(\ell>bd\). This contradiction proves Theorem~1.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Spectral.no_short_period / impossible_alignment / nonregular / counterexample_1_19}
+
+\newpage
+\section{Fifteen states for a sum of five terms}
+We turn to Theorem~2. Fix
+\[
+ c=(1,0,1,1,1,0,1),\qquad
+ f_i=a_i+a_{i+2}+a_{i+3}+a_{i+4}+a_{i+6}.
+\]
+The following table gives all transitions. Write \(e(s)\) for the output of state \(s\). Only states \(0,8\) output zero. In the table \(\delta_r=\delta(s,r)\). Define \(Q(0)=0,\ Q(5n+r)=\delta(Q(n),r)\) for \(0\le r<5\). Since \(\delta(0,0)=0\), the two rules agree at zero, and arbitrary leading zeros are allowed.
+
+\begin{center}
+\begin{tabular}{rcrrrrrrr}
+\toprule
+ \(s\)& \(e(s)\)&\(\delta_0\)&\(\delta_1\)&\(\delta_2\)&\(\delta_3\)&\(\delta_4\)& \(n_s\)& \(U(s)\)\\
+\cmidrule(lr){3-7}
+ 0 &0 & 0& 1& 1& 2& 3& 0&32505854\\
+ 1 &1 & 3& 3& 3& 3& 3& 1&32472030\\
+ 2 &1 & 3& 4& 5& 6& 7& 3&29292510\\
+ 3 &1 & 8& 9& 3&10& 7& 4&29326327\\
+ 4 &1 & 8&11&12& 4& 6&16&31423991\\
+ 5 &1 & 7& 8& 9& 3&10&17&32472827\\
+ 6 &1 & 7& 8&11&12& 4&18&32489211\\
+ 7 &1 & 6& 7& 8&11&12&19&33021821\\
+ 8 &0 & 4& 6& 7& 8&11&20&16510910\\
+ 9 &1 &13&14& 5& 6& 7&21&29292527\\
+10 &1 & 8&11&13&14& 5&23&31440375\\
+11 &1 &12& 4& 6& 7& 8&81&25032671\\
+12 &1 &11&12& 4& 6& 7&82&29293551\\
+13 &1 & 9& 3&10& 7& 8&105&25033695\\
+14 &1 &11&13&14& 5& 6&106&31391215\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Minimality certificate}
+The penultimate column gives a decimal input \(n_s\). Converting it to three base-five digits and tracing the transitions verifies \(Q(n_s)=s\), so all states are reachable. The last column encodes the \(25\) outputs of the two-digit continuations of each state as a single integer
+\[
+ U(s)=\sum_{i=0}^4\sum_{j=0}^4 2^{5i+j}e\big(\delta(\delta(s,i),j)\big).
+\]
+These integers are pairwise distinct, so a two-digit suffix distinguishes any two states. Lean verifies pairwise distinguishability directly, requiring no additional assumption on injectivity of the binary encoding.
+
+We still need to prove that the table output \(e(Q(n))\) agrees with the indicator \(\chi(n)\) of the greedy process for every \(n\). The finite test in the next section can be checked using this table alone.
+\leanitem{Greedy.Hidden.go / Q / digit / eval / minimal}
+
+\newpage
+\section{Verifying recognition with 28 quadruples}
+The gap bound \(2\) gives \(5a_i+15\le f_i\le5a_i+30\). The first hole is \(20\). For \(z\ge20\) put
+\[
+ x=\left\lfloor\frac{\max(z-30,0)}5\right\rfloor,\qquad v_j=Q(x+j)\quad(0\le j\le15).
+\]
+If \(z=f_i\), then \(a_i=x+y\) for some \(0\le y\le3\). Indeed, \(x\le a_i\) follows from the upper bound, while the lower bound and \(z\le5x+34\) give \(5a_i\le5x+19\).
+
+\lead{Local test}
+For each candidate \(y\) let \(w_0=y\) and then set
+\[
+ w_{j+1}=
+ \begin{cases}
+ w_j+1 & e(v_{w_j+1})=1,\\
+ w_j+2 & e(v_{w_j+1})=0 .
+ \end{cases}
+\]
+Write \(H(v,t)\) for the assertion that some \(0\le y\le3\) satisfies \(e(v_y)=1\) and \(y+w_2+w_3+w_4+w_6=t\). Our goal is to verify
+\begin{equation}\label{recognize}
+ e(Q(z))=0\quad\Longleftrightarrow\quad H(v,z-5x).
+\end{equation}
+For \(20\le z<30\) direct lookup shows that both sides hold precisely at \(20,25\). For the earlier inputs \(0\le z<20\) one checks directly that only \(0\) produces zero.
+
+\lead{Checking all larger inputs}
+The set \(W\) below encodes each state by a hexadecimal digit and each quadruple by a group of four digits.
+\begin{center}
+\begin{tabular}{l}
+\code{0112 1123 1233 2333 3333 3334 3345 3456 3a78 4567 4678 5678 6789 678b}\\
+\code{7893 78bc 78bd 893a 8bc4 8bde 93a7 a789 a78b bc46 bde5 c467 de56 e567}
+\end{tabular}
+\end{center}
+For every \(u\in W\) and digit \(h\) construct the array of length \(16\) given by
+\[
+ V_j=\delta\big(u_{\lfloor(h+j)/5\rfloor},(h+j)\bmod5\big).
+\]
+Direct evaluation in the transition table gives two finite identities.
+\begin{enumerate}
+\item \((V_0,V_1,V_2,V_3)\in W\).
+\item For every digit \(r\) we have \(e(\delta(V_6,r))=0\ \Longleftrightarrow\ H(V,30+r)\).
+\end{enumerate}
+Since \(0112\in W\), induction on the digits using the first identity covers every \((Q(n+j))_{j=0}^3\). When \(z=5x+30+r\), take \(n=\lfloor x/5\rfloor,\ h=x\bmod5\). Then \(V_j=v_j\), so the second identity is precisely~\eqref{recognize}.
+
+Finally use strong induction on \(z\). Since \(w_j\le y+2j\) and \(x+15<z\), the trial walk reads only smaller positions whose membership is known. If the starting point is selected, the walk necessarily finds the next six actual selected terms. Thus \(H\) holds exactly when \(z\) equals some \(f_i\). This proves \(e(Q(z))=\chi(z)\).
+\leanitem{Greedy.Hidden.closed / cover / checked / local_rule / correct / recognizes}
+
+\newpage
+\section{Why eigenvalue 3 contributes no growth}
+Order the matrix in three blocks. The diagonal block on \(0,1,2\) is upper triangular with diagonal \(1,0,0\). Split the middle block into \(\{3,5,13\}\) and \(\{9,10,14\}\). After removing edges to the final block, every row of the first group points to \(3,9,10\), and every row of the second points to \(5,13,14\). The image lies in the two-dimensional subspace of vectors constant on each group. The restriction is \(\left(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\right)\), contributing eigenvalues \(3,-1\) and leaving four zero roots.
+
+The matrix of the last block \(\{4,6,7,8,11,12\}\) is the all-ones matrix minus the permutation matrix of \((4\ 7)(8\ 12)\). The constant direction contributes \(5\). The remaining directions give two copies of \(1\) and three of \(-1\). Thus
+\[
+ \det(zI-\act)=z^6(z-1)^3(z+1)^4(z-3)(z-5).
+\]
+Put \(w_0=6e-5,\ w_1=\act w_0,\ w_2=\act w_1\). The table gives \(\act w_2=w_1\), so the eigenvalue \(3\) does not contribute to the counting weight. To control arbitrary prefixes, set \(\nu(0)=1,\nu(1)=2,\nu(2)=1\). Then
+\[
+ T_j(n)=\sum_{u<n}w_j(Q(u)),\quad P_j(s,r)=\sum_{h<r}w_j(\delta(s,h)),\quad
+ T_j(5n+r)=T_{\nu(j)}(n)+P_j(Q(n),r).
+\]
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rrrrccc}
+\toprule
+ \(s\)& \(w_0\)& \(w_1\)& \(w_2\)& \(I_0(s)\)& \(I_1(s)\)& \(I_2(s)\)\\
+\midrule
+ 0&-5&-1&13& \([0,0]\)& \([0,0]\)& \([0,0]\)\\
+ 1&1&5&-5& \([-5,-4]\)& \([-1,4]\)& \([8,13]\)\\
+ 2&1&5&-5& \([-3,-3]\)& \([9,9]\)& \([3,3]\)\\
+ 3&1&-1&1& \([-2,10]\)& \([2,14]\)& \([-2,10]\)\\
+ 4&1&-1&1& \([-2,11]\)& \([1,14]\)& \([-2,11]\)\\
+ 5&1&-1&1& \([-1,11]\)& \([1,13]\)& \([-1,11]\)\\
+ 6&1&-1&1& \([-1,12]\)& \([0,13]\)& \([-1,12]\)\\
+ 7&1&-1&1& \([0,13]\)& \([-1,12]\)& \([0,13]\)\\
+ 8&-5&-1&-5& \([1,14]\)& \([-2,11]\)& \([1,14]\)\\
+ 9&1&5&1& \([-3,9]\)& \([-3,9]\)& \([-3,9]\)\\
+ 10&1&-1&1& \([-1,11]\)& \([1,13]\)& \([-1,11]\)\\
+ 11&1&-1&1& \([-4,9]\)& \([-3,10]\)& \([-4,9]\)\\
+ 12&1&5&1& \([-3,10]\)& \([-4,9]\)& \([-3,10]\)\\
+ 13&1&-1&1& \([-3,9]\)& \([-3,9]\)& \([-3,9]\)\\
+ 14&1&5&1& \([-2,10]\)& \([-4,8]\)& \([-2,10]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For all \(3\cdot15\cdot5\) triples \((j,s,r)\) the tables give \(I_{\nu(j)}(s)+P_j(s,r)\subseteq I_j(\delta(s,r))\). Starting from \(I_j(0)=\{0\}\) we obtain \(T_j(n)\in I_j(Q(n))\) by induction. In particular, \(-5\le T_0(n)\le14\). Since \(T_0(a_i+1)=6(i+1)-5(a_i+1)=D(i)-5\) and \(T_0(a_i)=D(i)-6\), it follows that \(1\le D(i)\le19\). The first nineteen positive positions are all selected, giving \(D(0)=1,\ D(18)=19\). This proves Theorem~2.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Hidden.spectrum / next_weight / enclosure / sharp / counterexample_1_19_second}
+
+\newpage
+\section{The choice of a fixed window}
+Theorem~1.9 of~\cite{thanh} constructs machines with wider windows. Conjecture~1.19 does not specify whether the machine must be minimal. We show that the same two counterexamples persist when states consist of actual fixed-length windows as in that theorem.
+
+\lead{Lemma~5}
+Suppose the state after reading \(n\) is a fixed window of \(\chi\) about \(n\) including the center bit, possibly with extra tags for finitely many small \(n\). Keep only reachable states and assume exact digit transitions \(n\mapsto bn+r\). Then the set of eigenvalues of modulus greater than \(1\) of the transition sum matrix is the same as for the minimal output machine.
+
+\lead{Proof}
+Identifying states with identical outputs on all suffixes gives the minimal machine. The quotient map respects transitions for every digit, so right eigenvectors on the quotient pull back. Conversely let \(v\) be a nonzero right eigenvector of the window machine with eigenvalue \(\lambda,\ |\lambda|>1\). Choose windows \(s,t\) in the same quotient state, with respective centers \(n,m\). For each \(0\le r<b^k\), reading the same \(k\)-digit suffix gives
+\[
+ \chi(b^kn+r)=\chi(b^km+r).
+\]
+Take \(H\) larger than every exceptional tagged index and at least as large as both window radii. For \(H\le r<b^k-H\) the two successor windows agree completely. When we sum over all suffixes, at most \(2H\) boundary terms can differ. Consequently
+\[
+ |\lambda|^k |v(s)-v(t)|
+ = |(\act^kv)(s)-(\act^kv)(t)|\le 4H\max_u |v(u)|.
+\]
+Letting \(k\) tend to infinity gives \(v(s)=v(t)\). Thus \(v\) descends to the quotient as a nonzero eigenvector with the same eigenvalue.\nobreak\hspace{.35em}\hfill\(\square\)
+
+If we retain only the windows at sufficiently large centers, the argument also applies to this transition-closed family. All three states of Section~2 occur arbitrarily far out. In Section~6, starting at \(n=4\) and repeatedly appending the digit \(2\) keeps the machine in state \(3\), from which every state from \(3\) through \(14\) is reachable. Thus the eigenvalues \(5,3\) persist after removing the first three states. The windows here exclude unrelated auxiliary memory and unreachable states.
+
+\lead{Scope of verification}
+Lean checks both minimal machines and both counterexample theorems. The argument here also proves Lemma~5 and computes the multiplicities of the roots of the characteristic polynomial. The script \code{checks/check_spectral.py} independently recomputes the characteristic polynomial by integer trace identities. For the more general theory of sums of regular sequences see~\cite{hk}. Applications must account for the contribution of the chosen output weight in each eigenspace.
+
+\begin{thebibliography}{9}\small
+\bibitem{thanh} \basecite
+\bibitem{as} J.-P. Allouche and J. Shallit. The ring of \(k\)-regular sequences.
+\emph{Theoretical Computer Science} 98 (1992), 163--197.
+\href{https://doi.org/10.1016/0304-3975(92)90001-V}{doi:10.1016/0304-3975(92)90001-V}.
+\bibitem{hk} C. Heuberger and D. Krenn. Asymptotic analysis of regular sequences.
+\emph{Algorithmica} 82 (2020), 429--508.
+\href{https://doi.org/10.1007/s00453-019-00631-3}{doi:10.1007/s00453-019-00631-3}.
+\end{thebibliography}
+\end{document}

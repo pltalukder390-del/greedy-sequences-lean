@@ -1,0 +1,216 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{notes}
+\newcommand{\seriesname}{Greedy sequences\quad 07}
+\newcommand{\running}{Nonpositive coefficient sums}
+\hypersetup{pdftitle={Cofiniteness, density and periodicity for nonpositive coefficient sums},pdfsubject={Partial answers to Thanh's Appendix~A.2, Questions 6 and 8},pdflang={en}}
+
+\newcommand{\Q}{\mathcal Q}
+\begin{document}
+\notetitle{Cofiniteness, density and periodicity\\for nonpositive coefficient sums}{Partial answers to Thanh's Appendix~A.2, Questions 6 and 8}
+
+\lead{Abstract}
+For a greedy sequence avoiding a single integer linear form with negative coefficient sum, we prove that a prefix of explicit length decides survival and that a surviving sequence misses only finitely many positive integers. When the sum is zero, we prove that for a surviving sequence the existence of natural density, bounded gaps and ultimate periodicity of the gaps are equivalent. We give a finite verifiable certificate. The key observation is that translating a whole window leaves a zero-sum form unchanged. A pair of matching windows up to translation can then certify a periodic continuation without assuming survival in advance.
+
+\section{Definitions and results}
+Fix an integer vector \(c=(c_0,\ldots,c_d)\) with \(c_d\ne0\). Write
+\[
+ S=\sum_{j=0}^d c_j,\quad C=\sum_{j=0}^d |c_j|,\quad
+ v_k(x)=\sum_{j<d}c_ja_{k+j}+c_dx,\quad f_k=v_k(a_{k+d}).
+\]
+As in Definition~1.1 of~\cite{thanh}, start with \(a_i=i+1\) for \(0\le i<d\). At step \(k+d\), given the previous term \(p=a_{k+d-1}\), take the least larger integer \(x\) satisfying
+\begin{equation}\label{legal}
+ x\notin\{f_j:j<k\},\qquad v_k(x)\ne x,\qquad
+ v_k(x)\notin\{a_j:j<k+d\}.
+\end{equation}
+Use \(p=0\) if the first step has no predecessor. The process terminates if there is no admissible integer. Write \(g_i=a_{i+1}-a_i\), denote the selected set by \(A\) and put \(A(x)=\#(A\cap[1,x])\). For an infinite sequence, \(f_i\notin A\) follows directly from the three tests in~\eqref{legal} taken together.
+
+\lead{Theorem~1}
+Suppose \(S<0\). With the integer \(N=N(d,C)\) of Section~2, the process survives if and only if it has not terminated by index \(2N\) inclusive. In that case set \(J=2N+Ca_{2N}\). Then \(g_i=1\) for all \(i\ge J\). In particular, every integer at least \(a_J\) belongs to \(A\).
+
+\lead{Theorem~2}
+Suppose \(S=0\) and the process survives. The following conditions are equivalent.
+\begin{enumerate}
+\item The ratio \(A(x)/x\) has a limit as \(x\to\infty\).
+\item For all sufficiently large \(i\) we have \(Cd\,g_i\le a_i\).
+\item All gaps have a common upper bound.
+\item The gaps are ultimately periodic.
+\end{enumerate}
+Under these conditions the natural density is a positive rational number, and the counting function differs from the corresponding linear function by a bounded amount. Section~5 gives a certificate guaranteeing both survival and periodicity. Whether survival alone forces periodicity for general zero-sum vectors remains open here.
+
+\newpage
+\section{A finite survival test for negative sums}
+If a step fails, provisionally take the previous term plus one, then try the original rule again. This auxiliary sequence agrees with the original sequence until the first failure. If \(v_k\) is not the identity, the three tests in~\eqref{legal} exclude at most \(k,1,k+d\) candidates, respectively, using \(c_d\ne0\) for the third test. Thus among the first \(2(k+d)+2\) integers after \(p\) at least one is admissible. Failure is equivalent to \(c_d=1,\ v_k(0)=0\). The auxiliary sequence always satisfies
+\begin{equation}\label{basic}
+ a_i\ge i+1,\qquad g_i\le4(i+1),\qquad |f_i-Sa_i|\le C(a_{i+d}-a_i).
+\end{equation}
+The last bound follows by subtracting \(a_i\) from each term. When \(d\ge1\) it applies to a trial value as well, with the last term in the window replaced by the candidate \(x>p\).
+
+\lead{Lemma~3}
+If \(S\le0\) and \(p=a_{k+d-1}\) is defined, the number of windows satisfying \(j<k,\ f_j>p\) is at most \(Cd+1\).
+
+\lead{Proof}
+Write \(U_j=\sum_{s<d}a_{j+s}\). For any two such windows \(j<l\),
+\[
+ C(U_l-U_j)\ge C(U_{j+1}-U_j)=C(a_{j+d}-a_j)\ge f_j>p.
+\]
+Every term of an old window lies between \(1\) and \(p\), so the range of \(CU\) has diameter at most \(Cdp\). Counting successive differences among the indicated windows proves the bound.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Decision index}
+To use the same index in the implementations for negative sums and \(S\ge2\), take
+\begin{align*}
+ K&=(C+1)d+1,\quad W(B)=16C\bigl[d(1+(2C+1)dB)+1\bigr]+8,\\
+ N&=(8dK^2+1)d+K\bigl(W(4K)+1\bigr)+1 .
+\end{align*}
+These constants are chosen for explicit computability. In particular, \(W(4K)+1\ge Cd+2\).
+
+\lead{Lemma~4}
+There exists \(n\ge N\) with \(n+d\le2N\) and \(K(a_{n+d}-a_n)\le a_n\).
+
+\lead{Proof}
+For \(d=0\) take \(n=N\). Otherwise put \(r=8dK^2\) and consider \(n_j=N+jd\) for \(0\le j\le r\). If all these starting indices fail the conditions, then \(K(a_{n_j+d}-a_{n_j})>a_{n_j}\ge N+1\). Summing the first \(r\) inequalities gives \(K a_{n_r}>rN\). But the last window ends at index at most \(2N\) and has gaps at most \(8N\), so
+\[
+ K a_{n_r}<K^2(a_{n_r+d}-a_{n_r})\le8dK^2N=rN,
+\]
+a contradiction.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Form.Path.nonpos_active / Path.calm / Path.dead_iff}
+
+\newpage
+\section{Trial values eventually become negative}
+\lead{Proof of Theorem~1}
+Take \(n\) as in Lemma~4 and put \(L=\lfloor a_n/K\rfloor\). We have
+\[
+ L\ge Cd+2,\qquad (C+1)dL=(K-1)L<a_n,\qquad
+ a_{n+d}-a_n\le L.
+\]
+The first inequality follows from \(a_n\ge N+1\) and the third from Lemma~4. Every gap in this window is at most \(L\).
+
+Suppose \(i\ge n+d\) and that the gaps from \(n\) through \(i-1\) are all at most \(L\). To choose \(a_{i+1}\) put \(k=i+1-d\). When \(d\ge1\), each \(a_i<x\le a_i+L\) satisfies \(x-a_k\le dL\), so
+\begin{equation}\label{negative}
+ v_k(x)\le S a_k+C(x-a_k)\le-a_k+CdL<0.
+\end{equation}
+When \(d=0\) we have \(v_k(x)=Sx<0\) directly. Lemma~3 guarantees that at least one of the \(L\) candidates avoids all previous outputs. Its trial value is negative, so it passes both remaining tests. Minimality gives \(g_i\le L\), closing the induction.
+
+Since \(n+d\le2N\), every step of the auxiliary process from index \(2N+1\) onward has a legal candidate, and every trial value from the first candidate through the selected term is negative. Thus if the original process produces its first \(2N+1\) terms it continues forever.
+
+Finally, for \(j+d\le2N\) the estimate~\eqref{basic} gives \(f_j\le Ca_{2N}\). For \(j+d>2N\) we already have \(f_j<0\). Once \(i\ge2N\) and \(a_i\ge Ca_{2N}\), no previous output blocks \(a_i+1\). Together with~\eqref{negative} this makes the next term \(a_i+1\). With \(J=2N+Ca_{2N}\), the inequality \(a_i\ge i+1\) ensures these conditions for all \(i\ge J\).\nobreak\hspace{.35em}\hfill\(\square\)
+
+\subsection{Two examples}
+\begin{itemize}
+\item Take \(c=(-4,2,1)\). The first two terms are \(1,2\), and \(v_0(x)=-4+4+x=x\), so no third term exists.
+\item Take \(c=(-5,1,3)\). The sequence begins \(1,2,3,4,7,8,9,12,13,14,15,16\). Positive outputs can lie ahead of the current term, so \(S<0\) alone does not force a unit gap at every step.
+\end{itemize}
+
+\lead{Scope}
+The companion paper \emph{Bounded gaps and automaticity for signed greedy avoidance} proves a survival test using the same \(N\) for \(S\ge2\). Together the results give a common finite survival algorithm for all integer coefficient sums except \(0,1\). When \(c_d\ne1\) the algorithm may return survival immediately.
+\leanitem{Greedy.Form.Path.negative_tail / survives_iff_outside / negative_consecutive / negative_cofinite}
+
+\newpage
+\section{Local repetition for zero sums}
+Henceforth suppose \(S=0\), so \(d\ge1\). Translating the entire trial window leaves \(v_k(x)\) unchanged. We say that window \(k\) satisfies \(\Q\) if, with \(p=a_{k+d-1}\), we have
+\begin{equation}\label{quiet}
+ f_j\le p\quad(j<k),\qquad v_k(x)\le p\quad(p<x\le a_{k+d}).
+\end{equation}
+In such a window the trial value of every skipped candidate equals an earlier term. Indeed, \eqref{quiet} already ensures the first two tests of~\eqref{legal}.
+
+\lead{Lemma~5}
+If from some index \(N_0\) onward \(Cd\,g_i\le a_i\) always holds, all sufficiently late windows satisfy \(\Q\).
+
+\lead{Proof}
+Let \(k\ge N_0\). For \(k\le j<k+d\) we have \(Cd\,g_j\le a_j\le p\). Summing and cancelling \(d\) gives \(C(a_{k+d}-a_k)\le p\). By the zero-sum assumption and~\eqref{basic}, every trial value up through the selected term is at most \(p\). Thus earlier windows starting at or after \(N_0\) automatically satisfy the first part of~\eqref{quiet}. Only finitely many earlier outputs remain and \(p\) eventually exceeds them all.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Lemma~6}
+If all sufficiently late windows satisfy \(\Q\), then the gaps in a surviving run are ultimately periodic.
+
+\lead{Proof}
+The state of window \(k\) is the \(d\)-tuple \((a_{k+j}-a_k)_{0\le j<d}\). Two windows satisfying \(\Q\) with the same state must have equal next gaps. If the smaller gap were rejected at the other window, translation invariance would make its rejected trial value equal to the accepted output at the first window. It would then both belong to \(A\) and lie outside \(A\). Thus once a state repeats late enough, the corresponding gap tails agree term by term.
+
+If gaps are bounded there are finitely many possible states. Otherwise let \(q=|c_d|\). For any \(M\), choose a gap at a window satisfying \(\Q\) that skips at least \(M+d+1\) integers. In increasing order the associated trial values contain
+\[
+ z,\ z+q,\ \ldots,\ z+(M+d)q,
+\]
+all belonging to \(A\). Let \(a_i=z+Mq\). Then \(i\ge M\) and \(a_{i+d}\le z+(M+d)q\). Thus arbitrarily late windows have span at most \(dq\). Only finitely many such states exist, so repetition again follows.\nobreak\hspace{.35em}\hfill\(\square\)
+
+Ultimate periodicity implies bounded gaps, and bounded gaps imply (2) since \(a_i\to\infty\). Hence conditions (2), (3) and (4) of Theorem~2 are equivalent.
+\lead{A necessary condition for a counterexample}
+In any surviving zero-sum sequence without ultimately periodic gaps, every tail must contain a gap with \(g_i>a_i/(Cd)\). Thus there must be repeated empty intervals of length comparable to their position. Proving \(g_i=o(a_i)\) would suffice to exclude this behavior.
+
+\leanitem{Greedy.Form.quiet_of_relative / Quiet.progression / relative_periodic_zero / large_zero}
+
+\newpage
+\section{Density and finite certificates of periodicity}
+\lead{From density to a relative gap bound}
+Let \(D\ge0\) be an integer. If \(x=a_i<Dg_i\) occurs arbitrarily late, take \(x\ge D\) and write \(g=g_i\ge2,\ y=x+g-1\). The counts at the two endpoints are both \(i+1\). By~\eqref{basic} we have
+\[
+ g^2\le8(i+1)(g-1),\qquad
+ \frac{A(x)}x-\frac{A(y)}y
+ =\frac{(i+1)(g-1)}{xy}>\frac1{8(D+1)^2}.
+\]
+The strict inequality uses \(x,y<(D+1)g\). This contradicts the Cauchy condition for the existence of density. Taking \(D=Cd\) proves that (1) implies (2) in Theorem~2. This implication holds for any coefficient sum, even without assuming positive density.
+
+\lead{From periodicity to density}
+Suppose the gaps starting at \(i_0\) have period \(\ell\) and span \(V=a_{i_0+\ell}-a_{i_0}\). Then \(a_{i+\ell}=a_i+V\) for \(i\ge i_0\), so \(Vi-\ell a_i\) takes only finitely many values. For \(a_i\le x<a_{i+1}\), using \(A(x)=i+1\) gives
+\[
+ |VA(x)-\ell x|\le V+\max_{0\le j<i_0+\ell}|Vj-\ell a_j|.
+\]
+The density is therefore \(\ell/V\), completing the proof of Theorem~2. Lean expresses the Cauchy condition by cross multiplication with tolerances \(1/K\) for all positive integers \(K\). This is equivalent to existence of the real limit.
+\leanitem{Greedy.relative_from_density / PeriodicGaps.rational / density_iff_periodic_zero}
+
+\lead{Theorem~7 (Finite certificate)}
+In the auxiliary sequence seek \(n<m\) such that the first \(m\) windows pass~\eqref{legal}, the windows from \(n\) through \(m-1\) satisfy \(\Q\), and the states at \(n,m\) coincide. This requires only the first \(m+d\) terms. Such a certificate exists if and only if the process survives and has a natural density. It gives the gaps starting at \(g_n\) a period \(m-n\), possibly a multiple of the least period.
+
+\lead{Proof}
+First prove sufficiency. At window \(m\) the previous outputs are at most the preceding term by both conditions at window \(m-1\). Translate the term chosen at \(n\) to the right by \(a_m-a_n\). Its trial value is unchanged and is at most the preceding term at \(n\). It already avoided all terms up to that step, and every term added since then exceeds it. Thus the translated candidate is legal. If the process now chose a smaller candidate, translating back would give a smaller legal candidate at \(n\), a contradiction. The gaps therefore agree, and window \(m\) also satisfies \(\Q\). Iterating proves survival and periodicity. Conversely, by Theorem~2 and Lemma~5 we can choose two positions one period apart in a sufficiently late periodic tail.\nobreak\hspace{.35em}\hfill\(\square\)
+\lead{Checking the certificate}
+The function \code{checkZero} generates the prefix from the coefficients. The function \code{verifyCycle} accepts a supplied prefix and checks initialization, strict increase, legality at each step, absence of any smaller legal candidate and the certificate conditions above. Induction on the index shows that an accepted prefix agrees with the greedy process. Thus both checks have the same mathematical justification.
+
+\leanitem{Greedy.Form.Cert.sound / Cert.complete / checkZero_iff}
+
+\newpage
+\section{An example and a census of certificates}
+\lead{A period from the beginning}
+Take \(c=(-2,1,3,-2)\) and \(n=0,m=8\). Only the first 11 terms are needed,
+\[
+ 1,\ 2,\ 3,\ 5,\ 7,\ 8,\ 11,\ 14,\ 19,\ 20,\ 21.
+\]
+The last three terms are the first three translated by \(18\). The table lists the successive values of \(v_k(x)\) from the first candidate through the selected term. The final value in each row is \(f_k\).
+\begin{center}
+\begin{tabular}{rrrl}
+\toprule
+\(k\) & Previous term \(p\) & Selected term & Trial values\\
+\midrule
+ 0&3&5& \(1,-1\)\\
+ 1&5&7& \(2,0\)\\
+ 2&7&8& \(4\)\\
+ 3&8&11& \(3,1,-1\)\\
+ 4&11&14& \(3,1,-1\)\\
+ 5&14&19& \(7,5,3,1,-1\)\\
+ 6&19&20& \(9\)\\
+ 7&20&21& \(9\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the gap word \(1,1,2,2,1,3,3,5\) repeats indefinitely. The maximum \(5\) occurs once per period, so the least period is \(8\) and the density is \(4/9\). The prefix and its infinite continuation are proved directly in \code{Greedy.Nonpositive.cycle}.
+
+\lead{A census for small coefficients}
+Following~\cite{thanh}, we require nonzero endpoints. We enumerate all zero-sum vectors of lengths \(m'=2,\ldots,6\) whose entries have absolute value at most \(3\). The counts for lengths 3 and 4 agree with page~14 of the book.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Length \(m'\) & Vectors & Cycle certificates & Terminations & Longest certified word\\
+\midrule
+ 2&6&6&0&1\\
+ 3&24&22&2&2\\
+ 4&164&152&12&8\\
+ 5&1\,026&953&73&24\\
+ 6&6\,660&6\,183&477&60\\
+\bottomrule
+\end{tabular}
+\end{center}
+Python generates prefixes and \code{checks/Zero.lean} checks them individually. Correctness of the verifiers is proved in
+\mbox{\code{verifyCycle_sound}} and \mbox{\code{verifyDeath_sound}}. The counts in the table are program outputs. Failure at one pair of indices leaves open the possibility of a different certificate. A uniform bound on the search for zero sums has yet to be established here.
+\begingroup\footnotesize
+\begin{thebibliography}{1}
+\bibitem{thanh} \basecite
+\end{thebibliography}
+\endgroup
+\end{document}

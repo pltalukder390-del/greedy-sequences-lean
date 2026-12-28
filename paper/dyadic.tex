@@ -1,0 +1,262 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{notes}
+\newcommand{\seriesname}{Greedy sequences\quad 02}
+\newcommand{\running}{The exact dyadic gap word}
+\hypersetup{pdftitle={The exact gap word for a dyadic family of greedy sequences},pdfsubject={Thanh's Conjecture~6.11 and the least period},pdflang={en}}
+
+\newcommand{\skp}{\mathcal S}
+\newcommand{\emit}{\mathcal F}
+\newcommand{\spanw}{\operatorname{span}}
+\newcommand{\tile}{\mathcal T}
+\newcommand{\bal}[3]{#1\xrightarrow{\ #2\ }#3}
+\newcommand{\res}{\mathcal R}
+\begin{document}
+
+\notetitle{The exact gap word for\\a dyadic family of greedy sequences}{Thanh's Conjecture~6.11 and the least period}
+
+\lead{Abstract}
+For each integer \(e\ge2\) let \(t=2^e-2\). We prove that the greedy sequence avoiding \(-t a_i+(t+1)a_{i+1}\) repeats a prescribed finite word from its very first gap. Each stage consists of rows of equal span. The long gaps in a stage send forbidden values into later rows, filling exactly the new positions that appear when the grid spacing is halved. Recording these positions as sets takes care of collisions and the boundary between periods. Counting the occurrences of the largest gap then proves that the word has the least possible period length.
+
+\section{Problem and result}
+Fix \(H=2^e\) and \(P=H-1=t+1\), and start at \(a_0=1\). Once \(a_i\) has been selected, every \(x>a_i\) satisfies
+\[
+ -t a_i+(t+1)x=a_i+P(x-a_i)>x .
+\]
+Consequently (R2) and (R3) in Definition~1.1 of~\cite{thanh} hold automatically. To obtain the next term we simply skip the forbidden values already produced. If \(g_i=a_{i+1}-a_i\), the new forbidden value is \(a_i+Pg_i\).
+
+\lead{Word notation}
+Juxtaposition denotes concatenation and powers denote repetition. For integers \(h,q\) with \(h q=H\) and \(h\ge4\), define
+\begin{equation}\label{row}
+ U(h,q)=(1^{h-2}\,2)^{q-1}\,1^{h-2}\,(h-1)\,
+                   (1\,(h-1))^{q-1}.
+\end{equation}
+Here \((h-1)\) is a single letter. Put \(h_j=2^{e-j},\ q_j=2^j\). Concatenate the stages in order of increasing \(j\) and append a run of \(2\)s to form
+\begin{equation}\label{word}
+ G_e=\left(\prod_{j=0}^{e-2} U(h_j,q_j)^{h_j/2}\right)
+         \underbrace{2\,2\,\cdots\,2}_{H/2-1\ \text{copies}} .
+\end{equation}
+
+\lead{Theorem~1}
+The gap sequence is \(G_eG_eG_e\cdots\), with no preperiod. Its least period length \(\ell_e\) and the span \(s_e\) of that period are
+\[
+ \ell_e=t(t+1)+(e-2)2^{e-1}+1,\qquad s_e=2t(t+1).
+\]
+In particular, for every \(i\ge0\) we have \(a_{i+\ell_e}=a_i+s_e\). This proves Conjecture~6.11 on page~74 of~\cite{thanh} and establishes minimality. The first two examples are
+\[
+ G_2=(1\,1\,3)^2\,2,\qquad
+ G_3=(1^6\,7)^4(1\,1\,2\,1\,1\,3\,1\,3)^2\,2\,2\,2 .
+\]
+
+\newpage
+\section{Testing greediness with sets of positions}
+For a nonempty word \(w=(g_0,\ldots,g_{l-1})\) of positive integers, put \(x_0=0\) and \(x_{i+1}=x_i+g_i\), and write \(\spanw(w)=x_l\). Translate the starting point to zero. The sets of positions skipped and forbidden values produced are respectively
+\begin{equation}\label{marks}
+ \skp(w)=\bigcup_{i<l}\bigl((x_i,x_{i+1})\cap\Int\bigr),\qquad
+ \emit(w)=\{x_i+Pg_i:0\le i<l\}.
+\end{equation}
+If several gaps hit the same integer, the set records it only once. Some forbidden values may lie beyond the end of the word.
+
+\lead{Lemma~2 (Order of events)}
+Suppose that for every positive integer \(n\) we have
+\begin{equation}\label{inside}
+ \emit(w^n)\cap[0,\spanw(w^n)]=\skp(w^n),
+\end{equation}
+Then starting at \(1\) and successively adding the letters of \(w^\infty\) gives the unique infinite greedy sequence for the original rule.
+
+\lead{Proof}
+Fix a step \(i\) and take \(n\) large enough that \(w^n\) contains it. The right side contains no endpoints, so no earlier output forbids \(x_{i+1}\). If \(x_i<y<x_{i+1}\), then~\eqref{inside} gives a \(j\) with \(y=x_j+Pg_j\). If \(j\ge i\) we would have
+\[
+ x_j+Pg_j>x_{j+1}\ge x_{i+1},
+\]
+a contradiction. Hence \(j<i\), so the output excluding \(y\) already exists when we try it. This proves minimality at each step. Adding \(1\) to every coordinate restores the initial condition. Uniqueness follows from choosing the least integer at each step.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\subsection{Concatenation}
+For a set of integers \(X\) and an integer \(b\), write \(b+X=\{b+x:x\in X\}\). Given two sets of positions \(I,O\), let \(\bal{I}{w}{O}\) abbreviate the identity
+\begin{equation}\label{bal}
+ I\cup\emit(w)=\skp(w)\cup\bigl(\spanw(w)+O\bigr).
+\end{equation}
+We measure \(I\) from the beginning of the current word and \(O\) from its end. If \(\bal{I}{u}{J}\) and \(\bal{J}{v}{O}\), then \(\bal{I}{uv}{O}\). Indeed, \(\skp(uv)=\skp(u)\cup(\spanw(u)+\skp(v))\), and the same concatenation rule holds for \(\emit\).
+
+In particular, if \(\bal{\varnothing}{w}{O}\) and \(O\subseteq\skp(w)\), then \(\bal{O}{w}{O}\) as well. Repeated concatenation gives \(\bal{\varnothing}{w^n}{O}\). Every element of \(O\) is strictly positive, so truncation at the endpoint gives~\eqref{inside}. It therefore suffices to list the unused forbidden values at the end of one period and check where they fall in the next.
+\leanitem{Greedy.Dyadic.Mark / Balance.append / realize}
+
+\newpage
+\section{All forbidden values produced by a row}
+Every row \(U=U(h,q)\) has the same span,
+\[
+ B=2H-3=2P-1 .
+\]
+Put \(m=h/2\) and take the beginning of the row as the origin. The three sets below describe, respectively, isolated points skipped by short gaps, whole intervals skipped by long gaps, and new points needed at the next stage.
+\begin{align*}
+ A(h,q)&=\{lh-1:1\le l<q\},\\
+ D(h,q)&=\bigcup_{0\le r<q} \bigl([P+rh,\ P+rh+h-3]\cap\Int\bigr),\\
+ E(m,q)&=\{(2r+1)m-1:0\le r<q\}.
+\end{align*}
+\lead{Lemma~3 (Row identities)}
+If \(h=2m\) and \(hq=H\), then
+\begin{align}
+ \skp(U)&= A(h,q)\cup D(h,q),\label{skiprow}\\
+ \emit(U)&= D(h,q)\cup\bigl(B+A(h,q)\bigr)
+                 \cup\bigl(mB+E(m,q)\bigr).\label{hitrow}
+\end{align}
+
+\lead{Proof}
+By~\eqref{row}, each of the first \(q-1\) groups spans \(h\), and \(h-2\) further unit steps lead to \(P-1\). The final \(q\) long gaps are separated by \(q-1\) unit gaps, giving total span \((P-1)+q(h-1)+q-1=B\). The table lists the starting positions and forbidden values of all letters, with \(0\le r<q\), \(1\le l<q\) and \(0\le j<h-2\).
+
+\begin{center}
+\small
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}llcl@{}}
+\toprule
+Step & Start \(x\) & Gap \(g\) & Forbidden value \(x+Pg\)\\
+\midrule
+Early unit step & \(rh+j\) & \(1\) & \(P+rh+j\)\\
+Early double step & \(lh-2\) & \(2\) & \(B+lh-1\)\\
+Long gap & \(P-1+rh\) & \(h-1\) & \(mB+(2r+1)m-1\)\\
+Late unit step & \(P-2+lh\) & \(1\) & \(B+lh-1\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Only double steps and long gaps skip integers, which gives~\eqref{skiprow} directly. The first row of the table runs through \(D(h,q)\). The second and fourth rows produce identical sets of forbidden values. The third uses
+\[
+ P-1+rh+P(h-1)=hP-1+rh=m(2P-1)+(2r+1)m-1 .
+\]
+This proves~\eqref{hitrow}.\nobreak\hspace{.35em}\hfill\(\square\)
+
+The identity separates the effects of a row by how far ahead they occur. The first part is used in the current row, the second falls in the next row, and the third is delayed by exactly \(m\) rows, the number of rows in the stage.
+\leanitem{Greedy.Dyadic.row_eq / row_sum / skip_row / hit_row}
+
+\newpage
+\section{Each stage halves the grid spacing}
+Put
+\[
+ \tile_b(X)=\bigcup_{i=0}^{b-1}(iB+X),\qquad
+ I(h,q)=\tile_h(A(h,q)).
+\]
+The fixed span \(B\) marks rows on the integer line. The last few rows may extend past the current stage. This notation specifies coordinates only and does not require complete rows to follow.
+
+\lead{Lemma~4 (Stage transition)}
+If \(h=2m\ge4,\ hq=H\), then
+\begin{equation}\label{stage}
+ \bal{I(2m,q)}{U(2m,q)^m}{I(m,2q)} .
+\end{equation}
+
+\lead{Proof}
+Write \(A=A(2m,q),D=D(2m,q),E=E(m,q)\). Take \(m\) translated copies of each identity in Lemma~3. In the incoming set \(\tile_{2m}(A)\), the first \(m\) rows supply exactly the \(\tile_m(A)\) needed in this stage. The points \(B+\tile_m(A)\) sent one row ahead are already present, since \(1,\ldots,m\) fall within the row numbers \(0,\ldots,2m-1\). The unit gaps in this stage generate all of \(\tile_m(D)\) within their own rows. Hence
+\begin{align*}
+ I(2m,q)\cup\emit(U^m)
+ &=\tile_m(A\cup D)\ \cup\ \bigl(mB+\tile_m(A\cup E)\bigr)\\
+ &=\skp(U^m)\ \cup\ \bigl(mB+I(m,2q)\bigr).
+\end{align*}
+The last step splits the multipliers according to parity and uses
+\[
+ A(m,2q)= A(2m,q)\ \cup\ E(m,q).
+\]
+Since \(\spanw(U^m)=mB\), this proves~\eqref{stage}.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\begin{center}
+\begin{tikzpicture}[x=0.74cm,y=1.05cm,>=Stealth]
+  \foreach \j in {0,...,15}{
+    \draw[light,line width=.45pt] (\j,0.05)--(\j,2.1);
+    \node[font=\footnotesize,text=muted] at (\j,-.22){\j};
+  }
+  \foreach \y in {0.2,1.05,1.9}{\draw[muted!65,line width=.55pt](-.18,\y)--(15.18,\y);}
+  \node[anchor=east,font=\small] at (-.45,1.9){Initial \(A(8,2)\)};
+  \node[anchor=east,font=\small] at (-.45,1.05){Added \(E(4,2)\)};
+  \node[anchor=east,font=\small] at (-.45,.2){Union \(A(4,4)\)};
+  \foreach \j in {3,11}{
+    \fill[rust] (\j,1.05) circle (3pt);
+    \fill[rust] (\j,.2) circle (3pt);
+  }
+  \foreach \y in {.2,1.9}{\fill[accent] (7,\y) circle(3pt);}
+\end{tikzpicture}
+
+\parbox{.95\linewidth}{\small\color{muted}Figure~1\quad The transition for \(H=16\) from \(h=8\) to \(h=4\). Only the first \(16\) positions of each later row are shown. The long gaps add \(3,11\) to the initial point \(7\), giving \(3,7,11\).}
+\end{center}
+
+\noindent Since \(A(H,1)=\varnothing\), the first stage starts with the empty set. Applying~\eqref{stage} successively to all stages of~\eqref{word} leaves \(I(2,H/2)\).
+\leanitem{Greedy.Dyadic.halve / stage / chain_balance}
+
+\newpage
+\section{The final run and the next period}
+Let \(V\) be the final run of \(H/2-1\) copies of \(2\). Its span is \(t=H-2=P-1\). Write
+\[
+ J=A(2,H/2)=\{1,3,\ldots,P-2\}.
+\]
+The preceding stage passes the set \(J\cup(B+J)\) to the final run. Here \(J=\skp(V)\). The double steps start at \(0,2,\ldots,t-2\), so the new forbidden values form exactly the second set,
+\[
+ \emit(V)=\{2P+2j:0\le j<H/2-1\}=B+J .
+\]
+Measured from the beginning of the next period, the second set becomes
+\[
+ \res=(B-t)+J=P+J\subseteq [P,2P-2]\cap\Int .
+\]
+This interval is exactly the block of positions \(D(H,1)\) skipped by the sole long gap of the first row \(U(H,1)\). Thus \(\bal{\varnothing}{G_e}{\res}\) and \(\res\subseteq\skp(G_e)\). By Lemma~2 and the concatenation argument that follows it, the original sequence repeats \(G_e\) from the first gap.
+
+\subsection{The boundary in the smallest example}
+When \(e=2\) we have \(P=3\) and \(B=5\), and the seven gaps in one period are \(1,1,3,1,1,3,2\). Starting at zero, we skip \(3,4,8,9,11\). The seven forbidden values in order are \(3,4,11,8,9,16,16\). Two distinct steps produce the last value \(16\). Subtracting the span \(12\) places it at position \(4\) in the next period.
+
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=1.08cm,>=Stealth]
+  \fill[light!22] (11.5,-.58) rectangle (17.4,1.86);
+  \draw[muted](-.15,0)--(17.25,0);
+  \foreach \j in {0,...,17}{\node[font=\footnotesize,text=muted] at (\j,-.32){\j};}
+  \foreach \j in {0,1,2,5,6,7,10,12,13,14,17}{\fill[ink] (\j,0) circle(2.5pt);}
+  \foreach \j in {3,4,8,9,11,15,16}{\draw[rust,line width=1pt,fill=white] (\j,0) circle(2.6pt);}
+  \draw[accent,dashed] (11.5,-.55)--(11.5,1.86);
+  \draw[-{Stealth[length=2mm]},accent,line width=.8pt] (7,.13) to[out=63,in=122] node[above,font=\footnotesize] {\(7+3\cdot 3\)} (15.95,.15);
+  \draw[-{Stealth[length=2mm]},rust,line width=.8pt] (10,.13) to[out=43,in=146] node[above,font=\footnotesize,pos=.43]{\(10+3\cdot 2\)} (16.07,.15);
+  \node[font=\small,anchor=west,color=ink] at (-.15,1.32){First period};
+  \node[font=\footnotesize,anchor=west,color=muted] at (12.13,-.93){Second period};
+\end{tikzpicture}
+
+\parbox{.95\linewidth}{\small\color{muted}Figure~2\quad Filled dots mark selected positions, and open dots mark holes. The arcs show two outputs crossing the period boundary. The second period already skips position \(16\).}
+\end{center}
+
+\lead{The role of sets}
+Comparing just the numbers of forbidden values and holes would count two hits on a single position as two covered positions. It would also lose the order of events. Identity~\eqref{bal} records coincidences, and Lemma~2 recovers the required timing.
+\leanitem{Greedy.Dyadic.finish / first_period / seam / periods / inside}
+
+\newpage
+\section{Length, span and minimality}
+Counting directly in~\eqref{row} gives \(hq+q-2=t+q\) letters per row. The total number of rows over all stages satisfies
+\[
+ \sum_{j=0}^{e-2}\frac{h_j}{2}=H-2=t,\qquad
+ \frac{h_jq_j}{2}=\frac H2 .
+\]
+Including the final \(t/2\) letters of total span \(t\) gives
+\begin{align*}
+ \ell_e&=t^2+(e-1)H/2+t/2=t(t+1)+(e-2)2^{e-1}+1,\\
+ s_e&=tB+t=2t(t+1).
+\end{align*}
+Each row of the first stage contains exactly one occurrence of the largest gap \(P\). All letters in the other stages and in the final run are smaller. Thus \(G_e\) contains exactly \(H/2=2^{e-1}\) occurrences of \(P\). If \(p>0\) is also a period, count occurrences of \(p\ell_e\) among the first \(P\) gaps. Grouping them by the two period lengths gives
+\[
+ p\,2^{e-1}=\ell_e\cdot\#\{0\le i<p:g_i=P\}.
+\]
+The length formula shows that \(\ell_e\) is odd. Hence \(\ell_e\mid p\), proving minimality and completing the proof of Theorem~1.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\subsection{Numerical and formal checks}
+\noindent An independent program maintains a table of forbidden values according to the greedy rule. It makes each choice before comparing it with~\eqref{word}. Three complete periods for each \(2\le e\le12\) gave \(67\,145\,859\) matching gaps in total. Selected results follow.
+\begin{center}
+\small
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\(e\) & \(t\) & \(\ell_e\) & \(s_e\) & Largest gap count\\
+\midrule
+2 & 2 & 7 & 12 & 2\\
+3 & 6 & 47 & 84 & 4\\
+4 & 14 & 227 & 420 & 8\\
+9 & 510 & 262\,403 & 521\,220 & 256\\
+12 & 4\,094 & 16\,785\,411 & 33\,529\,860 & 2\,048\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent The proof for every \(e\ge2\) is \code{Greedy.Dyadic.conjecture_6_11}. This declaration gives existence and uniqueness of the infinite run, the termwise gap formula, both counting formulas and the divisibility relation for all positive periods.\par\noindent The code is in \mbox{\code{Conjectures/Dyadic/}}. See \mbox{\code{checks/check_sequences.py}} and \mbox{\code{checks/dyadic.csv}} for the numerical checks and full table. The proof is independent of these finite computations.
+
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{thanh} \basecite
+\end{thebibliography}
+\endgroup
+\end{document}

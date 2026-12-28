@@ -1,0 +1,257 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{notes}
+\newcommand{\seriesname}{Greedy sequences\quad 01}
+\newcommand{\running}{Signed forms and automaticity}
+\hypersetup{pdftitle={Bounded gaps and automaticity for signed greedy avoidance},pdfsubject={Thanh's Conjectures 1.17 and 1.18 and a finite survival test},pdflang={en}}
+
+\newcommand{\gap}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\begin{document}
+
+\notetitle{Bounded gaps and automaticity\\for signed greedy avoidance}{Thanh's Conjectures 1.17 and 1.18 and a finite survival test}
+
+\lead{Abstract}
+A linear form evaluated on consecutive selected integers produces values that must be avoided. With negative coefficients these values may decrease or coincide, and the process can terminate. We prove that if the coefficient sum satisfies \(S\ge 2\), every infinite run has gaps bounded by a polynomial in the parameters of the form, and its set of values is \(S\)-automatic. We split the windows according to their span and count their initial terms and their partial sums separately. We also give a finite algorithm for deciding whether the process continues indefinitely. The main results and the correctness of the algorithm are formalized in Lean 4.
+
+\section{The problem and the main result}
+We follow Definition~1.1 of Thanh~\cite{thanh}, indexing from \(0\). Fix an integer vector
+\(c=(c_0,\ldots,c_d)\) with \(c_d\ne0\), and write
+\[
+ S=\sum_{j=0}^d c_j,\qquad C=\sum_{j=0}^d |c_j|,\qquad
+ f_i=\sum_{j=0}^d c_j a_{i+j}.
+\]
+The original definition also requires \(c_0\ne0\). We can dispense with this restriction. Start with \(a_i=i+1\) for \(0\le i<d\). At step \(n=k+d\) put \(p=a_{n-1}\), taking \(n=0\) to mean the initial step with \(p=0\). Substitution of a candidate \(x>p\) in the last position gives
+\[
+ v_k(x)=\sum_{j<d}c_j a_{k+j}+c_d x .
+\]
+Choose the least integer \(x\) satisfying all three conditions below as \(a_n\). If no such integer exists, the process stops.
+\begin{enumerate}[label=\textnormal{(R\arabic*)},leftmargin=3.2em]
+\item \(x\ne f_i\) for every \(i<k\).
+\item \(v_k(x)\ne x\).
+\item \(v_k(x)\ne a_i\) for every \(i<n\).
+\end{enumerate}
+
+\lead{Theorem~1}
+Suppose \(S\ge2\). If the process continues indefinitely, then the gaps \(g_i=a_{i+1}-a_i\) are uniformly bounded for all \(i\ge0\), and a deterministic finite automaton reading base-\(S\) digits most significant first accepts precisely the strings representing members of \(\A=\{a_i:i\ge0\}\). Whether the process continues indefinitely can be decided from the coefficients in finitely many steps.
+
+\lead{Relation to the original questions}
+The first two assertions are Conjectures 1.17 and 1.18 on pages 15 and 16 of~\cite{thanh}. Theorem~1.9 there already derives automaticity from bounded gaps. Our main task is to bound the gaps for arbitrary signs. Section~5 also gives an explicit window radius for the automaton, so that the implication can be checked in full. We consider a single forbidden linear form throughout.
+
+\lead{The counting problem}
+A wide window can displace its output by a large amount. Many such outputs might land in one short interval. Each wide window, however, forces a substantial increase in a monotone partial sum. Section~3 uses this increase to bound the number of wide windows.
+
+\newpage
+\section{Finite search and relative span}
+\lead{Lemma~2 (Finite search)}
+At step \(n=k+d\), if \(v_k\) is not the identity, the interval
+\((p,p+2n+2]\) contains a legal candidate. If \(v_k\) is the identity, the process stops at this step.
+
+\lead{Proof}
+Condition (R1) excludes at most \(k\) integers. A nonidentity affine map \(v_k\) has at most one fixed point. Since \(c_d\ne0\), the map is injective, so (R3) excludes at most \(n\) integers. This excludes at most \(k+1+n\le2n+1\) integers in total, fewer than the number in the interval. For the identity map, every candidate fails (R2).\nobreak\hspace{.35em}\hfill\(\square\)
+
+This recovers Proposition~3.5 of~\cite{thanh}. Termination occurs exactly when \(c_d=1\) and \(v_k(0)=0\). To avoid assuming survival, we define an auxiliary sequence. Whenever no candidate is legal, set the current term to \(p+1\) and resume the same search at the next step. All windows already formed still count toward (R1). The auxiliary sequence is strictly increasing and agrees term by term with the original one up to the first failure. It always satisfies
+\begin{equation}\label{linear}
+ a_i\ge i+1,\qquad g_i\le 2(i+1)+2\le 4(i+1)\qquad(i\ge0).
+\end{equation}
+
+\lead{Lemma~3 (Relative span)}
+Let \(K\ge1\) be an integer and put \(r=8dK^2\). For each positive integer \(N\ge(r+1)d\) there is an \(n\ge N\) such that
+\begin{equation}\label{calm}
+ n+d\le 2N,\qquad K(a_{n+d}-a_n)\le a_n .
+\end{equation}
+
+\lead{Proof}
+If \(d=0\), take \(n=N\). For \(d>0\) consider \(n_j=N+jd\) for \(0\le j\le r\). If none of these \(r+1\) starting positions satisfies~\eqref{calm}, then
+\[
+ K(a_{n_j+d}-a_{n_j})>a_{n_j}\ge N+1 .
+\]
+Summing the first \(r\) inequalities gives \(K a_{n_r}>rN\). Yet by~\eqref{linear} every gap in the last window is at most \(8N\), so
+\[
+ K a_{n_r}<K^2(a_{n_r+d}-a_{n_r})\le 8dK^2N=rN .
+\]
+This is a contradiction.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\subsection{Error bounds for signed coefficients}
+Write \(w_i=a_{i+d}-a_i\). Subtract \(S a_i\) from \(f_i\) and apply the triangle inequality term by term to obtain
+\begin{equation}\label{error}
+ |f_i-Sa_i|\le Cw_i,\qquad |v_k(x)-Sa_k|\le C(x-a_k).
+\end{equation}
+The second bound applies to trial windows with \(d>0\) and \(x\ge a_{k+d-1}\). Hence if
+\((C+1)(x-a_k)<a_k\) and \(S\ge2\), then \(v_k(x)>x\) and both (R2) and (R3) hold automatically. For \(d=0\) use \(v_k(x)=Sx>x\) directly.
+
+Lemma~3 controls the span of one window as a fraction of its initial value. We will choose \(K\) large enough to make this fraction small and start an induction over all subsequent gaps.
+\leanitem{Greedy.Form.small_candidate / Path.dead_iff / Path.calm / trial_high}
+
+\newpage
+\section{Counting short and long windows locally}
+The only property of the sequence used in the next estimate is strict increase. Fix integers \(B,L\ge1\) and suppose that each gap in the windows under consideration is at most \(BL\). Put
+\[
+ H=dBL,\quad D=d\bigl(1+(2C+1)dB\bigr)+1,\quad
+ T=4D,\quad W(B)=4CT+8.
+\]
+\lead{Lemma~4 (Sparsity)}
+Suppose \(S\ge2\). Let \(I\) be a finite set of starting indices such that all the outputs \(f_i\) for \(i\in I\) lie in a single interval of length \(L\). If \(w_i\le H\) at each of these indices, then
+\begin{equation}\label{packing}
+ 4|I|\le3L+W(B).
+\end{equation}
+We count starting indices, so windows producing the same forbidden value count separately.
+
+\lead{Proof}
+Partition \(I\) into \(U=\{i\in I:w_i\le T\}\) and \(V=I\setminus U\).
+
+\lead{Short windows}
+By~\eqref{error} the values \(S a_i\) for \(i\in U\) have diameter at most \(L+2CT\). Distinct starting indices give values of \(S a_i\) at least \(2\) apart. Thus
+\begin{equation}\label{short}
+ 2(|U|-1)\le L+2CT .
+\end{equation}
+
+\lead{Long windows}
+Consider the partial sums
+\[
+ Q_i=\sum_{j=0}^{d-1}a_{i+j},\qquad Q_{i+1}-Q_i=w_i .
+\]
+Since \(Q_i\) is nondecreasing, whenever \(i<j\) and \(i,j\in V\) we have \(Q_j-Q_i\ge w_i>T\).
+On the other hand, \eqref{error} and \(w_i,w_j\le H\) give
+\[
+ S(a_j-a_i)\le L+2CH,\qquad
+ a_{j+\ell}-a_{i+\ell}\le L+(2C+1)H\quad(0\le\ell<d).
+\]
+The second inequality uses \(a_{j+\ell}\le a_j+H\) and \(a_{i+\ell}\ge a_i\). Summing gives
+\[
+ \operatorname{diam}\{Q_i:i\in V\}\le d[L+(2C+1)H]\le DL\quad (V\ne\varnothing).
+\]
+Since \(T=4D\), we obtain
+\begin{equation}\label{long}
+ T(|V|-1)\le DL,\qquad 4(|V|-1)\le L .
+\end{equation}
+The bounds also hold for empty sets and singletons. Adding twice~\eqref{short} to the last inequality in~\eqref{long} gives~\eqref{packing}.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Corollary~5}
+Retain the hypothesis \(S\ge2\) of Lemma~4. If \(L>W(B)\) and all gaps preceding a step are at most \(BL\), then \((p,p+L]\) contains an integer allowed by (R1). Indeed, take \(I=\{i<k:p<f_i\le p+L\}\). By~\eqref{packing} we have \(|I|<L\), so these outputs cannot cover all \(L\) integers.
+\leanitem{Greedy.Form.potential_step / packing / sparse / free_point}
+
+\newpage
+\section{From one window to all later gaps}
+\lead{Lemma~6 (One-step extension)}
+Suppose \(S\ge2\). Let \(k+d=i+1\) and take positive integers \(B,L\) with \(L>W(B)\) and \(B\ge1\). Suppose the gaps with \(j<i\) are at most \(BL\), those with \(k\le j<i\) are at most \(L\), and
+\begin{equation}\label{height}
+ (C+1)dL<a_k ,
+\end{equation}
+Then a legal candidate exists at this step and \(g_i\le L\).
+
+\lead{Proof}
+By Corollary~5 some \(a_i<x\le a_i+L\) passes (R1). If \(d>0\), the last \(d-1\) gaps give \(x-a_k\le dL\), so~\eqref{height} and~\eqref{error} imply \(v_k(x)>x\). The same conclusion holds for \(d=0\). This candidate passes all three tests, and taking the least legal candidate can only reduce the gap.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Theorem~7 (Explicit bound and survival test)}
+Suppose \(S\ge2\) and put
+\begin{align}
+ K&=(C+1)d+1,\qquad B=4K,\notag\\
+ N&=(8dK^2+1)d+K\bigl(W(B)+1\bigr)+1,\qquad \gap=8N .\label{constants}
+\end{align}
+Every gap of the auxiliary sequence is at most \(\gap\). A legal candidate exists at every step with index greater than \(2N\). Thus the original process continues indefinitely if and only if it survives steps \(d\) through \(2N\) inclusive.
+
+\lead{Proof}
+Use Lemma~3 to choose \(n\) satisfying~\eqref{calm}, and put
+\[
+ L=\min\{\floor{a_n/K},\,\gap\}.
+\]
+From \(a_n\ge N+1\) and~\eqref{constants} we obtain \(L>W(B)\) and \(KL\le a_n\). By~\eqref{linear} every gap whose right endpoint has index at most \(2N\) is at most \(\gap\).
+
+For \(j<n\), if \(L=\gap\) then plainly \(g_j\le BL\). Otherwise \(a_n<K(L+1)\le 2KL\le BL\), again giving \(g_j\le BL\). For \(n\le j<n+d\), combining~\eqref{calm} with the bound \(\gap\) gives \(g_j\le L\) for each gap individually.
+
+We now induct on \(i\ge n+d\). Put \(k=i+1-d\), so \(k\ge n\). The earlier gaps satisfy the bound \(BL\), and all gaps already determined from index \(n\) onward satisfy the bound \(L\). Moreover,
+\[
+ (C+1)dL=(K-1)L<KL\le a_n\le a_k .
+\]
+Lemma~6 supplies a legal candidate at this step and gives \(g_i\le L\), completing the induction. From index \(n\) onward we have \(L\le\gap\), and the earlier gaps satisfy the bound \(\gap\). Since \(n+d\le2N\), once the specified prefix has succeeded we never need the auxiliary rule again.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Consequences}
+By Lemma~2, the check at each step is finite as well. The bound in~\eqref{constants} is polynomial in \(d,C\). It establishes finiteness and typically far exceeds the largest observed gap.
+\leanitem{Greedy.Form.Path.next / Path.envelope / effective_gaps / survives_iff}
+
+\newpage
+\section{A digit automaton from a finite window}
+Continue to assume \(S\ge2\). Suppose the original sequence is infinite and every gap is at most a positive integer \(G\). Let \(\chi\) be the indicator of \(\A\) on the integers, extended by zero at nonpositive positions. Set
+\[
+ H_0=(C+2)dG+d,\qquad R=H_0+S+1 .
+\]
+
+\lead{Lemma~8 (Large holes)}
+For every \(y>H_0\) we have
+\begin{equation}\label{holes}
+ \chi(y)=0\quad\Longleftrightarrow\quad \exists i\ge0,\ f_i=y .
+\end{equation}
+\lead{Proof}
+When a window is formed, (R2) and (R3) prevent its value from equalling the current or any earlier term. Condition (R1) precludes its selection later. Conversely, suppose \(y\) is missing and let \(n\) be the first index with \(a_n>y\). Since \(y>d\), we have \(n\ge d\). Try \(y\) as a candidate at step \(n=k+d\). When \(d>0\),
+\[
+ y-a_k\le dG,\qquad a_k\ge y-dG>(C+1)dG .
+\]
+Hence \(v_k(y)>y\), which also holds for \(d=0\). The candidate is smaller than the term actually chosen, so only (R1) could have excluded it.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Lemma~9 (Window propagation)}
+Suppose \(p,q\ge R\) and
+\(\chi(p+z)=\chi(q+z)\) for every \(|z|\le R\). Then for each \(0\le r<S\) the same agreement holds with centers \(Sp+r,Sq+r\).
+
+\lead{Proof}
+Fix \(|z|\le R\) and put \(u=r+z\). Since \(Sp+u,Sq+u\ge R>H_0\), we may apply~\eqref{holes}. If \(f_i=Sp+u\), then by~\eqref{error},
+\[
+ 2|a_i-p|\le |S(a_i-p)|\le CdG+R+S\le 2(R-dG) .
+\]
+Thus \(a_i,\ldots,a_{i+d}\) all lie in \([p-R,p+R]\). Translation by \(q-p\) preserves their status as consecutive selected terms. The windows agree at every position, so any intervening term would translate back to an intervening term in the original window. The translated output is \(f_i+S(q-p)=Sq+u\). Interchanging the centers \(p,q\) proves the converse.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{The automaton}
+Assign to each integer \(p\ge0\) the state
+\[
+ \kappa(p)=\bigl(\min\{p,R\},\,(\chi(p+z))_{-R\le z\le R}\bigr).
+\]
+There are at most \((R+1)2^{2R+1}\) states. Two distinct centers with the same state must both be at least \(R\), so Lemma~9 makes the transition \(\kappa(p)\mapsto\kappa(Sp+r)\) well defined. Start in \(\kappa(0)\) and accept if the central bit is \(1\). Induction on the length of the input shows that the current state is precisely that of the integer represented by the digits read so far. Leading zeros have no effect, and the empty string represents \(0\). This proves Theorem~1.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Form.hole_iff / translate_block / agree_child / automatic}
+
+\newpage
+\section{Finite checks and scope of the formalization}
+\subsection{An early stopping rule}
+The value of \(N\) in Theorem~7 can be large. In practice, take \(L=W(1)+1\) and run the greedy algorithm from the beginning. Suppose we find \(n\) with \(a_n>(C+1)dL\), have generated legal terms through \(a_{n+d}\), and all gaps so far are at most \(L\). Repeated application of Lemma~6 with \(B=1\) proves survival and bounds every future gap by \(L\). If this test never succeeds, Theorem~7 still applies. For vectors with \(c_d\ne1\), Lemma~2 alone settles survival.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Vector \(c\) & Last index & Prefix max. & Global bound \(L\) & General bound \(8N\)\\
+\midrule
+\((1,1)\)          & 467        & 2  & 233     & 85\,296\\
+\((-3,5)\)         & 14\,738    & 6  & 2\,441  & 6\,990\,816\\
+\((1,-2,2,1)\)     & 178\,727   & 3  & 11\,625 & 174\,309\,200\\
+\((-3,-3,2,6)\)    & 1\,824\,921 & 14 & 59\,369 & 3\,960\,266\,256\\
+\((6,2,-3,-3)\)    & 1\,824\,819 & 14 & 59\,369 & 3\,960\,266\,256\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent An independent Python program generated these prefixes, ending at index \(n+d\). The prefix maximum refers only to the part checked. The last two rows are the vectors on page~40 of~\cite{thanh} for which the window test there had yet to succeed. Another test case is \((3,0,-1,1)\). Its first three terms are \(1,2,3\), and the trial map for the fourth is \(x\mapsto x\), so the process stops.
+
+\subsection{Correspondence with Lean}
+\noindent The declarations below are in \code{Conjectures/Greedy/} in the namespace \code{Greedy.Form}. The proof of automaticity uses Mathlib's \code{DFA} and \code{Nat.ofDigits}. The existence proof chooses representatives of reachable states and need not export a complete transition table. To enumerate these states, keep the first integer reaching each state as its representative and search breadth first from the initial state. Finiteness guarantees termination.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Declaration & Property checked\\
+\midrule
+\code{Run}, \code{Legal} & Initialization, all three exclusions and minimality\\
+\code{sparse}, \code{effective_gaps} & Local counting and an explicit bound for every gap\\
+\code{survives_iff}, \code{prefix_certificate} & Correctness of the Boolean test and a sufficient stopping rule\\
+\code{bounded_gaps}, \code{automatic} & Both conjectures, assuming only survival and \(S\ge2\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent The formal proofs are independent of the numerical examples. After running \code{lake build}, use \code{lake env lean checks/Audit.lean} to inspect the axioms of the main theorems. See \code{checks/check_sequences.py} and \code{checks/signed.csv} for the numerical checks.
+
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{thanh} \basecite
+\end{thebibliography}
+\endgroup
+\end{document}

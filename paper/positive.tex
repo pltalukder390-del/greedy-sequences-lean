@@ -1,0 +1,171 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{notes}
+\newcommand{\seriesname}{Greedy sequences\quad 11}
+\newcommand{\running}{Nonnegative coefficients}
+\hypersetup{pdftitle={A classification of periodic gaps for nonnegative coefficients},pdfsubject={The nonnegative case of Thanh's Section~3.9, Question~7},pdflang={en}}
+\begin{document}
+\notetitle{A classification of periodic gaps\\for nonnegative coefficients}{The nonnegative case of Thanh's Section~3.9, Question~7}
+
+\lead{Abstract}
+Consider a linear form with nonnegative integer coefficients on consecutive terms. Assume there are at least two coefficient positions and both endpoints are nonzero. We prove that the associated greedy sequence has ultimately periodic gaps precisely for the vector \((1,1)\). We first extend any periodic tail back to the initial terms. Comparing forbidden values on either side of the first period boundary forces the leading coefficient to be at least the sum of the remaining coefficients. Finally, a shorter period for the spacings between forbidden values leads to a contradiction outside the exceptional case. Lean 4 verifies both directions of the main theorem.
+
+\section{The question and the main theorem}
+Let \(d\ge1\) and take nonnegative integers \(c_0,\ldots,c_d\) satisfying \(c_0,c_d>0\). Write
+\[
+ S=\sum_{u=0}^d c_u,\qquad f_i=\sum_{u=0}^d c_u a_{i+u}.
+\]
+Following Definition~1.1 of~\cite{thanh} with zero-based indices, initialize \(a_i=i+1\) for \(i<d\). At step \(k+d\) choose the least integer exceeding the previous term and distinct from all earlier forbidden values \(f_0,\ldots,f_{k-1}\). The trial value at a candidate \(x\) is at least \(a_k+x>x\), so the other two exclusions in the original definition hold automatically. The number of earlier forbidden values is finite, so the process is unique and never stops.
+
+\lead{Theorem~1}
+The gaps \(g_i=a_{i+1}-a_i\) are ultimately periodic if and only if \(d=1,\ c_0=c_1=1\). In this case
+\[
+  a_i=\left\lfloor\frac{3i+2}{2}\right\rfloor,\qquad
+  A=\{a_i:i\ge0\}=\{n\ge1:3\nmid n\}.
+\]
+
+\lead{Relation to the original question}
+Remark 3.9 on page~44 of~\cite{thanh} shows that if the sequence consists from the outset of all positive integers not divisible by \(S+1\), the only possible vector is \((1,1)\). Question~7 on page~47 asks whether periodicity and related hypotheses force eventual agreement with this set. We give a complete classification for nonnegative coefficients, allowing any number of residue classes and an arbitrarily long initial segment. The original question also covers some signed vectors, which lie outside Theorem~1.
+
+\lead{Strategy}
+Periodicity constrains two complementary lists, the selected terms and the holes. Translating both by the same distance on the integer line advances fewer indices in the list of holes. Recovering the gaps between selected terms from the hole spacings would therefore force a strictly shorter period for the selected terms' gaps.
+
+\newpage
+\section{Extending periodicity backward one step at a time}
+\lead{Order of the holes}
+Every skipped positive integer is an earlier forbidden value. Conversely, \(f_i>a_{i+d}\) ensures that every forbidden value is a hole. Moreover,
+\begin{equation}\label{spacing}
+ f_{i+1}-f_i=\sum_{u=0}^d c_u g_{i+u}\ge S\ge2 .
+\end{equation}
+Thus \(f_i\) lists all holes in increasing order. No two holes are consecutive, so \(g_i\in\{1,2\}\). This is also the conclusion of Proposition~3.1 of~\cite{thanh}.
+\leanitem{Greedy.Positive.survives / holes / separated / gap}
+
+\lead{Lemma~2}
+Suppose there exist \(j\ge0,\ h,q>0\) such that
+\begin{equation}\label{translate}
+ a_{i+h}=a_i+q\qquad(i\ge j),
+\end{equation}
+Then the same identity holds for every \(i\ge0\).
+
+\lead{Proof}
+Suppose~\eqref{translate} holds for \(i\ge j+1\). For all \(x\ge a_{j+1}\),
+\[
+  x\in A\ \Longleftrightarrow\ x+q\in A\
+  \Longleftrightarrow\ x+Sq\in A .
+\]
+The forward implication follows by shifting the index. In the reverse direction, \(x+q\ge a_{j+1+h}\) allows us to decrease the index by \(h\). Iterating \(S\) times gives the second translation. Taking complements gives the same equivalences for holes.
+
+We know \(f_{j+h+1}=f_{j+1}+Sq\). Since \(f_j>a_{j+d}\ge a_{j+1}\), we can compare the predecessors in the two lists of holes within the range of translation. Specifically, \(f_j+Sq\) is a hole below \(f_{j+h+1}\), so
+\[
+ f_j+Sq\le f_{j+h}.
+\]
+If the inequality were strict, \(f_{j+h}-Sq\) would lie strictly between \(f_j\) and \(f_{j+1}\) and still to the right of \(a_{j+1}\). It would have to be a hole, contradicting consecutiveness. Thus \(f_{j+h}=f_j+Sq\).
+
+Expand the linear form. All terms with \(u\ge1\) already satisfy~\eqref{translate}, so subtraction leaves only
+\[
+  c_0(a_{j+h}-a_j-q)=0 .
+\]
+Since \(c_0\ne0\), the identity extends one step farther back. Finitely many repetitions reach the initial term.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Positive.membership / shifted_holes / pure_shift}
+
+\newpage
+\section{The period of the holes and the leading coefficient}
+If the gaps are periodic from some index on, fixing a period length \(h\) makes \(a_{i+h}-a_i\) constant beyond that index. Lemma~2 extends the shift to the beginning. Among all shifts satisfying
+\[
+ a_{i+h}=a_i+q\quad(i\ge0)
+\]
+choose the least positive \(h\), with span \(q>0\). The holes then satisfy \(f_{i+h}=f_i+Sq\).
+
+\lead{Lemma~3}
+There exists an integer \(t\) with \(0<t<h\) such that \(f_{i+t}=f_i+q\) for every \(i\ge0\).
+
+Since \(a_0=1\), membership of every positive integer is preserved by translation by \(q\). In particular, \(f_0+q\) is a hole strictly between \(f_0\) and \(f_0+Sq=f_h\). Denote it by \(f_t\). Translation by \(q\) takes consecutive holes to consecutive holes, since subtracting \(q\) from any intervening hole would produce a hole between the original two. Induction proves the lemma.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Lemma~4}
+The leading coefficient satisfies
+\begin{equation}\label{dom}
+ c_0\ge \sum_{u=1}^d c_u+(d-1)c_d .
+\end{equation}
+
+\lead{Proof}
+First, \(f_{h-1}\le Sq\), since otherwise \(f_{h-1}-Sq\) would be a positive hole strictly below \(f_0\). On the other hand, \(a_h=q+1\) and the gaps are at most \(2\), so \(a_{h-1}\ge q-1\). For \(u\ge1\),
+\[
+ a_{h-1+u}=q+a_{u-1}\ge q+u.
+\]
+Nonnegativity allows us to substitute these bounds term by term, giving
+\[
+ Sq\ \ge\ f_{h-1}\ \ge\
+ c_0(q-1)+\sum_{u=1}^d c_u(q+u)
+ =Sq-c_0+\sum_{u=1}^d u c_u .
+\]
+For \(1\le u<d\), bound \(u\) below by \(1\) while retaining the final weight \(d\) to obtain~\eqref{dom}.\nobreak\hspace{.35em}\hfill\(\square\)
+
+Thus either \(c_0>\sum_{u=1}^d c_u\) or \(d=1,\ c_0=c_1\). In both cases the shorter period of the holes transfers to the gaps between selected terms, with the single exception \((1,1)\).
+\leanitem{Greedy.Positive.shorter / before / dominates / mass_bound}
+
+
+\newpage
+\section{Recovering each gap}
+By Lemma~3 the hole spacings have period \(t\). In~\eqref{spacing} compare indices \(i+t\) and \(i\). Put \(\varepsilon_i=g_{i+t}-g_i\). Then
+\begin{equation}\label{diff}
+ \varepsilon_i\in\{-1,0,1\},\qquad
+ c_0\varepsilon_i=-\sum_{u=1}^d c_u\varepsilon_{i+u}.
+\end{equation}
+
+\lead{Strict dominance of the leading coefficient}
+The absolute value of the right side is at most \(\sum_{u=1}^d c_u<c_0\). The left side is an integer multiple of \(c_0\), so it vanishes. Thus every \(\varepsilon_i\) is zero.
+
+\lead{Two equal coefficients}
+It remains to consider \(d=1,\ c_0=c_1=v\). If \(v\ge2\) then \(f_0=v(a_0+a_1)\ge6\). Hence the first three positive integers are selected and \(g_0=g_1=1\). By~\eqref{diff},
+\[
+ \varepsilon_{i+1}=-\varepsilon_i .
+\]
+Since \(\varepsilon_0,\varepsilon_1\) are both nonnegative they must both vanish. The recurrence gives \(\varepsilon_i=0\) for every index.
+
+\lead{Contradiction}
+In either case \(g_{i+t}=g_i\) for every \(i\ge0\), so
+\[
+  a_{i+t}-a_i=a_t-a_0>0\qquad(i\ge0).
+\]
+Since \(0<t<h\), this contradicts the minimality of \(h\). Only \(v=1\) remains.
+\leanitem{Greedy.Positive.dominant_equal / necessary}
+
+\lead{Converse}
+Put \(a_{2j}=3j+1,\ a_{2j+1}=3j+2\). When \(c=(1,1)\),
+\[
+ f_{2j}=6j+3,\qquad f_{2j+1}=6j+6.
+\]
+These are precisely the positive multiples of three. For each index we have \(f_i>a_{i+1}\), so the integer becomes forbidden before it needs to be skipped. All remaining positive integers are selected in order, satisfying the three tests and minimality. This proves Theorem~1.\nobreak\hspace{.35em}\hfill\(\square\)
+
+In Lean the converse uses the two-summand discrepancy theorem of paper~03 directly. At distance \(1\) the lower and upper bounds on the discrepancy are both zero, giving the same formula. The necessity argument is independent of that theorem.
+\leanitem{Greedy.Positive.ones_formula / classification / nonnegative_periodicity}
+
+\newpage
+\section{Scope and consequences}
+\lead{Pure and ultimate periodicity}
+For nonnegative coefficients every tail shift extends to the first term. This step uses just three facts. First, the forbidden values list the holes in strictly increasing order. Second, \(f_i>a_{i+1}\). Third, \(c_0\ne0\). The final estimate on the leading coefficient also uses nonnegativity of all coefficients and the gap bound two. These hypotheses need separate checks when considering other classes of coefficients.
+
+\lead{Sums along arithmetic progressions}
+At positions \(0,D,\ldots,(s-1)D\) take coefficient \(1\) and elsewhere zero, with \(s\ge2,\ D\ge1\). Only \(s=2,\ D=1\) gives ultimately periodic gaps. Paper 03~\cite{ap} proves that for this family the discrepancy
+\[
+ \Delta(n)=\left\lfloor\frac{(s+1)n-1}{s}\right\rfloor-a_{n-1},
+ \qquad n\ge1
+\]
+is bounded and \(s\)-automatic. We can now also deduce that \(\Delta(n)\) cannot be ultimately periodic outside the exceptional case. Indeed, if its eventual period were \(r\), take a common multiple of \(r\) and \(s\), say \(L\). Under the shift \(n\mapsto n+L\) the term \(a_{n-1}\) would increase by the constant \((s+1)L/s\), contradicting Theorem~1.
+
+\lead{Allowing negative coefficients}
+The vector \((-2,6,-3,0,1)\) gives \(a_{i+8}=a_i+11\), but its first eight forbidden values are
+\[
+ 6,\ 9,\ 11,\ 11,\ 20,\ 17,\ 22,\ 28.
+\]
+Both repetitions and decreases occur, so the argument about predecessors of holes in Lemma~2 is unavailable. The residue certificate in paper~10~\cite{trap} verifies this vector step by step. It illustrates why the signed case requires the general criterion with multiple residue classes.
+
+\lead{Scope of formalization}
+The main theorem covers vectors of arbitrary length and arbitrarily large nonnegative integer coefficients under the conditions \(d\ge1,\ c_0,c_d>0\). Interior coefficients may vanish. The proof assumes no period lengths or machine sizes inferred from finite samples. The consequence for nonperiodicity of \(\Delta\) follows by the argument in this section from two main theorems proved in Lean.
+\leanitem{Greedy.AP.conjecture_1_21 / Greedy.AP.progression / Greedy.Trap.multi_class}
+
+\begin{thebibliography}{9}\small
+\bibitem{thanh} \basecite
+\bibitem{ap} Paper 03 in this series, \emph{Discrepancy and automaticity for greedy sums along arithmetic progressions}. See \code{progressions.pdf}.
+\bibitem{trap} Paper 10 in this series, \emph{Periodic residue classes and finite tests for signed greedy sequences}. See \code{traps.pdf}.
+\end{thebibliography}
+\end{document}

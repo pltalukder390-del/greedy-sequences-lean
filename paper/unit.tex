@@ -1,0 +1,176 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{notes}
+\newcommand{\seriesname}{Greedy sequences\quad 05}
+\newcommand{\running}{Periodicity at sum one}
+\hypersetup{pdftitle={Sufficient conditions for periodic gaps at coefficient sum one},pdfsubject={Two positive results on Thanh's Section~6.9, Question~1},pdflang={en}}
+
+\begin{document}
+\notetitle{Sufficient conditions for periodic gaps\\at coefficient sum one}{Two positive results on Thanh's Section~6.9, Question~1}
+
+\lead{Abstract}
+Consider a sequence formed by greedily choosing the least admissible positive integer subject to a linear exclusion rule. Suppose the coefficients sum to one and either at most one earlier coefficient fails to be divisible by the last coefficient, or every proper prefix sum of the coefficients is nonpositive. We give an explicit polynomial bound for the gaps of every infinite run and deduce ultimate periodicity of its gaps. This covers all two-term forms in the original problem. We bound separately the exclusions caused by previous outputs and those caused by trial values hitting earlier terms. We then combine both estimates on a common set of candidates.
+
+\section{Problem and theorem}
+Fix an integer vector \(c=(c_0,\ldots,c_d)\) with \(d\ge1,\ c_d\ne0,\ \sum_{j=0}^dc_j=1\). Start with \(a_0,\ldots,a_{d-1}=1,\ldots,d\), and put
+\[
+ v_k(x)=\sum_{j<d}c_ja_{k+j}+c_dx,\qquad f_k=v_k(a_{k+d}).
+\]
+Following Definition~1.1 of~\cite{thanh}, take \(a_{k+d}\) to be the least integer \(x\) exceeding \(a_{k+d-1}\) for which
+\begin{equation}\label{rule}
+ x\notin\{f_i:i<k\},\qquad v_k(x)\ne x,\qquad v_k(x)\notin\{a_j:j<k+d\}.
+\end{equation}
+We call the run infinite if every term can be chosen. Write \(A=\{a_i:i\ge0\}\). In particular, \(f_i\notin A\) for every index. The last two tests in~\eqref{rule} exclude equality with earlier terms and the current term, and the first test excludes \(f_i\) thereafter.
+
+\lead{Theorem~1}
+If at least one of the following conditions holds, then in every infinite run the gaps \(g_n=a_{n+1}-a_n\) are bounded and ultimately periodic.
+\begin{enumerate}
+\item There exists \(0\le r<d\) such that for every \(j<d,\ j\ne r\) we have \(c_d\mid c_j\).
+\item For every \(0\le m\le d\) we have \(\sum_{j<m}c_j\le0\).
+\end{enumerate}
+More precisely, put
+\begin{align*}
+ C&=\sum_{j=0}^d\abs{c_j},&T&=(2C+1)d,&W&=2T+1,\\
+ R&=2W(Cd^2+1),&G&=2W(CR+5).
+\end{align*}
+Then \(g_n\le G\) for every index. Ultimate periodicity means that there exist \(N\ge0,\ell\ge1\) such that for \(n\ge N\) we have \(g_{n+\ell}=g_n\).
+
+\lead{Corollary~2}
+All forms \(c=(p,1-p)\) with \(p\in\Int\setminus\{0,1\}\) give infinite runs with ultimately periodic gaps. The first condition holds with \(r=0\). Since the last coefficient is nonzero and distinct from \(1\), each test in~\eqref{rule} excludes only finitely many candidates.
+\newpage
+\section{Passing the third test}
+We first establish a local property. For every \(k\) and integer \(x>a_{k+d-1}\),
+\begin{equation}\label{escape}
+ \exists j\in\Int,\quad |j|\le T,\qquad
+ v_k(x+j)\notin\{a_i:i<k+d\}.
+\end{equation}
+For the moment we allow the shifted candidate to fall at or below the preceding term. Section~4 will reserve a margin on both sides. Write \(q=|c_d|\).
+
+\subsection{The first condition excludes long arithmetic progressions}
+\lead{Lemma~3}
+Under the first condition of Theorem~1, for any integer \(z\) the progression \(z+qj\) with \(-T\le j\le T\) cannot consist entirely of selected terms.
+
+\lead{Proof}
+Suppose all its terms were selected and write \(z=a_s\). From \(z-dq\) to \(z\) the index increases by at least \(d\), and likewise from \(z\) to \(z+dq\). Taking \(i=s-r\ge0\) gives
+\[
+ z-dq\le a_i\le z=a_{i+r}\le a_{i+d}\le z+dq .
+\]
+The coefficients sum to one and all except \(c_r\) are divisible by \(q\), so
+\[
+ f_i-z=\sum_{j=0}^d c_j(a_{i+j}-z)\equiv0\pmod q.
+\]
+Every difference has absolute value at most \(dq\), hence \(\abs{f_i-z}\le Cdq\le Tq\). This places \(f_i\) in the selected progression, contradicting \(f_i\notin A\).\nobreak\hspace{.35em}\hfill\(\square\)
+
+Take \(z=v_k(x)\). Since \(v_k(x+j)=z+c_dj\), letting \(j\) range over the symmetric interval \([-T,T]\) gives the entire progression of the lemma. Thus at least one trial value lies outside \(A\), proving~\eqref{escape}. This direct estimate would even allow a smaller \(T\). We retain the constants of the formalization throughout.
+
+\subsection{Summation by parts under the second condition}
+Let \(P_m=\sum_{j<m}c_j\). Put \(b_j\) equal to \(a_{k+j}\) for \(j<d\) and set \(b_d=x\). Expanding and collecting adjacent terms gives
+\[
+ v_k(x)-x=-\sum_{m=1}^dP_m(b_m-b_{m-1}).
+\]
+All increments are positive. If \(P_m\le0\) for all these prefixes, then \(v_k(x)\ge x\), strictly above all previous terms. Thus \(j=0\) satisfies~\eqref{escape}. The second test handles the possibility of equality.
+\leanitem{Greedy.Form.missing_progression / escape / escapes_of_residue / escapes_of_prefix}
+\newpage
+\section{Counting old forbidden values still ahead}
+Fix \(n\) such that~\eqref{rule} determines the next term, so \(k+d=n+1\). Write \(p=a_n\) and assume that the previous gaps satisfy \(g_i\le G\) for \(i<n\). The old window \(i<k\) has span \(s_i=a_{i+d}-a_i\). Collect the indices of windows that might still affect the next step in the set
+\[
+ I=\{i<k:f_i>p\}.
+\]
+Since \(\sum c_j=1\),
+\begin{equation}\label{span}
+ |f_i-a_i|\le C s_i,\qquad s_i\le dG,\qquad
+ i\in I \ \Longrightarrow\ p-Cs_i<a_i\le p .
+\end{equation}
+
+\lead{Lemma~4}
+Under these assumptions, \(\#I\le 2CR+7\).
+
+\lead{Proof}
+First consider the short windows with \(s_i\le R\). Their initial terms \(a_i\) are distinct and lie in an interval of length \(CR\), so there are at most \(CR+1\) of them.
+
+For the remaining long windows with \(s_i>R\), we count by means of the sum
+\[
+ U_i=\sum_{j=0}^{d-1}a_{i+j}.
+\]
+In passing to the next sum only the first term leaves and the last enters, so \(U_{i+1}-U_i=s_i\). In particular \(U_i\) is strictly increasing, and for any two long windows \(i<l\) we have \(U_l-U_i\ge s_i>R\).
+
+For \(i\in I\), formula~\eqref{span} also places every summand of \(U_i\) in \([p-CdG,p]\). Thus if there are \(b\) long windows, the first and last values of \(U\) differ by at most \(Cd^2G\), giving
+\begin{align*}
+ (b-1)R&\le Cd^2G\\
+ &\le(Cd^2+1)\,2W(CR+5)=(CR+5)R .
+\end{align*}
+This inequality holds for \(b=0\) as well. Hence \(b\le CR+6\). Adding the short windows proves the claim.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\subsection{The purpose of the split}
+Counting by the length of \(p-CdG<a_i\le p\) alone would give a bound of order \(G\) with too large a coefficient. Each long window increases \(U\) by at least \(R\), giving an extra divisor \(R\) in the count. Taking \(R\) to absorb \(2W(Cd^2+1)\) and then choosing \(G\) large enough to accommodate both kinds of forbidden values closes the induction on \(G\).
+\leanitem{Greedy.Form.active / unitThreshold / unitGap / active_bound}
+
+\newpage
+\section{Combining the three tests}
+\lead{The gap bound in Theorem~1}
+Induct on \(n\). If \(n+1<d\), the gap is \(1\). Otherwise use the notation of the preceding section and put \(J=\{p+1,\ldots,p+G\}\). Within \(J\) let \(E\) collect the integers failing either of the first two tests in~\eqref{rule}. Completed windows contribute at most \(\# I\) elements to \(E\).
+
+The trial function \(v_k\) agrees with the identity at most once unless it is the identity everywhere. The latter would stop the process at this step and is excluded by the assumption of an infinite run. Thus
+\begin{equation}\label{total}
+ \#E\le2CR+8.
+\end{equation}
+Allow shifts of \(T\) units in either direction by restricting the centers to \(J_0=\{p+T+1,\ldots,p+G-T\}\). For each \(x\in J_0\), use~\eqref{escape} to choose a shift with \(\abs j\le T\) such that \(z=x+j\) passes the third test. We also have \(z\in J\).
+
+If \(J\) contained no admissible candidate, every such \(z\) would belong to \(E\). Then
+\[
+ J_0\subseteq\{z-j:z\in E,\ -T\le j\le T\}.
+\]
+By~\eqref{total} the right side has cardinality at most \(W(2CR+8)\). On the other hand,
+\[
+ \#J_0=G-2T=W(2CR+9)+1>W(2CR+8) .
+\]
+This is a contradiction. Hence \(J\) contains an integer passing all three tests, and minimality bounds the next gap by \(G\). This completes the induction.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\begin{center}
+\begin{tikzpicture}[x=0.53cm,y=0.65cm,font=\small]
+\draw[muted,thin] (0,0)--(22,0);
+\foreach \j in {1,...,21} \fill[light] (\j,0) circle (1.9pt);
+\draw[accent,very thick] (4,.75)--(18,.75);
+\foreach \j in {4,...,18} \fill[accent] (\j,.75) circle (1.5pt);
+\draw[accent] (4,.5)--(4,1) (18,.5)--(18,1);
+\node[above,accent] at (11,.9) {Admissible centers \(J_0\)};
+\foreach \j in {6,...,12} \draw[rust,thin] (9,0)--(\j,.66);
+\fill[rust] (9,0) circle (2.2pt);
+\node[below,rust] at (9,-.10) {\(z\)};
+\node[below,muted] at (1,-.1) {\(p+1\)};
+\node[below,muted] at (21,-.1) {\(p+G\)};
+\end{tikzpicture}
+
+\parbox{.92\linewidth}{\small\color{muted}Figure~1\quad A candidate \(z\) excluded by the first two tests can account for at most \(2T+1\) centers. The diagram illustrates the count for \(T=3\). The shifts chosen at different centers need not agree.}
+\end{center}
+
+\lead{The role of the local property}
+Property~\eqref{escape} is the only input about the third test used in this proof. Lemma~4 holds for every vector with coefficient sum one, but controls only the first test. When a long arithmetic progression consists entirely of selected terms, the third test alone may eliminate many consecutive candidates.
+\leanitem{Greedy.Form.Escapes / unit_next / unit_bound}
+
+\newpage
+\section{Finite memory and scope}
+\lead{From bounded gaps to ultimate periodicity}
+This implication appears in Proposition~6.1 of~\cite{thanh}. To specify the states used in the formalization, we give a proof indexed by term number. Set \(L=CdG,\ H=L+d\). At index \(n+H\) store
+\[
+ (a_{n+j}-a_n)_{0\le j\le H}.
+\]
+Each entry is an integer between \(0\) and \(HG\), so there are finitely many states.
+
+Suppose the states at \(n\) and \(m\) coincide, and put \(\delta=a_m-a_n\). Translate \(a_{n+H+1}\) by \(\delta\) to obtain a candidate at the second position. It strictly exceeds \(a_{m+H}\). Since the coefficients sum to one, translating the entire window also translates its trial value by \(\delta\), preserving the fixed-point test. The next window at the first position starts at \(n+L+1\). By the first inequality in~\eqref{span} its output is at least \(a_{n+L+1}-L>a_n\). After translation the output still strictly exceeds \(a_m\), so the third test needs only the terms recorded in the state.
+
+At the second position, each old window starting at \(j<m\) satisfies \(f_j\le a_j+L<a_{m+H}\) and cannot obstruct the candidate. The remaining old windows correspond individually to those at the first position, so the first test also succeeds. By minimality the actual next term at the second position is at most this candidate. Interchanging the positions gives the reverse inequality. Thus the next gaps agree and the states remain equal after one shift. Some state must recur, and the two gap tails then coincide term by term. This completes the proof of Theorem~1.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\subsection{Direct applications}
+\begin{itemize}
+\item If the last coefficient is \(\pm1\), the first condition is automatic. In particular, \((-a,a+2,-1)\) with \(a\ne0\) guarantees survival and ultimate periodicity. We do not determine the least period of this family here.
+\item For \((-t,t+1)\) with \(t\ge1\), both conditions hold. For \((p,1-p)\) with \(p\ge2\), the first condition holds, and there is a sharp direct bound \(g_n\le p\). See the companion paper \emph{Least periods of backward greedy pairs and a binary triangle}.
+\item In the seven-term counterexample \((6,-6,6,-8,-10,16,-3)\), three coefficients before the last fail to be divisible by \(3\), and the first prefix sum is \(6\). Both conditions fail and the gaps are indeed unbounded. See \code{Greedy.Jump.counterexample_1_20}.
+\end{itemize}
+\leanitem{Greedy.Form.eventually_periodic_of_bounded / unit_periodic / unit_pairs / unit_last}
+
+\begingroup\footnotesize
+\begin{thebibliography}{1}
+\bibitem{thanh} \basecite
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,462 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{notes}
+\newcommand{\seriesname}{Greedy sequences\quad 12}
+\newcommand{\running}{Nonregular enumeration}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\e}{\varepsilon}
+\hypersetup{pdftitle={A nonregular enumeration of an automatic set and an algebraic discrepancy rate},pdfsubject={The vector (1, -2, 2, 1) and Thanh's Appendix~A.2, Question~9},pdflang={en}}
+\begin{document}
+\notetitle{A nonregular enumeration of an automatic set\\and an algebraic discrepancy rate}{The vector (1, -2, 2, 1) and Thanh's Appendix~A.2, Question~9}
+
+\lead{Abstract}
+We give a minimal 89-state binary automaton for membership in a greedy avoidance set. When the selected integers are listed in increasing order, no binary automaton can output even their parities. In particular, the enumeration is not 2-regular. The key step is to locate the beginning of a long periodic interval in index coordinates. Its displacement tends to infinity but occupies a vanishing fraction of the interval. We also determine the exact power governing the error in the count of holes and give a rational isolating interval for its algebraic growth factor.
+
+\section{Two ways of reading the same set}
+Set \(a_0=1,a_1=2,a_2=3\). For \(i\ge0\), among the integers larger than \(a_{i+2}\) that avoid all old forbidden values \(f_j\) with \(j<i\), select the least as \(a_{i+3}\), where
+\begin{equation}\label{form}
+ f_i=a_i-2a_{i+1}+2a_{i+2}+a_{i+3}
+     =2a_i+g_i+3g_{i+1}+g_{i+2},\qquad g_i=a_{i+1}-a_i .
+\end{equation}
+Substituting a candidate \(z\) gives trial value \(z+a_i+2g_{i+1}>z\), so the other two conditions in Definition~1.1 of~\cite{thanh} hold automatically. Only finitely many values are forbidden at each step, so the sequence is unique and infinite. A positive integer is missing exactly when it equals some \(f_i\), since \(f_i>a_{i+3}\).
+
+Write \(\chi(x)=[x\in\{a_i:i\ge0\}]\), including \(\chi(0)=0\). Set \(A(x)=\sum_{n=1}^x\chi(n)\).
+
+\lead{Theorem~1}
+The sequence \(\chi\) is 2-automatic with minimum state count 89, and the largest gap is 3. The sequence \(a_i\) is not 2-regular, and neither \(a_i\bmod2\) nor \(g_i\) is 2-automatic. The negative conclusions persist after prepending any finite word. In particular, the one-based indexing of the book gives the same answer.
+
+\lead{Theorem~2}
+The selected set has natural density \(3/4\). The algebraic number \(\lambda\) given in Section~8 satisfies
+\[
+ \dev(x):=x-A(x)-\lfloor x/4\rfloor
+     =\Theta(x^\alpha),\qquad
+ \alpha=\log_2\lambda\approx0.83322894<5/6 .
+\]
+The two-sided bounds hold for all sufficiently large integers \(x\). In particular, the discrepancy is eventually positive.
+
+Page 13 of the book predicts the density, growth rate and fast evaluation from a 420-state machine. Page 17 already gives numerical evidence against the exponent \(5/6\). We give an independent finite certificate and proof. Section~7 answers the question of regularity in the term index posed in Appendix~A.2, Question~9.
+
+\newpage
+\section{The minimal membership automaton}
+Each group of four columns gives the state \(s\), the output \(o(s)\) and the two successors \(s_0,s_1\) on reading 0 and 1, respectively. Read most significant digit first, allowing leading zeros. Define \(Q(0)=0,\ Q(2x+r)=Q(x)_r\) for \(r=0,1\). The rules are consistent since \(0_0=0\). For now set \(u(x)=o(Q(x))\).
+
+\begin{center}
+\begingroup\small\setlength{\tabcolsep}{3.1pt}\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}rrrr@{\hspace{11pt}}rrrr@{\hspace{11pt}}rrrr@{\hspace{11pt}}rrrr@{\hspace{11pt}}rrrr@{}}
+\toprule
+\(s\)&\(o\)&\(s_0\)&\(s_1\)&\(s\)&\(o\)&\(s_0\)&\(s_1\)&\(s\)&\(o\)&\(s_0\)&\(s_1\)&\(s\)&\(o\)&\(s_0\)&\(s_1\)&\(s\)&\(o\)&\(s_0\)&\(s_1\)\\
+\midrule
+\textcolor{accent}{0}&0&0&1&\textcolor{accent}{18}&1&23&24&\textcolor{accent}{36}&1&33&9&\textcolor{accent}{54}&1&64&65&\textcolor{accent}{72}&1&44&79 \\
+\textcolor{accent}{1}&1&2&3&\textcolor{accent}{19}&0&22&31&\textcolor{accent}{37}&1&10&19&\textcolor{accent}{55}&1&66&67&\textcolor{accent}{73}&1&55&56 \\
+\textcolor{accent}{2}&1&4&5&\textcolor{accent}{20}&1&32&33&\textcolor{accent}{38}&1&54&55&\textcolor{accent}{56}&1&68&69&\textcolor{accent}{74}&0&44&45 \\
+\textcolor{accent}{3}&1&6&7&\textcolor{accent}{21}&1&9&34&\textcolor{accent}{39}&0&56&44&\textcolor{accent}{57}&0&53&63&\textcolor{accent}{75}&1&76&43 \\
+\textcolor{accent}{4}&1&8&9&\textcolor{accent}{22}&0&35&36&\textcolor{accent}{40}&0&45&46&\textcolor{accent}{58}&1&4&37&\textcolor{accent}{76}&1&80&17 \\
+\textcolor{accent}{5}&1&10&11&\textcolor{accent}{23}&1&37&38&\textcolor{accent}{41}&1&52&57&\textcolor{accent}{59}&0&70&71&\textcolor{accent}{77}&1&66&81 \\
+\textcolor{accent}{6}&1&12&13&\textcolor{accent}{24}&1&39&40&\textcolor{accent}{42}&1&17&13&\textcolor{accent}{60}&1&27&72&\textcolor{accent}{78}&1&49&22 \\
+\textcolor{accent}{7}&0&14&15&\textcolor{accent}{25}&1&37&41&\textcolor{accent}{43}&0&13&58&\textcolor{accent}{61}&0&73&74&\textcolor{accent}{79}&1&82&65 \\
+\textcolor{accent}{8}&1&16&17&\textcolor{accent}{26}&0&42&7&\textcolor{accent}{44}&0&59&50&\textcolor{accent}{62}&1&19&52&\textcolor{accent}{80}&1&7&83 \\
+\textcolor{accent}{9}&0&18&19&\textcolor{accent}{27}&1&8&43&\textcolor{accent}{45}&1&46&45&\textcolor{accent}{63}&1&46&33&\textcolor{accent}{81}&1&84&60 \\
+\textcolor{accent}{10}&1&20&21&\textcolor{accent}{28}&1&44&45&\textcolor{accent}{46}&1&53&45&\textcolor{accent}{64}&1&7&8&\textcolor{accent}{82}&1&53&33 \\
+\textcolor{accent}{11}&0&22&23&\textcolor{accent}{29}&1&46&47&\textcolor{accent}{47}&0&51&17&\textcolor{accent}{65}&0&9&75&\textcolor{accent}{83}&1&62&33 \\
+\textcolor{accent}{12}&1&24&22&\textcolor{accent}{30}&1&48&49&\textcolor{accent}{48}&1&13&60&\textcolor{accent}{66}&0&28&29&\textcolor{accent}{84}&1&85&86 \\
+\textcolor{accent}{13}&1&25&26&\textcolor{accent}{31}&1&5&6&\textcolor{accent}{49}&1&61&40&\textcolor{accent}{67}&1&30&19&\textcolor{accent}{85}&1&13&87 \\
+\textcolor{accent}{14}&0&27&28&\textcolor{accent}{32}&1&7&50&\textcolor{accent}{50}&1&62&45&\textcolor{accent}{68}&1&76&9&\textcolor{accent}{86}&0&6&7 \\
+\textcolor{accent}{15}&1&29&30&\textcolor{accent}{33}&1&51&17&\textcolor{accent}{51}&1&53&63&\textcolor{accent}{69}&1&68&37&\textcolor{accent}{87}&1&88&11 \\
+\textcolor{accent}{16}&1&19&20&\textcolor{accent}{34}&0&52&46&\textcolor{accent}{52}&1&32&45&\textcolor{accent}{70}&0&54&77&\textcolor{accent}{88}&1&83&21 \\
+\textcolor{accent}{17}&1&21&22&\textcolor{accent}{35}&1&45&53&\textcolor{accent}{53}&0&53&45&\textcolor{accent}{71}&1&78&18&&&& \\
+\bottomrule
+\end{tabular}\endgroup
+\end{center}
+
+\lead{Reachability}
+Expand a single state \(s\) into the ordered pair \((s_0,s_1)\) and call this constant-length substitution \(D\). All 89 states occur in \(D^{14}(0)\), which lists \(Q(0),\ldots,Q(2^{14}-1)\) in order.
+
+\lead{Distinguishability}
+From any state, read each of the following 13 suffixes and record the output. We denote the empty suffix by \(\e\).
+\[
+\begin{gathered}
+ 0000,\ 010000,\ 1000000,\ 1111000,\ 0010000,\ 1100100,\ 1,\\
+ \e,\ 0000010,\ 0,\ 11,\ 0001101,\ 111110 .
+\end{gathered}
+\]
+Use these outputs in the displayed order as bits 0 through 12. The resulting integers have pairwise distinct residues modulo 698. Thus two inputs reaching different states admit a common suffix that distinguishes their outputs. No equivalent machine can merge the two states. The Lean kernel carries out both finite checks.
+
+One can conjecture this table from 15-bit windows of a greedy prefix with separate states for short initial prefixes. The number of raw states depends on the boundary convention. The next section proves the table correct for all integers independently of the machine given in the book.
+\leanitem{Greedy.Index.digit / eval / accessible / decode / distinguish / minimal}
+
+\newpage
+\section{Recovering the greedy set from local checks}
+\lead{Closure of triples}
+Start with \((0,1,2)\). For each triple \(w\) already present, add the two length-three words in \(D(w)\) starting at offsets 0 and 1, repeating until the set stabilizes. The resulting set \(\mathcal W\) has size 183. Induction by \(x\mapsto\lfloor x/2\rfloor\) shows that \((Q(x),Q(x+1),Q(x+2))\in\mathcal W\). Conversely, both child words actually occur, so this procedure introduces no spurious triples.
+
+\lead{Lemma~3}
+Every three consecutive bits contain a 1. For \(x\ge0\) put \(v(j)=u(x+j)\) for \(0\le j\le14\). List the positions of the ones in \(v\) in increasing order as \(j_0,j_1,\ldots\). Define
+\[
+ H(v)=\{j_i-2j_{i+1}+2j_{i+2}+j_{i+3}: j_i\le5\}.
+\]
+For \(r\in\{0,1\}\) we have
+\begin{equation}\label{localrule}
+ u(2x+15+r)=0 \quad\Longleftrightarrow\quad 15+r\in H(v).
+\end{equation}
+
+\lead{Finite verification}
+Write \(x=8p+d\) and let the triple starting at \(p\) be \(w\). The word \(W=D^3(w)\) has length 24 and its state at index \(j\) is \(Q(8p+j)\). Enumerate the triples from the table and the offsets \(0\le d<8\), and set \(v(j)=o(W_{d+j})\). Each of the following identities or inequalities passes \(183\cdot8=1464\) checks.
+\[
+\begin{aligned}
+ v(0)+v(1)+v(2)&\ge1,\\
+ 1-o((W_{d+7})_1)&=[15\in H(v)],\\
+ 1-o((W_{d+8})_0)&=[16\in H(v)] .
+\end{aligned}
+\]
+The first ensures that the next three selected positions after any \(j_i\le5\) can be found by position 14. Since \(2x+15=2(x+7)+1\) and \(2x+16=2(x+8)\), the other two give~\eqref{localrule}.
+\leanitem{Greedy.Index.closed / cover / checked / rule}
+
+\lead{Proof that \(u=\chi\)}
+Use strong induction on \(z\). The first 11 terms are \(1,2,3,4,5,6,8,10,12,13,15\), enough to check \(0\le z<15\). Let \(z=2x+15+r\). If \(z=f_i\) then all four terms in the window are below \(z\). Each intervening gap is at most 3, since otherwise three consecutive holes would occur below \(z\). By~\eqref{form},
+\[
+ 2a_i+5\le z\le2a_i+15,\qquad x\le a_i\le x+5 .
+\]
+Hence \(15+r\in H(v)\). Conversely, all positions needed for \(H(v)\) are at most \(x+14<z\). Induction guarantees that they describe four actual consecutive terms. Thus~\eqref{localrule} says precisely that \(z\) is missing. This completes the induction. Finally, \(a_{29}=41,\ a_{30}=44\) attains the gap bound.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Index.missing / seed / represented / correct / recognizes / gap}
+
+\newpage
+\section{Which forbidden values can repeat?}
+Page 13 of~\cite{thanh} records two types of collision. Formula~\eqref{form} permits decreasing outputs, for instance \(f_{28}=91\) followed by \(f_{29}=89\). We cannot assume that the forbidden values are ordered by size. The enumeration in Lemma~3 nevertheless determines all repetitions.
+
+\lead{Proposition~4}
+If \(i<h\) and \(f_i=f_h\), then \(h=i+1\) and the four gaps starting at \(i\) form one of the two patterns
+\begin{equation}\label{types}
+ \mathrm I=(1,2,1,1),\qquad \mathrm{II}=(2,3,1,2).
+\end{equation}
+Conversely, each pattern gives equal adjacent outputs. No positive integer is forbidden more than twice.
+
+\lead{Verification}
+For each \(w\in\mathcal W\) and \(d=0,\ldots,7\) construct \(v\) and its selected positions \(j\) as on the previous page. For \(t=15,16\) keep the list of indices giving a hit,
+\[
+ J_t=\big[\,i:\ j_i\le5,\quad j_i-2j_{i+1}+2j_{i+2}+j_{i+3}=t\,\big].
+\]
+This lists all sources of \(2x+t\). The following pseudocode reproduces the finite part. Slices exclude the right endpoint, and \(\operatorname{diff}\) takes each entry after the first minus its predecessor.
+
+\begin{quote}\small
+\(\mathbf{for}\ (w,d)\in\mathcal W\times\{0,\ldots,7\}\)\\
+\hspace*{1.2em}\(j\gets [\,i:0\le i<15,\ o(D^3(w)_{d+i})=1\,]\)\\
+\hspace*{1.2em}\(\mathbf{for}\ t\in\{15,16\}\)\\
+\hspace*{2.4em}compute \(J_t\) as above and check \(\#J_t\le2\)\\
+\hspace*{2.4em}\(\mathbf{if}\ J_t=[i,h]\), record \((h-i,\operatorname{diff}(j[i:h+4]))\)
+\end{quote}
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Index difference & Four gaps & Hits in test & Actual selected terms\\
+\midrule
+1&\((1,2,1,1)\)&164&\(12,13,15,16,17\)\\
+1&\((2,3,1,2)\)&8&\(54,56,59,60,62\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts are by triple, offset and target and do not give asymptotic frequencies. The forbidden values below 15 are \(7,9,11,14\), all distinct. Both patterns satisfy
+\[
+ f_{i+1}-f_i=g_i-2g_{i+1}+2g_{i+2}+g_{i+3}=0 ,
+\]
+which proves the converse as well.\nobreak\hspace{.35em}\hfill\(\square\)
+
+Section~10 compares the numbers of occurrences of the two patterns. Both occur in every sufficiently long prefix, yet their proportions approach different limits.
+
+\newpage
+\section{Block weights and density}
+Define the half-open count \(R(n)=\#\{i:a_i<n\}\), so \(A(n)=R(n+1)\). Give each hole weight 3 and each selected point weight \(-1\), counting position 0 as a hole. For vectors indexed by states define
+\[
+ (Mv)(s)=v(s_0)+v(s_1),\quad L_0(s)=3-4o(s),\quad
+ L_k=M^k L_0,\quad T_k(n)=\sum_{j<n}L_k(Q(j)).
+\]
+Splitting sums by the last digit gives
+\begin{equation}\label{scale}
+ T_0(n)=3n-4R(n),\qquad T_j(2^kn)=T_{j+k}(n).
+\end{equation}
+In particular, \(L_k(Q(p))\) is the total weight of \([2^kp,2^k(p+1))\).
+
+\lead{Lemma~5}
+For \(k\ge17\) we have the componentwise bounds
+\[
+ 0\le L_k,\qquad 3L_k\le2L_{k+1},\qquad 10L_{k+1}\le19L_k .
+\]
+For all \(\ell\ge17,\ j,n\ge0\),
+\begin{equation}\label{envelope}
+ T_\ell(60)\ge\ell,\qquad (19+j)T_{\ell+j}(n)\le19\cdot2^j T_\ell(n).
+\end{equation}
+
+\lead{Proof}
+Starting from \(L_0\), sum the weights of the two children 18 times using the table of Section~2. A direct check gives \(0\le L_{17}\le10248\), with the upper bound attained at the initial state, and verifies the other two inequalities for \(L_{17},L_{18}\). The operator \(M\) preserves order, so they hold thereafter. Since \(Q(0)=0\), we have \(T_{17}(60)\ge10248\), followed by growth by a factor of at least \(3/2\) per step. The last inequality follows by induction on \(j\) using \(T_{\ell+j+1}(n)\le(19/10)T_{\ell+j}(n)\) and
+\[
+ 19(20+j)\le20(19+j).
+\]
+This gives an upper bound that can be checked entirely with integers.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Index.table_ok / growth / aligned / large / slow}
+
+\lead{Corollary~6}
+For each positive integer \(K\) and all sufficiently large \(n\), we have \(K|4A(n)-3n|\le n\).
+
+Take \(B=2^{17+38K}\) and write \(n=Bq+r,\ 0\le r<B\). The inequality \(T_{17}(q)\le2^{17}q\) and~\eqref{envelope} give \(0\le2K T_0(Bq)\le Bq\). The remaining segment contributes absolute error at most \(3r\). Hence for \(n\ge6KB\) we have \(K|T_0(n)|\le n\). Apply this result with \(2K\) and use \(0\le A(n)-R(n)\le1\). For \(n\ge8K\) the endpoint error can be absorbed, giving \(A(n)/n\to3/4\).
+\leanitem{Greedy.Index.rank_lt / total_eq / prefix_estimate / density}
+
+\newpage
+\section{Locating the start of a long periodic interval by index}
+For odd \(e\ge5\) let
+\[
+ B=2^e,\qquad x=(176B-16)/3,\qquad U=60B .
+\]
+Then \(4\mid x\). We first locate an extra selected point on the integer line and then pass to indices.
+
+\lead{Lemma~7}
+The point \(x\) is selected. For \(x<n<U\) we have \(\chi(n)=1\) if and only if \(4\nmid n\).
+
+\lead{Proof}
+For residues \(0,1,2,3\bmod4\) define the states \(\phi(n)\) to be \(53,45,46,45\), respectively. The table gives \(\phi(n)_r=\phi(2n+r)\). For the six states in \([x,x+6)\) the two rows below alternate as \(e\) increases through odd values. From \(x+6\) through \(U-1\) the state is \(\phi(n)\).
+\[
+\begin{array}{c|rrrrrr|rr}
+ &0&1&2&3&4&5&6&7\\ \hline
+ e\equiv1\bmod4&35&36&5&6&7&50&46&45\\
+ e\equiv3\bmod4&27&28&29&30&19&52&46&45\\
+ \text{Output}&1&1&1&1&0&1&1&1
+\end{array}
+\]
+The initial case \((x,U)=(1872,1920)\) can be checked directly. Increasing \(e\) by 2 changes the left endpoint to \(4x+16\) and the right endpoint to \(4U\). Two substitutions on columns 4 and 5 of the old row give exactly the eight columns of the other row. Starting with the child block from the old position \(x+6\), the states still follow \(\phi\). This proves the claim by induction.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Index.edge_step / start_tile / Tile.next / Tile.bits / tiles}
+
+\lead{Conversion to indices}
+Set \(b=R(x)\). The endpoints of \([x,U)\) are multiples of four, and the number of selected integers in the interval is
+\[
+ 1+3(U-x)/4=B+5
+\]
+By~\eqref{scale},
+\begin{equation}\label{marker}
+ R(U)=45B-T_e(60)/4,\qquad b=44B-5-T_e(60)/4.
+\end{equation}
+All four positions \(x,x+1,x+2,x+3\) are selected, so \(a_{b+3}-a_b=3\). Thereafter exactly three in every four positions are selected, hence
+\[
+ a_{i+3}-a_i=4\qquad(b<i,\ i+3<R(U)).
+\]
+When \(e\ge2297=17+38\cdot60\), Lemma~5 with \(\ell=17,j=e-17,n=60\) yields \(T_e(60)\le B\), so \(R(U)\ge44B\). This coarse estimate suffices.
+\leanitem{Greedy.Index.Tile.rank_end / Tile.defect / Tile.stable / marked}
+
+\newpage
+\section{Opposite parities at corresponding positions}
+If an integer sequence \(h\) is 2-automatic, color \(p\) by the state reached after reading its binary representation. There are finitely many colors. For any \(p,q\) of the same color and every \(k\ge0,\ 0\le r<2^k\),
+\begin{equation}\label{blocks}
+ h(2^kp+r)=h(2^kq+r).
+\end{equation}
+Indeed we can append the same suffix representing \(r\) in exactly \(k\) digits, padding with zeros as needed.
+
+If \(f\) is 2-regular, the integer module generated by all sequences \(n\mapsto f(2^kn+r)\) is finitely generated by definition. Let its generators be \(v_1,\ldots,v_d\). Coloring by \((v_j(p)\bmod2)_{j=1}^d\) and taking integer linear combinations shows that \(h=f\bmod2\) satisfies~\eqref{blocks}.
+\leanitem{Greedy.AutomaticOutput.blocks / Greedy.Regular.binary}
+
+\lead{Lemma~8}
+For any finite coloring and \(c\ge0\) there exist equally colored \(p,q\) and integers \(k,r\ge0\) with \(r+c+3<2^k\) such that
+\begin{equation}\label{opposite}
+ a_{2^kp+r+3}-a_{2^kp+r}=3,\qquad
+ a_{2^kq+r+3}-a_{2^kq+r}=4.
+\end{equation}
+
+\lead{Proof}
+Let \(p_\ell=44\cdot2^\ell-1\). Choose a color that occurs infinitely often among these integers for odd \(\ell\ge2297\). Fix one such \(\ell\) and put \(p=p_\ell\). Choose an even \(k\) large enough that
+\[
+ k\ge19T_\ell(60),\qquad k\ge4c+20 .
+\]
+Consider the block of length \(2^k\) given by \([2^kp,2^kp+2^k)\). Its right endpoint is \(44\cdot2^{\ell+k}\). In~\eqref{marker} take \(e=\ell+k\). The distance from the marker \(b\) to the right endpoint is
+\[
+ d=5+T_{\ell+k}(60)/4 .
+\]
+By~\eqref{envelope} we have \(k\le T_{\ell+k}(60)\le2^k\). Thus \(c+3<d\le2^k\). Setting \(r=2^k-d\) gives the first equality in~\eqref{opposite}.
+
+Next choose an odd \(\ell'\ge4\cdot2^k\) of the same color and put \(q=p_{\ell'}\). The corresponding distance to the right endpoint is now at least \(5+(\ell'+k)/4>2^k\), placing the marker to the left of the entire block. The stable interval at the end of Section~6 covers all the required indices, giving the second equality.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Conclusion of Theorem~1}
+Suppose \(f(n+c)=a_n\). Comparing offsets \(r+c,r+c+3\) in the equally colored blocks, \eqref{blocks} forces the two increments to have the same parity, contradicting~\eqref{opposite}. Automaticity of the gaps would give equality of the three corresponding gaps individually, again a contradiction on summing. This proves Theorem~1.
+\leanitem{Greedy.Index.conflict / no_parity_blocks / nonregular / gaps_nonautomatic}
+
+\begin{center}
+\begin{tikzpicture}[x=.94cm,y=1cm,font=\footnotesize]
+\foreach \y/\sym in {1/p,0/q}{
+ \node[left,text=ink] at (-.2,\y) {\(\sym\)};
+ \draw[muted] (0,\y)--(12,\y);
+ \foreach \x in {0,12}{\draw[muted] (\x,\y-.1)--(\x,\y+.1);}
+}
+\draw[accent,line width=1.3pt] (7,1)--(12,1);
+\draw[accent,line width=1.3pt] (0,0)--(12,0);
+\draw[muted,densely dashed] (7,-.15)--(7,1.15);
+\draw[muted,densely dashed] (8.5,-.15)--(8.5,1.15);
+\fill[rust] (7,1) circle(2.3pt);
+\node[above,text=rust] at (7,1.06) {\(b\)};
+\node[above,text=muted] at (8.5,1.06) {\(b+3\)};
+\node[above,text=ink] at (3,1.03) {Marker inside};
+\node[above,text=ink] at (3,.03) {Marker to the left};
+\node[above,text=rust] at (10.3,1.03) {Rise 3};
+\node[above,text=accent] at (10.3,.03) {Rise 4};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\section{An integer polynomial and an eigenvector for comparison}
+Let \(P(t)=\sum_{i=0}^{23}c_i t^{23-i}\) with coefficients in descending order given by
+\[
+\begin{aligned}
+(c_0,\ldots,c_{11})&=(1,0,0,-2,-3,0,-10,-3,-2,-3,11,-2),\\
+(c_{12},\ldots,c_{23})&=(18,12,-8,9,-1,-12,-8,-1,-1,5,1,-6).
+\end{aligned}
+\]
+Put \(a=1781668504740113,\ b=10^{15}\). For \(m=a,a+1\) start at \(y_0=1\) and compute \(y_j=my_{j-1}+c_jb^j\) successively. The final values \(y_{23}=b^{23}P(m/b)\) are negative and positive, respectively. By continuity there is a real root in the interval
+\begin{equation}\label{lambda}
+ 1.781668504740113<\lambda<1.781668504740114
+\end{equation}
+The sixth power of the upper endpoint is below 32, so \(\lambda^6<2^5\).
+\leanitem{Greedy.Index.endpoints / root_exists / Root.sixth}
+
+\lead{Integer certificate}
+From the weight recurrence in Section~5 form the 89-dimensional vectors
+\[
+ b_0=(L_{24}-L_{23})/4,\qquad b_{i+1}=M b_i+c_{i+1}b_0\quad(0\le i<23).
+\]
+Checking component by component with the table in Section~2 gives
+\begin{equation}\label{vectors}
+ \begin{gathered}
+ b_{23}=0,\qquad 5L_{17}\le b_0\le7L_{17},\\
+ -14b_0\le b_i\le14b_0\quad(0\le i\le22),\qquad b_i\ge0\quad(0\le i\le6).
+ \end{gathered}
+\end{equation}
+The difference formula for the first row \(b_0\) allows the data to be reconstructed. Lean reads 23 rows of integers and checks the vector recurrence, vanishing of the final row and the inequalities above directly. The proof requires only these properties.
+
+\lead{Lemma~9}
+There exists \(V\) with \(MV=\lambda V,\ L_{17}\le V\le C L_{17}\), where \(C=5\cdot10^8\).
+
+Set \(V_0=b_0,\ V_i=\lambda V_{i-1}+b_i\). Expansion and termwise cancellation using the recurrence give
+\[
+ (M-\lambda I)V_{22}=b_{23}-P(\lambda)b_0=0 .
+\]
+Take \(V=V_{22}\). Since \(\lambda>7/4\), we have \(V_6\ge(7/4)^6 b_0\ge20b_0\), and \((7/4)\cdot20-14\ge20\) propagates the lower bound to the final row. For the upper bound, induction from \(V_0\) gives \(V_i\le(15\cdot2^i-14)b_0\). Now use~\eqref{vectors}.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Index.vec_next / vec_bound / vec_compare / eigen / comparable}
+
+\newpage
+\section{From complete dyadic blocks to every integer}
+\lead{Uniqueness of the real root in the interval}
+By Lemma~9 and order preservation of \(M\), for every \(r\ge0\) we have
+\begin{equation}\label{compare}
+ L_{17+r}\le \lambda^r V\le C L_{17+r}.
+\end{equation}
+At state 0, using \(L_{17}(0)=10248\) gives
+\[
+ \frac{10248}{C}\lambda^r\le L_{17+r}(0)\le10248C\lambda^r .
+\]
+If~\eqref{lambda} contained a smaller root \(\mu\), the same proof would give \((\lambda/\mu)^r\le C^2\) for every \(r\), a contradiction. Interchanging the roots rules out a larger one. Only uniqueness in this interval is needed.
+\leanitem{Greedy.Index.exponential / at_zero / Root.le / root_unique}
+
+\lead{The remaining partial block}
+The function \(T_0(n)\) need not be nondecreasing because a selected position contributes \(-1\). Grouping positions into blocks of length \(2^{17}\) gives a nondecreasing function \(T_{17}(q)\). If
+\[
+ 2^{17+r}\le n<2^{18+r},\qquad q=\lfloor n/2^{17}\rfloor ,
+\]
+then \(2^r\le q<2^{r+1}\). By~\eqref{scale},
+\[
+ T_{17}(2^r)=L_{17+r}(0),\qquad |T_0(n)-T_{17}(q)|\le3\cdot2^{17}=393216 .
+\]
+Bound \(T_{17}(q)\) between the complete blocks at the two endpoints and observe that
+\[
+ 4\dev(n)-T_0(n)=(n\bmod4)-4\chi(n)\ \in[-4,3] ,
+\]
+to obtain, uniformly for all such \(n\),
+\[
+ \frac{10248}{C}\lambda^r-393220
+ \ \le\ 4\dev(n)\ \le\ 10248C\lambda^{r+1}+393219 .
+\]
+
+\lead{Conclusion of Theorem~2}
+For \(r\ge64\) we have \(\lambda^r\ge(7/4)^{64}>10^{12}\), so in particular the preceding estimate gives
+\begin{equation}\label{exact}
+ 10^{-6}\lambda^r\le\dev(n)\le10^{13}\lambda^r.
+\end{equation}
+Since \(\lambda^{17+r}\le n^{\log_2\lambda}<\lambda^{18+r}\), this proves the desired two-sided bound. The strict inequality \(\lambda^6<2^5\) gives \(\dev(n)/n^{5/6}\to0\). This argument uses no floating-point approximations and requires no limit of \(\dev(n)/n^\alpha\).\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Index.between / dev_total / power_bounds / exact_growth}
+
+\lead{Error in the index variable}
+Substituting \(x=a_{n-1}\) gives \(A(x)=n\) and hence
+\[
+ a_{n-1}-4n/3=(4\dev(x)-(x\bmod4))/3 .
+\]
+Since \(n\le x\le3n\), the other error observed in the book, \(a(n)-4n/3\), has the same order of growth \(\Theta(n^\alpha)\). This allows continuing oscillation after normalization.
+
+\newpage
+\section{Asymptotic counts of the two collision types}
+For \(X\ge1\) count collisions with starting point \(a_i<X\). Denote the counts of the two types in~\eqref{types} by \(N_{\mathrm I}(X)\) and \(N_{\mathrm{II}}(X)\). We prove
+\[
+ N_{\mathrm I}(X)=X/4+O(X^\alpha),\qquad N_{\mathrm{II}}(X)=\Theta(X^\alpha).
+\]
+The proportion of type II among all collisions tends to zero even though its count is unbounded.
+
+\lead{States outside the periodic pattern}
+Set \(Z=\{s:L_{17}(s)=0\}\). Applying the recurrence of Section~5 to the table gives
+\[
+ Z=\{35,40,45,46,53\},\qquad F(X)=\#\{n<X:Q(n)\notin Z\}.
+\]
+Since all nonzero coordinates are positive integers,
+\[
+ F(X)\le T_{17}(X)=T_0(2^{17}X)\le10248F(X).
+\]
+By Section~9, \(F(X)=\Theta(X^\alpha)\). From any state in \(Z\), reading one digit leads to \(\{45,46,53\}\). Two further digits give the state \(\phi\) corresponding to those final two digits. Thus if \(Q(p)\in Z\), the output on \([8p,8p+8)\) agrees exactly with the rule \(4\nmid n\). In \([0,X)\) at most \(8F(\lceil X/8\rceil)\) positions violate this rule.
+
+\lead{The upper bounds and the main term for type I}
+The two gap patterns correspond to reading the following words from the selected starting position,
+\[
+ \mathrm I:\ 110111,\qquad
+ \mathrm{II}:\ 101001101 .
+\]
+In the periodic word \(0111\,0111\cdots\), type I starts exactly at positions congruent to 2 modulo 4, and type II never occurs. Changing one bit can affect at most nine starts. Comparing up through \(X+8\) proves the type I formula and the upper bound for type II.
+
+\lead{Lower bound for type II}
+For each state \(s\notin Z\) the binary word \(o(D^{12}(s))\) contains \(101001101\) entirely within it. This finite claim takes 12 rounds of concatenation to check. Start with \(W_0(s)=o(s)\) and set \(W_{j+1}(s)=W_j(s_0)W_j(s_1)\) in each round. Among the 84 states outside \(Z\), the numbers still missing the target word at rounds 9, 10, 11 and 12 are \(31,9,2,0\), respectively. Disjoint complete blocks give
+\[
+ N_{\mathrm{II}}(X)\ge F(\lfloor X/4096\rfloor),
+\]
+completing the proof. In particular, among the first \(A(X)\) terms, the proportion of extra occurrences due to repeated outputs tends to \((1/4)/(3/4)=1/3\). Truncating the last window changes the count by a bounded amount.
+
+\newpage
+\section{Evaluation by index and verification}
+\lead{Selection by rank}
+Nonregularity is compatible with fast evaluation. The input here is \(n\ge1\) and the output in the book's notation is \(a(n)=a_{n-1}\). From state \(s\), among all suffixes of length \(k\), the number accepted satisfies
+\[
+ C_0(s)=o(s),\qquad C_{k+1}(s)=C_k(s_0)+C_k(s_1).
+\]
+Splitting into digit blocks gives
+\[
+ R(2^k(p+1))-R(2^kp)=C_k(Q(p)).
+\]
+Take \(k=\lfloor\log_2(3n)\rfloor+1\). Since \(a_{n-1}\le1+3(n-1)<2^k\), start at \((p,s,j)=(0,0,n-1)\). When \(k>0\) bits remain, put \(m=C_{k-1}(s_0)\) and update
+\[
+ (p,s,j)\ \longleftarrow\
+ \begin{cases}
+ (2p,s_0,j),&j<m,\\
+ (2p+1,s_1,j-m),&j\ge m.
+ \end{cases}
+\]
+Decrease the remaining length by one each time. The target always has zero-based rank \(j\) among the selected positions of the current interval. The final interval has length one, and we return \(p\). Table construction and descent together require \(O(89\log n)\) integer operations, counting the cost of each large-integer operation separately.
+\leanitem{Greedy.Index.block_size / pick_correct / term_eq}
+
+\begin{center}
+\begin{tabular}{@{}rr@{\qquad\qquad}rr@{}}
+\toprule
+\(n\)&\(a(n)\)&\(n\)&\(a(n)\)\\
+\midrule
+\(10^2\)&142&\(10^{10}\)&13384947590\\
+\(10^3\)&1411&\(10^{20}\)&133344497523625893239\\
+\(10^6\)&1357421&\(10^{30}\)&1333335700412240345079398744513\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Scope of verification}
+The directory \code{Conjectures/Index/} contains Lean proofs of recognition, minimality, the gap bound and nonregularity in Theorem~1, of density, the real-root statements and~\eqref{exact} in Theorem~2, and of the selection algorithm above. The collision results of Sections 4 and 10 and the logarithmic conversion use the written proofs. The script \code{scripts/check_collisions.py} recomputes the collision table and the example attaining the maximum gap.
+
+Use \code{checks/check_index.py} to reconstruct the automaton, recompute the integer vectors and check term values by binary search. The table \code{checks/index.csv} contains 18 examples, including \(10^{100}\). For instance, the following command computes the 1000th term.
+\par\smallskip\noindent\code{lake env lean --run checks/Select.lean 1000}
+
+\begin{thebibliography}{9}\small
+\bibitem{thanh}\basecite
+\end{thebibliography}
+\end{document}

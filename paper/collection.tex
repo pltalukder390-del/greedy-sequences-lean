@@ -1,0 +1,80 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{notes}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad Collected papers}
+\newcommand{\running}{Contents and reading guide}
+\hypersetup{pdftitle={Greedy sequences | Proofs and counterexamples for linear avoidance},pdflang={en}}
+\newcommand{\chapterentry}[4]{%
+  \par\noindent\begin{minipage}[t]{.077\linewidth}
+    {\large\color{accent}\sffamily\bfseries #1}
+  \end{minipage}%
+  \begin{minipage}[t]{.828\linewidth}
+    {\sffamily\bfseries\color{ink}#2}\par\vspace{1.4pt}%
+    {\small\color{muted}#3}
+  \end{minipage}%
+  \begin{minipage}[t]{.095\linewidth}
+    \raggedleft{\sffamily\bfseries\color{accent}#4}
+  \end{minipage}\par\vspace{2.6pt}
+  \noindent{\color{light}\rule{\linewidth}{.35pt}}\par\vspace{-5.4pt}}
+\begin{document}
+\pagenumbering{roman}
+\thispagestyle{empty}
+\setlength{\parindent}{0pt}
+\noindent{\sffamily\bfseries\color{accent}Discrete mathematics\quad / \quad Research manuscripts}
+\hfill{\small\color{muted}27 December 2026}
+\par\vspace{4pt}
+{\color{accent}\rule{\linewidth}{1.1pt}}
+\par\vspace{21pt}
+{\sffamily\bfseries\fontsize{38}{43}\selectfont\color{ink}Greedy sequences\par}
+\vspace{4pt}
+{\sffamily\fontsize{18}{24}\selectfont\color{ink}Proofs and counterexamples for linear avoidance\par}
+\vspace{6pt}
+{\large\color{accent}English edition\par}
+\vspace{21pt}
+{\color{ink}Let $A$ be the set of integers selected by choosing the least admissible candidate at each step, and write $A(x)=\#(A\cap[1,x])$. The graph below comes from the coefficient vector $(6,-6,6,-8,-10,16,-3)$. The coefficients sum to $1$, yet successive dense stretches end in ever larger gaps.}
+\par\vspace{12pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=west,text=ink] at (-.1,5.55) {$A(x)/x$};
+  \foreach \p/\lab in {0/64,2.76/256,5.52/1024,8.28/4096,11.04/16384,13.8/65536} {
+    \draw[light!70,line width=.32pt] (\p,0) -- (\p,5.08);
+    \node[below,text=muted,font=\small] at (\p,-.09) {\lab};
+  }
+  \draw[muted,thin] (0,0) -- (14.13,0);
+  \draw[muted,thin] (0,0) -- (0,5.08);
+  \foreach \p/\lab in {.8/{1/2},3.107692/{8/13}}{
+    \draw[rust,line width=.65pt,dash pattern=on 3pt off 2.3pt] (0,\p) -- (14.13,\p);
+    \node[right,text=rust] at (14.13,\p) {$\lab$};
+  }
+  \input{../tmp/pdfs/collection/curve.tex}
+  \node[right,text=ink] at (14.38,-.12) {$x$};
+\end{tikzpicture}
+\end{center}
+{\small\color{muted}The horizontal axis is logarithmic. The solid curve samples counts computed by the greedy rule. The dashed lines mark the lower and upper densities proved in paper~04.}
+\par\vfill
+{\color{accent}\rule{\linewidth}{.8pt}}
+\par\vspace{7pt}
+{\sffamily\bfseries\color{ink}12 manuscripts\quad /\quad 86 pages of proofs and references\quad /\quad Lean 4 formalizations}
+\par\vspace{6pt}
+{\small\color{muted}Problem numbers follow Hoàng Xuân Thanh, \emph{Greedy Sequences Avoiding Linear Expressions}, v2.1. The \href{https://doi.org/10.5281/zenodo.25410610}{archived edition and accompanying files} document the status of the problems in that edition. These manuscripts have not been peer reviewed.}
+\newpage
+
+{\sffamily\bfseries\fontsize{23}{30}\selectfont\color{ink}Contents\par}
+\vspace{3pt}
+{\small\color{muted}Select a title to open the paper. The right column gives its first page in this volume. Each paper retains its own page numbers. Select the left header to return here.}
+\par\vspace{10pt}
+\setlength{\parskip}{0pt}
+\chapterentry{01}{Bounded gaps and automaticity for signed forms}{1.17 and 1.18. A polynomial gap bound, a finite survival test and a membership automaton.}{3}
+\chapterentry{02}{The exact gap word for a dyadic family}{6.11. The gap word, least period and span for every $e\ge2$.}{9}
+\chapterentry{03}{Sums at equally spaced positions}{1.21, 1.24 and 2.20. Bounds for every step size and a family of counterexamples to 2.20(b).}{15}
+\chapterentry{04}{Unbounded gaps with coefficient sum one}{1.20. A counterexample, its two densities and failure of automaticity in every integer base.}{24}
+\chapterentry{05}{Two sufficient conditions for ultimately periodic gaps}{Section 6.9, Question 1. Residues, prefix sums and all two-term forms.}{31}
+\chapterentry{06}{Backward pairs and a binary triangle}{Section 6.9, Questions 1 and 4. First returns, sharp bounds, two formulas and numerical data.}{36}
+\chapterentry{07}{Nonpositive sums and periodicity certificates}{Appendix A.2, partial results. Cofiniteness for negative sums and a density test at zero.}{44}
+\chapterentry{08}{Two counterexamples to a spectral criterion}{1.19. Two minimal membership automata refute the two spectral predictions.}{50}
+\chapterentry{09}{Final classes and periods under window enlargement}{Appendix A.2, Question 5. Exact window rules and word frequencies for a joint machine.}{59}
+\chapterentry{10}{Periodic residue classes and finite tests}{1.22. Multiple classes, self-consistency, full coverage and 53 periodicity certificates.}{65}
+\chapterentry{11}{Periodic gaps for nonnegative coefficients}{Section 3.9, Question 7. With positive endpoints and $d\ge1$, only $(1,1)$ qualifies.}{73}
+\chapterentry{12}{A nonregular enumeration and the discrepancy of holes}{Appendix A.2, Question 9. An 89-state automaton, nonregularity and the exact growth rate.}{78}
+\vfill
+{\small\color{muted}The same greedy rule is used throughout. The book and the main results in paper~03 number terms from one. In Lean the first term is \code{a 0}. The Lean references in each paper point to corresponding declarations. Open \code{index.html} locally to search their types and source code.}
+\end{document}

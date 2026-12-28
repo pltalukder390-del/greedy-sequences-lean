@@ -1,0 +1,286 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{notes}
+\newcommand{\seriesname}{Greedy sequences\quad 04}
+\newcommand{\running}{Unbounded gaps at sum one}
+\hypersetup{pdftitle={Unbounded gaps in a greedy sequence with coefficient sum one},pdfsubject={A counterexample to Thanh's Conjecture~1.20, its densities and nonautomaticity},pdflang={en}}
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\begin{document}
+\notetitle{Unbounded gaps in a greedy sequence\\with coefficient sum one}{A counterexample to Thanh's Conjecture~1.20, its densities and nonautomaticity}
+
+\lead{Abstract}
+Take the seven coefficients \((6,-6,6,-8,-10,16,-3)\). We prove that the sequence obtained by choosing the least admissible integer at every step has a subsequence of gaps satisfying \(G_0=15,\ G_{r+1}=4G_r-3\). Counting ratios at the two ends of these gaps have different limits. The lower and upper densities of the selected set are \(1/2\) and \(8/13\), respectively, and its indicator fails to be automatic in every integer base. A recurring local condition on six terms joins arbitrarily many stages of the construction. All three conclusions are formalized in Lean.
+
+\section{The problem and a counterexample}
+Conjecture~1.20 on page~16 of~\cite{thanh} asserts that if the coefficients sum to one and the process continues indefinitely, the gaps are ultimately periodic. We index from zero, so \(a_i\) is term \(i+1\) in the book. Set
+\[
+ c=(6,-6,6,-8,-10,16,-3),\qquad
+ f_i=\sum_{j=0}^6 c_j a_{i+j}.
+\]
+Take \(a_0,\ldots,a_5=1,\ldots,6\). When forming \(a_{i+6}\), let \(v_i(z)\) denote the trial value obtained by substituting \(z\) for the last term in \(f_i\). Following Definition~1.1 of the book, choose the least integer \(z>a_{i+5}\) satisfying
+\begin{equation}\label{tests}
+ z\notin\{f_j:j<i\},\qquad v_i(z)\ne z,\qquad v_i(z)\notin\{a_0,\ldots,a_{i+5}\}.
+\end{equation}
+Since \(v_i\) has slope \(-3\), each test excludes only finitely many candidates. The sequence is unique and infinite.
+
+\lead{Theorem~1}
+For each integer \(r\ge0\) define \(n_r,Y_r,G_r\) by
+\begin{equation}\label{endpoints}
+ \begin{aligned}
+ 3n_r&=112\cdot4^r-10+12r,\\
+ 3Y_r&=224\cdot4^r-32+15r,\qquad G_r=14\cdot4^r+1.
+ \end{aligned}
+\end{equation}
+Then \(a_{n_r}=Y_r,\ a_{n_r-1}=Y_r-G_r\). In particular, Conjecture~1.20 is false.
+
+\lead{Theorem~2}
+Write \(\A=\{a_i:i\ge0\}\) and \(A(z)=\#(\A\cap[1,z])\). Then
+\[
+ \liminf_{z\to\infty}\frac{A(z)}z=\frac12,\qquad
+ \limsup_{z\to\infty}\frac{A(z)}z=\frac8{13}.
+\]
+
+\lead{Theorem~3}
+For every integer \(b\ge2\), the indicator of \(\A\) fails to be \(b\)-automatic.
+\newpage
+\section{The information needed after a large jump}
+Write \(u\) for the current term and \(d_j\) for the \(j\)th gap counting backward, so \(d_1\) is the most recent gap. Substituting the six previous terms and the candidate \(u+g\) in the linear form gives
+\begin{equation}\label{trial}
+ v(u+g)=u+12d_1+2d_2-6d_3-6d_5-3g .
+\end{equation}
+Decreasing the candidate by \(h\) at the same step increases the trial value by \(3h\). Every completed output \(f_i\) is permanently excluded. The last two tests in~\eqref{tests} ensure it differs from all terms up to the current one, and the first test excludes it thereafter. Write \(\F\) for the set of completed outputs.
+
+\lead{Initial condition \(S(n,y,m)\)}
+Assume \(m\ge5,\ y\le18m-22\), with the last six terms given in order by
+\begin{equation}\label{view}
+ y-3m-7,\quad y-3m-4,\quad y-3m-2,\quad y-3m-1,\quad y-3m,\quad y=a_n,
+\end{equation}
+and all elements of \(\F\) at most \(y\). The most recent gap is therefore \(3m\), with no selected term strictly between \(y-3m\) and \(y\). For subsequent steps we often give positions as offsets from \(y\).
+
+\lead{Lemma~4 (Induction step)}
+If \(S(n,y,m)\) holds, then so does
+\begin{equation}\label{advance}
+ S(n+24m-4,\ y+48m-11,\ 4m-1)
+\end{equation}
+The gap word is the concatenation of the following four blocks. Exponents indicate repetition, and entries in parentheses are successive gaps.
+\[
+ \underbrace{(1,1,1,2,1,2,1,2,1)}_{\text{opening}}\quad
+ \underbrace{(2,1)^{12m-13}}_{\text{alternation}}\quad
+ \underbrace{(3,1,1,1,2,1,2,1,3,2,1,1)}_{\text{closing}}\quad
+ \underbrace{(12m-3)}_{\text{next jump}} .
+\]
+
+\subsection{Verifying the initial condition}
+Starting with \(1,\ldots,6\), rule~\eqref{tests} gives the following first \(35\) terms.
+\[
+\begin{array}{rrrrrrrrrrrr}
+1&2&3&4&5&6&9&10&11&12&14&15\\
+17&18&20&21&23&24&26&27&29&30&33&34\\
+35&36&38&39&41&42&45&47&48&49&64 .
+\end{array}
+\]
+The last six terms satisfy~\eqref{view}, and all outputs so far are at most \(64\). For each \(i=0,\ldots,28\) it suffices to check that the listed final term passes~\eqref{tests}, that every smaller candidate fails and that \(f_i\le64\). Lean evaluates these three conditions in the kernel. Minimality and induction identify the table with the actual prefix. Thus \(S(34,64,5)\) holds.
+\leanitem{Greedy.Jump.trial / View.step / checked / prefix_eq / first}
+\newpage
+\section{The opening nine steps and the alternating block}
+\lead{Proof of Lemma~4}
+We subtract \(y\) from all positions and trial values in the table. The first column lists the next terms in order. The second gives the corresponding forbidden values computed by~\eqref{trial}.
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrll@{}}
+\toprule
+Term & Output & Location of output & Candidates skipped and reason\\
+\midrule
+1  & \(36m-25\) & Ahead & \\
+2  & \(6m-8\) & Ahead & \\
+3  & \(7-18m\) & Nonpositive after adding \(y\) & \\
+5  & \(-1\) & Inside the last jump & 4 maps to the selected term 2\\
+6  & \(22-18m\) & Nonpositive after adding \(y\) & \\
+8  & 4 & Skipped & 7 maps to itself\\
+9  & 13 & Ahead & \\
+11 & 7 & Skipped & 10 maps to itself\\
+12 & 10 & Skipped & \\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each new term differs from its own output and all earlier outputs in the table. Since \(m\ge5\), the first two outputs also lie beyond all nine terms. The only forbidden values that may now lie ahead are
+\begin{equation}\label{pending}
+ y+36m-25,\qquad y+6m-8,\qquad y+13.
+\end{equation}
+
+\subsection{Advancing three integers at a time}
+Put \(T=12m-9\). We show that for \(4\le t\le T\), when we reach \(u=y+3t\) the last six terms are
+\[
+ u-7,\quad u-6,\quad u-4,\quad u-3,\quad u-1,\quad u .
+\]
+At this point all \(y+3j\) for \(0\le j\le t\) are selected and all \(y+3j+1\) for \(1\le j<t\) are missing. Any forbidden value ahead is still on the list~\eqref{pending}. For \(t=4\) the table supplies all these conditions.
+
+If \(t<T\), the candidate \(u+1\) maps to itself. The candidate \(u+2\) maps to the hole \(u-2\). Next, \(u+3\) maps to the newly skipped \(u+1\). Both accepted candidates lie below the first distant forbidden value \(y+3T+2\), and their residues modulo \(3\) avoid the last two values of~\eqref{pending}. After these two steps the six-term pattern has shifted by \(3\) and all other conditions persist. Thus the alternating block proceeds exactly as stated up to
+\[
+ x=y+3T=y+36m-27 .
+\]
+Now \(x+2\) is precisely the output left by the first step of the opening block, and the other two outputs are behind us. In particular, \(x-5\) and \(x-14\) are holes, as needed in the next block.
+\leanitem{Greedy.Jump.Start.opening / Stripe.pair / Start.extend / Stripe.turn}
+
+\newpage
+\section{Twelve closing steps and the next jump}
+We now take \(x\) as the origin. The table accounts for every candidate. In each row the output differs from the new term, and the new term has never appeared as an earlier output.
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrll@{}}
+\toprule
+Term & Output & Location of output & Candidates skipped and reason\\
+\midrule
+3  & \(-5\) & Alternating block hole & 1 maps to itself, 2 is forbidden\\
+4  & 14 & Ahead & \\
+5  & 7  & Ahead & \\
+6  & \(-14\) & Alternating block hole & \\
+8  & 2  & Skipped & 7 is forbidden and maps to the selected term 5\\
+9  & 7  & Skipped & \\
+11 & 7  & Skipped & 10 maps to itself\\
+12 & 16 & Ahead & \\
+15 & 7  & Skipped & 13 maps to itself, 14 is forbidden\\
+17 & 23 & Ahead & 16 is forbidden\\
+18 & 32 & Ahead & \\
+19 & 1  & Skipped & \\
+\bottomrule
+\end{tabular*}
+\end{center}
+All existing forbidden values are now at most \(x+32\). With \(x+19\) as the current term, the last five gaps in reverse order are \(1,1,2,3,1\). By~\eqref{trial} a trial gap \(g\) gives
+\begin{equation}\label{backtrack}
+ v(x+19+g)=x+15-3g .
+\end{equation}
+For \(g=1,\ldots,12m-4\) the values are successively \(x+12,x+9,x+6,x+3,x,\ldots,y+3,y\). The first four were selected in the table, and the induction in the alternating block accounts for the rest. Thus the third test rules out every smaller candidate.
+
+At \(g=12m-3\), formula~\eqref{backtrack} first reaches \(y-3\), inside the preceding large jump. The new term \(y'=x+19+g=y+48m-11\) exceeds \(x+32\) and passes every test. The last six terms are \(x+12,x+15,x+17,x+18,x+19,y'\), exactly the pattern~\eqref{view} for \(m'=4m-1\). Also \(m'\ge5,\ y'\le18m'-22\), and all old and new outputs are below \(y'\). We have taken \(9+2(12m-13)+12+1=24m-4\) steps. This proves Lemma~4.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Proof of Theorem~1}
+Starting from \(S(34,64,5)\), apply~\eqref{advance} repeatedly and set \(G_r=3m_r\). This yields \(G_{r+1}=4G_r-3,\ n_{r+1}=n_r+8G_r-4,\ Y_{r+1}=Y_r+16G_r-11\). Solving with the initial values gives~\eqref{endpoints}. The gaps are unbounded, precluding periodicity after any finite prefix.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Jump.Turn.finish / Stripe.closed / Start.next / jumps / counterexample_1_20}
+
+\newpage
+\section{The lower and upper densities}
+\lead{Proof of Theorem~2}
+Our indexing gives \(A(Y_r)=n_r+1,\ A(Y_r-G_r)=n_r\). Formula~\eqref{endpoints} immediately yields
+\begin{align}
+ 2A(Y_r)&=Y_r+3r+6,\label{lower}\\
+ 13A(Y_r-G_r)&=8(Y_r-G_r)+12r+50.\label{upper}
+\end{align}
+Thus the lower density is at most \(1/2\) and the upper density is at least \(8/13\). We still need control of all cutoffs between consecutive jumps.
+
+For \(Y_r\le z<Y_{r+1}\) write \(n=n_r,\ y=Y_r,\ m=G_r/3,\ x=y+36m-27\). By Section~3, \(a_{n+9+2j}=y+12+3j\) for \(0\le j\le12m-13\). Combining this with the endpoints gives the table below.
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Cutoff range & Lower bound for \(A(z)\) & Upper bound for \(A(z)\)\\
+\midrule
+\(y\le z<y+12\) & \(n+1\) & \(n+10\)\\
+\(y+12+3j\le z<y+15+3j,\quad 0\le j<12m-13\)
+ & \(n+10+2j\) & \(n+12+2j\)\\
+\(x\le z<Y_{r+1}\) & \(n+24m-16\) & \(n+24m-3\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Substituting the values of \(n,y,m\) in each row gives the uniform estimates
+\begin{equation}\label{bounds}
+ z-60\le 2A(z),\qquad 13A(z)\le8z+12r+250 .
+\end{equation}
+For example, in the middle row \(13A(z)-8z\le13n-8y+60+2j\). Use \(j\le12m-13\) to eliminate \(j\). Since \(z\ge Y_r\ge4^r\), all the errors tend to zero after division by \(z\). Together with~\eqref{lower} and~\eqref{upper} this proves Theorem~2.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\begin{center}
+\begin{tikzpicture}[x=3.45cm,y=15cm,font=\small]
+ \draw[thin,color=light,dashed] (1,.5)--(4,.5);
+ \draw[thin,color=light,dashed] (1,.6153846)--(4,.6153846);
+ \draw[thin,color=light,dashed] (3.25,.473)--(3.25,.6153846);
+ \draw[->,color=muted] (.94,.473)--(4.18,.473) node[right] {\(t\)};
+ \draw[->,color=muted] (1,.473)--(1,.655);
+ \node[left] at (1,.5) {\(\tfrac12\)};
+ \node[left] at (1,.6153846) {\(\tfrac8{13}\)};
+ \foreach \x/\lab in {1/1,2/2,3.25/{13/4},4/4} \node[below] at (\x,.473) {\(\lab\)};
+ \draw[accent,very thick,domain=1:3.25,samples=90] plot (\x,{2/3-1/(6*\x)});
+ \draw[rust,very thick,domain=3.25:4,samples=35] plot (\x,{2/\x});
+ \foreach \x/\y in {1/.5,3.25/.6153846,4/.5} \fill[ink] (\x,\y) circle (1.5pt);
+ \node[accent] at (1.75,.615) {\(\frac23-\frac1{6t}\)};
+ \node[rust] at (3.53,.513) {\(2/t\)};
+\end{tikzpicture}
+
+\parbox{.94\linewidth}{\small\color{muted}Figure~1\quad With \(z=\lfloor tY_r\rfloor\), the graph shows the limit of \(A(z)/z\) as \(r\to\infty\). The middle row of the table gives the left branch. For fixed \(13/4<t<4\), the cutoff \(z\) eventually lies inside the large jump, where \(A(z)=n_{r+1}\). The branches meet at \(t=13/4\).}
+\end{center}
+\noindent We can also check the two boundary points directly. By~\eqref{endpoints}, the differences between \(\lfloor13Y_r/4\rfloor\) and \(Y_{r+1}-G_{r+1}\) and between \(4Y_r\) and \(Y_{r+1}\) are both \(O(r+1)\). Moving the cutoff by one changes the count by at most one, so~\eqref{upper} and~\eqref{lower} give the two indicated limits, respectively.
+\leanitem{Greedy.Jump.witnesses / estimates / densities / no_density}
+
+\newpage
+\section{Nonautomaticity in every integer base}
+\lead{Proof of Theorem~3}
+Suppose a deterministic finite automaton with \(D\) states recognizes the base-\(b\) representations of elements of \(\A\), reading the most significant digit first. Fix \(k\ge1\) and put \(B=b^k\). Partition the nonnegative integers into intervals of length \(B\),
+\[
+ I_j=[Bj,Bj+B-1]\qquad(j\ge0).
+\]
+For every \(0\le t<B\), appending to the representation of \(j\) exactly \(k\) digits representing \(t\) gives \(Bj+t\). If the machine reaches the same state after reading \(j\) and \(j'\), then for every \(t\) the integers \(Bj+t\) and \(Bj'+t\) have identical membership. Thus if the intervals contain any selected terms, their first selected offsets coincide.
+
+Choose \(k\) large enough that \(B>15D^2\). For every \(r\ge B\), we have \(G_r>B\), so \(Y_r\) is the first selected integer of its interval. Let \(s_r\) be the state reached after reading \(\lfloor Y_r/B\rfloor\). If \(s_r=s_u\), then
+\[
+ Y_r\equiv Y_u\pmod B.
+\]
+As \(r=B,\ldots,B+D^2\) runs through the indicated range, consider the \(D^2+1\) ordered pairs \((s_r,s_{r+1})\). Two indices \(r<u\) must give the same pair. Thus \(B\) divides both \(Y_u-Y_r\) and \(Y_{u+1}-Y_{r+1}\). The exponential terms in~\eqref{endpoints} cancel exactly, leaving
+\[
+ Y_{r+1}-4Y_r=37-15r .
+\]
+Subtraction gives \(B\mid15(u-r)\), contradicting \(0<15(u-r)\le15D^2<B\).\nobreak\hspace{.35em}\hfill\(\square\)
+
+\subsection{Scope of the conclusion}
+We have used a single linear form throughout. Coefficient sum one and survival alone guarantee neither bounded gaps nor ultimate periodicity nor natural density. The equivalence in Proposition~6.1 of~\cite{thanh} remains valid. Identifying which vectors ensure bounded gaps requires additional structure. The minimum length of a counterexample remains undetermined here.
+
+\lead{Convention in Lean}
+The predicate \code{Automatic} requires correctness on every finite word, including words with leading zeros. A machine for canonical representations can be extended by an initial state that absorbs leading zeros and returns the membership value at \(0\) for an all-zero input. The same contradiction then applies.
+\leanitem{Greedy.Jump.blocks_of_automatic / offset_dvd / arrival_spec / defect / nonautomatic}
+
+\newpage
+\section{Verification and numerical examples}
+Indices in the table start at zero. Row \(r\) gives two consecutive selected terms separated by exactly \(G_r-1\) skipped positive integers. For \(r=1\), all \(56\) candidates strictly between \(236\) and \(293\) fail the third test.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\(r\) & \(n_r\) & \(a_{n_r-1}\) & \(a_{n_r}\) & \(G_r\)\\
+\midrule
+0&34&49&64&15\\
+1&150&236&293&57\\
+2&602&969&1\,194&225\\
+3&2\,398&3\,886&4\,783&897\\
+4&9\,570&15\,539&19\,124&3\,585\\
+5&38\,246&62\,136&76\,473&14\,337\\
+6&152\,938&248\,509&305\,854&57\,345\\
+7&611\,694&993\,986&1\,223\,363&229\,377\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{Lean proofs}
+The table lists the files in \code{Conjectures/Jump}. The common definition \code{Greedy.Form.Run} directly requires~\eqref{tests} and minimality at every step. It makes no assumptions about density, gaps or periodicity.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Files & Contents\\
+\midrule
+\code{State.lean}, \code{Seed.lean} & One-step test and the \(35\)-term initial certificate\\
+\code{Start.lean}, \code{Stripe.lean} & Nine opening steps and an arbitrarily long alternating block\\
+\code{Turn.lean}, \code{Jump.lean} & Twelve closing steps, backward search along a progression and the induction step\\
+\code{Theorem.lean} & Gap formulas and \code{counterexample_1_20}\\
+\code{Count.lean}, \code{Density.lean} & Counting estimates and definitions of both densities via integer inequalities\\
+\code{Blocks.lean}, \code{Nonautomatic.lean} & Block criterion and the contradiction for all bases\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\lead{Limits and verification}
+For \(q,k,z>0\) the code uses \(k(qA(z)-pz)\le z\) to express \(A(z)/z\le p/q+1/(kq)\), and similarly for lower bounds. Allowing the integer \(k\) to grow arbitrarily large covers every positive tolerance. The two branches in Figure~1 illustrate the tabulated bounds. The formal proof treats the two densities directly.
+
+\lead{Independent computation}
+The command \code{python checks/check_jump.py} starts the greedy generator with the coefficient vector alone. It compares each step with the gap word and verifies the table and both counts~\eqref{lower} and~\eqref{upper}. No numerical entries beyond the first row serve as induction hypotheses.
+
+\begingroup\footnotesize
+\begin{thebibliography}{1}
+\bibitem{thanh} \basecite
+\end{thebibliography}
+\endgroup
+\end{document}

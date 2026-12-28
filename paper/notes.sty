@@ -1,0 +1,66 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{notes}[2026/12/27 Greedy sequences, research notes]
+\RequirePackage[a4paper,top=24mm,bottom=23mm,left=23mm,right=23mm,headheight=25pt,headsep=8mm,footskip=12mm]{geometry}
+\RequirePackage{fontspec,amsmath,amsthm,unicode-math}
+\setmainfont{STIXTwoText-Regular.otf}[BoldFont=STIXTwoText-Bold.otf,ItalicFont=STIXTwoText-Italic.otf,BoldItalicFont=STIXTwoText-BoldItalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,Scale=0.91]
+\setmonofont{lmmono10-regular.otf}[Scale=0.92]
+\setmathfont{STIXTwoMath-Regular.otf}
+\RequirePackage{xcolor,fancyhdr,booktabs,tabularx,enumitem}
+\RequirePackage{tikz,ragged2e}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{142D3E}
+\definecolor{accent}{HTML}{006E66}
+\definecolor{light}{HTML}{A6C9C4}
+\definecolor{muted}{HTML}{485F6A}
+\definecolor{rust}{HTML}{AB492C}
+\RequirePackage[unicode,colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}\seriesname}
+\fancyhead[R]{\small\color{muted}\running}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Lean 4.37.1\enspace /\enspace Mathlib v4.37.1}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{light}\leaders\hrule height .45pt\hfill}}
+\renewcommand{\headrulewidth}{.45pt}
+\linespread{1.085}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{2.6pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\jot}{3pt}
+\setlist{nosep,topsep=3pt,leftmargin=2em,itemsep=2pt}
+\setlist[enumerate]{label=\textnormal{(\arabic*)},ref=\arabic*}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.22}
+\raggedbottom
+\renewcommand{\tabularxcolumn}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{5pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\RequirePackage{titlesec}
+\titleformat{\section}{\raggedright\Large\sffamily\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\raggedright\large\sffamily\bfseries\color{accent}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{11pt plus 1pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 1pt}{4pt}
+\newcommand{\notetitle}[2]{%
+  \par\noindent{\raggedright\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #1\par}
+  \vspace{3pt}\noindent{\color{accent}#2\par}
+  \vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\enspace / \enspace English edition\hfill 27 December 2026\par}
+  \vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par\vspace{1pt}}
+\newcommand{\lead}[1]{\par\noindent{\sffamily\bfseries\color{ink}#1.}\enspace\ignorespaces}
+\newcommand{\code}[1]{{\color{ink}\texttt{\detokenize{#1}}}}
+\newcommand{\leanitem}[1]{\par\smallskip\noindent{\footnotesize\sffamily\color{muted}Lean\quad\code{#1}}\par}
+\providecommand{\square}{\mdlgwhtsquare}
+\newcommand{\Int}{\mathbb Z}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\basecite}{Hoàng Xuân Thanh. \emph{Greedy Sequences Avoiding Linear Expressions:
+Results, Proofs, Data and Open Problems}. v2.1, Zenodo, 2026-12-19.
+\href{https://doi.org/10.5281/zenodo.25410610}{doi:10.5281/zenodo.25410610}.}
+\newcommand{\refitem}[2]{\par\begingroup\small\leftskip=1.9em\parindent=-1.9em\relax
+\makebox[1.9em][l]{[#1]}#2\par\endgroup}

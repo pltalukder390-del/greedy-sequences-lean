@@ -1,0 +1,266 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{notes}
+\newcommand{\seriesname}{Greedy sequences\quad 10}
+\newcommand{\running}{Periodic residue classes}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\Hit}{\mathcal H}
+\hypersetup{pdftitle={Periodic residue classes and finite tests for signed greedy sequences},pdfsubject={Thanh's Conjecture~1.22 with multiple residue classes},pdflang={en}}
+\begin{document}
+\notetitle{Periodic residue classes and finite tests\\for signed greedy sequences}{Thanh's Conjecture~1.22 with multiple residue classes}
+
+\lead{Abstract}
+For a single integer linear form with coefficient sum \(S\ge2\) we prove that the gaps in an infinite greedy sequence are ultimately periodic exactly when its value set eventually agrees with a self-consistent periodic set that covers every hole through the form. For a proposed periodic set, both self-consistency and full coverage reduce to a finite table of residues. We give a finite decision method starting from the coefficients and a shorter certificate for practical verification. The latter certifies \(53\) positive instances from the range of the book's numerical survey in the Lean kernel.
+
+\section{Problem and definitions}
+We follow Definition~1.1 of Thanh~\cite{thanh}, indexing terms from \(0\). Let \(c=(c_0,\ldots,c_d)\) with \(c_d\ne0,\ S=\sum c_i\ge2\). Initialize \(a_i=i+1\) for \(i<d\). At step \(k+d\) choose the least legal candidate \(x\) exceeding the preceding term, using \(0\) as the baseline if there is no predecessor. Put
+\[
+ v_k(x)=\sum_{i<d}c_i a_{k+i}+c_dx,\qquad f_k=v_k(a_{k+d}).
+\]
+We require \(x\) to differ from every \(f_j\) with \(j<k\), and \(v_k(x)\) to differ from \(x\) and every earlier term. Stop if no such choice is possible. Write \(A\) for the selected set.
+
+\lead{Interpretation of the conjecture}
+Conjecture~1.22 on page~16 of~\cite{thanh} allows general periodic sets. Following Section~4.3.1 there, take a set \(P\) on the whole integer line and evaluate the linear form on every block of \(d+1\) consecutive elements. Denote the resulting set by \(\Hit_c(P)\). Self-consistency means \(\Hit_c(P)\cap P=\varnothing\) and full coverage means \(\Hit_c(P)\supseteq\Int\setminus P\). Together they say
+\begin{equation}\label{fixed}
+  \Hit_c(P)=\Int\setminus P .
+\end{equation}
+The set \(P\) may have several selected residue classes and several missing classes. By periodicity, requiring coverage only at sufficiently large integers gives the same condition.
+
+\lead{Theorem~1}
+Suppose the greedy process continues indefinitely. The following statements are equivalent.
+\begin{enumerate}
+\item The gaps \(a_{i+1}-a_i\) are ultimately periodic.
+\item The indicator \([x\in A]\) is ultimately periodic.
+\item There exists a nonempty periodic set \(P\subseteq\Int\) satisfying~\eqref{fixed} such that \(A\) agrees with \(P\) at every sufficiently large integer.
+\end{enumerate}
+The third condition requires agreement with the actual orbit. A solution of~\eqref{fixed} alone need not be reached from the greedy initial conditions.
+
+\newpage
+\section{A residue table for the tail}
+Suppose the gaps starting at index \(j\) have period \(h>0\). Then \(a_{i+h}-a_i\) for \(i\ge j\) is a constant positive integer \(q\). Conversely the shift formula
+\begin{equation}\label{shift}
+ a_{i+h}=a_i+q\qquad (i\ge j)
+\end{equation}
+immediately implies periodic gaps. If the indicator for \(x\ge t\) has period \(q>0\), choose \(a_j\ge t\) and write \(a_j+q=a_{j+h}\). Translation by \(q\) preserves the order of the two lists of selected positions and cannot skip an intermediate selected point. This again gives~\eqref{shift}.
+
+\lead{Lemma~2}
+Let an integer sequence \(u_i\) satisfy \(u_{i+h}=u_i+p\) for \(i\ge j,\ h,p>0\). Write
+\[
+ \Res(u,j,h,p)=\bigcup_{0\le i<h}\big(u_{j+i}+p\Int\big).
+\]
+For \(x>\max_{0\le i<j+h}u_i\), the integer \(x\) equals some \(u_i\) if and only if \(x\in\Res(u,j,h,p)\).
+
+\lead{Proof}
+Each tail index has a unique expression \(j+r+hn,\ 0\le r<h,\ n\ge0\), and its value is \(u_{j+r}+np\). Conversely, if \(x\) belongs to one of the residue classes, the size hypothesis makes the quotient \(n\) nonnegative. Neither monotonicity nor distinctness is required.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Proof of Theorem~1}
+By~\eqref{shift} and Lemma~2, \(A\) agrees on a tail with the periodic set
+\[
+ P=\Res(a,j,h,q).
+\]
+Translating \(a_j,\ldots,a_{j+h-1}\) repeatedly in both directions lists all of \(P\) in increasing order, since \(a_{j+h-1}<a_j+q\). Translating all inputs by \(q\) translates the output by \(Sq\), so
+\[
+ f_{i+h}=f_i+Sq\quad (i\ge j),\qquad
+ \Hit_c(P)=\Res(f,j,h,Sq).
+\]
+By the gap bound and the hole criterion in the first paper of this series~\cite{signed}, a sufficiently large positive integer \(x\) lies outside \(A\) precisely when it equals some \(f_i\). Applying Lemma~2 to \(f\) gives~\eqref{fixed} on a tail. Both sides have period \(Sq\), so shifting any integer sufficiently far to the right proves the identity on the entire line. The reverse implications follow from periodicity of \(P\) and the first paragraph of this section.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Trap.Shift.tail / Shift.outputs / periodic_iff_gaps / conjecture_1_22}
+
+\newpage
+\section{A finite residue test}
+Given a proposed periodic tail \((j,h,q)\), take the \(h\) representatives in one period and compute
+\[
+ R=\{a_{j+i}\bmod q:0\le i<h\},\qquad
+ U=\{f_{j+i}\bmod Sq:0\le i<h\}.
+\]
+Identity~\eqref{fixed} is equivalent to the following \(Sq\) Boolean comparisons,
+\begin{equation}\label{test}
+  x\bmod q\in R\quad\Longleftrightarrow\quad x\notin U
+  \qquad (0\le x<Sq).
+\end{equation}
+We use nonnegative remainders even for negative outputs. As \(|R|=h\), a successful test implies
+\[
+  |U|=S(q-h)\le h,\qquad \frac hq\ge\frac S{S+1}.
+\]
+This explains how repeated outputs affect the density of the periodic set. Equality holds precisely when the \(h\) forbidden values are pairwise distinct modulo \(Sq\).
+
+\lead{Several residue classes}
+On page~44 of~\cite{thanh} the vector \(c=(-2,6,-3,0,1)\) has \(S=2\). Set \(j=0,\ h=8,\ q=11\). The table lists the terms and outputs for the first period, extending across the boundary by~\eqref{shift}.
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ \(i\)&0&1&2&3&4&5&6&7\\
+\midrule
+ \(a_i\)&1&2&3&4&5&7&8&10\\
+ \(f_i\)&6&9&11&11&20&17&22&28\\
+ \(f_i\bmod22\)&6&9&11&11&20&17&0&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Modulo \(11\) the missing classes are \(0,6,9\). Lifting them to modulus \(22\) gives exactly
+\[
+ \{0,6,9,11,17,20\}=U.
+\]
+The forbidden value \(11\) occurs twice, and \(20\) is followed by \(17\). Set operations accommodate both phenomena. The periodic set has density \(8/11\). We verify agreement with the initial conditions in the next section.
+\leanitem{Greedy.Trap.Balance / test / test_iff / test_of_shift}
+
+\lead{The effect of translation}
+Translating the entire periodic set by \(s\) shifts the selected classes by \(s\) but the output classes by \(Ss\). A change of phase can therefore destroy self-consistency. Test~\eqref{test} must retain the residues of the actual representatives. Arbitrary rotations need not give the same solution.
+
+\newpage
+\section{A short certificate for entry into a periodic set}
+Supply \(j,h,q\), an integer \(M\ge j+h\) and the first \(j+h\) terms. Extend the terms by~\eqref{shift} and continue to denote the proposed sequence by \(a\). For \(S\ge2,\ h,q>0\) perform the following finite tests.
+\begin{enumerate}
+\item Check initialization and positivity of the first term, and verify \(a_i<a_{i+1}\) for \(i<j+h\).
+\item For \(0\le k<M\) check that the term at index \(k+d\) passes all three rules and that every smaller candidate is rejected.
+\item For \(i<j+h\) check \(f_i\le a_{M+d-1}\), and verify~\eqref{test}.
+\item For \(M\le k<M+h\) and every \(a_{k+d-1}<x\le a_{k+d}\) check \(v_k(x)>x\).
+\end{enumerate}
+
+\lead{Theorem~3}
+If all tests pass, the proposed sequence is the original greedy sequence. Conversely, if the greedy sequence is infinite with ultimately periodic gaps, such a certificate exists.
+
+\lead{Proof}
+By translation, the first test gives strict increase throughout. The fourth test propagates because \(v_{k+h}(x+q)=v_k(x)+Sq\). Thus for \(k\ge M\) every trial value in the candidate interval strictly exceeds its input, and the last two rules hold automatically.
+
+For the proposed term \(a_{k+d}\), the third test rules out the first \(j\) forbidden values. All later outputs have residues in \(U\), disjoint from those selected. If \(a_{k+d-1}<x<a_{k+d}\), then \(x\bmod q\notin R\), since otherwise \(x\), already beyond all representatives of the first period, would force \(x\) to be a term of the proposed sequence. Hence \(x\bmod Sq\in U\), and since \(x\) exceeds all first-period outputs we have \(x=f_i\) for some \(i\ge j\). If \(i\ge k\), then \(f_i>a_{i+d}\ge a_{k+d}>x\), a contradiction. Thus \(i<k\), and the first rule rejects \(x\). This proves minimality.
+
+Conversely, take an actual periodic tail. The first two tests are automatic and Theorem~1 gives the residue test. Increasing \(M\) ensures the size requirement in the third test. Let \(G\) be the maximum gap. For \(d>0\), each trial value differs from \(Sa_k\) by at most \((\sum|c_i|)dG\) since \(a_k\le a_{k+d-1}<x\le a_{k+d}\). Thus when \(d>0\) and \(a_M>(1+\sum|c_i|)dG\), the fourth test holds. For \(d=0\) we have \(v_k(x)=Sx\), which strictly exceeds every positive input \(x\). Hence a suitable \(M\) always exists.\nobreak\hspace{.35em}\hfill\(\square\)
+
+In the example of Section~3 we can use \(M=18\). The last trial window checked begins at \(k=25\), and the induction above accounts for every later term.
+\leanitem{Greedy.Trap.Checks.sound / Witness.check / Witness.sound / Witness.complete / Witness.check_iff}
+
+
+\newpage
+\section{Candidate periods from a state bound}
+Short certificates are convenient for positive answers. A negative answer requires a bound on the search. Decidability of ultimate periodicity for automatic sets is classical. See Honkala~\cite{honkala} and, for an efficient algorithm with most significant digits first,~\cite{msdf}. We give an explicit bound suited to a direct proof in Lean. Let \(b\ge2\). Suppose the digit state \(\sigma(n)\) takes at most \(N\) values and determines the truth of \(P(n)\) and every successor \(\sigma(bn+r)\) for \(0\le r<b\). Assume \(N\ge1\).
+
+\lead{Lemma~4}
+In a directed graph with at most \(L\) states, if there is a path from a fixed vertex to a prescribed set, its shortest possible length is less than \(L\). If the possible lengths are bounded, the longest one is also less than \(L\).
+
+A repeated vertex in an extremal path would allow deletion or repetition of the intervening loop, a contradiction. Lean uses the equivalent argument that each suffix is extremal from its own starting vertex, so the visited states have pairwise distinct extremal lengths.
+\leanitem{Greedy.Trap.DepthModel.bound / DepthModel.first / DepthModel.last}
+
+\lead{Theorem~5}
+Suppose \(P\) is ultimately periodic. Put \(L=N^2,\ B=b^L\). Then some \(dB\) is an eventual period, with \(1\le d\le N\).
+
+\lead{Proof}
+Take an existing period \(p>0\) and a starting point \(t\). By the pigeonhole principle, among \(t,\ldots,t+N\) there are \(u,u+d\) with \(\sigma(u)=\sigma(u+d)\) and \(1\le d\le N\). Thus for every \(k\ge0\) and \(0\le r<b^k\),
+\[
+ P(b^k u+r)=P(b^k(u+d)+r).
+\]
+When \(b^k\ge p\), both blocks lie in the periodic tail and agree in their first \(p\) positions. The equality therefore holds for all \(r\ge0\). Indeed we can replace \(r\) by \(r\bmod p\).
+
+Fix \(x\ge u\). Starting from the state pair \((\sigma(x),\sigma(x+d))\) read identical digits in both coordinates, with the goal of reaching different outputs. By the preceding paragraph no sufficiently long suffix succeeds. There are at most \(L\) pairs, so Lemma~4 excludes success already at length \(L\). Thus
+\[
+ P(Bx+r)=P(B(x+d)+r)\qquad (x\ge u,\ 0\le r<B).
+\]
+The inputs on the left cover every \(n\ge Bu\), so \(Bd\) is the desired period.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Trap.Reads.differences / no_late_diff / Reads.small_period}
+
+\newpage
+\section{A single finite interval suffices}
+Retain \(L=N^2,\ B=b^L\). Put \(W=b^{L+N}\), so every candidate satisfies \(p=dB\le W\). Define
+\[
+ D_p(n)=\left[\exists r<W:\ P(Wn+r)\ne P(Wn+r+p)\right],
+\]
+where \(r\) ranges over nonnegative integers. Then \(p\) is an eventual period precisely when \(D_p\) has finite support.
+
+\lead{Lemma~6}
+The value \(D_p(n)\) is determined by the state pair \((\sigma(n),\sigma(n+1))\), which itself admits digit transitions.
+
+\lead{Proof}
+Since \(r+p<2W\), the input on the right lies in block \(n\) or block \(n+1\) of length \(W\). The two states determine every output in those blocks. Appending a digit \(i<b\) requires the states for \(bn+i\) and \(bn+i+1\). When \(i=b-1\) the latter is obtained by appending zero to \(n+1\). Otherwise the first coordinate suffices.\nobreak\hspace{.35em}\hfill\(\square\)
+
+\lead{Theorem~7}
+Among these candidates, \(p\) is an eventual period if and only if
+\begin{equation}\label{scan}
+ D_p(n)=0\quad\text{for every } B\le n<B^2 .
+\end{equation}
+
+\lead{Proof}
+Suppose there are finitely many nonzero positions. Group positive positions by their leading digit. From any such digit the lengths of suffixes leading to a nonzero output are bounded and hence less than \(L\) by Lemma~4. Thus every positive position in the support is below \(b^L\), proving~\eqref{scan}.
+
+Conversely, if some \(n\ge B\) satisfies \(D_p(n)=1\), remove low digits until the remaining prefix is \(m\in[B,bB)\). From the state pair at \(m\) some suffix reaches a nonzero output. Choose the shortest such suffix. Its length is less than \(L\), so the resulting nonzero position is at least \(B\) and strictly less than
+\[
+ b^{L-1}\cdot bB=B^2 .
+\]
+This contradicts~\eqref{scan}.\nobreak\hspace{.35em}\hfill\(\square\)
+
+Together with Theorem~5, this reduces the problem to testing \(d=1,\ldots,N\). No minimization of the machine is needed. A bound on the state count suffices for the same formulas.
+\leanitem{Greedy.Trap.Reads.finite_support / Reads.test_range / Reads.pairs / Reads.fixed / Reads.scan_iff}
+
+\newpage
+\section{Deciding from the coefficients alone}
+\lead{Theorem~8}
+For \(S\ge2\) the coefficients alone decide in finitely many steps whether the sequence is infinite with ultimately periodic gaps.
+
+\lead{Proof}
+First apply the finite survival test in paper~01~\cite{signed}. If the process survives, take the explicit gap bound \(G\) from that paper and put \(C=\sum_i |c_i|\). We recognize \(P(n)=[n\in A]\) with the states
+\[
+ R=(C+2)dG+S+d+1,\qquad
+ \sigma(n)=\big(\min(n,R),\ ([n+u\in A])_{-R\le u\le R}\big).
+\]
+The first coordinate records the exceptional small centers. Two centers at least \(R\) with the same state have identical digit successors by the local rule. We may therefore take
+\[
+ b=S,\qquad N=(R+1)2^{2R+1}.
+\]
+For each required \(n\) it suffices to inspect the first \(n\) terms to decide \(P(n)\) since \(a_i\ge i+1\). Theorems 5 and 7 supply the finite algorithm and Theorem~1 gives the interpretation of its output.\nobreak\hspace{.35em}\hfill\(\square\)
+\leanitem{Greedy.Form.reads_window / window_size / periodic_iff / enters_trap_iff}
+
+The large bound establishes decidability. If a smaller machine is known we can use its state count. For individual positive instances the short certificate of Section~4 is usually more direct.
+
+\lead{Three periods with several residue classes}
+All three examples come from Section~3.7 of~\cite{thanh} and are verified in the kernel. The entries \(j,h,q,M\) are certificate parameters. The stated periods need not be minimal.
+\begin{center}\small
+\begin{tabular}{lrrrrc}
+\toprule
+Coefficients & \(j\) & \(h\) & \(q\) & \(M\) & Density\\
+\midrule
+ \((-2,6,-3,0,1)\)&0&8&11&18&\(8/11\)\\
+ \((6,-3,-2,3,-2)\)&8&8&12&24&\(2/3\)\\
+ \((-3,-3,7,7,-3,-3)\)&0&12&16&26&\(3/4\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first eight terms of the second example are \(1,2,3,4,5,6,7,9\), followed by \(13,14,16,18,19,21,22,24\). From there each block of eight terms is the previous block translated by twelve. The missing residues modulo twelve are \(3,5,8,11\). Although the density is \(2/3\), the residue distribution differs from that obtained by deleting all multiples of three.
+\leanitem{Greedy.Trap.certified / multi_class}
+
+\newpage
+\section{Certificate list and reproduction}
+Use the \(S=2\) range of Section~3.6 of the book. For each length \(m=2,\ldots,6\) enumerate all vectors with nonzero endpoints whose minimum coefficient is the specified member of \(-1,-2,-3\). Generate up to \(448\) terms directly and search the last \(160\) gaps for a repeating block of length at most \(48\). Extend each candidate back through the available prefix, check~\eqref{test} and search for a suitable \(M\). The results follow.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Minimum & Vectors & Observed stops & Cycle certificates & Undecided in this search\\
+\midrule
+ \(-1\)& 951&33&0&918\\
+ \(-2\)& 8\,851&146&28&8\,677\\
+ \(-3\)&37\,337&461&25&36\,851\\
+\midrule
+Total &47\,139&640&53&46\,446\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Formalized conclusions}
+Theorems 1, 3, 5, 7 and 8 have Lean proofs. The coefficients and short certificates for the \(53\) positive cases in the table are in \mbox{\code{Conjectures/Traps/Census.lean}}. The kernel checks the number of entries, distinctness of the vectors, \(S=2\), nonzero endpoints and each certificate condition. Theorem~3 then proves that each run is infinite with ultimately periodic gaps. Python computes the search coverage, termination counts and numbers left undecided. We make no claim that the positive list exhausts this parameter range.
+
+\lead{Reproduction}
+The first command repeats the search and the second checks the list of certificates.
+\begin{quote}\small
+\code{python checks/check_traps.py}\\
+\code{lake env lean --run checks/Trap.lean}
+\end{quote}
+\noindent Each row of \code{checks/trap-cases.csv} lists the vector, \(j,h,q,M\) and the first \(j+h\) terms, in that order. The second command also accepts a path to a CSV file in the same format. The full verification script compares the CSV rows with the inputs checked by the kernel.
+
+\begin{thebibliography}{9}\small
+\bibitem{thanh} \basecite
+\bibitem{signed} Paper 01 in this series, \emph{Bounded gaps and automaticity for signed greedy avoidance}. See the hole criterion and window automaton in \code{signed.pdf}.
+\bibitem{honkala} J. Honkala. A decision method for the recognizability of sets defined by number systems.
+\emph{RAIRO. Informatique théorique et applications} 20 (1986), 395--403.
+\href{https://www.numdam.org/item/ITA_1986__20_4_395_0/}{Numdam}.
+\bibitem{msdf} B. Boigelot, I. Mainz, V. Marsault and M. Rigo.
+An efficient algorithm to decide periodicity of \(b\)-recognisable sets using MSDF convention.
+\href{https://arxiv.org/abs/1702.03715}{arXiv:1702.03715}.
+\end{thebibliography}
+\end{document}
