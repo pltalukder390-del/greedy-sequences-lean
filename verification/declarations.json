@@ -1,0 +1,1192 @@
+[
+  {
+    "name": "Greedy.Form.sparse",
+    "file": "Conjectures/Greedy/Packing.lean",
+    "first": 111,
+    "last": 155,
+    "signature": "Greedy.Form.sparse {F : Greedy.Form} {a : ℕ → ℤ} (ha : StrictMono a) (hs : 2 ≤ F.slope) {B L : ℤ} (hb : 0 ≤ B)\n  (hl : 0 ≤ L) (I : Finset ℕ) (width : ∀ i ∈ I, a (i + F.d) - a i ≤ ↑F.d * (B * L))\n  (near : ∀ i ∈ I, ∀ j ∈ I, F.value a j - F.value a i ≤ L) : 4 * ↑I.card ≤ 3 * L + 4 * F.cost * (4 * F.budget B) + 8"
+  },
+  {
+    "name": "Greedy.Form.bounded_gaps",
+    "file": "Conjectures/Greedy/Bounded.lean",
+    "first": 212,
+    "last": 214,
+    "signature": "Greedy.Form.bounded_gaps {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : 2 ≤ F.slope) :\n  ∃ G, 0 < G ∧ ∀ (i : ℕ), a (i + 1) - a i ≤ G"
+  },
+  {
+    "name": "Greedy.Form.effective_gaps",
+    "file": "Conjectures/Greedy/Bounded.lean",
+    "first": 207,
+    "last": 209,
+    "signature": "Greedy.Form.effective_gaps {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : 2 ≤ F.slope) :\n  0 < F.gapBound ∧ ∀ (i : ℕ), a (i + 1) - a i ≤ F.gapBound"
+  },
+  {
+    "name": "Greedy.Form.survives_iff",
+    "file": "Conjectures/Greedy/Survival.lean",
+    "first": 179,
+    "last": 195,
+    "signature": "Greedy.Form.survives_iff (F : Greedy.Form) (hs : 2 ≤ F.slope) : F.survives = true ↔ ∃ a, F.Run a"
+  },
+  {
+    "name": "Greedy.Form.prefix_certificate",
+    "file": "Conjectures/Greedy/Survival.lean",
+    "first": 220,
+    "last": 227,
+    "signature": "Greedy.Form.prefix_certificate {F : Greedy.Form} (hs : 2 ≤ F.slope) {n : ℕ} {L : ℤ} (hl : F.cutoff 1 < L)\n  (high : (F.cost + 1) * (↑F.d * L) < F.compute n) (past : ∀ i < n + F.d, F.compute (i + 1) - F.compute i ≤ L)\n  (legal : ∀ k ≤ n, F.Legal F.compute k (F.compute (k + F.d))) :\n  F.Run F.compute ∧ ∀ (i : ℕ), F.compute (i + 1) - F.compute i ≤ L"
+  },
+  {
+    "name": "Greedy.Form.automatic_of_bounded",
+    "file": "Conjectures/Greedy/Automatic.lean",
+    "first": 126,
+    "last": 144,
+    "signature": "Greedy.Form.automatic_of_bounded {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : 2 ≤ F.slope) {G : ℤ} (hg : 0 < G)\n  (gaps : ∀ (i : ℕ), a (i + 1) - a i ≤ G) : Greedy.Automatic F.slope.toNat fun n => Greedy.Occurs a ↑n"
+  },
+  {
+    "name": "Greedy.Form.automatic",
+    "file": "Conjectures/Greedy/Automatic.lean",
+    "first": 148,
+    "last": 151,
+    "signature": "Greedy.Form.automatic {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : 2 ≤ F.slope) :\n  Greedy.Automatic F.slope.toNat fun n => Greedy.Occurs a ↑n"
+  },
+  {
+    "name": "Greedy.readDigits_surjective",
+    "file": "Conjectures/Greedy/Automatic.lean",
+    "first": 30,
+    "last": 35,
+    "signature": "Greedy.readDigits_surjective {b : ℕ} (hb : 2 ≤ b) : Function.Surjective Greedy.readDigits"
+  },
+  {
+    "name": "Greedy.Dyadic.row_eq",
+    "file": "Conjectures/Dyadic/Row.lean",
+    "first": 32,
+    "last": 37,
+    "signature": "Greedy.Dyadic.row_eq (h q : ℕ) :\n  Greedy.Dyadic.row h q =\n    Greedy.Dyadic.rep (Greedy.Dyadic.ones h ++ [2]) (q - 1) ++ Greedy.Dyadic.ones h ++ [↑h - 1] ++\n      Greedy.Dyadic.rep [1, ↑h - 1] (q - 1)"
+  },
+  {
+    "name": "Greedy.Dyadic.coefficients",
+    "file": "Conjectures/Dyadic/Theorem.lean",
+    "first": 20,
+    "last": 24,
+    "signature": "Greedy.Dyadic.coefficients {e : ℕ} (he : 2 ≤ e) :\n  (Greedy.Dyadic.form e he).d = 1 ∧\n    (Greedy.Dyadic.form e he).c 0 = -(2 ^ e - 2) ∧ (Greedy.Dyadic.form e he).last = 2 ^ e - 2 + 1"
+  },
+  {
+    "name": "Greedy.Dyadic.conjecture_6_11",
+    "file": "Conjectures/Dyadic/Theorem.lean",
+    "first": 35,
+    "last": 50,
+    "signature": "Greedy.Dyadic.conjecture_6_11 {e : ℕ} (he : 2 ≤ e) :\n  (∃! a, (Greedy.Dyadic.form e he).Run a) ∧\n    ↑(List.length (Greedy.Dyadic.G e)) = (2 ^ e - 2) * (2 ^ e - 1) + (↑e - 2) * 2 ^ (e - 1) + 1 ∧\n      List.sum (Greedy.Dyadic.G e) = 2 * (2 ^ e - 2) * (2 ^ e - 1) ∧\n        0 < List.length (Greedy.Dyadic.G e) ∧\n          ∀ (a : ℕ → ℤ),\n            (Greedy.Dyadic.form e he).Run a →\n              (∀ (i : ℕ), a (i + 1) - a i = (Greedy.Dyadic.G e)[i % List.length (Greedy.Dyadic.G e)]) ∧\n                (∀ (i : ℕ), a (i + List.length (Greedy.Dyadic.G e)) = a i + 2 * (2 ^ e - 2) * (2 ^ e - 1)) ∧\n                  ∀ (p : ℕ),\n                    0 < p →\n                      (∀ (i : ℕ), a (i + p + 1) - a (i + p) = a (i + 1) - a i) → List.length (Greedy.Dyadic.G e) ∣ p"
+  },
+  {
+    "name": "Greedy.AP.Shape.young",
+    "file": "Conjectures/Progressions/Inverse.lean",
+    "first": 142,
+    "last": 151,
+    "signature": "Greedy.AP.Shape.young {P : Greedy.AP.Shape} {a : ℕ → ℤ} (h : P.form.Run a) (n m : ℕ) :\n  ↑n * ↑m ≤ Greedy.AP.Shape.area a n + Greedy.AP.total (P.rank a) m"
+  },
+  {
+    "name": "Greedy.AP.Shape.block_extrema",
+    "file": "Conjectures/Progressions/Block.lean",
+    "first": 112,
+    "last": 144,
+    "signature": "Greedy.AP.Shape.block_extrema {P : Greedy.AP.Shape} {a : ℕ → ℤ} (h : P.form.Run a) (k : ℕ) :\n  P.bound - P.block a 0 ≤ P.block a k ∧ P.block a k ≤ P.block a 0"
+  },
+  {
+    "name": "Greedy.AP.Shape.twice_moment",
+    "file": "Conjectures/Progressions/Many.lean",
+    "first": 23,
+    "last": 29,
+    "signature": "Greedy.AP.Shape.twice_moment (P : Greedy.AP.Shape) : 2 * P.moment = ↑P.w * (↑P.s - 1)"
+  },
+  {
+    "name": "Greedy.AP.Shape.many_deviation",
+    "file": "Conjectures/Progressions/Many.lean",
+    "first": 127,
+    "last": 130,
+    "signature": "Greedy.AP.Shape.many_deviation {P : Greedy.AP.Shape} {a : ℕ → ℤ} (hs : 3 ≤ P.s) (h : P.form.Run a) (k : ℕ) :\n  (↑P.s - 1) * (↑P.d - 1) ≤ 2 * P.deviation a k ∧ P.deviation a k ≤ P.moment - 1"
+  },
+  {
+    "name": "Greedy.AP.Shape.two_deviation",
+    "file": "Conjectures/Progressions/Two.lean",
+    "first": 138,
+    "last": 155,
+    "signature": "Greedy.AP.Shape.two_deviation {P : Greedy.AP.Shape} {a : ℕ → ℤ} (hs : P.s = 2) (h : P.form.Run a) (k : ℕ) :\n  ↑P.d - 2 ≤ 2 * P.deviation a k ∧ P.deviation a k ≤ ↑P.d - 1"
+  },
+  {
+    "name": "Greedy.AP.Shape.maxima",
+    "file": "Conjectures/Progressions/Sharp.lean",
+    "first": 85,
+    "last": 96,
+    "signature": "Greedy.AP.Shape.maxima {P : Greedy.AP.Shape} {a : ℕ → ℤ} (h : P.form.Run a) :\n  P.deviation a 0 = P.moment - 1 ∧ P.delta a (P.cap.toNat + 1) = P.cap / ↑P.s"
+  },
+  {
+    "name": "Greedy.AP.Shape.initial_eq",
+    "file": "Conjectures/Progressions/Prefix.lean",
+    "first": 72,
+    "last": 87,
+    "signature": "Greedy.AP.Shape.initial_eq {P : Greedy.AP.Shape} {a : ℕ → ℤ} (h : P.form.Run a) (n i : ℕ) :\n  i ≤ n → Greedy.Form.lookup (P.initial n) i = a i"
+  },
+  {
+    "name": "Greedy.AP.Shape.step_eq",
+    "file": "Conjectures/Progressions/Transfer.lean",
+    "first": 184,
+    "last": 216,
+    "signature": "Greedy.AP.Shape.step_eq {P : Greedy.AP.Shape} {a : ℕ → ℤ} (h : P.form.Run a) (p : ℕ) (r : Fin P.s) :\n  P.step (P.state a p) r = P.state a (P.s * p + ↑r)"
+  },
+  {
+    "name": "Greedy.AP.Shape.machine_eval",
+    "file": "Conjectures/Progressions/Automatic.lean",
+    "first": 37,
+    "last": 43,
+    "signature": "Greedy.AP.Shape.machine_eval {P : Greedy.AP.Shape} {a : ℕ → ℤ} (h : P.form.Run a) (ds : List (Fin P.s)) :\n  P.machine.eval ds = P.state a (Greedy.readDigits ds)"
+  },
+  {
+    "name": "Greedy.AP.Shape.evalTerm_eq",
+    "file": "Conjectures/Progressions/Automatic.lean",
+    "first": 127,
+    "last": 129,
+    "signature": "Greedy.AP.Shape.evalTerm_eq {P : Greedy.AP.Shape} {a : ℕ → ℤ} (h : P.form.Run a) {n : ℕ} (hn : 1 ≤ n) :\n  P.evalTerm n = a (n - 1)"
+  },
+  {
+    "name": "Greedy.AP.Shape.evalDelta_eq",
+    "file": "Conjectures/Progressions/Automatic.lean",
+    "first": 121,
+    "last": 122,
+    "signature": "Greedy.AP.Shape.evalDelta_eq {P : Greedy.AP.Shape} {a : ℕ → ℤ} (h : P.form.Run a) (n : ℕ) : P.evalDelta n = P.delta a n"
+  },
+  {
+    "name": "Greedy.AP.Shape.evalBias_eq",
+    "file": "Conjectures/Progressions/Automatic.lean",
+    "first": 124,
+    "last": 125,
+    "signature": "Greedy.AP.Shape.evalBias_eq {P : Greedy.AP.Shape} {a : ℕ → ℤ} (h : P.form.Run a) (n : ℕ) : P.evalBias n = P.bias a n"
+  },
+  {
+    "name": "Greedy.AP.triple_sharp",
+    "file": "Conjectures/Progressions/Counterexample.lean",
+    "first": 60,
+    "last": 108,
+    "signature": "Greedy.AP.triple_sharp {a : ℕ → ℤ} (h : Greedy.AP.triple.form.Run a) (k : ℕ) :\n  3 ≤ Greedy.AP.triple.deviation a k ∧ Greedy.AP.triple.deviation a k ≤ 8 - ↑k % 3"
+  },
+  {
+    "name": "Greedy.AP.progression",
+    "file": "Conjectures/Progressions/Theorem.lean",
+    "first": 21,
+    "last": 31,
+    "signature": "Greedy.AP.progression (P : Greedy.AP.Shape) :\n  (∃! a, P.form.Run a) ∧\n    ∀ (a : ℕ → ℤ),\n      P.form.Run a →\n        (∀ (i : ℕ), 0 ≤ P.deviation a i ∧ P.deviation a i ≤ P.moment - 1) ∧\n          (∀ (k : ℕ), 1 ≤ k → a (k - 1) = ((↑P.s + 1) * ↑k - 1) / ↑P.s - P.delta a k) ∧\n            (∀ (k : ℕ), 0 ≤ P.delta a k ∧ P.delta a k ≤ P.cap / ↑P.s) ∧\n              P.deviation a 0 = P.moment - 1 ∧\n                P.delta a (P.cap.toNat + 1) = P.cap / ↑P.s ∧\n                  Greedy.AutomaticOutput P.s (P.delta a) ∧ Greedy.AutomaticOutput P.s (P.bias a)"
+  },
+  {
+    "name": "Greedy.AP.conjecture_1_21",
+    "file": "Conjectures/Progressions/Theorem.lean",
+    "first": 50,
+    "last": 64,
+    "signature": "Greedy.AP.conjecture_1_21 (d : ℕ) (hd : 1 ≤ d) :\n  (∃! a, (Greedy.AP.two d hd).form.Run a) ∧\n    ∀ (a : ℕ → ℤ),\n      (Greedy.AP.two d hd).form.Run a →\n        ∃ Δ,\n          Δ 0 = 0 ∧\n            (∀ (n : ℕ), 1 ≤ n → a (n - 1) = (3 * ↑n - 1) / 2 - Δ n) ∧\n              (∀ (n : ℕ), 0 ≤ Δ n ∧ Δ n ≤ ↑d / 2) ∧ Δ (d + 1) = ↑d / 2 ∧ Greedy.AutomaticOutput 2 Δ"
+  },
+  {
+    "name": "Greedy.AP.conjecture_2_20_a",
+    "file": "Conjectures/Progressions/Theorem.lean",
+    "first": 35,
+    "last": 47,
+    "signature": "Greedy.AP.conjecture_2_20_a (d : ℕ) (hd : 1 ≤ d) :\n  (∃! a, (Greedy.AP.two d hd).form.Run a) ∧\n    ∀ (a : ℕ → ℤ),\n      (Greedy.AP.two d hd).form.Run a →\n        (∀ (i : ℕ), (Greedy.AP.two d hd).form.value a i = a i + a (i + d)) ∧\n          ∀ (i : ℕ), (↑d - 1) / 2 ≤ a i + a (i + d) - 3 * (↑i + 1) ∧ a i + a (i + d) - 3 * (↑i + 1) ≤ ↑d - 1"
+  },
+  {
+    "name": "Greedy.AP.counterexample_2_20_b",
+    "file": "Conjectures/Progressions/Counterexample.lean",
+    "first": 130,
+    "last": 144,
+    "signature": "Greedy.AP.counterexample_2_20_b :\n  Greedy.AP.triple.s = 3 ∧\n    Greedy.AP.triple.width = 6 ∧\n      (∀ j < Greedy.AP.triple.s, j * Greedy.AP.triple.d % Greedy.AP.triple.s = 0) ∧\n        (∃! a, Greedy.AP.triple.form.Run a) ∧\n          ∀ (a : ℕ → ℤ),\n            Greedy.AP.triple.form.Run a →\n              (∀ (i : ℕ), Greedy.AP.triple.form.value a i = a i + a (i + 3) + a (i + 6)) ∧\n                (∀ (i : ℕ),\n                    3 ≤ Greedy.AP.triple.form.value a i - 4 * (↑i + 1) ∧\n                      Greedy.AP.triple.form.value a i - 4 * (↑i + 1) ≤ 8) ∧\n                  Greedy.AP.triple.deviation a 0 = 8 ∧ Greedy.AP.triple.deviation a 6 = 3"
+  },
+  {
+    "name": "Greedy.AP.noncoprime_family",
+    "file": "Conjectures/Progressions/Theorem.lean",
+    "first": 68,
+    "last": 84,
+    "signature": "Greedy.AP.noncoprime_family (s d : ℕ) (hs : 3 ≤ s) (hd : 0 < d) (hg : 1 < s.gcd d) :\n  have P := { s := s, d := d, hs := ⋯, hd := hd };\n  (∃ j, 0 < j ∧ j < s ∧ j * d % s = 0) ∧\n    (∃! a, P.form.Run a) ∧ ∀ (a : ℕ → ℤ), P.form.Run a → ∀ (i : ℕ), 0 ≤ P.deviation a i ∧ P.deviation a i ≤ P.moment - 1"
+  },
+  {
+    "name": "Greedy.AP.conjecture_1_24",
+    "file": "Conjectures/Progressions/Theorem.lean",
+    "first": 90,
+    "last": 110,
+    "signature": "Greedy.AP.conjecture_1_24 :\n  (∀ (d : ℕ) (hd : 1 ≤ d) (a : ℕ → ℤ),\n      (Greedy.AP.two d hd).form.Run a → ∀ (n : ℕ), 1 ≤ n → a (n - 1) ≤ (3 * ↑n - 1) / 2) ∧\n    ∀ (m : ℕ) (hm : 2 ≤ m) (a : ℕ → ℤ),\n      (Greedy.AP.consecutive m hm).form.Run a →\n        (∀ (i : ℕ), (Greedy.AP.consecutive m hm).form.value a i = ∑ j ∈ Finset.range m, a (i + j)) ∧\n          ∀ (n : ℕ), 1 ≤ n → a (n - 1) ≤ ↑n + (↑n - 1) / ↑m"
+  },
+  {
+    "name": "Greedy.Form.missing_progression",
+    "file": "Conjectures/Unit/Residue.lean",
+    "first": 72,
+    "last": 126,
+    "signature": "Greedy.Form.missing_progression {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : F.slope = 1) (hc : F.ResidueCondition)\n  (z : ℤ) : ∃ j, |j| ≤ F.tolerance ∧ ¬Greedy.Occurs a (z + |F.last| * j)"
+  },
+  {
+    "name": "Greedy.Form.active_bound",
+    "file": "Conjectures/Unit/Active.lean",
+    "first": 53,
+    "last": 125,
+    "signature": "Greedy.Form.active_bound {F : Greedy.Form} {a : ℕ → ℤ} {n k : ℕ} (h : F.Run a) (hs : F.slope = 1) (hk : k + F.d = n + 1)\n  (past : ∀ i < n, a (i + 1) - a i ≤ F.unitGap) :\n  ↑(F.active a k (a n)).card + 1 ≤ 2 * (F.cost * F.unitThreshold + 5) - 2"
+  },
+  {
+    "name": "Greedy.Form.eventually_periodic_of_bounded",
+    "file": "Conjectures/Unit/Periodic.lean",
+    "first": 161,
+    "last": 181,
+    "signature": "Greedy.Form.eventually_periodic_of_bounded {F : Greedy.Form} {a : ℕ → ℤ} {G : ℤ} (h : F.Run a) (hs : F.slope = 1)\n  (gaps : ∀ (i : ℕ), a (i + 1) - a i ≤ G) : Greedy.PeriodicGaps a"
+  },
+  {
+    "name": "Greedy.Form.unit_periodic",
+    "file": "Conjectures/Unit/Bounded.lean",
+    "first": 140,
+    "last": 145,
+    "signature": "Greedy.Form.unit_periodic {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : F.slope = 1)\n  (hc : F.ResidueCondition ∨ F.PrefixNonpositive) : (∀ (n : ℕ), a (n + 1) - a n ≤ F.unitGap) ∧ Greedy.PeriodicGaps a"
+  },
+  {
+    "name": "Greedy.Form.unit_pairs",
+    "file": "Conjectures/Unit/Theorem.lean",
+    "first": 23,
+    "last": 31,
+    "signature": "Greedy.Form.unit_pairs (F : Greedy.Form) (hd : F.d = 1) (hc : F.c 0 ≠ 0) (hs : F.slope = 1) :\n  (∃! a, F.Run a) ∧ ∀ (a : ℕ → ℤ), F.Run a → (∀ (i : ℕ), a (i + 1) - a i ≤ F.unitGap) ∧ Greedy.PeriodicGaps a"
+  },
+  {
+    "name": "Greedy.Form.unit_last",
+    "file": "Conjectures/Unit/Theorem.lean",
+    "first": 35,
+    "last": 42,
+    "signature": "Greedy.Form.unit_last (F : Greedy.Form) (hd : 0 < F.d) (hs : F.slope = 1) (hl : |F.last| = 1) {a : ℕ → ℤ}\n  (h : F.Run a) : (∀ (i : ℕ), a (i + 1) - a i ≤ F.unitGap) ∧ Greedy.PeriodicGaps a"
+  },
+  {
+    "name": "Greedy.Unit.backward_gaps",
+    "file": "Conjectures/Unit/Backward.lean",
+    "first": 70,
+    "last": 84,
+    "signature": "Greedy.Unit.backward_gaps {p : ℤ} {hp : 2 ≤ p} {a : ℕ → ℤ} (h : (Greedy.Unit.backward p hp).Run a) (i : ℕ) :\n  a (i + 1) - a i ≤ p"
+  },
+  {
+    "name": "Greedy.Unit.backward_periodic",
+    "file": "Conjectures/Unit/Theorem.lean",
+    "first": 50,
+    "last": 57,
+    "signature": "Greedy.Unit.backward_periodic (p : ℤ) (hp : 2 ≤ p) :\n  (∃! a, (Greedy.Unit.backward p hp).Run a) ∧\n    ∀ (a : ℕ → ℤ), (Greedy.Unit.backward p hp).Run a → (∀ (i : ℕ), a (i + 1) - a i ≤ p) ∧ Greedy.PeriodicGaps a"
+  },
+  {
+    "name": "Greedy.Pascal.staircase",
+    "file": "Conjectures/Pascal/Triangle.lean",
+    "first": 62,
+    "last": 98,
+    "signature": "Greedy.Pascal.staircase {e : ℕ} {r k : ℤ} (h : Greedy.Pascal.Tri e r k) (hk : k < 2 ^ e - 1) :\n  ∃ g,\n    0 < g ∧\n      g ≤ r + 1 ∧\n        k + g < 2 ^ e ∧\n          (∀ (t : ℤ), 0 < t → t ≤ g → (Greedy.Pascal.Tri e r (k + t) ↔ t = g)) ∧\n            ∀ (t : ℤ), 0 ≤ t → t ≤ g → (Greedy.Pascal.Tri e (r - t) k ↔ t < g)"
+  },
+  {
+    "name": "Greedy.Pascal.triangle_card",
+    "file": "Conjectures/Pascal/Count.lean",
+    "first": 49,
+    "last": 57,
+    "signature": "Greedy.Pascal.triangle_card (e : ℕ) : (Greedy.Pascal.triangle e).card = 3 ^ e"
+  },
+  {
+    "name": "Greedy.Pascal.Grid.occurs_iff",
+    "file": "Conjectures/Pascal/Realize.lean",
+    "first": 147,
+    "last": 154,
+    "signature": "Greedy.Pascal.Grid.occurs_iff {P : Greedy.Pascal.Grid} {a : ℕ → ℤ} (h : P.form.Run a) (z : ℤ) :\n  Greedy.Occurs a (z + 1) ↔ P.On z"
+  },
+  {
+    "name": "Greedy.Pascal.exact_grid",
+    "file": "Conjectures/Pascal/Theorem.lean",
+    "first": 18,
+    "last": 27,
+    "signature": "Greedy.Pascal.exact_grid (P : Greedy.Pascal.Grid) :\n  (∃! a, P.form.Run a) ∧\n    ↑P.points.card = 3 ^ P.e + 2 * P.b - 1 ∧\n      ∀ (a : ℕ → ℤ),\n        P.form.Run a →\n          (∀ (z : ℤ), Greedy.Occurs a (z + 1) ↔ P.On z) ∧ Greedy.ExactPeriod a (P.H + 1) P.points.card P.span"
+  },
+  {
+    "name": "Greedy.Pascal.backward_power",
+    "file": "Conjectures/Pascal/Theorem.lean",
+    "first": 32,
+    "last": 52,
+    "signature": "Greedy.Pascal.backward_power {e : ℕ} (he : 1 ≤ e) :\n  let p := 2 ^ e;\n  have F := Greedy.Unit.backward p ⋯;\n  (∃! a, F.Run a) ∧ ∀ (a : ℕ → ℤ), F.Run a → Greedy.ExactPeriod a p (3 ^ e - 1) (p ^ 2 - 1)"
+  },
+  {
+    "name": "Greedy.Pascal.backward_successor",
+    "file": "Conjectures/Pascal/Theorem.lean",
+    "first": 54,
+    "last": 74,
+    "signature": "Greedy.Pascal.backward_successor {e : ℕ} (he : 1 ≤ e) :\n  let q := 2 ^ e;\n  have F := Greedy.Unit.backward (q + 1) ⋯;\n  (∃! a, F.Run a) ∧ ∀ (a : ℕ → ℤ), F.Run a → Greedy.ExactPeriod a (q + 1) (3 ^ e + 1) (q ^ 2 + q + 1)"
+  },
+  {
+    "name": "Greedy.Orbit.advance_injective",
+    "file": "Conjectures/Orbit/Compositions.lean",
+    "first": 104,
+    "last": 126,
+    "signature": "Greedy.Orbit.advance_injective {H : ℕ} {u v : Greedy.Orbit.Parts} (hH : 0 < H) (hu : Greedy.Orbit.Valid H u)\n  (hv : Greedy.Orbit.Valid H v) (he : Greedy.Orbit.advance u = Greedy.Orbit.advance v) : u = v"
+  },
+  {
+    "name": "Greedy.Orbit.return_bound",
+    "file": "Conjectures/Orbit/Return.lean",
+    "first": 110,
+    "last": 112,
+    "signature": "Greedy.Orbit.return_bound {H : ℕ} (hH : 0 < H) : Greedy.Orbit.firstReturn H hH ≤ 2 ^ (H - 1)"
+  },
+  {
+    "name": "Greedy.Orbit.occupied",
+    "file": "Conjectures/Orbit/Recurrence.lean",
+    "first": 51,
+    "last": 67,
+    "signature": "Greedy.Orbit.occupied {H : ℕ} {hH : 0 < H} {a : ℕ → ℤ} {i j : ℕ} (h : (Greedy.Orbit.form H hH).Run a)\n  (he : a i - ↑H = a j) : a (i + 1) - a i = a (j + 1) - a j + 1"
+  },
+  {
+    "name": "Greedy.Orbit.advance_chain",
+    "file": "Conjectures/Orbit/Recurrence.lean",
+    "first": 96,
+    "last": 124,
+    "signature": "Greedy.Orbit.advance_chain {H : ℕ} {hH : 0 < H} {a : ℕ → ℤ} {i : ℕ} {u : Greedy.Orbit.Parts}\n  (h : (Greedy.Orbit.form H hH).Run a) (hv : Greedy.Orbit.Valid H u) (hc : Greedy.Orbit.Chain a i u) :\n  Greedy.Orbit.Chain a (i + 2) (Greedy.Orbit.advance u)"
+  },
+  {
+    "name": "Greedy.Orbit.gap_pair",
+    "file": "Conjectures/Orbit/Theorem.lean",
+    "first": 38,
+    "last": 53,
+    "signature": "Greedy.Orbit.gap_pair {H : ℕ} {hH : 0 < H} {a : ℕ → ℤ} (h : (Greedy.Orbit.form H hH).Run a) (t : ℕ) :\n  a (2 * t + 1) - a (2 * t) = ↑(Greedy.Orbit.fstGap (Greedy.Orbit.atTime H t)) ∧\n    a (2 * t + 1 + 1) - a (2 * t + 1) = ↑(Greedy.Orbit.sndGap (Greedy.Orbit.atTime H t))"
+  },
+  {
+    "name": "Greedy.Orbit.backward_exact",
+    "file": "Conjectures/Orbit/Theorem.lean",
+    "first": 126,
+    "last": 141,
+    "signature": "Greedy.Orbit.backward_exact (p : ℤ) (hp : 2 ≤ p) :\n  let H := (p - 1).toNat;\n  have E := Greedy.Orbit.firstReturn H ⋯;\n  (∃! a, (Greedy.Unit.backward p hp).Run a) ∧\n    2 * E ≤ 2 ^ H ∧\n      ∀ (a : ℕ → ℤ),\n        (Greedy.Unit.backward p hp).Run a →\n          (∀ (i : ℕ), a (i + 1) - a i ≤ p) ∧ Greedy.ExactPeriod a p (2 * E) ↑(Greedy.Orbit.distance H E)"
+  },
+  {
+    "name": "Greedy.Orbit.periodSpan_correct",
+    "file": "Conjectures/Orbit/Compute.lean",
+    "first": 50,
+    "last": 60,
+    "signature": "Greedy.Orbit.periodSpan_correct (p : ℕ) (hp : 2 ≤ p) :\n  (∃! a, (Greedy.Unit.backward ↑p ⋯).Run a) ∧\n    (Greedy.Orbit.periodSpan p).1 ≤ 2 ^ (p - 1) ∧\n      ∀ (a : ℕ → ℤ),\n        (Greedy.Unit.backward ↑p ⋯).Run a →\n          (∀ (i : ℕ), a (i + 1) - a i ≤ ↑p) ∧\n            Greedy.ExactPeriod a (↑p) (Greedy.Orbit.periodSpan p).1 ↑(Greedy.Orbit.periodSpan p).2"
+  },
+  {
+    "name": "Greedy.Jump.View.step",
+    "file": "Conjectures/Jump/State.lean",
+    "first": 82,
+    "last": 122,
+    "signature": "Greedy.Jump.View.step {a : ℕ → ℤ} {i : ℕ} {b c d e f x : ℤ} {P : ℤ → Prop} (s : Greedy.Jump.View a i b c d e f x P)\n  (h : Greedy.Jump.form.Run a) (t v : ℤ) (calc_out : 6 * b - 6 * c + 6 * d - 8 * e - 10 * f + 16 * x - 3 * t = v)\n  (lt : x < t) (free : ¬P t) (diff : v ≠ t) (safe : x < v ∨ ¬Greedy.Occurs a v)\n  (skip : ∀ (z : ℤ), x < z → z < t → ¬Greedy.Occurs a z ∨ v + 3 * (t - z) = z ∨ Greedy.Occurs a (v + 3 * (t - z))) :\n  (Greedy.Jump.View a (i + 1) c d e f x t fun r => P r ∨ r = v) ∧ ¬Greedy.Occurs a v"
+  },
+  {
+    "name": "Greedy.Jump.checked",
+    "file": "Conjectures/Jump/Seed.lean",
+    "first": 27,
+    "last": 31,
+    "signature": "Greedy.Jump.checked (i : ℕ) :\n  i < 29 →\n    Greedy.Jump.entry (i + 5) < Greedy.Jump.entry (i + 6) ∧\n      Greedy.Jump.form.Legal Greedy.Jump.entry i (Greedy.Jump.entry (i + 6)) ∧\n        (∀ z ∈ Finset.Ioo (Greedy.Jump.entry (i + 5)) (Greedy.Jump.entry (i + 6)),\n            ¬Greedy.Jump.form.Legal Greedy.Jump.entry i z) ∧\n          Greedy.Jump.form.value Greedy.Jump.entry i ≤ 64"
+  },
+  {
+    "name": "Greedy.Jump.first",
+    "file": "Conjectures/Jump/Seed.lean",
+    "first": 55,
+    "last": 65,
+    "signature": "Greedy.Jump.first {a : ℕ → ℤ} (h : Greedy.Jump.form.Run a) : Greedy.Jump.Start a 29 64 5"
+  },
+  {
+    "name": "Greedy.Jump.Start.next",
+    "file": "Conjectures/Jump/Jump.lean",
+    "first": 50,
+    "last": 54,
+    "signature": "Greedy.Jump.Start.next {a : ℕ → ℤ} {i : ℕ} {y m : ℤ} (s : Greedy.Jump.Start a i y m) (h : Greedy.Jump.form.Run a) :\n  Greedy.Jump.Start a (i + (24 * m - 4).toNat) (y + 48 * m - 11) (4 * m - 1)"
+  },
+  {
+    "name": "Greedy.Jump.jumps",
+    "file": "Conjectures/Jump/Theorem.lean",
+    "first": 38,
+    "last": 47,
+    "signature": "Greedy.Jump.jumps {a : ℕ → ℤ} (h : Greedy.Jump.form.Run a) (r : ℕ) :\n  ∃ n,\n    0 < n ∧\n      3 * ↑n = 112 * 4 ^ r - 10 + 12 * ↑r ∧ 3 * a n = 224 * 4 ^ r - 32 + 15 * ↑r ∧ a n - a (n - 1) = 14 * 4 ^ r + 1"
+  },
+  {
+    "name": "Greedy.Jump.counterexample_1_20",
+    "file": "Conjectures/Jump/Theorem.lean",
+    "first": 82,
+    "last": 87,
+    "signature": "Greedy.Jump.counterexample_1_20 :\n  Greedy.Jump.form.d = 6 ∧\n    Greedy.Jump.form.c 0 ≠ 0 ∧\n      Greedy.Jump.form.slope = 1 ∧\n        (∃! a, Greedy.Jump.form.Run a) ∧\n          ∀ (a : ℕ → ℤ),\n            Greedy.Jump.form.Run a → (∀ (N : ℕ) (B : ℤ), ∃ i ≥ N, B < a (i + 1) - a i) ∧ ¬Greedy.PeriodicGaps a"
+  },
+  {
+    "name": "Greedy.Jump.estimates",
+    "file": "Conjectures/Jump/Count.lean",
+    "first": 85,
+    "last": 108,
+    "signature": "Greedy.Jump.estimates {a : ℕ → ℤ} {x : ℤ} (h : Greedy.Jump.form.Run a) (hx : 64 ≤ x) :\n  ∃ r, 4 ^ r ≤ x ∧ x - 60 ≤ 2 * Greedy.Jump.count a x ∧ 13 * Greedy.Jump.count a x ≤ 8 * x + 12 * ↑r + 250"
+  },
+  {
+    "name": "Greedy.Jump.densities",
+    "file": "Conjectures/Jump/Density.lean",
+    "first": 86,
+    "last": 87,
+    "signature": "Greedy.Jump.densities {a : ℕ → ℤ} (h : Greedy.Jump.form.Run a) :\n  Greedy.Jump.LowerDensity a 1 2 ∧ Greedy.Jump.UpperDensity a 8 13"
+  },
+  {
+    "name": "Greedy.Jump.no_density",
+    "file": "Conjectures/Jump/Density.lean",
+    "first": 78,
+    "last": 84,
+    "signature": "Greedy.Jump.no_density {a : ℕ → ℤ} (h : Greedy.Jump.form.Run a) (N : ℤ) :\n  ∃ x ≥ N, ∃ y ≥ N, 0 < x ∧ 0 < y ∧ 20 * Greedy.Jump.count a x < 11 * x ∧ 3 * y < 5 * Greedy.Jump.count a y"
+  },
+  {
+    "name": "Greedy.Jump.blocks_of_automatic",
+    "file": "Conjectures/Jump/Blocks.lean",
+    "first": 21,
+    "last": 31,
+    "signature": "Greedy.Jump.blocks_of_automatic {b : ℕ} {a : ℕ → ℤ} (h : Greedy.Automatic b fun n => Greedy.Occurs a ↑n) :\n  ∃ σ,\n    ∃ (_ : Finite σ),\n      ∃ key,\n        ∀ (p q : ℕ),\n          key p = key q → ∀ (k t : ℕ), t < b ^ k → (Greedy.Occurs a ↑(b ^ k * p + t) ↔ Greedy.Occurs a ↑(b ^ k * q + t))"
+  },
+  {
+    "name": "Greedy.Jump.nonautomatic",
+    "file": "Conjectures/Jump/Nonautomatic.lean",
+    "first": 42,
+    "last": 72,
+    "signature": "Greedy.Jump.nonautomatic {a : ℕ → ℤ} (h : Greedy.Jump.form.Run a) (b : ℕ) :\n  ¬Greedy.Automatic b fun n => Greedy.Occurs a ↑n"
+  },
+  {
+    "name": "Greedy.Orbit.span_sum",
+    "file": "Conjectures/Orbit/Span.lean",
+    "first": 66,
+    "last": 72,
+    "signature": "Greedy.Orbit.span_sum {H : ℕ} (hH : 0 < H) :\n  Greedy.Orbit.distance H (Greedy.Orbit.firstReturn H hH) =\n    2 * Greedy.Orbit.firstReturn H hH + ∑ w ∈ Greedy.Orbit.cycleSet H hH, Greedy.Orbit.fstGap w"
+  },
+  {
+    "name": "Greedy.Orbit.periodSpan_bound",
+    "file": "Conjectures/Orbit/Span.lean",
+    "first": 141,
+    "last": 148,
+    "signature": "Greedy.Orbit.periodSpan_bound (p : ℕ) (hp : 2 ≤ p) :\n  have L := (Greedy.Orbit.periodSpan p).1;\n  have V := (Greedy.Orbit.periodSpan p).2;\n  V + 1 ≤ L + 2 ^ (p - 1) ∧ V + 1 ≤ 2 ^ p ∧ (V + 1 = 2 ^ p ↔ L = 2 ^ (p - 1))"
+  },
+  {
+    "name": "Greedy.Orbit.gap_frequencies",
+    "file": "Conjectures/Orbit/Frequencies.lean",
+    "first": 76,
+    "last": 82,
+    "signature": "Greedy.Orbit.gap_frequencies {k H : ℕ} {hH : 0 < H} {a : ℕ → ℤ} (h : (Greedy.Orbit.form H hH).Run a) (hk : 1 ≤ k) :\n  have E := Greedy.Orbit.firstReturn H hH;\n  (∑ j ∈ Finset.range E, if a (2 * j + 1) - a (2 * j) = ↑k then 1 else 0) =\n    ∑ j ∈ Finset.range E, if ↑k < a (2 * j + 1 + 1) - a (2 * j + 1) then 1 else 0"
+  },
+  {
+    "name": "Greedy.Form.Path.nonpos_active",
+    "file": "Conjectures/Nonpositive/Active.lean",
+    "first": 22,
+    "last": 61,
+    "signature": "Greedy.Form.Path.nonpos_active {F : Greedy.Form} {a : ℕ → ℤ} {i k : ℕ} (h : F.Path a) (hs : F.slope ≤ 0)\n  (hk : k + F.d = i + 1) : ↑(F.active a k (a i)).card ≤ F.cost * ↑F.d + 1"
+  },
+  {
+    "name": "Greedy.Form.Path.negative_tail",
+    "file": "Conjectures/Nonpositive/Negative.lean",
+    "first": 42,
+    "last": 102,
+    "signature": "Greedy.Form.Path.negative_tail {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Path a) (hs : F.slope < 0) (k : ℕ) :\n  2 * F.startIndex < k + F.d →\n    F.Legal a k (a (k + F.d)) ∧ F.value a k < 0 ∧ ∀ (x : ℤ), a (k + F.d - 1) < x → x ≤ a (k + F.d) → F.trial a k x < 0"
+  },
+  {
+    "name": "Greedy.Form.survives_iff_negative",
+    "file": "Conjectures/Nonpositive/Theorem.lean",
+    "first": 19,
+    "last": 37,
+    "signature": "Greedy.Form.survives_iff_negative (F : Greedy.Form) (hs : F.slope < 0) : F.survives = true ↔ ∃ a, F.Run a"
+  },
+  {
+    "name": "Greedy.Form.survives_iff_outside",
+    "file": "Conjectures/Nonpositive/Theorem.lean",
+    "first": 39,
+    "last": 43,
+    "signature": "Greedy.Form.survives_iff_outside (F : Greedy.Form) (h₀ : F.slope ≠ 0) (h₁ : F.slope ≠ 1) :\n  F.survives = true ↔ ∃ a, F.Run a"
+  },
+  {
+    "name": "Greedy.Form.negative_consecutive",
+    "file": "Conjectures/Nonpositive/Theorem.lean",
+    "first": 80,
+    "last": 87,
+    "signature": "Greedy.Form.negative_consecutive {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : F.slope < 0) (i : ℕ) :\n  i ≥ F.settled → a (i + 1) = a i + 1"
+  },
+  {
+    "name": "Greedy.Form.negative_cofinite",
+    "file": "Conjectures/Nonpositive/Theorem.lean",
+    "first": 89,
+    "last": 98,
+    "signature": "Greedy.Form.negative_cofinite {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : F.slope < 0) (z : ℤ) :\n  a F.settled ≤ z → Greedy.Occurs a z"
+  },
+  {
+    "name": "Greedy.Form.relative_periodic_zero",
+    "file": "Conjectures/Nonpositive/Zero.lean",
+    "first": 68,
+    "last": 91,
+    "signature": "Greedy.Form.relative_periodic_zero {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : F.slope = 0) (hr : F.Relative a) :\n  Greedy.PeriodicGaps a"
+  },
+  {
+    "name": "Greedy.Form.large_zero",
+    "file": "Conjectures/Nonpositive/Zero.lean",
+    "first": 94,
+    "last": 97,
+    "signature": "Greedy.Form.large_zero {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : F.slope = 0) (hn : ¬Greedy.PeriodicGaps a)\n  (N : ℕ) : ∃ i ≥ N, a i < F.cost * ↑F.d * (a (i + 1) - a i)"
+  },
+  {
+    "name": "Greedy.relative_from_density",
+    "file": "Conjectures/Nonpositive/Density.lean",
+    "first": 45,
+    "last": 58,
+    "signature": "Greedy.relative_from_density {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hc : Greedy.DensityCauchy a) (D : ℤ)\n  (hd : 0 ≤ D) : ∃ N, ∀ i ≥ N, D * (a (i + 1) - a i) ≤ a i"
+  },
+  {
+    "name": "Greedy.PeriodicGaps.rational",
+    "file": "Conjectures/Nonpositive/Density.lean",
+    "first": 94,
+    "last": 107,
+    "signature": "Greedy.PeriodicGaps.rational {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hp : Greedy.PeriodicGaps a) :\n  Greedy.RationalBound a"
+  },
+  {
+    "name": "Greedy.density_iff_periodic_zero",
+    "file": "Conjectures/Nonpositive/Density.lean",
+    "first": 109,
+    "last": 114,
+    "signature": "Greedy.density_iff_periodic_zero {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : F.slope = 0) :\n  Greedy.DensityCauchy a ↔ Greedy.PeriodicGaps a"
+  },
+  {
+    "name": "Greedy.density_iff_rational_zero",
+    "file": "Conjectures/Nonpositive/Density.lean",
+    "first": 116,
+    "last": 118,
+    "signature": "Greedy.density_iff_rational_zero {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : F.slope = 0) :\n  Greedy.DensityCauchy a ↔ Greedy.RationalBound a"
+  },
+  {
+    "name": "Greedy.Form.Cert.sound",
+    "file": "Conjectures/Nonpositive/Certificate.lean",
+    "first": 115,
+    "last": 127,
+    "signature": "Greedy.Form.Cert.sound {F : Greedy.Form} {a : ℕ → ℤ} {n m : ℕ} (h : F.Path a) (hs : F.slope = 0) (cert : F.Cert a n m) :\n  F.Run a ∧ ∀ i ≥ n, a (i + (m - n) + 1) - a (i + (m - n)) = a (i + 1) - a i"
+  },
+  {
+    "name": "Greedy.Form.Cert.complete",
+    "file": "Conjectures/Nonpositive/Certificate.lean",
+    "first": 129,
+    "last": 147,
+    "signature": "Greedy.Form.Cert.complete {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : F.slope = 0) (per : Greedy.PeriodicGaps a) :\n  ∃ n m, F.Cert a n m"
+  },
+  {
+    "name": "Greedy.Form.checkZero_sound",
+    "file": "Conjectures/Nonpositive/Verify.lean",
+    "first": 65,
+    "last": 69,
+    "signature": "Greedy.Form.checkZero_sound {F : Greedy.Form} {n m : ℕ} (h : F.checkZero n m = true) :\n  n < m ∧\n    F.Run F.compute ∧ ∀ i ≥ n, F.compute (i + (m - n) + 1) - F.compute (i + (m - n)) = F.compute (i + 1) - F.compute i"
+  },
+  {
+    "name": "Greedy.Form.checkZero_iff",
+    "file": "Conjectures/Nonpositive/Verify.lean",
+    "first": 71,
+    "last": 80,
+    "signature": "Greedy.Form.checkZero_iff {F : Greedy.Form} (hs : F.slope = 0) :\n  (∃ n m, F.checkZero n m = true) ↔ ∃ a, F.Run a ∧ Greedy.DensityCauchy a"
+  },
+  {
+    "name": "Greedy.Form.verifyCycle_sound",
+    "file": "Conjectures/Nonpositive/Prefix.lean",
+    "first": 60,
+    "last": 65,
+    "signature": "Greedy.Form.verifyCycle_sound {F : Greedy.Form} {m n : ℕ} {xs : Array ℤ} (h : F.verifyCycle xs n m = true) :\n  F.checkZero n m = true ∧ ∀ i < m + F.d, Greedy.Form.lookup xs i = F.compute i"
+  },
+  {
+    "name": "Greedy.Form.verifyDeath_sound",
+    "file": "Conjectures/Nonpositive/Prefix.lean",
+    "first": 67,
+    "last": 80,
+    "signature": "Greedy.Form.verifyDeath_sound {F : Greedy.Form} {m : ℕ} {xs : Array ℤ} (h : F.verifyDeath xs m = true) :\n  (¬∃ a, F.Run a) ∧ ∀ i < m + F.d, Greedy.Form.lookup xs i = F.compute i"
+  },
+  {
+    "name": "Greedy.Nonpositive.cycle_checked",
+    "file": "Conjectures/Nonpositive/Example.lean",
+    "first": 24,
+    "last": 24,
+    "signature": "Greedy.Nonpositive.cycle_checked : Greedy.Nonpositive.sample.checkZero 0 8 = true"
+  },
+  {
+    "name": "Greedy.Nonpositive.cycle",
+    "file": "Conjectures/Nonpositive/Example.lean",
+    "first": 26,
+    "last": 43,
+    "signature": "Greedy.Nonpositive.cycle :\n  Greedy.Nonpositive.sample.Run Greedy.Nonpositive.sample.compute ∧\n    (∀ (i : ℕ), Greedy.Nonpositive.sample.compute (i + 8) - Greedy.Nonpositive.sample.compute i = 18) ∧\n      ∀ (a : ℕ → ℤ), Greedy.Nonpositive.sample.Run a → Greedy.DensityCauchy a"
+  },
+  {
+    "name": "Greedy.Spectral.recognizes",
+    "file": "Conjectures/Spectral/Machine.lean",
+    "first": 110,
+    "last": 113,
+    "signature": "Greedy.Spectral.recognizes {t : ℕ} {ht : 2 ≤ t} {a : ℕ → ℤ} (h : (Greedy.Spectral.pair t ht).Run a)\n  (ds : List (Fin (Greedy.Spectral.radix t))) :\n  ds ∈ (Greedy.Spectral.machine t).accepts ↔ Greedy.Occurs a ↑(Greedy.readDigits ds)"
+  },
+  {
+    "name": "Greedy.Spectral.minimal",
+    "file": "Conjectures/Spectral/Machine.lean",
+    "first": 120,
+    "last": 145,
+    "signature": "Greedy.Spectral.minimal {t : ℕ} (ht : 2 ≤ t) : Greedy.Spectral.Minimal t"
+  },
+  {
+    "name": "Greedy.Spectral.spectrum",
+    "file": "Conjectures/Spectral/Spectrum.lean",
+    "first": 52,
+    "last": 101,
+    "signature": "Greedy.Spectral.spectrum {t : ℕ} {K : Type} [Field K] [CharZero K] (ht : 2 ≤ t) (z : K) :\n  Greedy.Spectral.Eigen t z ↔ z = ↑(Greedy.Spectral.radix t) ∨ z = 1 ∨ z = -1"
+  },
+  {
+    "name": "Greedy.Spectral.both_signs",
+    "file": "Conjectures/Spectral/Drift.lean",
+    "first": 122,
+    "last": 129,
+    "signature": "Greedy.Spectral.both_signs {t : ℕ} {ht : 2 ≤ t} {a : ℕ → ℤ} (h : (Greedy.Spectral.pair t ht).Run a) (l : ℕ) :\n  ∃ i j,\n    a i < 2 * ↑(Greedy.Spectral.radix t) ^ (2 * l) ∧\n      a j < 2 * ↑(Greedy.Spectral.radix t) ^ (2 * l) ∧\n        Greedy.Spectral.err (Greedy.Spectral.radix t) a i = 1 + ↑l ∧\n          Greedy.Spectral.err (Greedy.Spectral.radix t) a j = 1 - ↑l"
+  },
+  {
+    "name": "Greedy.Spectral.logarithmic",
+    "file": "Conjectures/Spectral/Upper.lean",
+    "first": 35,
+    "last": 73,
+    "signature": "Greedy.Spectral.logarithmic {t : ℕ} {ht : 2 ≤ t} {a : ℕ → ℤ} (h : (Greedy.Spectral.pair t ht).Run a) (l i : ℕ)\n  (hi : a i < ↑(Greedy.Spectral.radix t) ^ l) :\n  |Greedy.Spectral.err (Greedy.Spectral.radix t) a i| ≤\n    ↑l * (2 * ↑(Greedy.Spectral.radix t) ^ 2 + ↑(Greedy.Spectral.radix t) + 1)"
+  },
+  {
+    "name": "Greedy.Spectral.no_line",
+    "file": "Conjectures/Spectral/Drift.lean",
+    "first": 133,
+    "last": 146,
+    "signature": "Greedy.Spectral.no_line {t : ℕ} {ht : 2 ≤ t} {a : ℕ → ℤ} (h : (Greedy.Spectral.pair t ht).Run a) (M : ℤ) :\n  ∃ i j, M * (↑i + 1 + (↑j + 1)) < (↑i + 1) * a j - (↑j + 1) * a i"
+  },
+  {
+    "name": "Greedy.Spectral.no_gap_blocks",
+    "file": "Conjectures/Spectral/Theorem.lean",
+    "first": 74,
+    "last": 85,
+    "signature": "Greedy.Spectral.no_gap_blocks {t : ℕ} {ht : 2 ≤ t} {a : ℕ → ℤ} (h : (Greedy.Spectral.pair t ht).Run a) :\n  ¬Greedy.Spectral.GapBlocks (Greedy.Spectral.radix t) a"
+  },
+  {
+    "name": "Greedy.Spectral.parity_nonautomatic",
+    "file": "Conjectures/Spectral/Theorem.lean",
+    "first": 91,
+    "last": 93,
+    "signature": "Greedy.Spectral.parity_nonautomatic {t : ℕ} {ht : 2 ≤ t} {a : ℕ → ℤ} (h : (Greedy.Spectral.pair t ht).Run a) {f : ℕ → ℤ}\n  {c : ℕ} (hf : ∀ (n : ℕ), f (n + c) = a n) : ¬Greedy.AutomaticOutput (Greedy.Spectral.radix t) fun n => f n % 2"
+  },
+  {
+    "name": "Greedy.Spectral.nonregular",
+    "file": "Conjectures/Spectral/Theorem.lean",
+    "first": 95,
+    "last": 97,
+    "signature": "Greedy.Spectral.nonregular {t : ℕ} {ht : 2 ≤ t} {a : ℕ → ℤ} (h : (Greedy.Spectral.pair t ht).Run a) {f : ℕ → ℤ} {c : ℕ}\n  (hf : ∀ (n : ℕ), f (n + c) = a n) : ¬Greedy.Regular (Greedy.Spectral.radix t) f"
+  },
+  {
+    "name": "Greedy.Spectral.counterexample_1_19",
+    "file": "Conjectures/Spectral/Theorem.lean",
+    "first": 101,
+    "last": 113,
+    "signature": "Greedy.Spectral.counterexample_1_19 {t : ℕ} (ht : 2 ≤ t) :\n  (Greedy.Spectral.pair t ht).slope = ↑(Greedy.Spectral.radix t) ∧\n    (∃ a, (Greedy.Spectral.pair t ht).Run a) ∧\n      Greedy.Spectral.Minimal t ∧\n        (∀ (K : Type) [inst : Field K] [CharZero K] (z : K),\n            Greedy.Spectral.Eigen t z ↔ z = ↑(Greedy.Spectral.radix t) ∨ z = 1 ∨ z = -1) ∧\n          ∀ (a : ℕ → ℤ),\n            (Greedy.Spectral.pair t ht).Run a →\n              (∀ (ds : List (Fin (Greedy.Spectral.radix t))),\n                  ds ∈ (Greedy.Spectral.machine t).accepts ↔ Greedy.Occurs a ↑(Greedy.readDigits ds)) ∧\n                (∀ (M : ℤ), ∃ i j, M * (↑i + 1 + (↑j + 1)) < (↑i + 1) * a j - (↑j + 1) * a i) ∧\n                  (∀ (c : ℕ) (f : ℕ → ℤ), (∀ (n : ℕ), f (n + c) = a n) → ¬Greedy.Regular (Greedy.Spectral.radix t) f) ∧\n                    ¬Greedy.AutomaticOutput (Greedy.Spectral.radix t) (Greedy.Spectral.delta a)"
+  },
+  {
+    "name": "Greedy.Hidden.closed",
+    "file": "Conjectures/Hidden/State.lean",
+    "first": 87,
+    "last": 93,
+    "signature": "Greedy.Hidden.closed (w : Greedy.Hidden.Quad) :\n  w ∈ Greedy.Hidden.words → ∀ (r : Fin 5), Greedy.Hidden.take4 (Greedy.Hidden.child w ↑r) ∈ Greedy.Hidden.words"
+  },
+  {
+    "name": "Greedy.Hidden.checked",
+    "file": "Conjectures/Hidden/Check.lean",
+    "first": 34,
+    "last": 39,
+    "signature": "Greedy.Hidden.checked (w : Greedy.Hidden.Quad) :\n  w ∈ Greedy.Hidden.words → ∀ (r : Fin 5), Greedy.Hidden.valid (Greedy.Hidden.child w ↑r) = true"
+  },
+  {
+    "name": "Greedy.Hidden.recognizes",
+    "file": "Conjectures/Hidden/Recognition.lean",
+    "first": 101,
+    "last": 104,
+    "signature": "Greedy.Hidden.recognizes {a : ℕ → ℤ} (h : Greedy.Hidden.form.Run a) (ds : List (Fin 5)) :\n  ds ∈ Greedy.Hidden.machine.accepts ↔ Greedy.Occurs a ↑(Greedy.readDigits ds)"
+  },
+  {
+    "name": "Greedy.Hidden.enclosure",
+    "file": "Conjectures/Hidden/Discrepancy.lean",
+    "first": 52,
+    "last": 64,
+    "signature": "Greedy.Hidden.enclosure (k : Greedy.Hidden.Level) (m : Greedy.Hidden.State) (r : Fin 5) :\n  Greedy.Hidden.lo k (Greedy.Hidden.go m ↑r) ≤\n      Greedy.Hidden.lo (Greedy.Hidden.up k) m + Greedy.Hidden.partialSum k m ↑r ∧\n    Greedy.Hidden.hi (Greedy.Hidden.up k) m + Greedy.Hidden.partialSum k m ↑r ≤\n      Greedy.Hidden.hi k (Greedy.Hidden.go m ↑r)"
+  },
+  {
+    "name": "Greedy.Hidden.bounded",
+    "file": "Conjectures/Hidden/Discrepancy.lean",
+    "first": 135,
+    "last": 139,
+    "signature": "Greedy.Hidden.bounded {a : ℕ → ℤ} (h : Greedy.Hidden.form.Run a) (i : ℕ) :\n  0 ≤ 6 * (↑i + 1) - 5 * a i ∧ 6 * (↑i + 1) - 5 * a i ≤ 19"
+  },
+  {
+    "name": "Greedy.Hidden.minimal",
+    "file": "Conjectures/Hidden/Minimal.lean",
+    "first": 44,
+    "last": 51,
+    "signature": "Greedy.Hidden.minimal : Greedy.Hidden.Minimal"
+  },
+  {
+    "name": "Greedy.Hidden.spectrum",
+    "file": "Conjectures/Hidden/Spectrum.lean",
+    "first": 118,
+    "last": 129,
+    "signature": "Greedy.Hidden.spectrum {K : Type} [Field K] [CharZero K] (z : K) :\n  Greedy.Hidden.Eigen z ↔ z = 5 ∨ z = 3 ∨ z = 1 ∨ z = 0 ∨ z = -1"
+  },
+  {
+    "name": "Greedy.Hidden.counterexample_1_19_second",
+    "file": "Conjectures/Hidden/Theorem.lean",
+    "first": 40,
+    "last": 49,
+    "signature": "Greedy.Hidden.counterexample_1_19_second :\n  Greedy.Hidden.form.slope = 5 ∧\n    (∃ a, Greedy.Hidden.form.Run a) ∧\n      Greedy.Hidden.Minimal ∧\n        (∀ (K : Type) [inst : Field K] [CharZero K] (z : K),\n            Greedy.Hidden.Eigen z ↔ z = 5 ∨ z = 3 ∨ z = 1 ∨ z = 0 ∨ z = -1) ∧\n          ∀ (a : ℕ → ℤ),\n            Greedy.Hidden.form.Run a →\n              (∀ (ds : List (Fin 5)), ds ∈ Greedy.Hidden.machine.accepts ↔ Greedy.Occurs a ↑(Greedy.readDigits ds)) ∧\n                (∀ (n : ℕ), -5 ≤ Greedy.Hidden.total 0 n ∧ Greedy.Hidden.total 0 n ≤ 14) ∧\n                  ∀ (i : ℕ), 1 ≤ 6 * (↑i + 1) - 5 * a i ∧ 6 * (↑i + 1) - 5 * a i ≤ 19"
+  },
+  {
+    "name": "Greedy.Hidden.sharp",
+    "file": "Conjectures/Hidden/Theorem.lean",
+    "first": 18,
+    "last": 38,
+    "signature": "Greedy.Hidden.sharp {a : ℕ → ℤ} (h : Greedy.Hidden.form.Run a) :\n  (∀ (i : ℕ), 1 ≤ 6 * (↑i + 1) - 5 * a i ∧ 6 * (↑i + 1) - 5 * a i ≤ 19) ∧ 6 - 5 * a 0 = 1 ∧ 6 * 19 - 5 * a 18 = 19"
+  },
+  {
+    "name": "Greedy.Strip.Final.lift",
+    "file": "Conjectures/Windows/Lift.lean",
+    "first": 45,
+    "last": 53,
+    "signature": "Greedy.Strip.Final.lift {b H K l r : ℕ} {S : Greedy.Strip b} {x : ℤ} (f : S.Final H x) (e : S.Exact H) (le : H ≤ K)\n  (left : K ≤ r) (right : r + K < b ^ l) :\n  S.Final K (Greedy.Strip.loc b l r x) ∧ S.Reach H x (Greedy.Strip.loc b l r x) ∧ S.Reach H (Greedy.Strip.loc b l r x) x"
+  },
+  {
+    "name": "Greedy.Strip.Final.proj",
+    "file": "Conjectures/Windows/Lift.lean",
+    "first": 55,
+    "last": 62,
+    "signature": "Greedy.Strip.Final.proj {b H K : ℕ} {S : Greedy.Strip b} {x : ℤ} (f : S.Final K x) (e : S.Exact H) (le : H ≤ K) :\n  S.Final H x"
+  },
+  {
+    "name": "Greedy.Strip.Final.reflect",
+    "file": "Conjectures/Windows/Lift.lean",
+    "first": 66,
+    "last": 71,
+    "signature": "Greedy.Strip.Final.reflect {b H K : ℕ} {S : Greedy.Strip b} {x y : ℤ} (fy : S.Final K y) (e : S.Exact H)\n  (e' : S.Exact K) (p : S.Reach H x y) : S.Reach K x y"
+  },
+  {
+    "name": "Greedy.Strip.Final.period",
+    "file": "Conjectures/Windows/Lift.lean",
+    "first": 76,
+    "last": 86,
+    "signature": "Greedy.Strip.Final.period {b H K d : ℕ} {S : Greedy.Strip b} {x : ℤ} (f : S.Final K x) (e : S.Exact H) (e' : S.Exact K)\n  (le : H ≤ K) : S.DividesPeriod H x d ↔ S.DividesPeriod K x d"
+  },
+  {
+    "name": "Greedy.Strip.single_iff",
+    "file": "Conjectures/Windows/Lift.lean",
+    "first": 90,
+    "last": 100,
+    "signature": "Greedy.Strip.single_iff {b H K : ℕ} {S : Greedy.Strip b} (e : S.Exact H) (le : H ≤ K) : S.Single H ↔ S.Single K"
+  },
+  {
+    "name": "Greedy.Strip.Exact.enlarge",
+    "file": "Conjectures/Windows/Core.lean",
+    "first": 64,
+    "last": 78,
+    "signature": "Greedy.Strip.Exact.enlarge {b H : ℕ} {S : Greedy.Strip b} (e : S.Exact H) (m : ℕ) : (S.core m).Exact (H + m)"
+  },
+  {
+    "name": "Greedy.Strip.single_core",
+    "file": "Conjectures/Windows/Core.lean",
+    "first": 86,
+    "last": 102,
+    "signature": "Greedy.Strip.single_core {b H : ℕ} {S : Greedy.Strip b} (e : S.Exact H) (m : ℕ) : S.Single H ↔ (S.core m).Single (H + m)"
+  },
+  {
+    "name": "Greedy.Strip.mixing_core",
+    "file": "Conjectures/Windows/Core.lean",
+    "first": 104,
+    "last": 118,
+    "signature": "Greedy.Strip.mixing_core {b H : ℕ} {S : Greedy.Strip b} (e : S.Exact H) (m : ℕ) : S.Mixing H ↔ (S.core m).Mixing (H + m)"
+  },
+  {
+    "name": "Greedy.Strip.contraction",
+    "file": "Conjectures/Windows/Blocks.lean",
+    "first": 78,
+    "last": 108,
+    "signature": "Greedy.Strip.contraction {b H k : ℕ} {S : Greedy.Strip b} {f : ℤ → ℤ} {y : ℤ} (o : S.Observable H f) (e : S.Exact H)\n  (hy : S.dom y) (reach : ∀ (x : ℤ), S.dom x → S.Path H x k y) (j : ℕ) :\n  ∃ a,\n    0 ≤ a ∧\n      a + (↑b ^ k - 1) ^ j ≤ ↑b ^ (k * j) ∧\n        ∀ (x : ℤ),\n          S.dom x → a ≤ Greedy.Strip.block b f (k * j) x ∧ Greedy.Strip.block b f (k * j) x ≤ a + (↑b ^ k - 1) ^ j"
+  },
+  {
+    "name": "Greedy.Strip.interval_bound",
+    "file": "Conjectures/Windows/Intervals.lean",
+    "first": 72,
+    "last": 101,
+    "signature": "Greedy.Strip.interval_bound {N B : ℕ} {a w : ℤ} {f : ℤ → ℤ} (hf : ∀ (x : ℤ), 0 ≤ f x ∧ f x ≤ 1) (hp : 0 < B)\n  (ha : 0 ≤ a) (hw : 0 ≤ w) (hab : a + w ≤ ↑B)\n  (blocks : ∀ (q : ℤ), ↑N ≤ |q| → a ≤ Greedy.Strip.tally f (↑B * q) B ∧ Greedy.Strip.tally f (↑B * q) B ≤ a + w) (x : ℤ)\n  (n : ℕ) : |↑B * Greedy.Strip.tally f x n - a * ↑n| ≤ w * ↑n + (2 * ↑N + 7) * ↑B ^ 2"
+  },
+  {
+    "name": "Greedy.Strip.mixing_of_aperiodic",
+    "file": "Conjectures/Windows/Aperiodic.lean",
+    "first": 93,
+    "last": 102,
+    "signature": "Greedy.Strip.mixing_of_aperiodic {b H : ℕ} {S : Greedy.Strip b} (e : S.Exact H) (g : S.UniqueAperiodic H) : S.Mixing H"
+  },
+  {
+    "name": "Greedy.Strip.aperiodic_core",
+    "file": "Conjectures/Windows/Aperiodic.lean",
+    "first": 114,
+    "last": 118,
+    "signature": "Greedy.Strip.aperiodic_core {b H : ℕ} {S : Greedy.Strip b} (e : S.Exact H) (m : ℕ) :\n  S.UniqueAperiodic H ↔ (S.core m).UniqueAperiodic (H + m)"
+  },
+  {
+    "name": "Greedy.Strip.word_frequencies",
+    "file": "Conjectures/Windows/Aperiodic.lean",
+    "first": 121,
+    "last": 124,
+    "signature": "Greedy.Strip.word_frequencies {b H : ℕ} {S : Greedy.Strip b} (e : S.Exact H) (g : S.UniqueAperiodic H) {N : ℕ}\n  (tails : ∀ (z : ℤ), ↑N ≤ |z| → S.dom z) (w : List Bool) : Greedy.Strip.UniformFrequency (S.markWord w)"
+  },
+  {
+    "name": "Greedy.Strip.reversal",
+    "file": "Conjectures/Windows/Reversal.lean",
+    "first": 86,
+    "last": 95,
+    "signature": "Greedy.Strip.reversal {b H : ℕ} {S : Greedy.Strip b} {a c : ℕ → ℤ} (e : S.Exact H) (g : S.UniqueAperiodic H) {N : ℕ}\n  (tails : ∀ (z : ℤ), ↑N ≤ |z| → S.dom z) (ha : S.RightRay a) (hc : S.LeftRay c) (w : List Bool) (M : ℤ) (hM : 0 < M) :\n  ∃ T,\n    0 < T ∧\n      ∀ (n m : ℕ),\n        T ≤ ↑n →\n          T ≤ ↑m →\n            M *\n                |↑m * Greedy.Strip.tally (Greedy.Strip.indicator a w) 1 n -\n                    ↑n * Greedy.Strip.tally (Greedy.Strip.indicator c w.reverse) 1 m| ≤\n              ↑n * ↑m"
+  },
+  {
+    "name": "Greedy.Trap.periodic_iff_gaps",
+    "file": "Conjectures/Traps/Tails.lean",
+    "first": 129,
+    "last": 137,
+    "signature": "Greedy.Trap.periodic_iff_gaps {a : ℕ → ℤ} {F : Greedy.Form} (run : F.Run a) :\n  (Greedy.Trap.Eventual fun n => Greedy.Occurs a ↑n) ↔ Greedy.PeriodicGaps a"
+  },
+  {
+    "name": "Greedy.Trap.test_iff",
+    "file": "Conjectures/Traps/Balance.lean",
+    "first": 42,
+    "last": 58,
+    "signature": "Greedy.Trap.test_iff {a : ℕ → ℤ} {j h : ℕ} {q : ℤ} {F : Greedy.Form} (hs : 2 ≤ F.slope) (hq : 0 < q) :\n  Greedy.Trap.test F a j h q = true ↔ Greedy.Trap.Balance F a j h q"
+  },
+  {
+    "name": "Greedy.Trap.conjecture_1_22",
+    "file": "Conjectures/Traps/Balance.lean",
+    "first": 97,
+    "last": 108,
+    "signature": "Greedy.Trap.conjecture_1_22 {a : ℕ → ℤ} {F : Greedy.Form} (run : F.Run a) (hs : 2 ≤ F.slope) :\n  Greedy.PeriodicGaps a ↔\n    ∃ t h q, Greedy.Trap.Full F t h q ∧ Greedy.Trap.Tail (Greedy.Occurs a) (Greedy.Trap.Residues t 0 h q)"
+  },
+  {
+    "name": "Greedy.Trap.DepthModel.bound",
+    "file": "Conjectures/Traps/Depth.lean",
+    "first": 41,
+    "last": 52,
+    "signature": "Greedy.Trap.DepthModel.bound {X σ : Type} {R : X → ℕ → Prop} {key : X → σ} {x : X} {n : ℕ} [Fintype σ]\n  (h : Greedy.Trap.DepthModel key R) {last : Bool} (e : Greedy.Trap.Extreme R last x n) : n < Fintype.card σ"
+  },
+  {
+    "name": "Greedy.Trap.Reads.small_period",
+    "file": "Conjectures/Traps/Periods.lean",
+    "first": 91,
+    "last": 110,
+    "signature": "Greedy.Trap.Reads.small_period {σ : Type} {b : ℕ} {key : ℕ → σ} {P : ℕ → Prop} [Fintype σ]\n  (h : Greedy.Trap.Reads b key P) (per : Greedy.Trap.Eventual P) {L : ℕ} (hl : Fintype.card σ * Fintype.card σ ≤ L) :\n  ∃ d, 0 < d ∧ d ≤ Fintype.card σ ∧ ∃ t, Greedy.Trap.PeriodFrom P t (b ^ L * d)"
+  },
+  {
+    "name": "Greedy.Trap.Reads.fixed",
+    "file": "Conjectures/Traps/Decide.lean",
+    "first": 55,
+    "last": 75,
+    "signature": "Greedy.Trap.Reads.fixed {σ : Type} {b k p : ℕ} {key : ℕ → σ} {P : ℕ → Prop} [Fintype σ] (h : Greedy.Trap.Reads b key P)\n  (hp : p ≤ b ^ k) {L : ℕ} (cap : Fintype.card σ * Fintype.card σ ≤ L) :\n  (∃ t, Greedy.Trap.PeriodFrom P t p) ↔ ∀ n < b ^ L * b ^ L, b ^ L ≤ n → ¬Greedy.Trap.BadBlock P (b ^ k) p n"
+  },
+  {
+    "name": "Greedy.Trap.Reads.scan_iff",
+    "file": "Conjectures/Traps/Decide.lean",
+    "first": 86,
+    "last": 114,
+    "signature": "Greedy.Trap.Reads.scan_iff {σ : Type} {b : ℕ} {key : ℕ → σ} {P : ℕ → Prop} [Fintype σ] (h : Greedy.Trap.Reads b key P)\n  {N : ℕ} (cap : Fintype.card σ ≤ N) {out : ℕ → Bool} (ho : ∀ (n : ℕ), out n = true ↔ P n) :\n  Greedy.Trap.scan b N out = true ↔ Greedy.Trap.Eventual P"
+  },
+  {
+    "name": "Greedy.Form.periodic_iff",
+    "file": "Conjectures/Traps/Theorem.lean",
+    "first": 71,
+    "last": 82,
+    "signature": "Greedy.Form.periodic_iff (F : Greedy.Form) (hs : 2 ≤ F.slope) : F.periodic = true ↔ ∃ a, F.Run a ∧ Greedy.PeriodicGaps a"
+  },
+  {
+    "name": "Greedy.Form.enters_trap_iff",
+    "file": "Conjectures/Traps/Theorem.lean",
+    "first": 85,
+    "last": 91,
+    "signature": "Greedy.Form.enters_trap_iff (F : Greedy.Form) (hs : 2 ≤ F.slope) :\n  F.periodic = true ↔\n    ∃ a, F.Run a ∧ ∃ t h q, Greedy.Trap.Full F t h q ∧ Greedy.Trap.Tail (Greedy.Occurs a) (Greedy.Trap.Residues t 0 h q)"
+  },
+  {
+    "name": "Greedy.Trap.Witness.sound",
+    "file": "Conjectures/Traps/Certificate.lean",
+    "first": 43,
+    "last": 47,
+    "signature": "Greedy.Trap.Witness.sound {w : Greedy.Trap.Witness} {F : Greedy.Form} (ok : w.check F = true) :\n  F.Run w.seq ∧ Greedy.Trap.Shift w.seq w.j w.h w.q ∧ Greedy.PeriodicGaps w.seq"
+  },
+  {
+    "name": "Greedy.Trap.Witness.complete",
+    "file": "Conjectures/Traps/Certificate.lean",
+    "first": 69,
+    "last": 105,
+    "signature": "Greedy.Trap.Witness.complete {F : Greedy.Form} {a : ℕ → ℤ} (run : F.Run a) (hs : 2 ≤ F.slope)\n  (per : Greedy.PeriodicGaps a) : ∃ w, w.check F = true ∧ w.seq = a"
+  },
+  {
+    "name": "Greedy.Trap.Witness.check_iff",
+    "file": "Conjectures/Traps/Certificate.lean",
+    "first": 107,
+    "last": 114,
+    "signature": "Greedy.Trap.Witness.check_iff (F : Greedy.Form) (hs : 2 ≤ F.slope) :\n  (∃ w, w.check F = true) ↔ ∃ a, F.Run a ∧ Greedy.PeriodicGaps a"
+  },
+  {
+    "name": "Greedy.Trap.certified",
+    "file": "Conjectures/Traps/Examples.lean",
+    "first": 27,
+    "last": 28,
+    "signature": "Greedy.Trap.certified :\n  Greedy.Trap.eleven.check Greedy.Trap.eight = true ∧\n    Greedy.Trap.twelve.check Greedy.Trap.six = true ∧ Greedy.Trap.sixteen.check Greedy.Trap.symmetric = true"
+  },
+  {
+    "name": "Greedy.Trap.multi_class",
+    "file": "Conjectures/Traps/Examples.lean",
+    "first": 30,
+    "last": 37,
+    "signature": "Greedy.Trap.multi_class :\n  (Greedy.Trap.eight.Run Greedy.Trap.eleven.seq ∧ Greedy.Trap.Shift Greedy.Trap.eleven.seq 0 8 11) ∧\n    (Greedy.Trap.six.Run Greedy.Trap.twelve.seq ∧ Greedy.Trap.Shift Greedy.Trap.twelve.seq 8 8 12) ∧\n      Greedy.Trap.symmetric.Run Greedy.Trap.sixteen.seq ∧ Greedy.Trap.Shift Greedy.Trap.sixteen.seq 0 12 16"
+  },
+  {
+    "name": "Greedy.Trap.Census.checked",
+    "file": "Conjectures/Traps/Census.lean",
+    "first": 83,
+    "last": 84,
+    "signature": "Greedy.Trap.Census.checked :\n  Greedy.Trap.Census.rows.length = 53 ∧\n    (List.map Prod.fst Greedy.Trap.Census.rows).Nodup ∧ Greedy.Trap.Census.rows.all Greedy.Trap.Census.ok = true"
+  },
+  {
+    "name": "Greedy.Trap.Census.periods",
+    "file": "Conjectures/Traps/Census.lean",
+    "first": 86,
+    "last": 96,
+    "signature": "Greedy.Trap.Census.periods (c : List ℤ) (w : Greedy.Trap.Witness) (member : (c, w) ∈ Greedy.Trap.Census.rows) :\n  ∃ (ne : c.getLast?.getD 0 ≠ 0),\n    have F := Greedy.Trap.Census.coefficients c ne;\n    F.slope = 2 ∧ F.c 0 ≠ 0 ∧ F.Run w.seq ∧ Greedy.Trap.Shift w.seq w.j w.h w.q ∧ Greedy.PeriodicGaps w.seq"
+  },
+  {
+    "name": "Greedy.Positive.pure_shift",
+    "file": "Conjectures/Positive/Backward.lean",
+    "first": 87,
+    "last": 96,
+    "signature": "Greedy.Positive.pure_shift {F : Greedy.Form} {a : ℕ → ℤ} {j h : ℕ} {q : ℤ} (p : Greedy.Positive F) (run : F.Run a)\n  (s : Greedy.Trap.Shift a j h q) (hq : 0 < q) : Greedy.Trap.Shift a 0 h q"
+  },
+  {
+    "name": "Greedy.Positive.dominates",
+    "file": "Conjectures/Positive/Dominance.lean",
+    "first": 35,
+    "last": 58,
+    "signature": "Greedy.Positive.dominates {F : Greedy.Form} {a : ℕ → ℤ} {h : ℕ} {q : ℤ} (p : Greedy.Positive F) (run : F.Run a)\n  (hh : 0 < h) (s : Greedy.Trap.Shift a 0 h q) (hq : 0 < q) : Greedy.Positive.mass F + (↑F.d - 1) * F.last ≤ F.c 0"
+  },
+  {
+    "name": "Greedy.Positive.shorter",
+    "file": "Conjectures/Positive/Backward.lean",
+    "first": 100,
+    "last": 130,
+    "signature": "Greedy.Positive.shorter {F : Greedy.Form} {a : ℕ → ℤ} {h : ℕ} {q : ℤ} (p : Greedy.Positive F) (run : F.Run a)\n  (s : Greedy.Trap.Shift a 0 h q) (hq : 0 < q) : ∃ t, 0 < t ∧ t < h ∧ Greedy.Trap.Shift (F.value a) 0 t q"
+  },
+  {
+    "name": "Greedy.Positive.necessary",
+    "file": "Conjectures/Positive/Theorem.lean",
+    "first": 78,
+    "last": 105,
+    "signature": "Greedy.Positive.necessary {F : Greedy.Form} {a : ℕ → ℤ} (p : Greedy.Positive F) (run : F.Run a)\n  (per : Greedy.PeriodicGaps a) : Greedy.Positive.Ones F"
+  },
+  {
+    "name": "Greedy.Positive.classification",
+    "file": "Conjectures/Positive/Theorem.lean",
+    "first": 135,
+    "last": 141,
+    "signature": "Greedy.Positive.classification {F : Greedy.Form} {a : ℕ → ℤ} (p : Greedy.Positive F) (run : F.Run a) :\n  Greedy.PeriodicGaps a ↔ F.d = 1 ∧ F.c 0 = 1 ∧ F.last = 1"
+  },
+  {
+    "name": "Greedy.Positive.nonnegative_periodicity",
+    "file": "Conjectures/Positive/Theorem.lean",
+    "first": 144,
+    "last": 148,
+    "signature": "Greedy.Positive.nonnegative_periodicity {F : Greedy.Form} (p : Greedy.Positive F) :\n  (∃! a, F.Run a) ∧ ((∃ a, F.Run a ∧ Greedy.PeriodicGaps a) ↔ Greedy.Positive.Ones F)"
+  },
+  {
+    "name": "Greedy.Index.closed",
+    "file": "Conjectures/Index/State.lean",
+    "first": 112,
+    "last": 117,
+    "signature": "Greedy.Index.closed (w : Greedy.Index.Triple) :\n  w ∈ Greedy.Index.words → ∀ (r : Fin 2), Greedy.Index.children w ↑r ∈ Greedy.Index.words"
+  },
+  {
+    "name": "Greedy.Index.checked",
+    "file": "Conjectures/Index/Check.lean",
+    "first": 43,
+    "last": 47,
+    "signature": "Greedy.Index.checked (w : Greedy.Index.Triple) : w ∈ Greedy.Index.words → ∀ (d : Fin 8), Greedy.Index.valid w ↑d = true"
+  },
+  {
+    "name": "Greedy.Index.infinite",
+    "file": "Conjectures/Index/Model.lean",
+    "first": 30,
+    "last": 38,
+    "signature": "Greedy.Index.infinite : Greedy.Index.form.Run Greedy.Index.form.compute"
+  },
+  {
+    "name": "Greedy.Index.correct",
+    "file": "Conjectures/Index/Recognition.lean",
+    "first": 116,
+    "last": 129,
+    "signature": "Greedy.Index.correct {a : ℕ → ℤ} (h : Greedy.Index.form.Run a) (z : ℕ) : Greedy.Index.bit z = true ↔ Greedy.Occurs a ↑z"
+  },
+  {
+    "name": "Greedy.Index.recognizes",
+    "file": "Conjectures/Index/Recognition.lean",
+    "first": 131,
+    "last": 134,
+    "signature": "Greedy.Index.recognizes {a : ℕ → ℤ} (h : Greedy.Index.form.Run a) (ds : List (Fin 2)) :\n  ds ∈ Greedy.Index.machine.accepts ↔ Greedy.Occurs a ↑(Greedy.readDigits ds)"
+  },
+  {
+    "name": "Greedy.Index.gap",
+    "file": "Conjectures/Index/Recognition.lean",
+    "first": 136,
+    "last": 137,
+    "signature": "Greedy.Index.gap {a : ℕ → ℤ} (h : Greedy.Index.form.Run a) (i : ℕ) : a (i + 1) - a i ≤ 3"
+  },
+  {
+    "name": "Greedy.Index.minimal",
+    "file": "Conjectures/Index/Minimal.lean",
+    "first": 69,
+    "last": 75,
+    "signature": "Greedy.Index.minimal :\n  (∀ (s : Greedy.Index.State), ∃ ds, Greedy.Index.machine.eval ds = s) ∧\n    ∀ (s t : Greedy.Index.State),\n      s ≠ t →\n        ∃ ds,\n          ¬(Greedy.Index.machine.evalFrom s ds ∈ Greedy.Index.machine.accept ↔\n              Greedy.Index.machine.evalFrom t ds ∈ Greedy.Index.machine.accept)"
+  },
+  {
+    "name": "Greedy.Index.table_ok",
+    "file": "Conjectures/Index/Weights.lean",
+    "first": 52,
+    "last": 63,
+    "signature": "Greedy.Index.table_ok (k : ℕ) (hk : k ≤ 18) (s : Greedy.Index.State) : Greedy.Index.loss k s = Greedy.Index.cell k s"
+  },
+  {
+    "name": "Greedy.Index.growth",
+    "file": "Conjectures/Index/Weights.lean",
+    "first": 79,
+    "last": 90,
+    "signature": "Greedy.Index.growth (k : ℕ) (hk : 17 ≤ k) (s : Greedy.Index.State) :\n  0 ≤ Greedy.Index.loss k s ∧\n    3 * Greedy.Index.loss k s ≤ 2 * Greedy.Index.loss (k + 1) s ∧\n      10 * Greedy.Index.loss (k + 1) s ≤ 19 * Greedy.Index.loss k s"
+  },
+  {
+    "name": "Greedy.Index.density",
+    "file": "Conjectures/Index/Rank.lean",
+    "first": 130,
+    "last": 148,
+    "signature": "Greedy.Index.density {a : ℕ → ℤ} (h : Greedy.Index.form.Run a) (K : ℕ) :\n  ∃ N, ∀ n ≥ N, ↑K * |4 * Greedy.countTerms a ↑n - 3 * ↑n| ≤ ↑n"
+  },
+  {
+    "name": "Greedy.Index.tiles",
+    "file": "Conjectures/Index/Boundary.lean",
+    "first": 109,
+    "last": 117,
+    "signature": "Greedy.Index.tiles (k : ℕ) : ∃ x, 3 * x + 16 = 176 * 2 ^ (5 + 2 * k) ∧ Greedy.Index.Tile x (60 * 2 ^ (5 + 2 * k))"
+  },
+  {
+    "name": "Greedy.Index.marked",
+    "file": "Conjectures/Index/Mark.lean",
+    "first": 103,
+    "last": 120,
+    "signature": "Greedy.Index.marked {a : ℕ → ℤ} (h : Greedy.Index.form.Run a) {k : ℕ} (hk : 2297 ≤ k) (odd : k % 2 = 1) :\n  ∃ b, Greedy.Index.Mark a k b"
+  },
+  {
+    "name": "Greedy.Index.conflict",
+    "file": "Conjectures/Index/Conflict.lean",
+    "first": 62,
+    "last": 78,
+    "signature": "Greedy.Index.conflict {a : ℕ → ℤ} (h : Greedy.Index.form.Run a) {σ : Type} [Finite σ] (key : ℕ → σ) (c : ℕ) :\n  ∃ p q k r,\n    key p = key q ∧\n      r + c + 3 < 2 ^ k ∧ a (2 ^ k * p + r + 3) = a (2 ^ k * p + r) + 3 ∧ a (2 ^ k * q + r + 3) = a (2 ^ k * q + r) + 4"
+  },
+  {
+    "name": "Greedy.Index.no_parity_blocks",
+    "file": "Conjectures/Index/Theorem.lean",
+    "first": 19,
+    "last": 31,
+    "signature": "Greedy.Index.no_parity_blocks {a f : ℕ → ℤ} {c : ℕ} (h : Greedy.Index.form.Run a) (hf : ∀ (n : ℕ), f (n + c) = a n) :\n  ¬Greedy.FiniteBlocks 2 fun n => f n % 2"
+  },
+  {
+    "name": "Greedy.Index.nonregular",
+    "file": "Conjectures/Index/Theorem.lean",
+    "first": 37,
+    "last": 38,
+    "signature": "Greedy.Index.nonregular {a f : ℕ → ℤ} {c : ℕ} (h : Greedy.Index.form.Run a) (hf : ∀ (n : ℕ), f (n + c) = a n) :\n  ¬Greedy.Regular 2 f"
+  },
+  {
+    "name": "Greedy.Index.parity_nonautomatic",
+    "file": "Conjectures/Index/Theorem.lean",
+    "first": 33,
+    "last": 35,
+    "signature": "Greedy.Index.parity_nonautomatic {a f : ℕ → ℤ} {c : ℕ} (h : Greedy.Index.form.Run a) (hf : ∀ (n : ℕ), f (n + c) = a n) :\n  ¬Greedy.AutomaticOutput 2 fun n => f n % 2"
+  },
+  {
+    "name": "Greedy.Index.gaps_nonautomatic",
+    "file": "Conjectures/Index/Theorem.lean",
+    "first": 40,
+    "last": 54,
+    "signature": "Greedy.Index.gaps_nonautomatic {a f : ℕ → ℤ} {c : ℕ} (h : Greedy.Index.form.Run a)\n  (hf : ∀ (n : ℕ), f (n + c) = a (n + 1) - a n) : ¬Greedy.AutomaticOutput 2 f"
+  },
+  {
+    "name": "Greedy.Index.question_A_2_9",
+    "file": "Conjectures/Index/Theorem.lean",
+    "first": 56,
+    "last": 67,
+    "signature": "Greedy.Index.question_A_2_9 :\n  (∃! a, Greedy.Index.form.Run a) ∧\n    ∀ (a : ℕ → ℤ),\n      Greedy.Index.form.Run a →\n        (∀ (ds : List (Fin 2)), ds ∈ Greedy.Index.machine.accepts ↔ Greedy.Occurs a ↑(Greedy.readDigits ds)) ∧\n          (∀ (i : ℕ), a (i + 1) - a i ≤ 3) ∧\n            (∀ (K : ℕ), ∃ N, ∀ n ≥ N, ↑K * |4 * Greedy.countTerms a ↑n - 3 * ↑n| ≤ ↑n) ∧\n              (∀ (c : ℕ) (f : ℕ → ℤ),\n                  (∀ (n : ℕ), f (n + c) = a n) → ¬Greedy.Regular 2 f ∧ ¬Greedy.AutomaticOutput 2 fun i => f i % 2) ∧\n                ¬Greedy.AutomaticOutput 2 fun n => a (n + 1) - a n"
+  },
+  {
+    "name": "Greedy.Index.vec_next",
+    "file": "Conjectures/Index/EigenData.lean",
+    "first": 52,
+    "last": 58,
+    "signature": "Greedy.Index.vec_next (i : ℕ) (hi : i < 23) (s : Greedy.Index.State) :\n  Greedy.Index.vec (i + 1) s =\n    Greedy.Index.vec i (Greedy.Index.go s 0) + Greedy.Index.vec i (Greedy.Index.go s 1) +\n      Greedy.Index.coeff (i + 1) * Greedy.Index.vec 0 s"
+  },
+  {
+    "name": "Greedy.Index.vec_bound",
+    "file": "Conjectures/Index/EigenData.lean",
+    "first": 62,
+    "last": 68,
+    "signature": "Greedy.Index.vec_bound (i : ℕ) (hi : i < 23) (s : Greedy.Index.State) :\n  -(14 * Greedy.Index.vec 0 s) ≤ Greedy.Index.vec i s ∧\n    Greedy.Index.vec i s ≤ 14 * Greedy.Index.vec 0 s ∧ (i ≤ 6 → 0 ≤ Greedy.Index.vec i s)"
+  },
+  {
+    "name": "Greedy.Index.vec_compare",
+    "file": "Conjectures/Index/EigenData.lean",
+    "first": 71,
+    "last": 75,
+    "signature": "Greedy.Index.vec_compare (s : Greedy.Index.State) :\n  5 * Greedy.Index.loss 17 s ≤ Greedy.Index.vec 0 s ∧ Greedy.Index.vec 0 s ≤ 7 * Greedy.Index.loss 17 s"
+  },
+  {
+    "name": "Greedy.Index.root_exists",
+    "file": "Conjectures/Index/Root.lean",
+    "first": 66,
+    "last": 73,
+    "signature": "Greedy.Index.root_exists : ∃ x, Greedy.Index.Root x"
+  },
+  {
+    "name": "Greedy.Index.eigen",
+    "file": "Conjectures/Index/Eigen.lean",
+    "first": 39,
+    "last": 43,
+    "signature": "Greedy.Index.eigen {x : ℝ} (p : Greedy.Index.Root x) (s : Greedy.Index.State) :\n  Greedy.Index.V x (Greedy.Index.go s 0) + Greedy.Index.V x (Greedy.Index.go s 1) = x * Greedy.Index.V x s"
+  },
+  {
+    "name": "Greedy.Index.exponential",
+    "file": "Conjectures/Index/Eigen.lean",
+    "first": 104,
+    "last": 113,
+    "signature": "Greedy.Index.exponential {x : ℝ} (p : Greedy.Index.Root x) (k : ℕ) (s : Greedy.Index.State) :\n  ↑(Greedy.Index.loss (17 + k) s) ≤ x ^ k * Greedy.Index.V x s ∧\n    x ^ k * Greedy.Index.V x s ≤ 500000000 * ↑(Greedy.Index.loss (17 + k) s)"
+  },
+  {
+    "name": "Greedy.Index.root_unique",
+    "file": "Conjectures/Index/Rate.lean",
+    "first": 35,
+    "last": 37,
+    "signature": "Greedy.Index.root_unique : ∃! x, Greedy.Index.Root x"
+  },
+  {
+    "name": "Greedy.Index.power_bounds",
+    "file": "Conjectures/Index/Rate.lean",
+    "first": 87,
+    "last": 102,
+    "signature": "Greedy.Index.power_bounds {x : ℝ} {a : ℕ → ℤ} (h : Greedy.Index.form.Run a) (p : Greedy.Index.Root x) {n r : ℕ}\n  (hr : 64 ≤ r) (hl : 2 ^ (17 + r) ≤ n) (hu : n < 2 ^ (17 + r + 1)) :\n  x ^ r ≤ 1000000 * ↑(Greedy.Index.deviation a n) ∧ ↑(Greedy.Index.deviation a n) ≤ 10000000000000 * x ^ r"
+  },
+  {
+    "name": "Greedy.Index.exact_growth",
+    "file": "Conjectures/Index/Rate.lean",
+    "first": 104,
+    "last": 109,
+    "signature": "Greedy.Index.exact_growth {a : ℕ → ℤ} (h : Greedy.Index.form.Run a) :\n  ∃! x,\n    Greedy.Index.Root x ∧\n      x ^ 6 < 2 ^ 5 ∧\n        ∀ (r : ℕ),\n          64 ≤ r →\n            ∀ (n : ℕ),\n              2 ^ (17 + r) ≤ n →\n                n < 2 ^ (17 + r + 1) →\n                  x ^ r ≤ 1000000 * ↑(Greedy.Index.deviation a n) ∧\n                    ↑(Greedy.Index.deviation a n) ≤ 10000000000000 * x ^ r"
+  },
+  {
+    "name": "Greedy.Index.block_size",
+    "file": "Conjectures/Index/Select.lean",
+    "first": 49,
+    "last": 59,
+    "signature": "Greedy.Index.block_size (k p : ℕ) :\n  Greedy.Index.rank (2 ^ k * (p + 1)) = Greedy.Index.rank (2 ^ k * p) + (Greedy.Index.build k).size (Greedy.Index.Q p)"
+  },
+  {
+    "name": "Greedy.Index.pick_correct",
+    "file": "Conjectures/Index/Select.lean",
+    "first": 63,
+    "last": 89,
+    "signature": "Greedy.Index.pick_correct {a : ℕ → ℤ} (h : Greedy.Index.form.Run a) (k p i : ℕ) (lo : Greedy.Index.rank (2 ^ k * p) ≤ i)\n  (hi : i < Greedy.Index.rank (2 ^ k * (p + 1))) :\n  a i = ↑((Greedy.Index.build k).pick p (Greedy.Index.Q p) (i - Greedy.Index.rank (2 ^ k * p)))"
+  },
+  {
+    "name": "Greedy.Index.term_eq",
+    "file": "Conjectures/Index/Select.lean",
+    "first": 95,
+    "last": 106,
+    "signature": "Greedy.Index.term_eq {a : ℕ → ℤ} (h : Greedy.Index.form.Run a) (n : ℕ) (hn : 0 < n) : ↑(Greedy.Index.term n) = a (n - 1)"
+  }
+]

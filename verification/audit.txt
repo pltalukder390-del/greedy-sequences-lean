@@ -1,0 +1,386 @@
+Greedy.Form.bounded_gaps {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : 2 ≤ F.slope) :
+  ∃ G, 0 < G ∧ ∀ (i : ℕ), a (i + 1) - a i ≤ G
+Greedy.Form.effective_gaps {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : 2 ≤ F.slope) :
+  0 < F.gapBound ∧ ∀ (i : ℕ), a (i + 1) - a i ≤ F.gapBound
+Greedy.Form.automatic {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : 2 ≤ F.slope) :
+  Greedy.Automatic F.slope.toNat fun n => Greedy.Occurs a ↑n
+Greedy.Form.survives_iff (F : Greedy.Form) (hs : 2 ≤ F.slope) : F.survives = true ↔ ∃ a, F.Run a
+Greedy.Dyadic.conjecture_6_11 {e : ℕ} (he : 2 ≤ e) :
+  (∃! a, (Greedy.Dyadic.form e he).Run a) ∧
+    ↑(List.length (Greedy.Dyadic.G e)) = (2 ^ e - 2) * (2 ^ e - 1) + (↑e - 2) * 2 ^ (e - 1) + 1 ∧
+      List.sum (Greedy.Dyadic.G e) = 2 * (2 ^ e - 2) * (2 ^ e - 1) ∧
+        0 < List.length (Greedy.Dyadic.G e) ∧
+          ∀ (a : ℕ → ℤ),
+            (Greedy.Dyadic.form e he).Run a →
+              (∀ (i : ℕ), a (i + 1) - a i = (Greedy.Dyadic.G e)[i % List.length (Greedy.Dyadic.G e)]) ∧
+                (∀ (i : ℕ), a (i + List.length (Greedy.Dyadic.G e)) = a i + 2 * (2 ^ e - 2) * (2 ^ e - 1)) ∧
+                  ∀ (p : ℕ),
+                    0 < p →
+                      (∀ (i : ℕ), a (i + p + 1) - a (i + p) = a (i + 1) - a i) → List.length (Greedy.Dyadic.G e) ∣ p
+Greedy.AP.progression (P : Greedy.AP.Shape) :
+  (∃! a, P.form.Run a) ∧
+    ∀ (a : ℕ → ℤ),
+      P.form.Run a →
+        (∀ (i : ℕ), 0 ≤ P.deviation a i ∧ P.deviation a i ≤ P.moment - 1) ∧
+          (∀ (k : ℕ), 1 ≤ k → a (k - 1) = ((↑P.s + 1) * ↑k - 1) / ↑P.s - P.delta a k) ∧
+            (∀ (k : ℕ), 0 ≤ P.delta a k ∧ P.delta a k ≤ P.cap / ↑P.s) ∧
+              P.deviation a 0 = P.moment - 1 ∧
+                P.delta a (P.cap.toNat + 1) = P.cap / ↑P.s ∧
+                  Greedy.AutomaticOutput P.s (P.delta a) ∧ Greedy.AutomaticOutput P.s (P.bias a)
+Greedy.AP.Shape.many_deviation {P : Greedy.AP.Shape} {a : ℕ → ℤ} (hs : 3 ≤ P.s) (h : P.form.Run a) (k : ℕ) :
+  (↑P.s - 1) * (↑P.d - 1) ≤ 2 * P.deviation a k ∧ P.deviation a k ≤ P.moment - 1
+Greedy.AP.Shape.evalTerm_eq {P : Greedy.AP.Shape} {a : ℕ → ℤ} (h : P.form.Run a) {n : ℕ} (hn : 1 ≤ n) :
+  P.evalTerm n = a (n - 1)
+Greedy.AP.conjecture_1_21 (d : ℕ) (hd : 1 ≤ d) :
+  (∃! a, (Greedy.AP.two d hd).form.Run a) ∧
+    ∀ (a : ℕ → ℤ),
+      (Greedy.AP.two d hd).form.Run a →
+        ∃ Δ,
+          Δ 0 = 0 ∧
+            (∀ (n : ℕ), 1 ≤ n → a (n - 1) = (3 * ↑n - 1) / 2 - Δ n) ∧
+              (∀ (n : ℕ), 0 ≤ Δ n ∧ Δ n ≤ ↑d / 2) ∧ Δ (d + 1) = ↑d / 2 ∧ Greedy.AutomaticOutput 2 Δ
+Greedy.AP.conjecture_2_20_a (d : ℕ) (hd : 1 ≤ d) :
+  (∃! a, (Greedy.AP.two d hd).form.Run a) ∧
+    ∀ (a : ℕ → ℤ),
+      (Greedy.AP.two d hd).form.Run a →
+        (∀ (i : ℕ), (Greedy.AP.two d hd).form.value a i = a i + a (i + d)) ∧
+          ∀ (i : ℕ), (↑d - 1) / 2 ≤ a i + a (i + d) - 3 * (↑i + 1) ∧ a i + a (i + d) - 3 * (↑i + 1) ≤ ↑d - 1
+Greedy.AP.counterexample_2_20_b :
+  Greedy.AP.triple.s = 3 ∧
+    Greedy.AP.triple.width = 6 ∧
+      (∀ j < Greedy.AP.triple.s, j * Greedy.AP.triple.d % Greedy.AP.triple.s = 0) ∧
+        (∃! a, Greedy.AP.triple.form.Run a) ∧
+          ∀ (a : ℕ → ℤ),
+            Greedy.AP.triple.form.Run a →
+              (∀ (i : ℕ), Greedy.AP.triple.form.value a i = a i + a (i + 3) + a (i + 6)) ∧
+                (∀ (i : ℕ),
+                    3 ≤ Greedy.AP.triple.form.value a i - 4 * (↑i + 1) ∧
+                      Greedy.AP.triple.form.value a i - 4 * (↑i + 1) ≤ 8) ∧
+                  Greedy.AP.triple.deviation a 0 = 8 ∧ Greedy.AP.triple.deviation a 6 = 3
+Greedy.AP.noncoprime_family (s d : ℕ) (hs : 3 ≤ s) (hd : 0 < d) (hg : 1 < s.gcd d) :
+  have P := { s := s, d := d, hs := ⋯, hd := hd };
+  (∃ j, 0 < j ∧ j < s ∧ j * d % s = 0) ∧
+    (∃! a, P.form.Run a) ∧ ∀ (a : ℕ → ℤ), P.form.Run a → ∀ (i : ℕ), 0 ≤ P.deviation a i ∧ P.deviation a i ≤ P.moment - 1
+'Greedy.Form.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.bounded_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.effective_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.survives_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.prefix_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.automatic_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.automatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.readDigits_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Dyadic.row_eq' depends on axioms: [propext]
+'Greedy.Dyadic.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Dyadic.conjecture_6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.Shape.young' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.Shape.block_extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.Shape.twice_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.Shape.many_deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.Shape.two_deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.Shape.maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.Shape.initial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.Shape.step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.Shape.machine_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.Shape.evalTerm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.Shape.evalDelta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.Shape.evalBias_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.triple_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.conjecture_1_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.conjecture_2_20_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.counterexample_2_20_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.AP.noncoprime_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Greedy.AP.conjecture_1_24 :
+  (∀ (d : ℕ) (hd : 1 ≤ d) (a : ℕ → ℤ),
+      (Greedy.AP.two d hd).form.Run a → ∀ (n : ℕ), 1 ≤ n → a (n - 1) ≤ (3 * ↑n - 1) / 2) ∧
+    ∀ (m : ℕ) (hm : 2 ≤ m) (a : ℕ → ℤ),
+      (Greedy.AP.consecutive m hm).form.Run a →
+        (∀ (i : ℕ), (Greedy.AP.consecutive m hm).form.value a i = ∑ j ∈ Finset.range m, a (i + j)) ∧
+          ∀ (n : ℕ), 1 ≤ n → a (n - 1) ≤ ↑n + (↑n - 1) / ↑m
+Greedy.Form.unit_periodic {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : F.slope = 1)
+  (hc : F.ResidueCondition ∨ F.PrefixNonpositive) : (∀ (n : ℕ), a (n + 1) - a n ≤ F.unitGap) ∧ Greedy.PeriodicGaps a
+Greedy.Form.unit_pairs (F : Greedy.Form) (hd : F.d = 1) (hc : F.c 0 ≠ 0) (hs : F.slope = 1) :
+  (∃! a, F.Run a) ∧ ∀ (a : ℕ → ℤ), F.Run a → (∀ (i : ℕ), a (i + 1) - a i ≤ F.unitGap) ∧ Greedy.PeriodicGaps a
+Greedy.Unit.backward_periodic (p : ℤ) (hp : 2 ≤ p) :
+  (∃! a, (Greedy.Unit.backward p hp).Run a) ∧
+    ∀ (a : ℕ → ℤ), (Greedy.Unit.backward p hp).Run a → (∀ (i : ℕ), a (i + 1) - a i ≤ p) ∧ Greedy.PeriodicGaps a
+Greedy.Pascal.exact_grid (P : Greedy.Pascal.Grid) :
+  (∃! a, P.form.Run a) ∧
+    ↑P.points.card = 3 ^ P.e + 2 * P.b - 1 ∧
+      ∀ (a : ℕ → ℤ),
+        P.form.Run a →
+          (∀ (z : ℤ), Greedy.Occurs a (z + 1) ↔ P.On z) ∧ Greedy.ExactPeriod a (P.H + 1) P.points.card P.span
+Greedy.Pascal.backward_power {e : ℕ} (he : 1 ≤ e) :
+  let p := 2 ^ e;
+  have F := Greedy.Unit.backward p ⋯;
+  (∃! a, F.Run a) ∧ ∀ (a : ℕ → ℤ), F.Run a → Greedy.ExactPeriod a p (3 ^ e - 1) (p ^ 2 - 1)
+Greedy.Pascal.backward_successor {e : ℕ} (he : 1 ≤ e) :
+  let q := 2 ^ e;
+  have F := Greedy.Unit.backward (q + 1) ⋯;
+  (∃! a, F.Run a) ∧ ∀ (a : ℕ → ℤ), F.Run a → Greedy.ExactPeriod a (q + 1) (3 ^ e + 1) (q ^ 2 + q + 1)
+Greedy.Orbit.backward_exact (p : ℤ) (hp : 2 ≤ p) :
+  let H := (p - 1).toNat;
+  have E := Greedy.Orbit.firstReturn H ⋯;
+  (∃! a, (Greedy.Unit.backward p hp).Run a) ∧
+    2 * E ≤ 2 ^ H ∧
+      ∀ (a : ℕ → ℤ),
+        (Greedy.Unit.backward p hp).Run a →
+          (∀ (i : ℕ), a (i + 1) - a i ≤ p) ∧ Greedy.ExactPeriod a p (2 * E) ↑(Greedy.Orbit.distance H E)
+Greedy.Orbit.periodSpan_correct (p : ℕ) (hp : 2 ≤ p) :
+  (∃! a, (Greedy.Unit.backward ↑p ⋯).Run a) ∧
+    (Greedy.Orbit.periodSpan p).1 ≤ 2 ^ (p - 1) ∧
+      ∀ (a : ℕ → ℤ),
+        (Greedy.Unit.backward ↑p ⋯).Run a →
+          (∀ (i : ℕ), a (i + 1) - a i ≤ ↑p) ∧
+            Greedy.ExactPeriod a (↑p) (Greedy.Orbit.periodSpan p).1 ↑(Greedy.Orbit.periodSpan p).2
+Greedy.Jump.jumps {a : ℕ → ℤ} (h : Greedy.Jump.form.Run a) (r : ℕ) :
+  ∃ n,
+    0 < n ∧
+      3 * ↑n = 112 * 4 ^ r - 10 + 12 * ↑r ∧ 3 * a n = 224 * 4 ^ r - 32 + 15 * ↑r ∧ a n - a (n - 1) = 14 * 4 ^ r + 1
+Greedy.Jump.counterexample_1_20 :
+  Greedy.Jump.form.d = 6 ∧
+    Greedy.Jump.form.c 0 ≠ 0 ∧
+      Greedy.Jump.form.slope = 1 ∧
+        (∃! a, Greedy.Jump.form.Run a) ∧
+          ∀ (a : ℕ → ℤ),
+            Greedy.Jump.form.Run a → (∀ (N : ℕ) (B : ℤ), ∃ i ≥ N, B < a (i + 1) - a i) ∧ ¬Greedy.PeriodicGaps a
+Greedy.Jump.densities {a : ℕ → ℤ} (h : Greedy.Jump.form.Run a) :
+  Greedy.Jump.LowerDensity a 1 2 ∧ Greedy.Jump.UpperDensity a 8 13
+Greedy.Jump.no_density {a : ℕ → ℤ} (h : Greedy.Jump.form.Run a) (N : ℤ) :
+  ∃ x ≥ N, ∃ y ≥ N, 0 < x ∧ 0 < y ∧ 20 * Greedy.Jump.count a x < 11 * x ∧ 3 * y < 5 * Greedy.Jump.count a y
+'Greedy.AP.conjecture_1_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.missing_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.active_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.eventually_periodic_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.unit_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.unit_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.unit_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Unit.backward_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Unit.backward_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Pascal.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Pascal.triangle_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Pascal.Grid.occurs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Pascal.exact_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Pascal.backward_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Pascal.backward_successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Orbit.advance_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Orbit.return_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Orbit.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Orbit.advance_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Orbit.gap_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Orbit.backward_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Orbit.periodSpan_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Jump.View.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Jump.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Jump.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Jump.Start.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Jump.jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Jump.counterexample_1_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Jump.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Jump.densities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Jump.no_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Greedy.Jump.nonautomatic {a : ℕ → ℤ} (h : Greedy.Jump.form.Run a) (b : ℕ) :
+  ¬Greedy.Automatic b fun n => Greedy.Occurs a ↑n
+'Greedy.Jump.blocks_of_automatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Jump.nonautomatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Greedy.Orbit.periodSpan_bound (p : ℕ) (hp : 2 ≤ p) :
+  have L := (Greedy.Orbit.periodSpan p).1;
+  have V := (Greedy.Orbit.periodSpan p).2;
+  V + 1 ≤ L + 2 ^ (p - 1) ∧ V + 1 ≤ 2 ^ p ∧ (V + 1 = 2 ^ p ↔ L = 2 ^ (p - 1))
+Greedy.Orbit.gap_frequencies {k H : ℕ} {hH : 0 < H} {a : ℕ → ℤ} (h : (Greedy.Orbit.form H hH).Run a) (hk : 1 ≤ k) :
+  have E := Greedy.Orbit.firstReturn H hH;
+  (∑ j ∈ Finset.range E, if a (2 * j + 1) - a (2 * j) = ↑k then 1 else 0) =
+    ∑ j ∈ Finset.range E, if ↑k < a (2 * j + 1 + 1) - a (2 * j + 1) then 1 else 0
+'Greedy.Orbit.span_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Orbit.periodSpan_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Orbit.gap_frequencies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Greedy.Form.survives_iff_outside (F : Greedy.Form) (h₀ : F.slope ≠ 0) (h₁ : F.slope ≠ 1) :
+  F.survives = true ↔ ∃ a, F.Run a
+Greedy.Form.negative_cofinite {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : F.slope < 0) (z : ℤ) :
+  a F.settled ≤ z → Greedy.Occurs a z
+Greedy.Form.relative_periodic_zero {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : F.slope = 0) (hr : F.Relative a) :
+  Greedy.PeriodicGaps a
+Greedy.density_iff_periodic_zero {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : F.slope = 0) :
+  Greedy.DensityCauchy a ↔ Greedy.PeriodicGaps a
+Greedy.density_iff_rational_zero {F : Greedy.Form} {a : ℕ → ℤ} (h : F.Run a) (hs : F.slope = 0) :
+  Greedy.DensityCauchy a ↔ Greedy.RationalBound a
+Greedy.Form.checkZero_sound {F : Greedy.Form} {n m : ℕ} (h : F.checkZero n m = true) :
+  n < m ∧
+    F.Run F.compute ∧ ∀ i ≥ n, F.compute (i + (m - n) + 1) - F.compute (i + (m - n)) = F.compute (i + 1) - F.compute i
+Greedy.Form.checkZero_iff {F : Greedy.Form} (hs : F.slope = 0) :
+  (∃ n m, F.checkZero n m = true) ↔ ∃ a, F.Run a ∧ Greedy.DensityCauchy a
+Greedy.Form.verifyCycle_sound {F : Greedy.Form} {m n : ℕ} {xs : Array ℤ} (h : F.verifyCycle xs n m = true) :
+  F.checkZero n m = true ∧ ∀ i < m + F.d, Greedy.Form.lookup xs i = F.compute i
+Greedy.Form.verifyDeath_sound {F : Greedy.Form} {m : ℕ} {xs : Array ℤ} (h : F.verifyDeath xs m = true) :
+  (¬∃ a, F.Run a) ∧ ∀ i < m + F.d, Greedy.Form.lookup xs i = F.compute i
+Greedy.Nonpositive.cycle :
+  Greedy.Nonpositive.sample.Run Greedy.Nonpositive.sample.compute ∧
+    (∀ (i : ℕ), Greedy.Nonpositive.sample.compute (i + 8) - Greedy.Nonpositive.sample.compute i = 18) ∧
+      ∀ (a : ℕ → ℤ), Greedy.Nonpositive.sample.Run a → Greedy.DensityCauchy a
+Greedy.Spectral.both_signs {t : ℕ} {ht : 2 ≤ t} {a : ℕ → ℤ} (h : (Greedy.Spectral.pair t ht).Run a) (l : ℕ) :
+  ∃ i j,
+    a i < 2 * ↑(Greedy.Spectral.radix t) ^ (2 * l) ∧
+      a j < 2 * ↑(Greedy.Spectral.radix t) ^ (2 * l) ∧
+        Greedy.Spectral.err (Greedy.Spectral.radix t) a i = 1 + ↑l ∧
+          Greedy.Spectral.err (Greedy.Spectral.radix t) a j = 1 - ↑l
+Greedy.Spectral.logarithmic {t : ℕ} {ht : 2 ≤ t} {a : ℕ → ℤ} (h : (Greedy.Spectral.pair t ht).Run a) (l i : ℕ)
+  (hi : a i < ↑(Greedy.Spectral.radix t) ^ l) :
+  |Greedy.Spectral.err (Greedy.Spectral.radix t) a i| ≤
+    ↑l * (2 * ↑(Greedy.Spectral.radix t) ^ 2 + ↑(Greedy.Spectral.radix t) + 1)
+Greedy.Spectral.nonregular {t : ℕ} {ht : 2 ≤ t} {a : ℕ → ℤ} (h : (Greedy.Spectral.pair t ht).Run a) {f : ℕ → ℤ} {c : ℕ}
+  (hf : ∀ (n : ℕ), f (n + c) = a n) : ¬Greedy.Regular (Greedy.Spectral.radix t) f
+Greedy.Spectral.counterexample_1_19 {t : ℕ} (ht : 2 ≤ t) :
+  (Greedy.Spectral.pair t ht).slope = ↑(Greedy.Spectral.radix t) ∧
+    (∃ a, (Greedy.Spectral.pair t ht).Run a) ∧
+      Greedy.Spectral.Minimal t ∧
+        (∀ (K : Type) [inst : Field K] [CharZero K] (z : K),
+            Greedy.Spectral.Eigen t z ↔ z = ↑(Greedy.Spectral.radix t) ∨ z = 1 ∨ z = -1) ∧
+          ∀ (a : ℕ → ℤ),
+            (Greedy.Spectral.pair t ht).Run a →
+              (∀ (ds : List (Fin (Greedy.Spectral.radix t))),
+                  ds ∈ (Greedy.Spectral.machine t).accepts ↔ Greedy.Occurs a ↑(Greedy.readDigits ds)) ∧
+                (∀ (M : ℤ), ∃ i j, M * (↑i + 1 + (↑j + 1)) < (↑i + 1) * a j - (↑j + 1) * a i) ∧
+                  (∀ (c : ℕ) (f : ℕ → ℤ), (∀ (n : ℕ), f (n + c) = a n) → ¬Greedy.Regular (Greedy.Spectral.radix t) f) ∧
+                    ¬Greedy.AutomaticOutput (Greedy.Spectral.radix t) (Greedy.Spectral.delta a)
+Greedy.Hidden.bounded {a : ℕ → ℤ} (h : Greedy.Hidden.form.Run a) (i : ℕ) :
+  0 ≤ 6 * (↑i + 1) - 5 * a i ∧ 6 * (↑i + 1) - 5 * a i ≤ 19
+Greedy.Hidden.spectrum {K : Type} [Field K] [CharZero K] (z : K) :
+  Greedy.Hidden.Eigen z ↔ z = 5 ∨ z = 3 ∨ z = 1 ∨ z = 0 ∨ z = -1
+Greedy.Hidden.counterexample_1_19_second :
+  Greedy.Hidden.form.slope = 5 ∧
+    (∃ a, Greedy.Hidden.form.Run a) ∧
+      Greedy.Hidden.Minimal ∧
+        (∀ (K : Type) [inst : Field K] [CharZero K] (z : K),
+            Greedy.Hidden.Eigen z ↔ z = 5 ∨ z = 3 ∨ z = 1 ∨ z = 0 ∨ z = -1) ∧
+          ∀ (a : ℕ → ℤ),
+            Greedy.Hidden.form.Run a →
+              (∀ (ds : List (Fin 5)), ds ∈ Greedy.Hidden.machine.accepts ↔ Greedy.Occurs a ↑(Greedy.readDigits ds)) ∧
+                (∀ (n : ℕ), -5 ≤ Greedy.Hidden.total 0 n ∧ Greedy.Hidden.total 0 n ≤ 14) ∧
+                  ∀ (i : ℕ), 1 ≤ 6 * (↑i + 1) - 5 * a i ∧ 6 * (↑i + 1) - 5 * a i ≤ 19
+'Greedy.Form.Path.nonpos_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.Path.negative_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.survives_iff_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.survives_iff_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.negative_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.negative_cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.relative_periodic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.large_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.relative_from_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.PeriodicGaps.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.density_iff_periodic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.density_iff_rational_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.Cert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.Cert.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.checkZero_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.checkZero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.verifyCycle_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.verifyDeath_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Nonpositive.cycle_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Nonpositive.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Spectral.recognizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Spectral.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Spectral.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Spectral.both_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Spectral.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Spectral.no_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Spectral.no_gap_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Spectral.parity_nonautomatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Spectral.nonregular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Spectral.counterexample_1_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Hidden.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Hidden.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Hidden.recognizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Hidden.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Hidden.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Hidden.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Hidden.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Hidden.counterexample_1_19_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Hidden.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Strip.Final.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Strip.Final.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Strip.Final.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Strip.Final.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Strip.single_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Strip.Exact.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Strip.single_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Strip.mixing_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Strip.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Strip.interval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Strip.mixing_of_aperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Strip.aperiodic_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Strip.word_frequencies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Strip.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Trap.periodic_iff_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Trap.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Trap.conjecture_1_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Trap.DepthModel.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Trap.Reads.small_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Trap.Reads.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Trap.Reads.scan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.periodic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Form.enters_trap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Trap.Witness.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Trap.Witness.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Trap.Witness.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Trap.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Trap.multi_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Trap.Census.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Trap.Census.periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Positive.pure_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Positive.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Positive.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Positive.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Positive.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Positive.nonnegative_periodicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Greedy.Index.question_A_2_9 :
+  (∃! a, Greedy.Index.form.Run a) ∧
+    ∀ (a : ℕ → ℤ),
+      Greedy.Index.form.Run a →
+        (∀ (ds : List (Fin 2)), ds ∈ Greedy.Index.machine.accepts ↔ Greedy.Occurs a ↑(Greedy.readDigits ds)) ∧
+          (∀ (i : ℕ), a (i + 1) - a i ≤ 3) ∧
+            (∀ (K : ℕ), ∃ N, ∀ n ≥ N, ↑K * |4 * Greedy.countTerms a ↑n - 3 * ↑n| ≤ ↑n) ∧
+              (∀ (c : ℕ) (f : ℕ → ℤ),
+                  (∀ (n : ℕ), f (n + c) = a n) → ¬Greedy.Regular 2 f ∧ ¬Greedy.AutomaticOutput 2 fun i => f i % 2) ∧
+                ¬Greedy.AutomaticOutput 2 fun n => a (n + 1) - a n
+Greedy.Index.exact_growth {a : ℕ → ℤ} (h : Greedy.Index.form.Run a) :
+  ∃! x,
+    Greedy.Index.Root x ∧
+      x ^ 6 < 2 ^ 5 ∧
+        ∀ (r : ℕ),
+          64 ≤ r →
+            ∀ (n : ℕ),
+              2 ^ (17 + r) ≤ n →
+                n < 2 ^ (17 + r + 1) →
+                  x ^ r ≤ 1000000 * ↑(Greedy.Index.deviation a n) ∧
+                    ↑(Greedy.Index.deviation a n) ≤ 10000000000000 * x ^ r
+Greedy.Index.term_eq {a : ℕ → ℤ} (h : Greedy.Index.form.Run a) (n : ℕ) (hn : 0 < n) : ↑(Greedy.Index.term n) = a (n - 1)
+'Greedy.Index.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.checked' depends on axioms: [propext, Quot.sound]
+'Greedy.Index.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.recognizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.table_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.tiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.no_parity_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.nonregular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.parity_nonautomatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.gaps_nonautomatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.question_A_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.vec_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.vec_bound' depends on axioms: [propext, Quot.sound]
+'Greedy.Index.vec_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.power_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.exact_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.block_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.pick_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Greedy.Index.term_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
