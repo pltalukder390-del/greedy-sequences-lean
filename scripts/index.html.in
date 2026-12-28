@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Greedy sequences · Papers and Lean proofs</title>
+<style>
+:root{--ink:#152e3e;--muted:#516573;--paper:#fbfaf6;--line:#d1dcd8;--teal:#006b60;--terra:#a64222;--sans:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;--serif:"STIX Two Text",Georgia,"Noto Serif SC",SimSun,serif;--mono:Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.7 var(--sans)}
+a{color:var(--teal);text-decoration:underline;text-decoration-color:#99c1b9;text-underline-offset:4px}
+a:hover{text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #d77a35;outline-offset:3px}
+button,select,input{border:1px solid #b2c7be;background:#fff;color:var(--ink);border-radius:5px;padding:.55em .8em;font:inherit;line-height:1.25;min-width:0}
+button,select,summary{cursor:pointer}
+button:hover{background:#eff6f4}
+button.active,button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.active:hover,button.primary:hover{background:#07564e}
+main,header,footer{width:min(1130px,90%);margin:auto}
+header,nav,.bar,.papers article,.actions,.labnav,.filters{display:flex;align-items:center;gap:1em}
+header{justify-content:space-between;padding:1.45em 0 1.1em;border-bottom:2px solid var(--ink)}
+header strong{display:inline-flex;align-items:center;gap:.6em;letter-spacing:.07em}
+header strong:before{content:"";height:1.4em;width:1.55em;background:linear-gradient(90deg,var(--teal) 12%,transparent 12% 22%,var(--teal) 22% 36%,transparent 36% 74%,var(--teal) 74% 84%,transparent 84% 89%,var(--teal) 89%)}
+nav{gap:1.9em}
+nav a,.actions a{font-size:.91em;font-weight:600;text-decoration:none}
+nav a:hover,.actions a:hover{text-decoration:underline}
+.hero{padding:3em 0 2.3em;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:8%}
+.kicker{font:600 .84em/1.65 var(--sans);color:var(--teal);letter-spacing:.09em}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:var(--serif)}
+h1{font-size:clamp(2.1em,4.7vw,3.65em);font-weight:600;letter-spacing:-.025em;line-height:1.35;margin:.08em 0 .22em}
+h2{font-size:1.85em;line-height:1.35}
+h3{font-size:1.12em;line-height:1.5}
+.hero p{color:var(--muted);max-width:38em}
+.hero .math{display:block;font:1.32em/2 var(--serif);color:var(--ink);margin-bottom:.28em}
+.note{font-size:.88em;color:var(--muted)}
+.stats{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:1em;margin-bottom:.85em}
+.stats span{display:flex;flex-direction:column;font-size:.89em}
+.stats b{font:2.45em/1.35 var(--serif);color:var(--teal);font-variant-numeric:tabular-nums}
+section{scroll-margin-top:1em}
+.lab{border:1px solid #bccfc7;background:white;padding:1.6em 2em 1.45em;border-radius:8px}
+.bar{justify-content:space-between;flex-wrap:wrap}
+.labnav{font-size:.9em;gap:.42em}
+.labnav button{padding:.59em .95em}
+#jump-panel{display:grid;grid-template-columns:1.6fr 1fr;gap:2em;align-items:center;margin-top:1em}
+[hidden]{display:none!important}
+#plot{width:100%;height:auto;display:block;overflow:visible}
+figcaption{font-size:.84em;color:var(--muted);text-align:center;line-height:1.5}
+.formula{font:1.16em/1.6 var(--serif);color:var(--teal)}
+.spot{padding:0 .5em}
+.spot h3{margin:.4em 0}
+.spot p,.explain{font-size:.95em;color:var(--muted);margin:.5em 0}
+.slider{display:flex;align-items:center;gap:1em;margin:.7em 0 .15em}
+input[type="range"]{accent-color:var(--teal);flex:1;min-width:3em;cursor:pointer;padding:0}
+#jumpvalue{font-variant-numeric:tabular-nums;color:var(--terra);font-size:1.04em}
+#ap-panel{margin:1.4em 0 .6em}
+#apform{display:grid;grid-template-columns:6em 7em 1fr auto;gap:1em;align-items:end;margin:1em 0 1.4em}
+#apform label{display:flex;flex-direction:column;gap:.3em}
+#apform input{font:1em/1.25 var(--mono);width:100%}
+.result{display:grid;grid-template-columns:3fr 1fr 1fr;gap:2em;padding-block:1em;border-block:1px solid var(--line);margin-bottom:1em}
+.result output{display:block;overflow-wrap:anywhere;font:1.15em/1.6 var(--mono);color:var(--teal)}
+#aperror,#ixerror{color:var(--terra)}
+.labnav{flex-wrap:wrap}
+#ix-panel{margin-top:1.4em}
+#ixform{display:flex;align-items:center;gap:.75em;margin:1em 0 .6em}
+#ixform input{flex:1;font:1em/1.25 var(--mono)}
+#ix-panel .presets{display:flex;flex-wrap:wrap;gap:.55em;margin:.75em 0 1.2em;font-size:.88em}
+#ix-panel .presets button{color:var(--teal);padding:.35em .7em}
+#ix-panel .result{grid-template-columns:1fr 1fr;gap:1em}
+#ix-panel .result>div:first-child{grid-column:1/-1}
+#ix-panel .result div{min-width:0}
+#ix-row{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin:.5em 0 .7em}
+#ix-row span{line-height:2.25;font: .83em/2.3 var(--mono);text-align:center;color:var(--muted);background:#f0f3f1;border-radius:3px}
+#ix-row span.in{background:#cce5db;color:var(--ink)}
+#ix-row span.focus{background:var(--terra);color:white;font-weight:600}
+@media(max-width:600px){#ix-panel .result{grid-template-columns:1fr}#ix-row{gap:2px;grid-template-columns:repeat(10,minmax(0,1fr))}#ixform{gap:.4em}}
+.division{margin-top:3.1em;padding-bottom:.9em;border-bottom:2px solid var(--ink);align-items:baseline}
+.papers article{padding:1.05em 0 1.1em;gap:1.1em;border-bottom:1px solid var(--line)}
+.serial{align-self:baseline;min-width:1.65em;color:var(--teal);font:1.35em/1.4 var(--serif)}
+.desc{flex:1}
+.desc h3 a{color:var(--ink);text-decoration:none}
+.desc h3 a:hover{color:var(--teal)}
+.desc p{font-size:.915em;color:var(--muted);margin-top:.17em}
+.tag{font-weight:600;font-size:.8em;color:var(--terra);margin-left:.8em;display:inline-block}
+.actions{font-size:.95em;gap:1.15em;flex-shrink:0}
+.actions button{color:var(--teal);font-size:.88em;min-width:6.4em}
+.filters{margin:1.2em 0 .75em;align-items:center;flex-wrap:wrap;gap:.7em}
+.filters input{flex:auto;min-width:15em}
+.filters select{max-width:100%}
+.filters .note{font-variant-numeric:tabular-nums;min-width:6em}
+details.entry{border-bottom:1px solid var(--line);padding:0}
+summary{padding:.63em .25em;color:var(--teal)}
+summary code{font:1em var(--mono);overflow-wrap:anywhere}
+summary span{float:right;font-size:.86em;color:var(--muted)}
+details[open].entry{padding-bottom:.9em}
+details[open].entry>summary{font-weight:bold}
+.entry:target{background:#edf6f0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.2em 0 .6em;background:#eef3ef;padding:1em 1.2em;font:14px/1.65 var(--mono);border-radius:3px}
+.proof pre{background:#162d3c;color:#f1f6f0;white-space:pre;overflow:auto}
+.proof summary{color:var(--ink);font-size:.94em}
+.links{display:flex;gap:1.2em;flex-wrap:wrap;padding-left:.3em}
+footer{margin-top:2.5em;border-top:2px solid var(--ink);padding:1.3em 0 3em;font-size:.9em;color:var(--muted)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:1.1em;padding:1.8em 0}.stats{justify-content:flex-start;gap:2.2em}.stats span{font-size:.83em}.stats b{font-size:1.95em}#jump-panel{grid-template-columns:1fr;gap:.6em}.lab{padding:1.2em}.spot{padding:0}.papers article{display:grid;grid-template-columns:2em 1fr;gap:.6em}.actions{grid-column:2}.division{margin-top:2em}#apform{grid-template-columns:1fr 1fr}#apform label:nth-child(3){grid-column:1/-1}.result{grid-template-columns:1fr 1fr;gap:.7em}.result div:first-child{grid-column:1/-1}.filters input{min-width:10em;width:100%}}
+@media(max-width:570px){body{font-size:15px}header{flex-wrap:wrap;gap:.5em;padding:.9em 0}nav{gap:1.45em}.hero .math{font-size:1.15em}.lab{padding:.9em}.labnav{font-size:.85em}.labnav button{padding:.55em .72em}.stats{justify-content:space-between;gap:.5em}h2{font-size:1.55em}.desc h3{font-size:1.04em}.tag{display:block;margin:.25em 0 0}.actions{gap:1em}.papers article{grid-template-columns:1.6em 1fr}.division{gap:.32em}summary span{display:none}summary code{font-size:.9em}pre{font-size:12px}.filters{gap:.55em}.filters select{width:100%}}
+
+.labnav button{white-space:normal}
+.filters select{max-width:min(100%,22em);text-overflow:ellipsis}
+nav{flex-wrap:wrap}
+@media(max-width:720px){.labnav{display:grid;grid-template-columns:1fr;width:100%}.labnav button{text-align:left}.filters select{max-width:100%}nav{gap:.8em 1.1em}}
+@media(max-width:420px){.stats span{font-size:.78em}.actions{flex-wrap:wrap}.result{grid-template-columns:1fr}}
+</style>
+</head>
+<body id="top">
+<header><strong>Discrete mathematics</strong><nav aria-label="On this page"><a href="#lab">Examples</a><a href="#papers">Papers</a><a href="#atlas">Proofs</a><a href="verification/report.json">Verification</a></nav></header>
+<main>
+<div class="hero">
+<div>
+<div class="kicker">LINEAR AVOIDANCE &nbsp; / &nbsp; 27 DEC 2026</div>
+<h1>Greedy sequences</h1>
+<span class="math">f(k) = c₀ a(k) + ··· + c<sub>d</sub> a(k + d)</span>
+<p>At each step choose the least admissible integer, keeping every output of the linear form distinct from all selected terms. When does this rule give bounded gaps, automatic sequences or exact periods?</p>
+</div>
+<div>
+<div class="stats"><span><b>12</b>Manuscripts</span><span><b>86</b>Pages</span><span><b id="count">170</b>Audited declarations</span></div>
+<p class="note">The questions follow <a href="https://doi.org/10.5281/zenodo.25410610">Hoàng Xuân Thanh’s book, v2.1</a>. These research manuscripts have not been peer reviewed. See the <a href="README.md">guide to the results and their verification</a>.</p>
+</div>
+</div>
+<section class="lab" id="lab">
+<div class="bar"><h2>Examples</h2><div class="labnav" role="group" aria-label="Choose an example"><button class="active" id="jump" aria-pressed="true" aria-controls="jump-panel">1.20 · Unbounded gaps</button><button id="ap" aria-pressed="false" aria-controls="ap-panel">1.21 · Spaced sums</button><button id="ix" aria-pressed="false" aria-controls="ix-panel">A.2.9 · Select by rank</button></div></div>
+<div id="jump-panel">
+<figure><svg id="plot" role="img" aria-label="Counting ratio on a logarithmic horizontal axis. Dashed lines mark the lower and upper densities." viewBox="0 0 585 242"></svg><figcaption>The vertical axis shows A(x) / x, where A(x) counts selected terms up to x. The horizontal axis is logarithmic.</figcaption></figure>
+<div class="spot">
+<div class="formula">c = (6, −6, 6, −8, −10, 16, −3)</div>
+<h3>Unbounded gaps with coefficient sum one</h3>
+<p>The marked jumps have size 14 × 4<sup>r</sup> + 1, starting at r = 0. The lower and upper densities are 1/2 and 8/13. Move the slider to inspect the consecutive terms on either side of each jump.</p>
+<div class="slider"><label for="step" id="rlabel">r = 3</label><input type="range" id="step" min="0" max="5" value="3"></div>
+<div id="jumpvalue" aria-live="polite"></div>
+<p><a href="output/pdf/jumps.pdf">Read the counterexample</a> &nbsp; <a href="#Greedy.Jump.jumps">Lean theorem</a></p>
+</div></div>
+<div id="ap-panel" hidden>
+<h3>Sum the terms at positions 0, d, …, (s−1)d</h3>
+<p class="explain">Read the index in base s, most significant digit first, updating a finite window after each digit. As in the book, indices start at n = 1. This demonstration supports 2 ≤ s ≤ 10, 1 ≤ d ≤ 200 and indices of up to 120 decimal digits.</p>
+<form id="apform">
+<label>s<input name="s" type="number" min="2" max="10" value="2" required></label>
+<label>d<input name="d" type="number" min="1" max="200" value="36" required></label>
+<label>n<input name="n" inputmode="numeric" pattern="[1-9][0-9]{0,119}" maxlength="120" value="1000000000000000000000000000000" required></label>
+<button class="primary" type="submit">Evaluate</button>
+</form>
+<div id="aperror" role="alert"></div>
+<div class="result" aria-live="polite"><div>Term a(n)<output id="term"></output></div><div>Discrepancy Δ(n)<output id="delta"></output></div><div>Output error Λ(n)<output id="bias"></output></div></div>
+<div class="note">Δ(n) = ⌊((s+1)n−1)/s⌋ − a(n) and Λ(n) = f(n) − (s+1)n. Compare this JavaScript implementation of the window recurrence with the <a href="verification/queries.csv">Lean samples</a> and <a href="#Greedy.AP.Shape.evalTerm_eq">evaluation theorem</a>.</div>
+</div>
+<div id="ix-panel" hidden>
+<h3>Find the nth selected integer</h3>
+<p class="explain">For the coefficients (1, −2, 2, 1), an 89-state binary automaton recognizes the selected integers. To find the nth term, count the accepted suffixes at each state and use the rank to choose one digit at a time. Enter a positive, one-based index of up to 120 decimal digits.</p>
+<form id="ixform">
+<label for="ix-n">Index n</label>
+<input id="ix-n" name="index" inputmode="numeric" pattern="[1-9][0-9]{0,119}" maxlength="120" required>
+<button class="primary" type="submit">Evaluate</button>
+</form>
+<div class="presets"><button data-index="30">Largest gap</button><button data-index="1330">n = 1330</button><button data-index="1331">n = 1331</button><button data-index="huge">n = 10¹⁰⁰</button></div>
+<div id="ixerror" role="alert"></div>
+<div class="result" aria-live="polite">
+<div>Term x = a(n)<output id="ix-term"></output></div>
+<div>Hole discrepancy x − n − ⌊x/4⌋<output id="ix-dev"></output></div>
+<div>Next three gaps<output id="ix-gaps"></output></div>
+</div>
+<div id="ix-row" aria-label="Selected positions around the current term"></div>
+<p class="note">Cells show offsets from x. Orange marks the current term, pale green marks other selected integers, and gray marks holes. Compare the sums of three consecutive gaps at indices 1330 and 1331.</p>
+<p class="explain"><a href="output/pdf/enumeration.pdf">Paper 12</a> &nbsp; <a href="#Greedy.Index.term_eq">Selection theorem</a> &nbsp; <a href="#Greedy.Index.exact_growth">Growth rate</a> &nbsp; <a href="checks/index.csv">Samples</a></p>
+</div>
+</section>
+<section id="papers"><div class="bar division"><h2>Papers and sources</h2><a class="note" href="output/pdf/collection.pdf">Read the 88-page collection ↗</a></div>
+<div class="papers" id="paper-list"></div>
+</section>
+<section id="atlas"><div class="bar division"><h2>Lean declarations</h2><a class="note" href="verification/audit.txt">Axiom audit</a></div>
+<div class="filters">
+<input type="search" id="search" placeholder="Search by name, file or Lean type" aria-label="Search declarations">
+<select id="select" aria-label="Filter by paper"><option value="0">All papers</option></select>
+<button id="clear">Reset</button><span class="note" id="matches" role="status"></span>
+</div>
+<div id="results"></div>
+</section>
+<noscript>The examples and searchable index require JavaScript. The <a href="README.md">project guide</a> links directly to all papers and proofs.</noscript>
+</main>
+<footer class="bar"><span>Lean 4.37.1 / Mathlib v4.37.1 · Examples illustrate the results. See the Lean declarations for exact statements.</span><a href="#top">Back to top ↑</a></footer>
+<script>
+"use strict";
+const entries=@@DECLARATIONS@@;
+const papers=[
+["signed","Bounded gaps and automaticity for signed forms","1.17 · 1.18","For S ≥ 2, every infinite run has an explicit gap bound and an S-automatic membership indicator."],
+["dyadic","The exact gap word for a dyadic family","6.11","For all e ≥ 2 the gap word Gₑ repeats from the beginning. The paper determines its structure, least period and span."],
+["progressions","Discrepancy for sums at equally spaced positions","1.21 · 1.24 · 2.20","A digit algorithm handles all step sizes. At positions 0, 3, 6 the discrepancy stays between 3 and 8, disproving 2.20(b)."],
+["jumps","Unbounded gaps at sum one","1.20 · Counterexample","An infinite run has two distinct limiting densities and fails to be automatic in any integer base."],
+["unit","Two sufficient conditions at sum one","§6.9 · Question 1","Residue or prefix-sum conditions guarantee ultimately periodic gaps for infinite runs. This includes all two-term forms in the problem."],
+["backward","Least periods of backward pairs","§6.9 · Questions 1 and 4","A first-return algorithm for (p, 1−p), sharp bounds and two closed-form families. Both traversals cover p = 2 through 40."],
+["nonpositive","Density and periodicity certificates for nonpositive sums","Appendix A.2 · Partial results","A surviving run is cofinite for negative sums. At zero sum, natural density is equivalent to ultimately periodic gaps for surviving runs."],
+["spectral","Two counterexamples to a spectral criterion","1.19","The subleading eigenvalue modulus of a minimal machine can be 1 with unbounded error or 3 with bounded error."],
+["windows","Larger windows and frequencies of arbitrary words","Appendix A.2 · Question 5","Exact window transitions preserve final classes and periods. Reversal follows when the joint machine has a unique final class of period one."],
+["traps","Periodic residue classes and finite tests","1.22","A decision method with multiple residue classes and 53 certificates checked in the kernel."],
+["positive","Periodicity for nonnegative coefficients","§3.9 · Question 7","With at least two positions and positive endpoints, only the vector (1, 1) gives ultimately periodic gaps."],
+["enumeration","A nonregular enumeration and the discrepancy of holes","Appendix A.2 · Question 9","An 89-state binary automaton recognizes the set. Its enumeration fails to be 2-regular. The hole discrepancy has exponent about 0.833229."]
+];
+const $=id=>document.getElementById(id);
+function node(tag,txt,cls){
+ const n=document.createElement(tag); if(txt!==undefined)n.textContent=txt;
+ if(cls)n.className=cls;return n;
+}
+function link(label,url){const a=node("a",label);a.href=url;return a;}
+const serial=i=>String(i).padStart(2,"0");
+function pick(i){
+ $("select").value=String(i);$("search").value="";filter();
+ if(location.hash!=="#atlas")location.hash="atlas";
+ $("atlas").scrollIntoView();
+}
+function catalog(){
+ $("count").textContent=entries.length;
+ papers.forEach(([file,title,id,text],idx)=>{
+  const i=idx+1,art=node("article"),d=node("div",undefined,"desc"),h=node("h3");
+  const pdf="output/pdf/"+file+".pdf";
+  h.append(link(title,pdf),node("span",id,"tag")); d.append(h,node("p",text));
+  const tools=node("div",undefined,"actions"),b=node("button","Proofs · "+entries.filter(x=>x.paper===i).length);
+  b.onclick=()=>pick(i); b.setAttribute("aria-label","Filter proofs for paper "+serial(i));
+  tools.append(link("PDF",pdf),link("TeX","paper/"+file+".tex"),b);
+  art.append(node("span",serial(i),"serial"),d,tools);$("paper-list").append(art);
+  const option=node("option",serial(i)+"  "+title);option.value=i;$("select").append(option);
+ });
+ entries.forEach(x=>{
+  const det=node("details",undefined,"entry");det.id=x.name;
+  const h=node("summary");
+  h.append(node("span","Paper "+serial(x.paper)),node("code",x.name));
+  const links=node("div",undefined,"links note");
+  links.append(link(x.file+"  L"+x.first+"–"+x.last,x.file+"#L"+x.first),
+   link("Permalink","#"+x.name),link("Paper","output/pdf/"+papers[x.paper-1][0]+".pdf"));
+  const proof=node("details",undefined,"proof");
+  proof.append(node("summary","Show proof source"),node("pre",x.code));
+  det.append(h,node("pre",x.signature),links,proof);$("results").append(det);
+ });
+}
+function filter(){
+ let n=0;const keyword=$("search").value.toLowerCase().trim(),p=Number($("select").value);
+ for(const x of entries){
+  const show=(!p||p===x.paper)&&(!keyword||(x.file+" "+x.signature).toLowerCase().includes(keyword));
+  $(x.name).hidden=!show;if(show)n++;
+ }
+ $("matches").textContent=n? n+" / "+entries.length+" declarations":"No matching declarations";
+}
+function locate(){
+ const key=location.hash.slice(1);if(!entries.some(x=>x.name===key))return;
+ if($(key).hidden){$("select").value="0";$("search").value="";filter();}
+ $(key).open=true;$(key).scrollIntoView();
+}
+catalog();filter();locate();
+$("search").oninput=filter;$("select").onchange=filter;$("clear").onclick=()=>pick(0);
+window.addEventListener("hashchange",locate);
+
+function sequence(limit){
+ const coeff=[6,-6,6,-8,-10,16,-3];
+ const a=[1,2,3,4,5,6],chosen=new Set(a),forbidden=new Set();
+ while(a[a.length-1]<limit){
+  let i=a.length-6,u=0;
+  for(let j=0;j<6;j++)u+=coeff[j]*a[i+j];
+  let v,x=a[a.length-1];
+  do {x++;v=u+coeff[6]*x;}while(forbidden.has(x)||v===x||chosen.has(v));
+  a.push(x);chosen.add(x);forbidden.add(v);
+ }
+ return a;
+}
+const selected=sequence(76473);
+function draw(){
+ const svg=$("plot");svg.textContent="";
+ function shape(kind,attrs,label){
+  const part=document.createElementNS("http://www.w3.org/2000/svg",kind);
+  for(const [k,v] of Object.entries(attrs))part.setAttribute(k,v);
+  if(label!==undefined)part.textContent=label;
+  svg.append(part);
+ }
+ const start=25,end=76473,x=u=>39+489*Math.log(u/start)/Math.log(end/start),y=v=>204-177*(v-.46)/.28;
+ const label=(xx,yy,txt,color,anchor="middle")=>shape("text",{x:xx,y:yy,fill:color,"text-anchor":anchor,"font-size":14},txt);
+ const line=(a,b,c,d,color,extra={})=>shape("line",{x1:a,y1:b,x2:c,y2:d,stroke:color,...extra});
+ for(const u of [30,100,300,1000,3000,10000,30000,70000]){
+  line(x(u),14,x(u),201,"#e0e8e5");label(x(u),225,String(u),"#526573");
+ }
+ for(const v of [.5,.6,.7]){
+  line(x(start),y(v),x(end),y(v),"#d5e1dc");label(29,y(v)+5,v.toFixed(1),"#526573","end");
+ }
+ for(const [v,str] of [[.5,"1/2"],[8/13,"8/13"]]){
+  line(x(start),y(v),x(end),y(v),"#a64222",{"stroke-dasharray":"5 4"});
+  label(539,y(v)+5,str,"#a64222","start");
+ }
+ let k=0,path="",last=-Infinity;
+ for(let i=start;i<=end;i++){
+  while(k<selected.length && selected[k]<=i)k++;
+  const xx=x(i);
+  if(xx-last<.23&&i<end)continue;
+  path+=(path?"L":"M")+xx.toFixed(2)+" "+y(k/i).toFixed(2);last=xx;
+ }
+ shape("path",{d:path,fill:"none",stroke:"#006b60","stroke-width":2,"stroke-linejoin":"round"});
+}
+function animatePoint(){
+ const r=Number($("step").value),scale=4**r,n=(112*scale-10+12*r)/3;
+ const before=selected[n-1],after=selected[n],gap=after-before;
+ if(gap!==14*scale+1||3*after!==224*scale-32+15*r)throw Error("Gap mismatch");
+ $("rlabel").textContent="r = "+r;
+ $("jumpvalue").textContent=before+" → "+after+" · Gap "+gap;
+ const svg=$("plot");for(const p of svg.querySelectorAll(".pin"))p.remove();
+ for(const [x,k] of [[before,n],[after,n+1]]){
+  const dot=document.createElementNS("http://www.w3.org/2000/svg","circle");
+  dot.setAttribute("cx",39+489*Math.log(x/25)/Math.log(76473/25));
+  dot.setAttribute("cy",204-177*(k/x-.46)/.28);dot.setAttribute("r",5);
+  dot.setAttribute("class","pin");dot.setAttribute("fill","#a64222");
+  dot.setAttribute("stroke","white");dot.setAttribute("stroke-width","1.5");svg.append(dot);
+ }
+}
+draw();animatePoint();$("step").oninput=animatePoint;
+
+// Evaluate one digit path using the bounded window in paper 03.
+// All window entries are small integers for the stated UI limits.
+// The index and term use BigInt, including the final Euclidean division.
+function evaluate(s,d,n){
+ if(!Number.isInteger(s)||s<2||s>10||!Number.isInteger(d)||d<1||d>200||
+    typeof n!=="bigint"||n<=0n||n>=10n**120n)throw Error("Parameters outside the supported range.");
+ const P=s*(s-1)*d/2,B=P+s-2,D=(s-1)*d,L=Math.floor(B/(s-1))+1,R=s*d,W=L+R+1,C=s*(s-1)+(s+1)*P;
+ const terms=[],hits=new Set(),sig=[];
+ for(let i=0,x=0;i<s*L+R+1;i++){
+  do {x++;}while(hits.has(x));terms.push(x);sig.push(i-s*(x-1-i));
+  if(i>=D){
+   let hit=0;
+   for(let k=0;k<s;k++)hit+=terms[i-k*d];
+   hits.add(hit);
+  }
+ }
+ const seed=p=>Array.from({length:W},(_,i)=>sig[Math.max(0,p+i-L)]);
+ let head=0,block=seed(0);
+ for(const ch of n.toString(s)){
+  const r=Number(ch);
+  if(head<L){
+   const p=s*head+r;block=seed(p);head=Math.min(p,L);continue;
+  }
+  let thresholds=[];
+  for(let i=0;i<W-D;i++){
+   let t=s*s*(i-L)+C;
+   for(let j=0;j<s;j++)t-=block[i+j*d];
+   if(t%s!==0||(i&&t/s<=thresholds[i-1]))throw Error("Rank recurrence check failed.");
+   thresholds.push(t/s);
+  }
+  const child=[];let j=0;
+  for(let u=r-L;u<=r+R;u++){
+   while(j<thresholds.length&&thresholds[j]<=u)j++;
+   const elt=u-s*(j-L);
+   if(j===0||j===thresholds.length||elt<0||elt>B)throw Error("Window bound check failed.");
+   child.push(elt);
+  }
+  block=child;
+ }
+ const delta=Math.floor(block[L-1]/s);let bias=(s+1)*P-s;
+ for(let j=0;j<s;j++)bias-=block[L-1+j*d];
+ if(bias%s!==0)throw Error("Expected an integer discrepancy.");
+ return [((BigInt(s)+1n)*n-1n)/BigInt(s)-BigInt(delta),delta,bias/s];
+}
+function calculate(){
+ const fields=$("apform").elements;
+ try{
+  if(!/^[1-9][0-9]{0,119}$/.test(fields.n.value))throw Error("Enter a positive integer of 1 to 120 digits.");
+  const values=evaluate(Number(fields.s.value),Number(fields.d.value),BigInt(fields.n.value));
+  ["term","delta","bias"].forEach((k,i)=>$(k).value=String(values[i]));
+  $("aperror").textContent="";
+ }catch(e){$("aperror").textContent=e.message;}
+}
+$("apform").onsubmit=ev=>{ev.preventDefault();calculate();};
+$("apform").oninput=()=>{for(const k of ["term","delta","bias"])$(k).value="—";$("aperror").textContent="";};
+calculate();
+
+// The states are [output, left, right] in the order verified by the kernel.
+const ixStates=@@STATES89@@;
+function ixBit(x){
+ if(x<0n)return 0;
+ let s=0;
+ for(const digit of x.toString(2))s=ixStates[s][1+Number(digit)];
+ return ixStates[s][0];
+}
+function ixSelect(n){
+ if(typeof n!=="bigint"||n<1n||n>=10n**120n)throw Error("Enter a positive integer of 1 to 120 digits.");
+ const levels=[ixStates.map(row=>BigInt(row[0]))];
+ const k=(3n*n).toString(2).length;
+ for(let i=0;i<k;i++)levels.push(ixStates.map(([,l,r])=>levels[i][l]+levels[i][r]));
+ let s=0,p=0n,j=n-1n;
+ for(let i=k-1;i>=0;i--){
+  const [,l,r]=ixStates[s],count=levels[i][l];
+  p*=2n;
+  if(j<count){s=l;}else{p++;s=r;j-=count;}
+ }
+ if(j!==0n||!ixStates[s][0])throw Error("Unexpected selection path.");
+ return p;
+}
+function clearIx(){
+ for(const id of ["ix-term","ix-dev","ix-gaps"])$(id).value="—";
+ $("ix-row").replaceChildren();$("ixerror").textContent="";
+}
+function showIx(){
+ clearIx();
+ try{
+  const raw=$("ix-n").value;
+  if(!/^[1-9][0-9]{0,119}$/.test(raw))throw Error("Enter a positive integer of 1 to 120 digits.");
+  const n=BigInt(raw),x=ixSelect(n);
+  $("ix-term").value=String(x);$("ix-dev").value=String(x-n-x/4n);
+  const gaps=[];let previous=0;
+  for(let offset=-8;offset<=11;offset++){
+   const present=ixBit(x+BigInt(offset));
+   if(present&&offset>0&&gaps.length<3){gaps.push(offset-previous);previous=offset;}
+   const cell=node("span",offset>0?"+"+offset:String(offset),offset===0?"focus":present?"in":"");
+   cell.title=String(x+BigInt(offset))+(present?" selected":" missing");
+   cell.setAttribute("aria-label",cell.title);$("ix-row").append(cell);
+  }
+  if(gaps.length!==3)throw Error("Gap check failed.");
+  $("ix-gaps").value=gaps.join(" + ")+" = "+previous;
+ }catch(e){clearIx();$("ixerror").textContent=e.message;}
+}
+$("ixform").onsubmit=e=>{e.preventDefault();showIx();};
+$("ix-n").oninput=clearIx;
+for(const b of document.querySelectorAll("[data-index]"))b.onclick=()=>{
+ $("ix-n").value=b.dataset.index==="huge"?String(10n**100n):b.dataset.index;showIx();
+};
+$("ix-n").value=String(10n**100n);showIx();
+for(const id of ["jump","ap","ix"])$(id).onclick=()=>{
+ for(const k of ["jump","ap","ix"]){
+  $(k+"-panel").hidden=k!==id;$(k).classList.toggle("active",k===id);
+  $(k).setAttribute("aria-pressed",String(k===id));
+ }
+};
+</script>
+</body>
+</html>
