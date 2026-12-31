@@ -1,0 +1,331 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\ratiospan}{%
+\begin{center}
+\begin{tikzpicture}[x=.99cm,y=.65cm,font=\small]
+  \draw[muted,-{Stealth}] (.2,0)--(13.7,0);
+  \foreach \x/\v in {.65/{a_\ell},4/{a_j},6.9/{a_{j+1}},8.8/{a_i},13/{a_{i+1}}}{
+    \fill[ink] (\x,0) circle (1.85pt);
+    \node[ink,below] at (\x,-.07) {\(\v\)};}
+  \draw[accent,line width=1.9pt] (4,0)--(6.9,0);
+  \draw[rust,line width=1.9pt] (8.8,0)--(13,0);
+  \draw[accent,{Stealth}-{Stealth}] (.65,.65)--(6.9,.65) node[midway,above] {\(S_j\)};
+  \draw[rust,{Stealth}-{Stealth}] (.65,1.9)--(13,1.9) node[midway,above] {\(S_i\)};
+  \draw[light] (.65,.06)--(.65,2.03) (6.9,.06)--(6.9,.78) (13,.06)--(13,2.03);
+  \node[accent] at (5.45,-1.25) {\(g_j\)};
+  \node[rust] at (10.90,-1.25) {\(g_i\)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\marginplot}{%
+\begin{center}
+\begin{tikzpicture}[x=21cm,y=3.30cm,font=\small]
+  \draw[light] (0,1)--(.57,1);
+  \draw[light] (0,.5)--(.57,.5);
+  \draw[muted,-{Stealth}] (0,0)--(.60,0) node[right] {\(t\)};
+  \draw[muted,-{Stealth}] (0,-.30)--(0,1.15) node[above] {\(\Delta\)};
+  \foreach \x/\s in {.166667/{1/6},.333333/{1/3},.5/{1/2}}{
+    \draw[muted] (\x,0)--(\x,-.035);
+    \node[muted] at (\x,-.29) {\(\s\)};}
+  \foreach \y/\s in {0/{0},.5/{1/2},1/{1}}{
+    \node[muted,left] at (0,\y) {\(\s\)};}
+  \draw[accent,very thick] plot[domain=0:.5,samples=90] (\x,{1-7*\x+15*\x*\x-6*\x*\x*\x});
+  \draw[accent,very thick] plot[domain=.5:.57,samples=15] (\x,{1-4*\x+6*\x*\x});
+  \draw[rust,very thick,densely dashed] plot[domain=0:.57,samples=95] (\x,{1-7*\x+12*\x*\x-3*\x*\x*\x});
+  \draw[muted,dotted,line width=.7pt] (.333333,-.11111)--(.333333,.11111);
+  \fill[accent] (.333333,.11111) circle (1.8pt);
+  \fill[rust] (.333333,-.11111) circle (1.8pt);
+  \node[accent] at (.26,.66) {\(6,3\)};
+  \draw[accent,-{Stealth}] (.275,.64)--(.372,.209);
+  \node[rust,anchor=east] at (.155,-.13) {\(3,6\)};
+  \draw[rust,-{Stealth}] (.162,-.13)--(.268,-.094);
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 19}
+\newcommand{\running}{Prefix order and bounded gaps}
+\hypersetup{pdftitle={Prefix order and bounded gaps in signed greedy sequences},pdflang={en}}
+\linespread{1.15}
+\begin{document}
+\setlength{\parskip}{4pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont Prefix order and bounded gaps\\in signed greedy sequences\par}
+\vspace{3pt}\noindent{\large\color{accent}A finite test for rules whose coefficients sum to one\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+\lead{Abstract}
+For a greedy avoidance rule with coefficient sum one and positive last coefficient, we give a sufficient condition for bounded gaps. A scalar recurrence reads the prefix sums in their original order. Its output controls the fraction of a long interval occupied by the last gap. A violation of our bound would force a strictly increasing chain of such fractions, all between zero and one. The proof permits a simultaneous second rule and gives an explicit bound. We also give a finite integer certificate equivalent to the existence of a uniform positive margin in the test.
+
+\section{An infinite family}
+For every positive integer \(p\), consider the rule
+\[
+ Q_p=(-p,\ p+6,\ -3,\ -5,\ 3).
+\]
+Starting with \(1,2,3,4\), apply the three greedy tests of Thanh [1]. The sequence continues forever and its gaps are eventually periodic. If we also impose any rule with nonnegative coefficients and positive endpoints, activating each rule at its own lag as in [2], the resulting sequence continues forever and has bounded gaps.
+
+The distinction between the two conclusions matters. A single rule of sum one has a finite memory once the gaps are bounded [1, Proposition 6.1]. The same argument need not apply to the additional rule. Section 8 proves the claims about \(Q_p\) and exhibits the effect of interchanging two prefix sums.
+\leanitem{Greedy.Mixed.Ordered.family}
+
+\newpage
+\section{The greedy models}
+Let \(Q=(c_0,\ldots,c_{d-1},z)\) have integer entries, lag \(d\ge1\), \(z>0\) and coefficient sum one. We allow \(c_0=0\) in the estimates. The book assumes both endpoints are nonzero. Starting with \(a_0=1\), try integers \(x>a_i\) in increasing order. When \(i+1\ge d\), put \(k=i+1-d\) and
+\[
+ v_k(x)=\sum_{j=0}^{d-1}c_j a_{k+j}+zx,\qquad q_j=v_j(a_{j+d}).
+\]
+Here \(q_j\) is the mark of a completed window. The rule rejects \(x\) in any of the following cases.
+\begin{enumerate}[label=\textnormal{(R\arabic*)},leftmargin=3.2em]
+\item \(x=q_j\) for some \(j<k\).
+\item The trial marks itself, \(v_k(x)=x\).
+\item \(v_k(x)=a_j\) for some \(j\le i\).
+\end{enumerate}
+Before the rule is active, it rejects nothing. At every step we take the least integer that passes all active rules. For \(Q\) alone this gives the initial block \(1,\ldots,d\), as in [1]. For simultaneous rules we use [2, Definition 1.2].
+
+\lead{A condition on the other rule}
+For some integer \(w\ge1\), require that the other rule \(F\) leave a legal trial in every block of \(w\) consecutive integers above the current term, for every positive increasing history. We can omit \(F\) by taking \(w=1\). In Lean we implement this convention by the auxiliary expression \(-x\), which always gives a negative mark.
+
+If \(F\) has nonnegative entries and positive endpoints, take \(w=2\). Every trial mark is above the trial. Successive completed marks differ by at least the coefficient sum, which is at least two. Hence they cannot exclude consecutive integers.
+
+\lead{Survival}
+If \(z>1\), all sufficiently large trials avoid the finitely many old marks of \(Q\) and satisfy \(v_k(x)>x\). One of them passes \(F\). Thus the sequence exists and is unique. For \(z=1\), a trial map can be the identity. In this case our bounds apply to infinite runs.
+\leanitem{Greedy.Mixed.positive_room}
+\leanitem{Greedy.Mixed.Ordered.reduction}
+
+\newpage
+\section{The order criterion}
+Write \(g_i=a_{i+1}-a_i\) and \(x_+=\max(x,0)\). Define the prefix sums and their positive mass by
+\[
+ C_j=\sum_{r=0}^j c_r\quad(0\le j<d),\qquad
+ R=\sum_{j=0}^{d-2}(C_j)_+.
+\]
+The last prefix \(C_{d-1}=1-z\) is excluded from \(R\). Summation by parts gives the trial formula at an active step, with \(k=i+1-d\),
+\[
+ v_k(x)=a_i+z(x-a_i)-L_i,\qquad
+ L_i=\sum_{j=0}^{d-2} C_j g_{k+j}.\tag{1}
+\]
+For \(0\le t\le1\) read the prefixes from oldest to newest by the recurrence
+\[
+ V_0(t)=0,\qquad V_{j+1}(t)=V_j(t)+t(C_j-V_j(t))_+.
+\]
+Set \(V=V_{d-1}\). We test the margin
+\[
+ \Delta(t)=zt+(1-t)(1-V(t)).\tag{2}
+\]
+\lead{Theorem 1}
+Suppose \(D\ge1\) is an integer and \(D\Delta(t)\ge1\) for all \(t\in[0,1]\). Choose integers \(A,P,b\) satisfying
+\[
+ \begin{gathered}
+ A\ge\max\{2,D(R+z)\},\qquad P\ge1,\quad -P\le C_j\ (0\le j<d),\\
+ K=A^{A+1},\qquad b\ge0,\qquad 2^b>PdK.
+ \end{gathered}
+\]
+For every infinite run under the assumptions of Section 2, all gaps satisfy
+\[
+ \boxed{\ g_i\le G=K H,\qquad H=w\big(dPb+d(A+1)+3\big).\ }\tag{3}
+\]
+The test is equivalent to strict positivity of \(\Delta\) on the closed interval, by continuity and compactness. Equation (3) prioritizes an explicit bound over its size. For a single rule, [1, Proposition 6.1] now gives eventual periodicity. Sections 4--6 prove Theorem 1.
+\leanitem{Greedy.Mixed.Ordered.effective}
+\leanitem{Greedy.Mixed.Ordered.single}
+
+\newpage
+\section{Why the recurrence reads the prefixes in order}
+Fix an anchor \(\ell\le k=i+1-d\) and write \(S_j=a_{j+1}-a_\ell\). As the last \(d-1\) gaps are read in order, the span increases from \(a_k-a_\ell\) to \(a_i-a_\ell\).
+
+\lead{Lemma 2}
+If \(e\ge0\) and \(g_j\le t S_j+e\) for \(k\le j<i\), then
+\[
+ L_i\le V(t)(a_i-a_\ell)+R e.\tag{4}
+\]
+\lead{Proof}
+Suppose the next gap is \(g\), the span after it is \(S\), and its coefficient is \(C\). Let \(v\ge0\) be the preceding value of the recurrence. Ignoring the error already accumulated, the new bound is
+\[
+ \begin{aligned}
+ v(S-g)+Cg
+ &\le vS+(C-v)_+(tS+e)\\
+ &\le [v+t(C-v)_+]S+C_+e.
+ \end{aligned}
+\]
+Induction from \(v=0\) proves (4). \(\square\)
+
+\lead{Optimality for independent fractions}
+Normalize by the span after each step. With \(e=0\), an independently chosen fraction \(s\in[0,t]\) changes a normalized value \(v\) to \((1-s)v+sC\). Its maximum is
+\[
+ T_C(v)=\max\{v,(1-t)v+tC\}.
+\]
+The map is increasing in the weak sense. One therefore attains \(V(t)\) by choosing \(s=t\) when \(C\ge v\) and \(s=0\) otherwise. Actual histories can impose further restrictions on these choices.
+
+For \(x\le y\) we have \(T_x(T_y(v))\le T_y(T_x(v))\). To see this, expand both maxima. The options using neither or just one entry coincide. The option using both entries is larger in the second expression by \(t^2(y-x)\). Thus increasing order maximizes \(V\) among permutations, and decreasing order minimizes it.
+\leanitem{Greedy.Mixed.Ordered.load}
+\leanitem{Greedy.Mixed.Ordered.optimal}
+\leanitem{Greedy.Mixed.Ordered.swap}
+
+\newpage
+\section{A long gap forces a distant collision}
+Set \(m=Pb\), \(M=d(A+1)\), so \(H=w(dm+M+3)\). Suppose all gaps strictly before \(g_i\) are at most \(G\), and \(g_i\ge2H\). Look at the last \(H\) trials
+\[
+ a_{i+1}-H,\ \ldots,\ a_{i+1}-1.
+\]
+\lead{Old marks}
+For a completed window starting at \(j\) whose mark is at least \(a_i+H\), put \(X_j=a_i+H-a_{j+d}\). Applying summation by parts with the last prefix included gives
+\[
+ H\le X_j\le q_j-a_{j+d}
+ =-\sum_{r=0}^{d-1}C_r g_{j+r}
+ \le P(a_{j+d}-a_j)\le PdG.
+\]
+If two such starts satisfy \(j+d\le k\), then \(X_j-X_k\ge a_{k+d}-a_k\ge X_k/P\). From \(dm+1\) starts we could take every \(d\)-th one, including the first and last, to obtain \(m\) successive factors of \(1+1/P\). This would imply
+\[
+ PdG\ge(1+1/P)^{Pb}H\ge 2^bH>PdG,
+\]
+a contradiction. Here \((1+1/P)^P\ge2\) follows from Bernoulli's inequality. Thus (R1) accounts for at most \(dm\) trials. This is the packing estimate of [4].
+
+\lead{A common anchor}
+Take \(0\le\ell\le i\le\ell+M\). At least \(dm+M+3\) trials pass \(F\). The trial map has at most one fixed point since the accepted endpoint rules out the identity. By injectivity at most \(M+1\) trials hit \(a_\ell,\ldots,a_i\). Hence \(Q\) must be active and some trial \(x\ge a_{i+1}-H\) satisfies \(v_k(x)<a_\ell\) by (R3). In particular \(\ell>0\), and (1) yields
+\[
+ z g_i+(a_i-a_\ell)<L_i+zH.\tag{5}
+\]
+\leanitem{Greedy.Mixed.Ordered.needed}
+
+\newpage
+\section{Descent in the indices}
+Suppose \(g_n>G\) for the first time, and set \(\ell=\max(0,n-M)\). Since \(G\ge2H\), Section 5 gives \(\ell>0\), so \(n=\ell+M\). We retain this anchor throughout. Put \(t_i=g_i/S_i\) for \(\ell\le i\le n\). Each \(t_i\) lies in \((0,1]\).
+\ratiospan
+\lead{One step}
+Let \(\ell+d\le i\le n\) and \(g_i\ge AH\). We claim that some \(j\in[i+1-d,i)\) satisfies
+\[
+ t_j>t_i+1/A,\qquad g_j>g_i/A.\tag{6}
+\]
+Set \(e=S_i/A\ge H\). If \(g_j\le t_i S_j+e\) for every such \(j\), (4) and (5) imply
+\[
+ \begin{aligned}
+ S_i/D&\le S_i\Delta(t_i)\\
+ &= zg_i+(a_i-a_\ell)-V(t_i)(a_i-a_\ell)\\
+ &< R e+zH\le(R+z)S_i/A\le S_i/D.
+ \end{aligned}
+\]
+Thus some \(g_j>t_i S_j+S_i/A\). Since \(0<S_j\le S_i\) and \(g_i\le S_i\), both inequalities in (6) follow.
+
+\lead{Iteration}
+After \(r\) steps the index is at least \(n-rd\) and the current gap exceeds \(A^{A+1-r}H\). For \(r\le A\) both hypotheses for the next step hold. All earlier gaps are at most \(G\) by minimality of \(n\). After \(A+1\) steps the fraction would exceed one. This proves Theorem 1. \(\square\)
+\leanitem{Greedy.Mixed.Ordered.advance}
+\leanitem{Greedy.Mixed.Ordered.walk}
+\leanitem{Greedy.Mixed.Ordered.capped}
+
+\newpage
+\section{Two simpler coefficient tests}
+\lead{Excess above one}
+Put \(N_m=\sum_{j<m}(C_j-1)_+\) and \(N=N_{d-1}\). If \(N\le z\), then
+\[
+ \Delta(t)\ge zt^2+(1-t)^d.\tag{7}
+\]
+To prove this, induct on \(m\) to obtain \(V_m(t)\le 1-(1-t)^m+tN_m\). It holds for \(m=0\). The right side increases with \(m\), so it covers the unchanged branch of \(T_{C_m}\). For the other branch, use \(C_m\le1+(C_m-1)_+\) to obtain
+\[
+ (1-t)V_m+tC_m
+ \le 1-(1-t)^{m+1}+t\big((1-t)N_m+(C_m-1)_+\big).
+\]
+Substitution in (2) gives (7). According as \(t\ge1/2\) or \(t\le1/2\), one summand in (7) is at least \(1/4\) or \(2^{-d}\), respectively. Thus \(D=\max(4,2^d)\) suffices. This recovers the \(N\le z\) exclusion for a single rule in [3] and extends it to the partner condition in Section 2.
+\leanitem{Greedy.Mixed.Ordered.covers}
+
+\lead{Positive mass}
+If \(B=(R-z-1)_+\) satisfies \(B^2<4z\), take \(D=8(z+1)\). Indeed \(V(t)\le tR\) by the recurrence. For \(s=1-t\), (2) is at least \(U=s^2+zt^2-Bst\). Completing squares gives
+\[
+ \begin{aligned}
+ 4(z+1)U={}&(2zt-Bs)^2+(2s-Bt)^2\\
+ &+(4z-B^2)(s^2+t^2)\ge 1/2,
+ \end{aligned}
+\]
+since \(4z-B^2\) is a positive integer. Equivalently the sufficient condition is \(R<(1+\sqrt z)^2\). It includes the condition \(R<z\) of [4]. Neither test in this section uses the order of the prefixes.
+\leanitem{Greedy.Mixed.Ordered.quadratic}
+
+\newpage
+\section{The same prefix sums in two orders}
+For \(Q_p\) the prefix sums are \(-p,6,3,-2\). We have \(N=7\), \(R=9\), \(z=3\), so neither condition in Section 7 holds. Yet \(V(t)=6t+t(3-6t)_+\) and
+\[
+ \Delta(t)=
+ \begin{cases}
+ 1-7t+15t^2-6t^3 & 0\le t\le 1/2,\\
+ 1-4t+6t^2 & 1/2\le t\le 1.
+ \end{cases}
+\]
+On \([0,3/8]\), the cubic is at least \(1-7t+51t^2/4\ge2/51\). On \([3/8,1/2]\), it is at least \(1-7t+12t^2\ge1/16\), since the latter quadratic is increasing there. The second branch is at least \(1/3\). Thus \(D=26\) suffices for every \(p\ge1\), proving the family assertion of Section 1.
+
+Interchanging 6 and 3 gives \(Q'_p=(-p,p+3,3,-8,3)\). Here \(V(t)=9t-3t^2\) and \(\Delta(1/3)=-1/9\). This only shows that our certificate cannot apply. We make no inference about the actual gaps of \(Q'_p\).
+\marginplot
+{\small\noindent\color{muted}Figure 1. The margins near their minima. The solid curve corresponds to \(Q_p\), the dashed curve to \(Q'_p\). At \(t=1/3\) their values are \(1/9\) and \(-1/9\).}
+\leanitem{Greedy.Mixed.Ordered.success}
+\leanitem{Greedy.Mixed.Ordered.failure}
+
+\newpage
+\section{A finite certificate in integer arithmetic}
+A plot can suggest positivity but cannot certify it. For a closed interval \([x,y]\subseteq[0,1]\), put
+\[
+ B(x,y)=zx+1-x-(1-x)V(y).
+\]
+For \(0\le x\le y\le1\), induction gives
+\[
+ 0\le V(y)-V(x)\le (y-x)R.\tag{8}
+\]
+Indeed each update is nondecreasing in the old value and in the parameter. If the two old values are \(u\le v\), then the difference of the two gains is at most \((y-x)(C-u)_+\le(y-x)C_+\), because \(u\ge0\). Sum this estimate over the updates.
+
+Since \(z\ge1\), whenever \(x\le t\le y\) we have
+\[
+ \Delta(x)-(y-x)R\le B(x,y)\le\Delta(t).\tag{9}
+\]
+\lead{Theorem 3}
+A uniform positive margin as in Theorem 1 exists if and only if there are positive integers \(n,D'\) with
+\[
+ D' B(i/n,(i+1)/n)\ge1\qquad (0\le i<n).\tag{10}
+\]
+For sufficiency apply the right inequality in (9) on each cell. Conversely, if \(D\Delta\ge1\) everywhere, then \(n\ge\max(1,2DR)\) and \(D'=2D\) suffice by the left inequality. \(\square\)
+
+To compute (10), set \(u=i+1\). The numerator \(W_j=n^j V_j(u/n)\) satisfies
+\[
+ W_0=0,\qquad W_{j+1}=nW_j+u(C_j n^j-W_j)_+ .
+\]
+Thus with \(m=d-1\) we only have to check the integer inequalities
+\[
+ D'\big[(zi+n-i)n^m-(n-i)W_m\big]\ge n^{m+1}.
+\]
+The certificate verifies a sufficient condition. A failed mesh by itself cannot exclude the existence of a finer successful one.
+\leanitem{Greedy.Mixed.Ordered.test_iff}
+\leanitem{Greedy.Mixed.Ordered.certified_bound}
+
+\newpage
+\section{Reproducing the bounds}
+\lead{A numerical certificate}
+For \(p=16\), take \(n=100\). The minimum of \(B(i/n,(i+1)/n)\), with denominator \(n^4\), is as follows. Indices start at zero.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rule & Minimizing index & Minimum \\
+\midrule
+\((-16,22,-3,-5,3)\) & 27 & \(4\,379\,200/10^8\)\\
+\((-16,19,3,-8,3)\) & 33 & \(-15\,784\,400/10^8\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row \(D'=23\) works while 22 fails on this mesh. Lean checks both outcomes directly by reduction. For (3) take \(P=16\), \(A=276\) and \(b=2253\), the bit length of \(64\cdot276^{277}\). The resulting bound is
+\[
+ g_i\le145303\,w\cdot276^{277}.
+\]
+We use this large number only to establish boundedness. The two values of \(D'\) pertain to the fixed mesh in (10), not to the optimal lower bound of \(\Delta\).
+\leanitem{Greedy.Mixed.Ordered.hundred}
+
+\lead{Files in the project}
+Build \code{FollowUp.OrderResult} to include the main theorem and both certificate checks. The single-rule reduction is in \code{OrderSingle.lean}. The descent is split across \code{OrderStep.lean}, \code{OrderChain.lean} and \code{OrderBound.lean}. An independent calculation compared the minima with the endpoint enumeration of Section 4. The Lean proofs do not use its output.
+\begin{quote}\small
+\code{lake -f Proofs.lean build FollowUp.OrderResult}
+\end{quote}
+For a rule of lag \(d\), the integer test uses \(O(nd)\) arithmetic operations after the prefixes have been formed. The independent enumeration is reserved for the small examples.
+
+\newpage
+\section{Prior work and scope}
+Thanh's Conjecture 1.20 in [1] asked whether every surviving rule of sum one has eventually periodic gaps. Kapre [3] gave a six-coefficient counterexample. The present result concerns sufficient conditions and does not restore that unrestricted conjecture.
+
+Kapre's distance argument [3] bounds the number of old windows reaching far into a record gap. It then discards hits on a fixed number of recent choices and derives a limiting local inequality. For \(z>0\) a chain of nearly maximal gaps excludes \(N=z\) as well as \(N<z\). Our use of an earlier anchor in (5) builds on that argument. We combine the geometric packing estimate of [4] with the ordered recurrence and a descent in the fractions \(t_i\) to obtain a finite bound for the two models.
+
+For \(p\ge16\) with \(3\nmid p\), the height of \(Q_p\) exceeds the five-entry box of height 14 checked in [3]. Its negative prefix mass is \(p\ge3\). Three prefinal coefficients are nonzero modulo 3. Thus the forward, backward, parity and divisibility exclusions used in those tables do not settle this subfamily. The order test succeeds even though both tests of Section 7 fail.
+
+The proof gives no general necessity criterion. For two rules it leaves automaticity open, including the implication asked in [2, Conjecture 7.9]. The three remaining negative-last pairs in [2, Observation 7.8] lie outside Theorem 1.
+
+\notehead{References}
+\refitem{1}{\basecite}
+\refitem{2}{\voltwo}
+\refitem{3}{Sarvesh Kapre. \href{https://github.com/sarveshkapre/discoveries/tree/54d9999e2db2a6309ca0ebada0e9099acf222edc/solves/signed-greedy}{\emph{Unbounded gaps in greedy sequences avoiding linear expressions}}. 28 December 2026. See \href{https://github.com/sarveshkapre/discoveries/blob/54d9999e2db2a6309ca0ebada0e9099acf222edc/solves/signed-greedy/Barriers.md}{\emph{Two distance bounds for a shorter counterexample}} and the \href{https://github.com/sarveshkapre/discoveries/tree/54d9999e2db2a6309ca0ebada0e9099acf222edc/solves/signed-greedy/shorter/height14}{finite exclusions}.}
+\refitem{4}{\emph{A sharp gap of nine for two simultaneous greedy rules}. Companion manuscript 18 in this project, 29 December 2026, Sections 2--4. See \code{MixedLive.lean} and \code{MixedScale.lean}.}
+\end{document}

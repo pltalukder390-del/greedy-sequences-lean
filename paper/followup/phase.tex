@@ -1,0 +1,358 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\phaseplot}{%
+\begin{center}
+\begin{tikzpicture}[x=.087cm,y=.0022cm,font=\small]
+\foreach \v in {0,800,1600} {
+  \draw[light!60] (0,\v)--(152,\v);
+  \node[muted,left] at (0,\v) {\(\v\)};
+}
+\foreach \n in {3,25,50,76,100,126,150} {
+  \draw[muted] (\n,0)--(\n,-40);
+  \node[muted,below] at (\n,-35) {\(\n\)};
+}
+\draw[muted] (0,1800)--(0,0)--(153,0);
+\node[muted,above] at (0,1800) {\(D(n)\)};
+\node[muted,right] at (153,0) {\(n\)};
+\draw[rust,dashed] (0,320)--(152,320);
+\node[rust,left] at (0,320) {\(320\)};
+\draw[accent,line width=.85pt,line join=round] plot coordinates {
+(3,370) (4,655) (5,940) (6,1225) (7,1510) (8,1310) (9,1110) (10,910) (11,1195) (12,1480)
+(13,1280) (14,1080) (15,880) (16,1165) (17,1450) (18,1250) (19,1050) (20,850) (21,1135) (22,1420)
+(23,1220) (24,1020) (25,820) (26,1105) (27,1390) (28,1190) (29,990) (30,790) (31,1075) (32,1360)
+(33,1160) (34,960) (35,760) (36,1045) (37,1330) (38,1130) (39,930) (40,730) (41,1015) (42,1300)
+(43,1100) (44,900) (45,700) (46,985) (47,1270) (48,1070) (49,870) (50,670) (51,955) (52,1240)
+(53,1040) (54,840) (55,640) (56,925) (57,1210) (58,1010) (59,810) (60,610) (61,895) (62,1180)
+(63,980) (64,780) (65,580) (66,865) (67,1150) (68,950) (69,750) (70,550) (71,835) (72,1120)
+(73,920) (74,720) (75,520) (76,320) (77,605) (78,890) (79,690) (80,975) (81,1260) (82,1060)
+(83,860) (84,660) (85,945) (86,1230) (87,1030) (88,830) (89,630) (90,915) (91,1200) (92,1000)
+(93,800) (94,600) (95,885) (96,1170) (97,970) (98,770) (99,570) (100,855) (101,1140) (102,940)
+(103,740) (104,540) (105,825) (106,1110) (107,910) (108,710) (109,510) (110,795) (111,1080) (112,880)
+(113,680) (114,480) (115,765) (116,1050) (117,850) (118,650) (119,450) (120,735) (121,1020) (122,820)
+(123,620) (124,420) (125,705) (126,505) (127,790) (128,590) (129,390) (130,675) (131,960) (132,1245)
+(133,1045) (134,1330) (135,1615) (136,1415) (137,1215) (138,1500) (139,1785) (140,1585) (141,1385) (142,1185)
+(143,1470) (144,1270) (145,1555) (146,1355) (147,1155) (148,955) (149,755) (150,1040)
+};
+\fill[rust] (76,320) circle[radius=2.8pt];
+\fill[ink] (126,505) circle[radius=2.4pt];
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 23}
+\newcommand{\running}{Pointwise discrepancy}
+\hypersetup{pdftitle={Positive discrepancy at every scale},pdflang={en}}
+\linespread{1.19}
+\begin{document}
+\setlength{\parskip}{4pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont Positive discrepancy at every scale\par}
+\vspace{3pt}\noindent{\large\color{accent}Sharp minima and an exact dilation formula for two greedy rules\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+
+\lead{Abstract}
+For a family of greedy sets with known positive density, we show that every nonempty initial interval contains more terms than the density predicts. The excess has the same power order at every large threshold. We locate its unique minimum beyond the initial terms and compute the finite set of errors in a dilation identity. Each possible error occurs with bounded gaps. The proofs use the exact gap words of the greedy construction.
+
+\lead{Setting}
+Fix an integer \(L\ge5\). Starting at \(a_0=1\), always append the least larger integer for which neither of the following expressions, on any completed window, is a term of the enlarged list [1].
+\[
+  5L(a_i+a_{i+1}),\qquad 3a_i-6a_{i+1}+4a_{i+3}.
+\]
+The sequence exists uniquely [2]. Write \(s=10L,\ B=100L-15\). For integer thresholds \(n\ge0\), put
+\[
+ A(n)=\#\{j\ge0:a_j<n\},\qquad D(n)=B A(n)-40Ln. \tag{1}
+\]
+
+\lead{Theorem 1}
+We have \(D(2)=20L-15\). For \(n\ge3\),
+\[
+ D(n)\ge70L-30,\qquad D(n)=70L-30\iff n=15L+1. \tag{2}
+\]
+Whenever \(m\ge0\) and \(8s^m\le n+5\le8s^{m+1}\),
+\[
+ (70L-30)(3/2)^m\le D(n)\le1260L(3/2)^m-500L-15. \tag{3}
+\]
+The lower coefficient is optimal. In particular, for fixed \(L\),
+\[
+ D(n)=\Theta_L\bigl(n^{\log_s(3/2)}\bigr).
+\]
+Previously this order was known here for the maximum up to \(n\) [3].
+\leanitem{at_two, tail_minimum, pointwise, scale_at, best_coefficient}
+\newpage
+\section{A rule for the dilation error}
+Define the integer \(R(n)\) by
+\[
+ R(n)=2A(sn)-3A(n)-8Ln,\qquad 2D(sn)-3D(n)=B R(n). \tag{4}
+\]
+The second identity follows by expansion. It replaces a bound of \(6000L^2\) for the absolute value on the left in [3] with the exact range below.
+
+\lead{Theorem 2}
+We have \(R(0)=0,\ R(1)=4\). For \(n\ge2\) take the unique \(i\) with \(a_i<n\le a_{i+1}\), and set \(e=i\bmod 2,\ v=2n-a_i-a_{i+1}\). Then
+\[
+ R(n)=
+ \begin{cases}
+  1-e & v\le0,\\
+  2 & v=1,\ e=1,\ L=5,\\
+  3+e & v>0,\quad (v,e,L)\ne(1,1,5).
+ \end{cases} \tag{5}
+\]
+The range is \(\{0,1,3,4\}\) for \(L\ge6\), with \(2\) added for \(L=5\). Every interval of \(200L\) consecutive nonnegative integers contains an occurrence of every value in the range.
+\leanitem{cleared, exact_remainder, exact_support, returns}
+
+\notehead{The first exceptional gap}
+At \(L=5\), the gap from \(a_{31}=71\) to \(a_{32}=76\) gives the following data. At \(74\) the midpoint test has \(v=1\). At \(76\) the lower bound (2) is attained.
+\begin{center}
+\begin{tabular}{c rrrrr}
+\toprule
+\(n\) & 72 & 73 & 74 & 75 & 76\\
+\midrule
+\(v\) & \(-3\) & \(-1\)&1&3&5\\
+\(R(n)\)&0&0&2&4&4\\
+\(D(n)\)&1120&920&720&520&320\\
+\bottomrule
+\end{tabular}
+\end{center}
+\phaseplot
+\noindent{\small The discrepancy for \(L=5\) from \(3\) through \(150\). The two dots mark \(n=76\) and \(126\). Section 6 explains why only the first gives equality.}
+\newpage
+\section{The gap words used in the proofs}
+We recall the description from [2]. Let \(g_j=a_{j+1}-a_j\). A word starting at \(k\) lists \(g_k,g_{k+1},\ldots\) for its stated length. Use the four words
+\[
+\begin{array}{rl}
+ I=&(1,1,1,4,1,4,1,4,1,4),\\
+ W=&(1,4),\\
+ E=&(1,5,1,2,1,4,1,4,1,4),\\
+ O=&(2,3,1,1,2,1,3,1,4,2,5,1,2,1,2,1,4,1,4,1,4).
+\end{array}
+\]
+The sequence starts at \(1,2,3\), followed by \(I\) at index \(2\), so \(a_{12}=25\). For \(e=i\bmod 2\) put
+\[
+ b_i=L(a_i+a_{i+1}),\quad M_i=5b_i,\quad
+ k_i=2b_i+i+\floor{i/2}+e. \tag{6}
+\]
+The \(i\)-th mark \(M_i\) lies inside an occurrence of \(E\) or \(O\) starting at \(k_i\). Denote the index at the end by \(t_i\). The data are
+\begin{center}
+\begin{tabular}{c c c c c c}
+\toprule
+\(e\)&\(w\)& \(t_i-k_i\)&\(a_{k_i}-M_i\)& \(a_{t_i}-M_i\)& \(J_i-k_i\)\\
+\midrule
+0&\(E\)&10&\(-5\)&19&2\\
+1&\(O\)&21&\(-1\)&45&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Between these words there are only copies of \(W\). Precisely, set \(p_0=12,\ p_{i+1}=t_i\). On \([p_i,k_i)\) the gaps form \(W^{(k_i-p_i)/2}\), allowing the empty word. The marked segments are disjoint since \(M_{i+1}-M_i\ge50\). All gaps are at most five.
+
+The first selected term beyond the mark has index \(J_i=k_i+2-e\). In particular,
+\[
+ a_{J_i}=M_i+1,\quad a_{J_i+1}=M_i+2+2e,\quad
+ 2k_i=4b_i+3i+e. \tag{7}
+\]
+These statements depend on the actual greedy tests. The finite transition checks in [2] verify all earlier candidates at each step. The present proofs import those checks and derive the interval partition directly in Lean.
+\leanitem{seed_trace, arrive, even_word, odd_word, leave, resting, block}
+\newpage
+\section{Counting on the grid of multiples of five}
+For \(x=5y=sn\), set \(F(y)=2A(5y)-4y\). On consecutive copies of \(W\), a move of five from one grid point to the next adds two terms. Thus \(F\) is constant there. In (5) we have \(A(n)=i+1\) and
+\[
+ x-M_i=5Lv,\qquad R(n)=F(y)-3(i+1). \tag{8}
+\]
+For \(i>0\) we have \(x-M_{i-1}\ge15L\), since \(n\ge a_i+1\) and \(a_{i-1}\le a_i-1\). For all \(i\), \(M_{i+1}-x\ge5L\). For \(i=0\) we have \(x\ge25\). These inequalities leave only the mark \(M_i\) to consider.
+
+\notehead{At or before the mark}
+If \(v<0\), write \(y=b_i-d\). Here \(d\ge L\). In the even case \(x\) is the start of a copy of \(W\), exactly \(d-1\) copies before \(k_i\). In the odd case \(x\) is one unit after the start of the copy \(d\) copies before \(k_i\). The ranks are
+\[
+ A(x)=k_i-2d+2-e,\qquad F(y)=3i+4-e.
+\]
+For \(v=0\), \(A(M_i)=J_i\), giving the same formula with \(d=0\). This proves the first line of (5).
+
+\notehead{Beyond the mark}
+If \(v>0\) then \(x-M_i\ge25\). Whenever \(x\ge a_{t_i}\), the count before the next mark gives \(F(y)=3(i+1)+4-(1-e)=3i+6+e\). The only remaining grid points lie in \(O\). Reading its partial sums gives
+\[
+\begin{array}{c|rrrr}
+ x-M_i&25&30&35&40\\ \hline
+ A(x)-k_i&12&15&17&19\\
+ F(y)-3i&5&7&7&7
+\end{array}
+\]
+Only \(5Lv=25\) changes the answer. For \(n=1\), \(x=s\) lies in the initial run of \(W\) and \(F(2L)=2\cdot12-4\cdot5=4\). The value at zero follows from (1).
+\leanitem{on_grid, before_grid, mark_grid, odd_grid, after_grid, remainder_one}
+\newpage
+\section{Every allowed error returns}
+At every even mark index \(i=2u\), the second gap of \(E\) is five. By (6) its left endpoint has index \(j=k_i+1=2b_i+3u+1\). Thus
+\[
+ a_j=M_i-4,\qquad a_{j+1}=M_i+1,\qquad j\equiv u+1\pmod2.
+\]
+In this gap the midpoint test for \(n=M_i+d\) uses the index \(j\), and the test quantity is \(2d+3\). Formula (5) gives all the following witnesses. Each row holds for every \(r\ge0\).
+\begin{center}
+\begin{tabular}{c c c c c}
+\toprule
+\(R(n)\)& \(i\)& \(j\bmod 2\)& \(n\)&\(L\)\\
+\midrule
+0&\(4r\)&1&\(M_i-3\)&\(\ge5\)\\
+1&\(4r+2\)&0&\(M_i-3\)&\(\ge5\)\\
+2&\(4r\)&1&\(M_i-1\)&\(=5\)\\
+3&\(4r+2\)&0&\(M_i+1\)&\(\ge5\)\\
+4&\(4r\)&1&\(M_i+1\)&\(\ge5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since every gap is at most five,
+\[
+ M_{i+1}-M_i=5L(g_i+g_{i+1})\le50L.
+\]
+Successive witnesses in a row are therefore at distance at most \(200L\). The first lies between zero and \(M_2+1\le115L+1<200L\). For any \(N\ge0\), the first witness at or beyond \(N\) is strictly below \(N+200L\). This finishes the proof of Theorem 2. The interval length is a sufficient bound.
+\leanitem{five, mark_values, pattern, mark_step, returns}
+
+\notehead{A consequence at integer dilations}
+For \(n\ge2\), the quantities \((2/3)^kD(s^k n)\) increase weakly to a positive limit \(T(n)\). Indeed (4) gives
+\[
+ T(n)=D(n)+\frac{B}{3}\sum_{j\ge0}(2/3)^j R(s^j n).
+\]
+The error after \(k\) summands is at most \(4B(2/3)^k\) by geometric summation. Positivity follows from (2) and \(D(2)>0\).
+\leanitem{sharp_bound, along, ray_bounds}
+\newpage
+\section{Locating the minimum in a block}
+Use the height \(H_j=(20L-3)j-4b_j\) from [2]. Two identities follow by subtraction and by (1).
+\[
+ H_{j+1}-H_j=20L-3-4L(g_j+g_{j+1}),\quad
+ D(a_j)=5H_j+20L g_j. \tag{9}
+\]
+For \(p_i\le j<k_i\), we have \(g_j+g_{j+1}\ge5\), including the last pair across the boundary. Hence \(H_j\) decreases by at least three at each step up to \(k_i\).
+
+For \(w=E\) or \(O\), let \(S_u\) be the sum of its first \(u\) gaps. At \(j=k_i+u<t_i\), insert \(a_j=M_i-5+4e+S_u\) and (7) into \(H_j\). This gives
+\[
+\begin{aligned}
+ 2H_j-3H_i&=L c_u-6u-3e,\\
+ c_u&=80-44e+40u-8(S_u+S_{u+1}).
+\end{aligned}\tag{10}
+\]
+Here are the coefficients in order, with a line break in the longer row.
+\[
+\begin{array}{rl}
+ E:&72,\ 64,\ 56,\ 72,\ 88,\ 88,\ 88,\ 88,\ 88,\ 88\\
+ O:&20,\ 20,\ 28,\ 52,\ 68,\ 84,\ 92,\ 100,\ 100,\ 92,\ 76,\\
+   &68,\ 84,\ 100,\ 116,\ 132,\ 132,\ 132,\ 132,\ 132,\ 132
+\end{array}
+\]
+The minimum in \([p_i,t_i)\) occurs only at \(J_i\), with
+\[
+ 2H_{J_i}=3H_i+\delta_e,\qquad
+ \delta_0=56L-12,\quad \delta_1=20L-9. \tag{11}
+\]
+Indeed \(c_{2-e}\le c_u\), so the smallest difference from \(u=2-e\) at any other fixed \(u\) occurs at \(L=5\). At that parameter the differences in (10) are at least \(46\) for \(E\). For \(O\) the difference at \(u=0\) is \(6\), and all those at \(u\ge2\) are at least \(34\). Thus \(H_{k_i}=H_{J_i}+3\) for odd \(i\). The decreasing part before \(k_i\) adds no minimum.
+\leanitem{descent, idle_height, height_word, strict_minimum, block_minimum}
+\newpage
+\section{The unique minimum beyond two}
+The first heights are \(H_0=-12L,\ H_1=-3\). For \(2\le j<12\), the word \(I\) gives \(H_j=\lambda_j L-3j\), where \(\lambda_2=12,\ \lambda_3=24\) and all remaining \(\lambda_j=36\). These ten heights are at least \(10L-3\).
+
+We claim \(H_j\ge10L-9\) for every \(j\ge2\). For \(j\ge12\), take the unique block \(p_i\le j<t_i\). We have \(i<p_i\) by (6) and the definition of \(p_i\). For \(i=0,1\) the minima (11) are \(10L-6\) and \(10L-9\). For \(i\ge2\), strong induction gives
+\[
+ 2H_j\ge3H_i+20L-9\ge50L-36>2(10L-3).
+\]
+This proves the claim and confines all heights below \(10L-3\) to the first two blocks. The strict comparisons after (11), including the descent before each word, leave exactly three indices among \(j\ge2\).
+\begin{center}
+\begin{tabular}{c c c c c}
+\toprule
+\(j\)&\(a_j\)&\(H_j\)&\(g_j\)&\(D(a_j)\)\\
+\midrule
+\(J_0\)& \(15L+1\)& \(10L-6\)&1&\(70L-30\)\\
+\(k_1\)& \(25L-1\)& \(10L-6\)&2&\(90L-30\)\\
+\(J_1\)& \(25L+1\)& \(10L-9\)&3&\(110L-45\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Although \(J_1\) minimizes \(H\), its outgoing gap of three raises \(D\) in (9). Every other index outside the table with \(j\ge2\) gives \(D(a_j)\ge70L-15\).
+
+For \(n\ge3\) choose \(j\) with \(a_{j-1}<n\le a_j\). Since \(A(n)=A(a_j)\),
+\[
+ D(n)=D(a_j)+40L(a_j-n). \tag{12}
+\]
+This proves (2) including uniqueness. Also \(A(2)=1\). For every integer \(x\ge1\) the count up to and including \(x\) therefore exceeds \(40Lx/B\), since \(B A(x+1)-40Lx=D(x+1)+40L>0\).
+\leanitem{floor_height, unique_low, low_list, larger, next_term, strict_count}
+\newpage
+\section{A lower bound at every scale}
+For the lower bound we combine each marked word with the copies of \(W\) immediately before it. Whenever \(p_i\le j<t_i\), the position and the height satisfy
+\[
+ a_j+5\le s(a_i+5),\qquad
+ 2H_j\ge3H_i+20L-9. \tag{13}
+\]
+Indeed \(a_j<a_{t_i}\le M_i+45\), and \(M_i=s a_i+5L g_i\le s a_i+25L\). Since \(25L+50\le 5s\), the first estimate follows. The second follows from (11) and the minimum property.
+
+\lead{Lemma 3}
+For \(m\ge0\) and any \(j\),
+\[
+ a_j+5\ge8s^m\quad\Longrightarrow\quad
+ H_j+20L-9\ge(3/2)^m(30L-18). \tag{14}
+\]
+\begin{proof}
+At \(m=0\) we have \(a_j\ge3\), so \(j\ge2\) and the height bound of Section 6 applies. For the step from \(m\) to \(m+1\), the threshold is large enough to ensure \(a_j\ge8s-5>25\). Thus \(j\) belongs to a block as in (13). Then \(a_i+5\ge8s^m\), and
+\[
+ 2(H_j+20L-9)\ge3(H_i+20L-9).
+\]
+The induction hypothesis at \(i\) finishes the step.
+\end{proof}
+
+Now take \(n+5\ge8s^m\) and choose the first term \(a_j\ge n\). By (9), (12) and (14),
+\[
+ D(n)\ge5H_j+20L\ge(3/2)^m(150L-90)-(80L-45).
+\]
+For \(m\ge1\), this implies the lower bound in (3), because \((3/2)^m(80L-60)\ge80L-45\). For \(m=0\) use (2). The threshold \(n=15L+1\) satisfies \(8\le n+5\le8s\) and attains equality, proving optimality.
+\leanitem{reach, parent, shift_bound, floor_scale, floor_count, best_coefficient}
+\newpage
+\section{The matching upper bound}
+For the upper bound group each word with the copies of \(W\) that follow it. If \(k_i\le j<k_{i+1}\), then
+\[
+ s a_i\le a_j,\qquad 2H_j\le3H_i+132L. \tag{15}
+\]
+The position follows from \(a_{k_i}\ge M_i-5\ge s a_i\). The coefficient table in (10) bounds \(H_j\) until \(t_i-1\). The last gap of either word is four, so (9) gives \(H_{t_i}\le H_{t_i-1}-3\). The height continues decreasing to the next word. Before \(k_0\), we have \(H_j\le36L\) from the initial heights and the same descent. At the join \(j=12\), \(a_{12}=25\) and \(a_{13}\ge26\) suffice.
+
+\lead{Lemma 4}
+For \(m\ge0\) and any \(j\),
+\[
+ a_j\le8s^m\quad\Longrightarrow\quad
+ H_j+132L\le168L(3/2)^m. \tag{16}
+\]
+\begin{proof}
+For \(m=0\), \(a_j\le8\) implies \(j<12\). More generally, \(H_j\le36L\) suffices for every \(m\). Otherwise, at scale \(m+1\) use (15) to get \(a_i\le8s^m\) and \(2(H_j+132L)\le3(H_i+132L)\). Induction proves (16).
+\end{proof}
+
+Take \(a_i<n\le a_{i+1}\) and \(n+5\le8s^{m+1}\). The discrepancy jumps just after \(a_i\) and then decreases, so
+\[
+ D(n)\le D(a_i)+60L-15\le5H_i+160L-15.
+\]
+Use (16) at \(m+1\) to get the upper bound in (3). Finally choose \(m\) with \(8s^m\le n+5<8s^{m+1}\). Writing \(\alpha=\log_s(3/2)\), we have
+\[
+ (3/2)^m\le ((n+5)/8)^\alpha<(3/2)^{m+1}.
+\]
+This proves the asserted pointwise order. Since \(\alpha<1\), division by \(n\) recovers the density \(40L/B\).
+\leanitem{idle_ceiling, exit_ceiling, upper_step, ceiling_scale, ceiling_count}
+\newpage
+\section{Checks and related work}
+An independent implementation tests candidates by the original dot products. It checks (2) and (3) through \(500\,000\) for each row below. For (5), the available thresholds are \(0\le n\le\floor{500\,000/s}\). The five columns on the right count the corresponding values of \(R(n)\).
+\begin{center}
+\begin{tabular}{r rr rrrrr}
+\toprule
+\(L\)&\(\min_{n\ge3} D(n)\)&\(15L+1\)&0&1&2&3&4\\
+\midrule
+5&320&76&1968&1945&1082&3038&1968\\
+6&390&91&1664&1611&0&2515&2544\\
+9&600&136&1104&1090&0&1677&1685\\
+13&880&196&826&697&0&1129&1195\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\notehead{Scope}
+The example was introduced in [2] for Thanh's Conjecture 7.9 [1]. The general dilation criterion of [3] gives a statement about automaticity and the order of a maximum. The precise signs, minima, and pointwise estimates here depend on the specific gap words. Kapre [4] studies the counting error for a single rule avoiding sums at fixed offsets. Zhan [5] obtains Fibonacci counts and discrepancy bounds for a different greedy set. The present calculations use both the positive and the signed rule.
+
+\notehead{Verification}
+From the project root run
+\begin{quote}\small
+\code{lake -f Proofs.lean build FollowUp.PhaseResult}
+\end{quote}
+The Lean namespace is \code{Greedy.Switch.Phase}. The theorem \code{main} collects the exact formula, the returns and the pointwise integer bounds. Lean states (3) after clearing denominators. The real limit and asymptotic statements follow in the text from integer estimates. The finite computation is supplementary.
+\notehead{References}
+\refitem{1}{\voltwo}
+\refitem{2}{\emph{Bounded gaps without base-\(s\) automaticity}. Companion manuscript 21, 29 December 2026.}
+\refitem{3}{\emph{Rational dilation and automatic first differences}. Companion manuscript 22, 29 December 2026.}
+\refitem{4}{S. Kapre. \href{https://sarveshkapre.com/blogs/greedy-sums/}{How far behind can a greedy sequence fall?} Research note, 2026.}
+\refitem{5}{F. Zhan. \href{https://github.com/fstyou/oeis-a403651-proof}{Fibonacci counts and sharp discrepancy for OEIS A403651}. Lean formalization, 2026.}
+\end{document}

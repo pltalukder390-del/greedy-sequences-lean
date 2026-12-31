@@ -1,0 +1,444 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\bandpanels}{\par\noindent\begingroup
+\linespread{1.00}\fontsize{9.6}{11.7}\selectfont\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular*}{.48\linewidth}{@{\extracolsep{\fill}}rccrr@{}}
+\toprule $i$ & $a_i$ & $b_i$ & $p_i$ & $m_i$ \\ \midrule
+\color{accent}1 & 1/8 & 640/5103 & 2304 & 75 \\
+\color{accent}2 & 640/5103 & 8/63 & 11520 & 413 \\
+\color{accent}3 & 8/63 & 32/243 & 2304 & 87 \\
+\color{accent}4 & 32/243 & 2/15 & 144 & 7 \\
+\color{accent}5 & 2/15 & 15/112 & 5760 & 226 \\
+\addlinespace[2.4pt]
+\color{accent}6 & 15/112 & 5/36 & 576 & 21 \\
+\color{accent}7 & 5/36 & 9/64 & 288 & 7 \\
+\color{accent}8 & 9/64 & 1/7 & 192 & 6 \\
+\color{accent}9 & 1/7 & 320/2187 & 7680 & 710 \\
+\color{accent}10 & 320/2187 & 4/27 & 96 & 10 \\
+\addlinespace[2.4pt]
+\color{accent}11 & 1/6 & 128/729 & 3072 & 832 \\
+\color{accent}12 & 128/729 & 8/45 & 192 & 56 \\
+\color{accent}13 & 8/45 & 3/16 & 384 & 100 \\
+\color{accent}14 & 3/16 & 16/81 & 128 & 75 \\
+\color{accent}15 & 16/81 & 1/5 & 8 & 5 \\
+\addlinespace[2.4pt]
+\color{accent}16 & 1/5 & 2/9 & 16 & 10 \\
+\color{accent}17 & 2/9 & 1/4 & 1 & 1 \\
+\color{accent}18 & 1/4 & 1280/5103 & 4608 & 1710 \\
+\color{accent}19 & 1280/5103 & 16/63 & 4608 & 1720 \\
+\color{accent}20 & 16/63 & 64/243 & 4608 & 1731 \\
+\addlinespace[2.4pt]
+\color{accent}21 & 64/243 & 4/15 & 288 & 85 \\
+\color{accent}22 & 4/15 & 15/56 & 11520 & 3720 \\
+\color{accent}23 & 15/56 & 5/18 & 1152 & 357 \\
+\color{accent}24 & 5/18 & 9/32 & 46080 & 15359 \\
+\color{accent}25 & 9/32 & 2/7 & 15360 & 6726 \\
+\addlinespace[2.4pt]
+\color{accent}26 & 2/7 & 7/24 & 15360 & 6737 \\
+\color{accent}27 & 7/24 & 640/2187 & 15360 & 6777 \\
+\color{accent}28 & 640/2187 & 8/27 & 192 & 81 \\
+\color{accent}29 & 8/27 & 1/3 & 4 & 3 \\
+\color{accent}30 & 1/3 & 3/8 & 3 & 2 \\
+\addlinespace[2.4pt]
+\color{accent}31 & 3/8 & 32/81 & 6912 & 4111 \\
+\color{accent}32 & 32/81 & 2/5 & 16 & 7 \\
+\color{accent}33 & 2/5 & 5/12 & 32 & 14 \\
+\color{accent}34 & 5/12 & 27/64 & 23040 & 10304 \\
+\color{accent}35 & 27/64 & 3/7 & 23040 & 11224 \\
+\addlinespace[2.4pt]
+\color{accent}36 & 3/7 & 7/16 & 23040 & 11207 \\
+\color{accent}37 & 7/16 & 320/729 & 23040 & 11181 \\
+\color{accent}38 & 320/729 & 4/9 & 40320 & 19364 \\
+\color{accent}39 & 4/9 & 1/2 & 2 & 1 \\
+\bottomrule\end{tabular*}
+\hfill%
+\begin{tabular*}{.48\linewidth}{@{\extracolsep{\fill}}rccrr@{}}
+\toprule $i$ & $a_i$ & $b_i$ & $p_i$ & $m_i$ \\ \midrule
+\color{rust}40 & 1/2 & 2560/5103 & 9216 & 7407 \\
+\color{rust}41 & 2560/5103 & 32/63 & 46080 & 36979 \\
+\color{rust}42 & 32/63 & 128/243 & 9216 & 7372 \\
+\color{rust}43 & 128/243 & 8/15 & 576 & 474 \\
+\color{rust}44 & 8/15 & 15/28 & 23040 & 18912 \\
+\addlinespace[2.4pt]
+\color{rust}45 & 15/28 & 5/9 & 2304 & 1905 \\
+\color{rust}46 & 5/9 & 9/16 & 92160 & 75329 \\
+\color{rust}47 & 9/16 & 4/7 & 30720 & 22523 \\
+\color{rust}48 & 4/7 & 7/12 & 30720 & 22355 \\
+\color{rust}49 & 7/12 & 1280/2187 & 30720 & 22345 \\
+\addlinespace[2.4pt]
+\color{rust}50 & 1280/2187 & 16/27 & 384 & 281 \\
+\color{rust}51 & 16/27 & 3/5 & 24 & 14 \\
+\color{rust}52 & 3/5 & 5/8 & 8 & 5 \\
+\color{rust}53 & 5/8 & 3200/5103 & 11520 & 7190 \\
+\color{rust}54 & 3200/5103 & 40/63 & 57600 & 35983 \\
+\addlinespace[2.4pt]
+\color{rust}55 & 40/63 & 160/243 & 11520 & 7199 \\
+\color{rust}56 & 160/243 & 2/3 & 8 & 5 \\
+\color{rust}57 & 2/3 & 75/112 & 28800 & 19174 \\
+\color{rust}58 & 75/112 & 25/36 & 2880 & 1919 \\
+\color{rust}59 & 25/36 & 45/64 & 1440 & 958 \\
+\addlinespace[2.4pt]
+\color{rust}60 & 45/64 & 5/7 & 960 & 639 \\
+\color{rust}61 & 5/7 & 1600/2187 & 38400 & 25542 \\
+\color{rust}62 & 1600/2187 & 3/4 & 3 & 2 \\
+\color{rust}63 & 3/4 & 1280/1701 & 13824 & 9627 \\
+\color{rust}64 & 1280/1701 & 16/21 & 69120 & 48109 \\
+\addlinespace[2.4pt]
+\color{rust}65 & 16/21 & 64/81 & 13824 & 9625 \\
+\color{rust}66 & 64/81 & 4/5 & 864 & 672 \\
+\color{rust}67 & 4/5 & 45/56 & 34560 & 26664 \\
+\color{rust}68 & 45/56 & 5/6 & 3456 & 2668 \\
+\color{rust}69 & 5/6 & 27/32 & 138240 & 104765 \\
+\addlinespace[2.4pt]
+\color{rust}70 & 27/32 & 6/7 & 46080 & 33540 \\
+\color{rust}71 & 6/7 & 7/8 & 46080 & 33478 \\
+\color{rust}72 & 7/8 & 640/729 & 322560 & 234013 \\
+\color{rust}73 & 640/729 & 8/9 & 80640 & 58915 \\
+\color{rust}74 & 8/9 & 224/243 & 80640 & 60272 \\
+\addlinespace[2.4pt]
+\color{rust}75 & 224/243 & 14/15 & 1920 & 1436 \\
+\color{rust}76 & 14/15 & 15/16 & 40320 & 30141 \\
+\color{rust}77 & 15/16 & 1 & 4 & 3 \\
+\multicolumn{5}{c}{} \\
+\bottomrule\end{tabular*}
+\endgroup\par}
+\newcommand{\bandplot}{%
+\fill[accent!80] (0.1250000000,0) rectangle (0.1254164217,0.0325520833);
+\fill[accent!80] (0.1254164217,0) rectangle (0.1269841270,0.0358506944);
+\fill[accent!80] (0.1269841270,0) rectangle (0.1316872428,0.0377604167);
+\fill[accent!80] (0.1316872428,0) rectangle (0.1333333333,0.0486111111);
+\fill[accent!80] (0.1333333333,0) rectangle (0.1339285714,0.0392361111);
+\fill[accent!80] (0.1339285714,0) rectangle (0.1388888889,0.0364583333);
+\fill[accent!80] (0.1388888889,0) rectangle (0.1406250000,0.0243055556);
+\fill[accent!80] (0.1406250000,0) rectangle (0.1428571429,0.0312500000);
+\fill[accent!80] (0.1428571429,0) rectangle (0.1463191587,0.0924479167);
+\fill[accent!80] (0.1463191587,0) rectangle (0.1481481481,0.1041666667);
+\fill[accent!80] (0.1666666667,0) rectangle (0.1755829904,0.2708333333);
+\fill[accent!80] (0.1755829904,0) rectangle (0.1777777778,0.2916666667);
+\fill[accent!80] (0.1777777778,0) rectangle (0.1875000000,0.2604166667);
+\fill[accent!80] (0.1875000000,0) rectangle (0.1975308642,0.5859375000);
+\fill[accent!80] (0.1975308642,0) rectangle (0.2000000000,0.6250000000);
+\fill[accent!80] (0.2000000000,0) rectangle (0.2222222222,0.6250000000);
+\fill[accent!80] (0.2222222222,0) rectangle (0.2500000000,1.0000000000);
+\fill[accent!80] (0.2500000000,0) rectangle (0.2508328434,0.3710937500);
+\fill[accent!80] (0.2508328434,0) rectangle (0.2539682540,0.3732638889);
+\fill[accent!80] (0.2539682540,0) rectangle (0.2633744856,0.3756510417);
+\fill[accent!80] (0.2633744856,0) rectangle (0.2666666667,0.2951388889);
+\fill[accent!80] (0.2666666667,0) rectangle (0.2678571429,0.3229166667);
+\fill[accent!80] (0.2678571429,0) rectangle (0.2777777778,0.3098958333);
+\fill[accent!80] (0.2777777778,0) rectangle (0.2812500000,0.3333116319);
+\fill[accent!80] (0.2812500000,0) rectangle (0.2857142857,0.4378906250);
+\fill[accent!80] (0.2857142857,0) rectangle (0.2916666667,0.4386067708);
+\fill[accent!80] (0.2916666667,0) rectangle (0.2926383173,0.4412109375);
+\fill[accent!80] (0.2926383173,0) rectangle (0.2962962963,0.4218750000);
+\fill[accent!80] (0.2962962963,0) rectangle (0.3333333333,0.7500000000);
+\fill[accent!80] (0.3333333333,0) rectangle (0.3750000000,0.6666666667);
+\fill[accent!80] (0.3750000000,0) rectangle (0.3950617284,0.5947627315);
+\fill[accent!80] (0.3950617284,0) rectangle (0.4000000000,0.4375000000);
+\fill[accent!80] (0.4000000000,0) rectangle (0.4166666667,0.4375000000);
+\fill[accent!80] (0.4166666667,0) rectangle (0.4218750000,0.4472222222);
+\fill[accent!80] (0.4218750000,0) rectangle (0.4285714286,0.4871527778);
+\fill[accent!80] (0.4285714286,0) rectangle (0.4375000000,0.4864149306);
+\fill[accent!80] (0.4375000000,0) rectangle (0.4389574760,0.4852864583);
+\fill[accent!80] (0.4389574760,0) rectangle (0.4444444444,0.4802579365);
+\fill[accent!80] (0.4444444444,0) rectangle (0.5000000000,0.5000000000);
+\fill[rust!80] (0.5000000000,0) rectangle (0.5016656869,0.8037109375);
+\fill[rust!80] (0.5016656869,0) rectangle (0.5079365079,0.8024956597);
+\fill[rust!80] (0.5079365079,0) rectangle (0.5267489712,0.7999131944);
+\fill[rust!80] (0.5267489712,0) rectangle (0.5333333333,0.8229166667);
+\fill[rust!80] (0.5333333333,0) rectangle (0.5357142857,0.8208333333);
+\fill[rust!80] (0.5357142857,0) rectangle (0.5555555556,0.8268229167);
+\fill[rust!80] (0.5555555556,0) rectangle (0.5625000000,0.8173719618);
+\fill[rust!80] (0.5625000000,0) rectangle (0.5714285714,0.7331705729);
+\fill[rust!80] (0.5714285714,0) rectangle (0.5833333333,0.7277018229);
+\fill[rust!80] (0.5833333333,0) rectangle (0.5852766347,0.7273763021);
+\fill[rust!80] (0.5852766347,0) rectangle (0.5925925926,0.7317708333);
+\fill[rust!80] (0.5925925926,0) rectangle (0.6000000000,0.5833333333);
+\fill[rust!80] (0.6000000000,0) rectangle (0.6250000000,0.6250000000);
+\fill[rust!80] (0.6250000000,0) rectangle (0.6270821086,0.6241319444);
+\fill[rust!80] (0.6270821086,0) rectangle (0.6349206349,0.6247048611);
+\fill[rust!80] (0.6349206349,0) rectangle (0.6584362140,0.6249131944);
+\fill[rust!80] (0.6584362140,0) rectangle (0.6666666667,0.6250000000);
+\fill[rust!80] (0.6666666667,0) rectangle (0.6696428571,0.6657638889);
+\fill[rust!80] (0.6696428571,0) rectangle (0.6944444444,0.6663194444);
+\fill[rust!80] (0.6944444444,0) rectangle (0.7031250000,0.6652777778);
+\fill[rust!80] (0.7031250000,0) rectangle (0.7142857143,0.6656250000);
+\fill[rust!80] (0.7142857143,0) rectangle (0.7315957933,0.6651562500);
+\fill[rust!80] (0.7315957933,0) rectangle (0.7500000000,0.6666666667);
+\fill[rust!80] (0.7500000000,0) rectangle (0.7524985303,0.6963975694);
+\fill[rust!80] (0.7524985303,0) rectangle (0.7619047619,0.6960214120);
+\fill[rust!80] (0.7619047619,0) rectangle (0.7901234568,0.6962528935);
+\fill[rust!80] (0.7901234568,0) rectangle (0.8000000000,0.7777777778);
+\fill[rust!80] (0.8000000000,0) rectangle (0.8035714286,0.7715277778);
+\fill[rust!80] (0.8035714286,0) rectangle (0.8333333333,0.7719907407);
+\fill[rust!80] (0.8333333333,0) rectangle (0.8437500000,0.7578486690);
+\fill[rust!80] (0.8437500000,0) rectangle (0.8571428571,0.7278645833);
+\fill[rust!80] (0.8571428571,0) rectangle (0.8750000000,0.7265190972);
+\fill[rust!80] (0.8750000000,0) rectangle (0.8779149520,0.7254867312);
+\fill[rust!80] (0.8779149520,0) rectangle (0.8888888889,0.7305927579);
+\fill[rust!80] (0.8888888889,0) rectangle (0.9218106996,0.7474206349);
+\fill[rust!80] (0.9218106996,0) rectangle (0.9333333333,0.7479166667);
+\fill[rust!80] (0.9333333333,0) rectangle (0.9375000000,0.7475446429);
+\fill[rust!80] (0.9375000000,0) rectangle (1.0000000000,0.7500000000);
+}
+\newcommand{\bandcost}{%
+2 & 61 & 372765 & 39 & 17 & 10 \\
+3 & 49 & 214117 & 58 & 20 & 0 \\
+4 & 34 & 244610 & 51 & 0 & 0 \\
+5 & 20 & 42698 & 60 & 0 & 0 \\
+6 & 11 & 8709 & 50 & 0 & 0 \\
+7 & 8 & 2888 & 48 & 0 & 0 \\
+}
+\newcommand{\Rho}{\frac{3452551513}{6270566400}}
+\newcommand{\oldrho}{\frac{1380992183}{2508226560}}
+\newcommand{\loss}{\frac{92050373}{92160}}
+\newcommand{\roundloss}{\frac{58596293}{92160}}
+\newcommand{\tabpath}{\code{FollowUp/BandData/Table.lean}}
+\newcommand{\bandchart}[2]{%
+\begin{center}\begin{tikzpicture}[x=15.3cm,y=3.25cm,font=\small]
+\foreach \h in {.25,.5,.75,1}{
+  \draw[light!68] (.125,\h) -- (1,\h);}
+\bandplot
+\foreach \x/\s in {.125/{1/8},.25/{1/4},.333333333/{1/3},.5/{1/2},.666666667/{2/3},.75/{3/4},1/1}{
+ \draw[ink!70] (\x,0) -- ++(0,-.038) node[below,ink]{\(\s\)};}
+\foreach \h/\s in {0/0,.5/{1/2},1/1}{
+ \node[left,ink] at (.125,\h){\(\s\)};}
+\draw[semithick,ink] (.125,1.03) -- (.125,0) -- (1.005,0);
+\node[anchor=west,accent,font=\sffamily\small] at (.147,1.16) {#1};
+\node[anchor=west,rust,font=\sffamily\small] at (.559,1.16) {#2};
+\end{tikzpicture}\end{center}}
+\newcommand{\costtable}[3]{%
+\begin{center}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+\(k\)& #1 & #2 & \(B_{1,k}\)& \(B_{2,k}\)& \(B_{3,k}\)\\
+\midrule
+\bandcost
+\midrule
+#3 & 183 & 885787 & 306 & 37 & 10\\
+\bottomrule
+\end{tabular*}
+\end{center}}
+\newcommand{\sampletable}[4]{%
+\begin{center}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\(N\) & #1 & #2 & #3 & #4\\
+\midrule
+244 & 141 & 25 & 116 & 94\\
+1\,500 & 832 & 60 & 772 & 551\\
+10\,000 & 5\,512 & 96 & 5\,416 & 3\,648\\
+53\,492 & 29\,450 & 153 & 29\,297 & 19\,423\\
+100\,000 & 55\,055 & 152 & 54\,903 & 36\,293\\
+1\,000\,000 & 550\,606 & 178 & 550\,428 & 363\,425\\
+\bottomrule
+\end{tabular*}
+\end{center}}
+\newcommand{\bandrefs}{%
+\refitem{1}{R. Freud. \emph{Adding numbers — on a problem of P. Erdős}. James Cook Mathematical Notes (1993), 6199–6202. \href{https://erdosproblems.ai/wiki/library/additive_combinatorics/freud_1993_adding_numbers_problem_p}{Reading notes}.}
+\refitem{2}{D. Coppersmith and S. Phillips. \emph{On a question of Erdős on subsequence sums}. SIAM Journal on Discrete Mathematics 9 (1996), 173–177. \href{https://doi.org/10.1137/S0895480193244139}{doi:10.1137/S0895480193244139}. \href{https://erdosproblems.ai/wiki/library/additive_combinatorics/coppersmith_phillips_1996_question_erdos_subsequence_sums}{Table and question notes}.}
+\refitem{3}{Formal Conjectures contributors. \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/867.lean}{Erdős problem 867 in Lean}. Google DeepMind, Apache 2.0.}
+\refitem{4}{J. Alcántara. \href{https://github.com/juanfran/erdos-839-consecutive-sums}{Finite tests, a density limit and a larger block for consecutive sums}. Research note, 20 December 2026. \href{https://erdosproblemaday.com/submission/ewdrj4}{Scope of the public check}.}
+\refitem{5}{GitHub user cakirmert. \href{https://github.com/cakirmert/erdos-867-lower-bound}{A lower bound for Erdős problem 867}. Construction with 28 intervals, accompanying data and Lean proof.}
+\refitem{6}{I. Ameztoy. \href{https://iameztoy.github.io/erdos-notebook/867.html}{Erdős 867}. \href{https://erdosproblemaday.com/submission/sw6jhv}{Public report on the Lean proof}, December 2026.}
+\refitem{7}{J. Lores. \href{https://erdosproblemaday.com/submission/gub4hu}{Asymptotic lower bound}, \href{https://erdosproblemaday.com/submission/q33ekd}{uniform error 209}, and \href{https://erdosproblemaday.com/submission/972zu7}{the \(11/20\) threshold}. Public submissions on Erdős Problem a Day, 22 December 2026.}
+\refitem{8}{GitHub user cakirmert. \href{https://github.com/cakirmert/erdos-867-lower-bound/blob/e7385667047a8c61d69c1812140a7bf3aacdefd9/DENSITY_LIMIT.md}{The limiting density for finite consecutive-sum-free sets}. \href{https://github.com/cakirmert/erdos-867-lower-bound/pull/1}{Draft pull request 1}, 1 December 2026.}}
+
+\newcommand{\cutpanel}[2]{%
+\begin{center}
+\begin{tikzpicture}[x=1.8cm,y=.62cm,font=\small]
+\draw[muted] (-2.4,0)--(2.4,0);
+\foreach \x/\s in {-2/x_1,-1/x_2,1/y_1,2/y_2}{
+  \fill[ink] (\x,0) circle (2.5pt);
+  \node[below,ink] at (\x,-.05) {\(\s\)};}
+\draw[rust,densely dashed] (0,-.3)--(0,2.6);
+\draw[rust,fill=white,thick] (0,0) circle (3.4pt);
+\node[rust,below] at (0,-.05) {\(c\)};
+\draw[accent,thick] (-1,.36)--(-1,.64)--(1,.64)--(1,.36);
+\draw[accent,thick] (-2,1.14)--(-2,1.42)--(1,1.42)--(1,1.14);
+\draw[accent,thick] (-1,1.92)--(-1,2.20)--(2,2.20)--(2,1.92);
+\node[accent,anchor=west] at (2.35,.6) {#1};
+\node[accent,anchor=west] at (2.35,1.8) {#2};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Additive combinatorics\quad / \quad Erdős 867}
+\newcommand{\running}{Consecutive sums}
+\hypersetup{pdftitle={A lower bound for consecutive-sum-free sets},pdflang={en}}
+\linespread{1.26}
+\begin{document}
+\setlength{\parskip}{5pt}
+\notetitle{A lower bound for consecutive-sum-free sets}{A periodic construction with a uniform error below 999}
+
+\lead{Abstract}
+Let \(f(N)\) be the largest size of a subset of \(\{1,\ldots,N\}\) in which the sum of any two or more consecutive entries in increasing order lies outside the subset. We construct sets of size at least \(0.5505964362\,N-999\). The exact bound follows from 77 periodic residue sets, a joint estimate at shared endpoints and a proof that deletion effects stop after two stages. Lean checks the full finite inequality, including the residue data.
+
+\section{The bound}
+For \(A=\{a_1<\cdots<a_t\}\), admissibility means
+\[
+                a_i+a_{i+1}+\cdots+a_j\notin A\qquad (1\le i<j\le t).
+\]
+In particular \(4,7\) can be consecutive even though the integers between them are absent. This distinction matters when a deletion brings two entries together.
+
+\lead{Theorem 1}
+For every integer \(N\ge0\), writing \(\rho=\Rho\), we have
+\[
+ \boxed{\quad f(N)\ \ge\ \rho N-\loss\ >\ \rho N-999 .\quad}          \tag{1}
+\]
+Consequently \(\liminf_{N\to\infty} f(N)/N\ge0.550596436232618\ldots\).
+
+Freud [1] disproved the proposed upper bound \(N/2+O(1)\) in Erdős problem 867 [3]. Coppersmith and Phillips [2] obtained \(13/24\) and asked for the value of the lower limit in their Open Question 1. We improve a lower bound for that question. Its exact value remains undetermined here.
+
+The public report by Lores [7] gives \(f(N)>\rho_0 N-209\), with
+\[
+       \rho_0=\oldrho,\qquad \rho-\rho_0=\frac{142111}{12541132800}.
+\]
+The gain is about \(11.33\) entries per million in the leading term. The additive loss in (1) is larger. Comparing the two right sides with their exact constants favors (1) from \(N=69\,699\,869\) onward.
+
+\newpage
+\linespread{1.27}\selectfont
+\section{Building the candidate set}
+Each row \(i\) has endpoints \(a_i<b_i\), a period \(p_i\ge1\), and a set \(R_i\) of \(m_i\) residues in \([0,p_i)\). Here and below integer intervals are understood when counting sites. The candidates of row \(i\) are
+\[
+    C_i(N)=\{x\in\Int:a_iN<x\le b_iN,\quad x\bmod p_i\in R_i\}.
+\]
+All 77 intervals are disjoint and lie in \((1/8,1]\). There is one gap within that range, \((4/27,1/6]\). Put \(C=\bigcup_i C_i(N)\). The appendix lists all four numerical columns. The full residue data are supplied in \tabpath. A hexadecimal word \(w_i\) encodes \(R_i\) by \(w_i=\sum_{r\in R_i}2^r\), with the units bit at residue zero.
+
+\bandchart{Rows 1--39}{Rows 40--77}
+\noindent{\small\color{muted}The height at \(x/N\) is \(m_i/p_i\). Only the first 39 rows can contain the start of a forbidden block. The area under this step function is \(\rho\).}
+
+\lead{Choice of rows}
+We started from the public construction in [5]. Lowering the first endpoint to \(1/8\) brings lengths six and seven into play. For fixed choices below \(1/2\), every internal sum excludes a residue in its target row. Above \(1/2\) no new source can arise, so one can fill the remaining residues there. Splitting at multiples of lower endpoints keeps the relevant sources fixed on each piece.
+
+We varied the lower masks by searching over bounded gaps. Appending an entry reveals the newly completed sums for each length. A dynamic program retained the recent gaps and the current residue, and we extracted periodic candidates from repeated states. The search allowed overlaps among the exclusions to reduce their combined cost. This was a heuristic for finding the fixed table. The proof uses only its final data.
+
+\leanitem{Data.table, Data.weight, Data.table_proper, Data.table_ordered}
+
+\newpage
+\linespread{1.26}\selectfont
+\section{The periodic exclusion test}
+Write \(S_i=\{x\in\Int:x\bmod p_i\in R_i\}\) for the extension of a row in both directions. A block consisting of \(k\) entries of \(C_i(N)\) has sum in \((ka_iN,kb_iN]\). We test only \(2\le k\le7\), since eight terms already exceed \(N\). A possible target row \(j\) must satisfy
+\[
+                    ka_i<b_j,\qquad a_j<kb_i .                      \tag{2}
+\]
+For each such triple \((i,k,j)\), no sum of \(k\) consecutive terms in \(S_i\) belongs to \(S_j\).
+
+\lead{Finite verification}
+Take \(p=p_i,\ q=p_j\) and \(L=\operatorname{lcm}(kp,q)/k\). Moving a starting point by \(L\) preserves the source row and changes the sum by \(kL\), a multiple of \(q\). It suffices to slide a window of length \(k\) over the starts in \(S_i\cap[0,L)\), including the next \(k-1\) terms beyond the period when needed. This test uses \(Lm_i/p\) starts. All tests pass. The last three columns below will count the cuts used in the next section.
+
+\costtable{Triples}{Starts}{Total}
+
+\lead{Example}
+Row 15 uses \(R=\{0,1,2,5,6\}\) modulo eight. Its pair sums starting in the first period are \(1,3,7,11,14\). The last pair is \(6,8\), which crosses a period boundary. None of the sums lies in the target set \(\{2,6,8,9,12,13,15\}\) modulo 16 of row 32. The five-term sums are all \(2\bmod4\), so they miss row 77 as well.
+
+Since a row is an interval in the ordered list, a block of consecutive candidates contained in that row is consecutive in its periodic extension. We have therefore excluded every such sum from \(C\).
+\leanitem{windows_cover, covers_avoids, of_contacts, Data.clean}
+
+\newpage
+\linespread{1.27}\selectfont
+\section{Why at most 363 deletions suffice}
+Scan the candidates in increasing order. Keep \(z\) unless a block of at least two earlier retained terms sums to \(z\). Write \(A\) for the final set. Every summand is positive and strictly below the sum. Thus the decision at \(z\) is permanent, \(A\) is admissible, and each rejected \(z\) has a witnessing block \(W\) of consecutive terms in \(A\).
+
+\lead{Cut lemma}
+Fix a cut and a length \(k\). At most \(k-1\) different blocks of \(A\) cross that cut. Indeed, if \(j\) entries lie to its left, they must be the last \(j\) entries on that side, and the other entries must be the first \(k-j\) on the right. There are just \(k-1\) choices for \(j\).
+
+\lead{Direct rejections}
+Choose a witness for each rejection. If it starts in row \(i\) and leaves that row, it crosses the cut after \(b_iN\). If in addition \(mz\le N\) for \(m\in\{1,2,3\}\), then \(mka_i<1\) since every summand exceeds \(a_iN\). The number of such sums is at most
+\[
+              B_m=\sum_{k=2}^7 B_{m,k},\qquad
+              B_{m,k}=(k-1)\#\{i:mka_i<1\}.
+\]
+The table gives \(B_1=306,\ B_2=37,\ B_3=10\).
+
+\lead{Internal rejections}
+Otherwise \(W\) stays in one row. By Section 3 an omitted candidate \(c\) must lie strictly between the first and last terms of \(W\). Every omission exceeds \(N/4\), being a sum of at least two terms above \(N/8\). No row straddles \(N/4\), hence all of \(W\) lies above \(N/4\). It follows that \(z>N/2\) and \(k=2\) or \(3\).
+
+The rows also split at \(N/2\) and \(N/3\). If \(c>N/k\), every summand would exceed \(N/k\), which is impossible. Thus \(kc\le N\), and \(c\) itself must be a direct rejection, as internal ones exceed \(N/2\). Each such \(c\) can account for at most one pair and at most two triples crossing it. Consequently
+\[
+          \abs{C\setminus A}\le B_1+B_2+2B_3=363.                \tag{3}
+\]
+\cutpanel{One pair}{Two triples}
+\noindent{\small\color{muted}All possible pairs and triples straddling \(c\) are shown when both sides have at least two retained terms. A short side can only remove possibilities.}
+\leanitem{repair_exists, across_bound, Suitable.internal_skip, Suitable.repair}
+
+\newpage
+\linespread{1.26}\selectfont
+\section{A bound at shared endpoints}
+Let \(d_i=m_i/p_i\) and let \(P_i(s)\) count the members of \(S_i\) in \([0,s)\) for integers \(s\ge0\). For a real endpoint \(t\) put \(s=\floor t+1\). Then
+\[
+  P_i(s)-d_i t=E_i(s)+d_i(s-t),\qquad E_i(s)=P_i(s)-d_i s.
+\]
+The function \(E_i\) has period \(p_i\). Subtracting the prefix counts at the two endpoints of a row gives its exact size, including when the row is empty.
+
+At a common endpoint of rows \(i,j\) in that order, the total loss relative to the area is the error of \(j\) minus the error of \(i\). We must evaluate both at the same \(s\). Since \(0<s-t\le1\), this loss is at most
+\[
+   U(i,j)=\max_{1\le s\le\operatorname{lcm}(p_i,p_j)}
+      \bigl(E_j(s)-E_i(s)\bigr)+\max(0,d_j-d_i).                    \tag{4}
+\]
+At an outer endpoint use the empty row of period one on the vacant side. The gap between rows 10 and 11 supplies two such endpoints. There are 79 comparisons in all.
+
+\lead{Evaluation}
+Every \(p_i\) divides \(D=9\,676\,800\). Every endpoint is a multiple of \(1/H\), with \(H=4\,898\,880\). Summing with these common denominators gives
+\[
+\begin{aligned}
+    HD\sum_i (b_i-a_i)d_i &=26\,101\,289\,438\,280,\\
+    D\sum U(i,j)&=6\,152\,610\,765.
+\end{aligned}
+\]
+The first line gives \(\rho\). The second gives the loss \(\roundloss\), about \(635.81\). Taking extrema separately at each end of each row would give \(3747501889/3225600\), about \(1161.80\).
+
+\lead{Example of cancellation}
+Rows 15 and 16 meet at \(N/5\) and both have rate \(5/8\). On a common period of 16, the error difference \(E_{16}(s)-E_{15}(s)\) is \(-1\) at \(s=10,11,14,15\) and zero elsewhere. Thus (4) gives zero loss here. Allowing two unrelated endpoints would cost \(5/4\).
+
+\lead{Proof of Theorem 1}
+Adding (4) over the endpoints yields \(\abs C\ge\rho N-\roundloss\). Subtract (3) and use \(58596293+363\cdot92160=92050373\). \(\square\)
+
+\leanitem{edge_of_period, Edge.at_endpoint, Data.chain, Data.raw_card, consecutive_lower}
+
+\newpage
+\linespread{1.26}\selectfont
+\section{Two ways to check the finite data}
+The Lean proof and an independent computation use different finite algorithms. Both take the same hexadecimal words as input. In Lean, the defining property of admissibility is
+\[
+ \forall u,v,\quad \abs{A\cap[u,v]}\ge2\quad\Longrightarrow\quad
+                  \sum_{x\in A\cap[u,v]}x\notin A .
+\]
+This agrees with [3] because the interval from the first to the last member of a consecutive block selects exactly that block.
+
+\lead{Gap patterns}
+For a possible start \(x\) write the next \(k-1\) gaps as \(g_1,\ldots,g_{k-1}\). Their contribution to the sum beyond \(kx\) is \(\sum_{j=1}^{k-1}(k-j)g_j\). The Lean verifier moves bit \(x\) to position \(kx\). For every gap it requires an occupied endpoint and no occupied intermediate position. Shifting the covered starts by the contribution above records all sums for the pattern.
+
+Coverage of every selected start of the first period is checked explicitly. The sum word may extend past \(kp_i\). We repeat it at stride \(kp_i\) and check disjointness from the repeated target word, including the overhang. The verifier recomputes (2) for every row. Thus an omitted pattern or target cannot quietly weaken the theorem.
+
+\lead{Prefix counts}
+The Lean check packs integers into 44-bit fields. Repeatedly adding a copy shifted by \(1,2,4,\ldots\) fields computes prefix sums. The arithmetic proof bounds intermediate values and certifies each comparison by the top bit of the difference in each field. The count of each period is also checked.
+
+\lead{Independent check}
+The independent computation slides literal windows. In (4) it groups residues modulo \(\gcd(p_i,p_j)\). Two residues can occur together precisely when they agree modulo this gcd. Taking the largest and smallest errors in each compatible class gives the same maximum. The negative controls used a corrupted table and a list containing \(1+3=4\).
+To check the theorem and the finite tables directly from their Lean definitions, run
+\begin{flushleft}\small
+\code{lake -f Proofs.lean build FollowUp.BandTheorem}
+\end{flushleft}
+\leanitem{starts_realize, pattern_mem, grow_has, digit_scaled, spread_digit, sweeps_le}
+
+\newpage
+\section{The 77 rows}
+\noindent The two panels read downwards. The colored index identifies a row of the Lean table. Columns \(a_i,b_i,p_i,m_i\) give its endpoints, period and number of occupied residues. The hexadecimal words are required for the exclusion test.
+
+\medskip
+\bandpanels
+
+\medskip
+\noindent{\small\color{muted}The word at row 15 is \code{67} in hexadecimal. It sets bits \(0,1,2,5,6\), as in Section 3. The largest period is \(322\,560\) at row 72.}
+
+\newpage
+\linespread{1.14}\selectfont
+\section{Checks, scope and references}
+\sampletable{Candidates}{Rejected}{Retained}{Sums \(\le N\)}
+\noindent The last column counts blocks of the retained list of length at least two whose sum is at most \(N\). Recomputing each sum gave zero violations. These samples are illustrative. No finite sampling is needed for (1).
+
+The construction follows the interval method of [2] and the repair analysis of [5]. Other lower coefficients include \(9407/17280\) [4], \(151247/276480\) [5] and \(1061819/1935360\) [6]. Convergence of \(f(N)/N\) is addressed in [8] and [4, Section 2]. The earlier draft [8] also treats approximation by periodic tables. Neither argument is required for (1). We compare with the public statements of [7], whose underlying files were private. We make no claim of optimality or priority. This AI-assisted manuscript has had no external human review.
+
+\subsection*{References}
+\bandrefs
+\end{document}

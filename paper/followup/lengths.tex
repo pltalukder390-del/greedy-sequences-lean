@@ -1,0 +1,291 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\ellwin}[3]{W_{#1}(#2,#3)}
+\newcommand{\standard}{\{n\ge1:3\nmid n\}}
+\newcommand{\digitsample}[2]{
+\begin{center}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}cl@{}}
+\toprule
+\((r,s)\) & #1\\
+\midrule
+\((2,3)\) & \(1,2,4,5,8,10,12,14,15,16,19,20,21,24,25,27\)\\
+\((2,5)\) & \(1,2,4,5,7,8,10,11,13,14,16,17,\textcolor{rust}{20},22,23,25\)\\
+\((2,6)\) & \(1,2,4,5,7,8,10,11,13,14,16,17,\textcolor{accent}{19},20,22,23\)\\
+\((3,4)\) & \(1,2,3,4,5,7,8,11,13,15,17,18,21,22,23,25\)\\
+\bottomrule
+\end{tabular}\\[3pt]
+{\small\color{muted}#2}
+\end{center}}
+\newcommand{\crossinggraphic}[2]{
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\draw[light] (0,0)--(13,0);
+\draw[muted,densely dashed] (6.5,-.82)--(6.5,.82);
+\foreach \x/\lab in {.65/{-U_p},2.95/{-U_{p-1}},5.65/{-U_0},7.35/{V_0},10.0/{V_{q-1}},12.35/{V_q}}{
+ \fill[ink] (\x,0) circle (2.1pt);
+ \node[below,ink] at (\x,-.05) {\(\lab\)};}
+\node[ink] at (4.3,-.28) {\(\cdots\)};
+\node[ink] at (8.65,-.28) {\(\cdots\)};
+\draw[accent] (.65,.28)--(.65,.64)--(10,.64)--(10,.28);
+\node[above,accent,fill=white,inner sep=3pt] at (4.75,.67) {\(#1\quad z=w-U_p\)};
+\draw[rust] (2.95,-.62)--(2.95,-.92)--(12.35,-.92)--(12.35,-.62);
+\node[below,rust,inner sep=3pt] at (8.1,-.94) {\(#2\quad w+V_q\)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\lengthguy}{Richard K. Guy. \emph{Unsolved Problems in Number Theory}, 2nd ed., Springer, 1994, §E30, pp.~230--231.}
+\newcommand{\lengthoeis}{OEIS Foundation. \href{https://oeis.org/A005242}{A005242} and \href{https://oeis.org/A001651}{A001651}.}
+\newcommand{\lengthsingle}{\emph{Greedy sequences avoiding linear expressions}, paper 11. \href{https://github.com/pltalukder390-del/greedy-sequences-lean/blob/fa3ee42b08ff7e9f7942334622e1b4297ab8c8be/Conjectures/Positive/Theorem.lean}{Single-rule classification and Lean proof}, 2026.}
+\newcommand{\lengthcenters}{\emph{A finite test for eventual periodicity in greedy avoidance sequences}. Companion manuscript, 2026.}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad Several rules}
+\newcommand{\running}{Two lengths of consecutive sums}
+\hypersetup{pdftitle={Greedy avoidance of consecutive sums of two prescribed lengths},pdflang={en}}
+\linespread{1.12}
+\begin{document}
+\setlength{\parskip}{4pt}
+\notetitle{Greedy avoidance of consecutive sums\\of two prescribed lengths}{A complete classification of eventual periodicity}
+
+\lead{Abstract}
+Choose positive integers greedily, omitting every sum of \(r\) or \(s\) consecutive choices. An eventual period is possible exactly when one length is two and the other is even. In that case the chosen integers are the nonmultiples of three. For larger lengths we prove a coefficient criterion that also applies to weighted sums. For length two we use a counting lemma for adjacent sums with one exceptional omission. The proofs are formalized in Lean.
+
+\section{The classification}
+Fix integers \(2\le r\le s\). Start with \(a_0=1\). At each step take the least integer greater than the last choice that differs from every sum
+\[
+       \ellwin{d}{a}{i}=\sum_{j=0}^{d-1}a_{i+j},\qquad d\in\{r,s\},
+\]
+whose entries have already been chosen. Each length takes effect separately. There is always a next term since the list of exclusions at a finite stage is finite. Write \(A=\{a_i:i\ge0\}\).
+
+\lead{Theorem 1}
+The following four conditions are equivalent.
+\begin{enumerate}
+\item For some positive integer \(P\), \(x\in A\) if and only if \(x+P\in A\) for every sufficiently large integer \(x\).
+\item The gaps \(a_{i+1}-a_i\) are eventually periodic.
+\item \(r=2\) and \(s\) is even.
+\item \(A=\standard\).
+\end{enumerate}
+When these hold, the positive eventual periods of membership are exactly the positive multiples of three.
+
+\digitsample{The first sixteen choices}{The entries in colour are the first disagreement between the two middle rows.}
+\leanitem{LongPair.complete, LongPair.gap_classification, LongPair.periods}
+
+\newpage
+\linespread{1.285}\selectfont
+\setlength{\parskip}{6pt}
+\section{The first change and the periodic case}
+Write \(c_i=\floor{(3i+2)/2}\). Thus \(c_{2j}=3j+1\) and \(c_{2j+1}=3j+2\). The adjacent sums are
+\[
+                     c_i+c_{i+1}=3(i+1).                              \tag{1}
+\]
+Each sum exceeds both inputs. Consequently the rule of length two alone produces \(c\). Indeed, each omitted positive integer is a sum of two smaller adjacent terms, and no such sum is selected. These two facts characterize the greedy sequence by induction over candidate values.
+
+Every even number of consecutive entries can be grouped into adjacent pairs. Adding any collection of even lengths to length two therefore leaves \(c\) unchanged. The gaps alternate between one and two. Membership has period three from the outset. A positive eventual period must preserve the omission of every sufficiently large multiple of three, and so is divisible by three.
+
+\lead{Proposition 2}
+For \(r=2,\ s=2m+1,\ m\ge1\), the least positive integer at which the decisions for \(A\) and for \(c\) differ is
+\[
+                              Z=3m(m+1)+1 .
+\]
+This integer is omitted from \(A\).
+
+\lead{Proof}
+The first \(s\) choices agree with \(c\). No sum of length \(s\) exists before they are chosen. The first and smallest long sum is
+\[
+  \sum_{i=0}^{2m} c_i
+    =\sum_{j=0}^{m-1}(6j+3)+3m+1=Z.
+\]
+No smaller decision can be affected by a long sum. The value \(Z\) belongs to \(c\) since it is \(1\bmod 3\), whereas the new rule excludes it. \(\square\)
+
+For example \(s=11\) first changes the decision at \(91\). The agreement can persist through an arbitrarily long prescribed prefix. Even this exact first change leaves open whether the sequence could later settle into some other period.
+
+\lead{Plan}
+A periodic tail would extend to all integer indices. When \(r\ge3\), we will recover the original greedy choices by working backwards in this extension. When \(r=2\) and \(s\) is odd, the extension itself will be impossible, even without assuming that it is periodic.
+\leanitem{LongPair.even_run, LongPair.odd_total, LongPair.first_change}
+
+\newpage
+\section{Extending an eventual period}
+A rule \(T=(t_0,\ldots,t_d)\) in the next two sections has \(d\ge1\), nonnegative integer coefficients, \(t_d>0\) and sum \(\sigma_T\ge2\). Its output at \(i\) is \(T_i(a)=\sum_{j=0}^d t_j a_{i+j}\). Write \(F,G\) for two rules, possibly equal. On positive increasing inputs every output exceeds the last input. Thus the greedy choices satisfy
+\[
+   \Int_{>0}\setminus A=\{F_i(a):i\ge0\}\cup\{G_i(a):i\ge0\}.          \tag{2}
+\]
+The two output sets may overlap. On any strictly increasing integer sequence, successive \(T\)-outputs increase by at least \(\sigma_T\).
+
+\lead{Lemma 3}
+If membership in \(A\) is eventually periodic, there is a strictly increasing sequence \((b_i)_{i\in\Int}\) with \(b_i=a_{u+i}\) for \(i\ge0\) and some \(u\ge0\), such that
+\[
+   \Int\setminus\{b_i:i\in\Int\}
+    =\{F_i(b):i\in\Int\}\cup\{G_i(b):i\in\Int\}.                      \tag{3}
+\]
+
+\lead{Proof}
+For an eventual period \(P>0\), every sufficiently late interval of \(P\) consecutive integers contains the same number \(H\) of choices. This follows by sliding the interval one step. Infinitude gives \(H>0\). Thus \(a_{i+H}=a_i+P\) for \(i\ge u\). Conversely, an eventual period of the gaps gives such a shift by adding one period of gaps, and a shift gives eventual periodicity of membership. This proves the equivalence of the first two conditions in Theorem 1.
+
+Use Euclidean division, including for negative indices, to define
+\[
+             b_{qH+j}=a_{u+j}+qP,\qquad q\in\Int,\quad 0\le j<H.
+\]
+Thus \(b_{i+H}=b_i+P\) in both directions. Strict increase follows by shifting two indices to the right. For any of our rules one has
+\[
+                 T_{i+nH}(b)=T_i(b)+n\sigma_T P\qquad(n\in\Int).
+\] If \(T_i(b)=b_j\), then shifting \(i\) by \(nH\) and \(j\) by \(n\sigma_T H\) contradicts (2) for large \(n\).
+
+If \(x\) is absent from \(b\), so is \(y=x+n\sigma_F\sigma_G P\). Take \(n\) large enough that \(y\) exceeds \(a_u,F_u(a),G_u(a)\). It is missing in \(a\), so (2) represents it by an output starting beyond \(u\). On \(b\) move the start back by \(n\sigma_G H\) for a representation by \(F\), or by \(n\sigma_F H\) for one by \(G\). The new output is \(x\). \(\square\)
+\leanitem{Successive.lift_tail, Successive.Lift.line}
+
+\newpage
+\section{A coefficient criterion}
+For a rule \(T\) pad the coefficients by zeros and put
+\[
+ M_T(k)=\sum_{j\ge k}t_j,\qquad W_T=\sum_j jt_j,\qquad
+ E_T=\sum_j(j+1)t_j=W_T+\sigma_T.
+\]
+Let \(f,g\) be the first coefficients of \(F,G\), respectively.
+
+\lead{Theorem 4}
+Membership is not eventually periodic if all the following hold.
+\[
+\begin{aligned}
+ M_F(k)&\le M_G(k) &&(k\ge0),\\
+ g&>0, & 2g&<\sigma_F,\\
+ 2f&<W_F, & 2\max(f,g)&<E_G-E_F .
+\end{aligned}                                                        \tag{4}
+\]
+The first test is finite since all sufficiently late sums vanish.
+
+\lead{Proof}
+For nonnegative nondecreasing \(v\), summation by parts gives
+\[
+           \sum_j t_jv_j=\sigma_T v_0+\sum_{k\ge1} M_T(k)(v_k-v_{k-1}).
+\]
+Use \(v_j=a_{i+j}-(j+1)\) to obtain
+\[
+          G_i(a)-F_i(a)\ge E_G-E_F>2\max(f,g).                         \tag{5}
+\]
+Also \(\sigma_G\ge\sigma_F\ge3\). By (2) and (3), both \(a\) and any extension \(b\) have gaps at most three. Three consecutive omissions would require two outputs of the same rule at distance at most two.
+
+Suppose such a \(b\) exists and the sequences agree from \(a_{i+1}=b_{k+1}\) onwards, with indices aligned. Compare their predecessors. Set
+\[
+ \delta=a_i-b_k,\quad X=G_i(a),\quad Y=G_k(b),\quad
+ U=F_i(a),\quad V=F_k(b).
+\]
+The gap bound gives \(|\delta|\le2\), and the later inputs agree. Hence
+\[
+                         X-Y=g\delta,\qquad U-V=f\delta.              \tag{6}
+\]
+By (5) and (6), \(X>V\) and \(Y>U\). Moreover \(Y>U>a_i\), while \(X>U+2>b_k\). These inequalities locate both larger outputs relative to the opposite sequence.
+\leanitem{Weighted.finite_test, Weighted.lower_bound, Weighted.Comparison.later}
+
+\newpage
+\subsection{Recovering one term at a time}
+If \(\delta\ne0\), the distinct integers \(X,Y\) are closer than either output spacing. Since \(X\) is absent from \(a\) and exceeds \(b_k\), it is absent from \(b\) as well. It cannot be a \(G\)-output on \(b\), since \(Y\) is one. It must be an \(F\)-output on \(b\). As \(X>V\), its start is strictly beyond \(k\). Symmetrically, \(Y\) is a positive omission on \(a\) and has to be an \(F\)-output starting strictly beyond \(i\).
+
+Thus both are outputs of \(F\) on the same common tail. But
+\[
+                         0<|X-Y|\le2g<\sigma_F ,
+\]
+a contradiction. We have recovered \(a_i=b_k\). Repeating this step finitely many times aligns all of \(a\) with a final part of \(b\).
+
+Let \(z\) be the term of \(b\) immediately before the aligned \(a_0=1\). We have \(z\ge-2\). The crossing \(F\)-output \(L\) starting at \(z\) satisfies
+\[
+           0<W_F-2f\le L<F_0(a)<G_0(a).
+\]
+Indeed the input at offset \(j\ge1\) is \(a_{j-1}\ge j\), and outputs increase strictly with the start. By (3) this positive integer is missing in \(a\), contrary to (2). This proves Theorem 4. \(\square\)
+
+\subsection{Applying the test}
+For \(3\le r<s\), the rule of length \(r\) has \(M_F(k)=\max(r-k,0)\), \(f=g=1\), \(W_F=r(r-1)/2\) and \(E_G-E_F\ge r+1\). All of (4) follows.
+
+For \(r=s\ge3\) one can use the single-rule classification [5]. Here is a direct check. Both sequences have gaps at most two since there is only one output stream. In a comparison as above, \(|\delta|\le1\). The output \(U\) exceeds \(a_i+1\), so it is absent on \(b\) and must be an output there. Since \(|U-V|\le1<r\), one has \(U=V\), hence \(\delta=0\). The same crossing argument gives \(0<L<F_0(a)\), which is impossible.
+
+Equal coefficient sums are also possible in (4). For \(0<u<v\) take \(u a_i+v a_{i+d}\) and \(u a_i+v a_{i+e}\) with \(d\ge2,\ e\ge d+2\). The mass \(v\) moves to the right, and both \(dv\) and \((e-d)v\) exceed \(2u\). For example \(2a_i+3a_{i+2}\) and \(2a_i+3a_{i+4}\) both have sum five. The first outputs on \(1,2,3,\ldots\) are \(11\) and \(17\), giving a margin of six against a required strict lower bound of four.
+\leanitem{Weighted.nonperiodic, Weighted.lengths, LongPair.diagonal, Weighted.sparse}
+
+\newpage
+\section{Adjacent sums with one extra omission}
+Let \(h_0<h_1<\cdots\) be positive integers, none equal to an adjacent sum \(h_i+h_{i+1}\). Call a positive integer \emph{exceptional} if it is neither a term nor an adjacent sum of \(h\). Our next lemma assumes no greedy rule for \(h\).
+
+\lead{Lemma 5}
+If at most one exceptional integer is at most \(L\), then
+\[
+                          c_n\le h_n\le c_{n+1}
+                          \qquad(h_n\le L).                           \tag{7}
+\]
+If there is no exception through \(L\), then \(h_n=c_n\) whenever \(h_n\le L\).
+
+\lead{Proof}
+With no exceptions the decisions through \(L\) are determined by the smaller terms. A positive integer is selected exactly when it is not an adjacent sum of those terms. This gives the last assertion by (1).
+
+Prove the two bounds together by strong induction on \(n\). First suppose that \(y=c_{n+1}<h_n\le L\), and write \(K=\floor{y/3}\). There are at most \(n\) terms through \(y\). An adjacent sum at most \(y\) has both indices below \(n\), so by induction
+\[
+                    h_i+h_{i+1}\ge c_i+c_{i+1}=3(i+1).
+\]
+There are at most \(K\) such sums. Even with an exception, this accounts for at most \(n+K+1\) integers, whereas \(y=n+K+2\).
+
+Now suppose \(h_n<c_n\) and put \(y=c_n-1,\ K=\floor{y/3}\). There must be an exception through \(h_n\), by the no-exception assertion. For \(0\le i<K-1\) one has \(i+1<n\), and induction gives
+\[
+                    h_i+h_{i+1}\le c_{i+1}+c_{i+2}=3(i+2)\le y .
+\]
+The interval \([1,y]\) therefore contains \(n+1\) terms, at least \(\max(K-1,0)\) adjacent sums and one exception. All these integers are distinct. Their number exceeds \(y=n+K\). This proves (7). \(\square\)
+
+For \(S_h(n)=\sum_{i<n}h_i\) and \(C(n)=\sum_{i<n}c_i\), summing (7) yields
+\[
+                       C(n)\le S_h(n)\le C(n+1)-1                     \tag{8}
+\]
+whenever \(h_n\le L\). The subtraction of \(c_0=1\) will be essential.
+\leanitem{LongPair.Side.pure, LongPair.Side.interlace, LongPair.Side.totals}
+
+\newpage
+\section{Two long windows crossing zero}
+It remains to treat \(r=2,\ s\ge3\). Suppose \(b\) satisfies (3). There is no selected zero, since its sum with the next entry would equal that entry. Write the selected negative integers as \(-U_0,-U_1,\ldots\) in decreasing order and the positive ones as \(V_0,V_1,\ldots\) in increasing order. Both lists of magnitudes satisfy the avoidance assumption of Lemma 5.
+
+Put \(G_i=\ellwin{s}{b}{i}\). These values increase strictly and are unbounded in both directions. Choose \(G_k\le0\le G_{k+1}\). The shared \(s-1\) entries have sum
+\[
+                   w=b_{k+1}+\cdots+b_{k+s-1}\ne0 ,
+\]
+since otherwise \(G_k=b_k\). If necessary replace \(b_i\) by \(-b_{-i}\), reversing the order of the two windows and changing the sign of \(w\). We may take \(w>0\).
+
+Then \(b_k<0<b_{k+s-1}\). Write \(b_k=-U_p,\ b_{k+s}=V_q\). The overlap consists of \(p\) negative entries and \(q\) positive entries, with \(q\ge1\) and \(p+q=s-1\).
+\crossinggraphic{G_k=}{G_{k+1}=}
+\noindent{\small\color{muted}The brackets indicate the windows for \(p,q\ge2\). The negative part of the overlap may be empty.}
+
+\lead{Lemma 6}
+The only long output in \([-U_p,V_q]\) is \(z=G_k=w-U_p\). There is at most one exceptional integer on each side through \(U_p,V_q\), respectively. If \(w<U_p\), there are none on the positive side through \(V_q\).
+
+\lead{Proof}
+One has \(G_{k-1}=b_{k-1}+z-b_{k+s-1}<-U_p\), and \(G_{k+1}=w+V_q>V_q\). Strict increase proves the first assertion. Every adjacent sum except \(H=V_0-U_0\) is formed wholly on one side. As zero is absent, (3) gives \(H=0\) or \(z=0\). Thus only one nonzero value among \(H,z\) can account for an exception on either side. If \(w<U_p\), then \(z<0\) and \(H=0\), leaving the positive side free of exceptions. \(\square\)
+\leanitem{LongPair.Plane.orient, LongPair.Ridge.inside, LongPair.Ridge.positive_pure}
+
+\newpage
+\linespread{1.14}\selectfont
+\setlength{\parskip}{4pt}
+\section{Counting signs in the overlap}
+The oriented overlap satisfies
+\[
+                   0<w=S_V(q)-S_U(p)\le U_p .                         \tag{9}
+\]
+Lemma 6 permits (7) and (8) on the two sides through the endpoints. We claim that \(q=p+1\).
+
+If \(q<p\), then \(w\le C(q+1)-1-C(p)\le-1\). If \(q\ge p+2\), then
+\[
+        w\ge C(p+2)-C(p+1)+1=c_{p+1}+1>U_p .
+\]
+Both contradict (9). If \(q=p\), then
+\[
+                 w\le C(p+1)-1-C(p)=c_p-1<U_p .
+\]
+The last assertion of Lemma 6 and the equality clause of Lemma 5 now give \(S_V(p)=C(p)\). But \(S_U(p)\ge C(p)\), contradicting \(w>0\).
+
+We conclude that \(s=p+q+1=2p+2\) is even. In particular no solution of (3) exists for odd \(s\). Lemma 3 and the cases treated earlier complete the proof of Theorem 1. \(\square\)
+\leanitem{LongPair.one_more, LongPair.Ridge.numbers, LongPair.necessary}
+
+\section*{Context and verification}
+Thanh [1, §1.9.1] tabulates the pairs \((2,3)\) and \((3,4)\). We follow the separate activation convention of [1, §1.9] and [2, §1.1]. The pair \((2,3)\) gives OEIS A005242 [4], also treated in [6]. Guy [3] records a density question of Lagarias for this example. The argument above does not settle that question. Nonperiodicity alone also gives no conclusion about automaticity.
+
+The Lean modules use zero-based indices. The printed declaration names omit the namespace \code{Greedy}. The entry point is \code{FollowUp/LengthPrefix.lean}. Run \code{lake -f Proofs.lean build} from the project root. No numerical test enters the classification.
+
+\section*{References}
+\refitem{1}{\basecite}
+\refitem{2}{\voltwo}
+\refitem{3}{\lengthguy}
+\refitem{4}{\lengthoeis}
+\refitem{5}{\lengthsingle}
+\refitem{6}{\lengthcenters}
+\end{document}

@@ -1,0 +1,368 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\upperTitle}{An upper bound for consecutive-sum-free sets}
+\newcommand{\tset}{\{2,3,4,6,8\}}
+\newcommand{\bbeta}{\frac{1589}{2430}}
+\newcommand{\coefprior}{\frac{13865}{21168}}
+\newcommand{\upperplots}[2]{%
+\begin{center}
+\begin{tikzpicture}[x=.047cm,y=.76cm,font=\normalsize]
+\foreach \l in {0,...,5}{
+ \node[anchor=east,muted] at (284,-\l){\(\l\)};
+ \foreach \a/\b/\clr in {288/324/rust,324/384/accent,384/432/rust,432/512/accent,512/576/rust}{
+   \fill[\clr!10] (\a,-\l+.38) rectangle (\b,-\l-.38);
+   \draw[white,thin] (\a,-\l+.38) rectangle (\b,-\l-.38);}
+}
+\foreach \q in {288,324,384,432,512,576}{
+ \node[above,muted,font=\footnotesize] at (\q,.42){\(\q\)};
+ \draw[muted!38] (\q,.34)--(\q,-5.43);}
+\foreach \l/\a/\b in {0/0/{},1/0/0,2/2/0,3/2/2,4/4/2,5/4/4}{
+ \node[accent] at (354,-\l){\(\mathrm{M}_{\a}\)};
+ \node[accent] at (472,-\l){\(\mathrm{M}_{\b}\)};}
+\fill[white] (433,.35) rectangle (511,-.35);
+\node[accent,font=\footnotesize] at (472,0){#1};
+\foreach \l/\a/\b/\c in {0/0/0/-1,1/0/0/0,2/-1/0/0,3/3/3/-1,4/3/3/3,5/-1/3/3}{
+ \foreach \x/\lab in {306/\a,408/\b,544/\c}{
+  \ifnum\lab<0\relax
+    \node[muted] at (\x,-\l){\(\cdot\)};
+  \else
+    \node[rust] at (\x,-\l){\(\mathrm{S}_{\lab}\)};
+  \fi}}
+\node[anchor=west,muted,font=\footnotesize] at (288,-6.13){#2};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\upperproofs}[6]{%
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & #1 & #2 & #3 & #4 & #5\\
+\midrule
+\(\mathrm{L}\) & 85\,030 & 230\,292 & 44\,238 & 114\,715 & 3\,928\,125\\
+\(\mathrm{M}\) & 74\,846 & 207\,147 & 71\,542 & 922\,391 & 63\,123\,357\\
+\(\mathrm{H}\) & 75\,083 & 201\,947 & 59\,494 & 1\,608\,204 & 72\,549\,685\\
+\midrule
+#6 & 234\,959 & 639\,386 & 175\,274 & 2\,645\,310 & 139\,601\,167\\
+\bottomrule
+\end{tabular*}\end{center}}
+\newcommand{\upperrefs}{%
+\refitem{1}{R. Freud. \emph{Adding numbers — on a problem of P. Erdős}. James Cook Mathematical Notes, 1993, 6199–6202. \href{https://erdosproblems.ai/wiki/library/additive_combinatorics/freud_1993_adding_numbers_problem_p}{Reading notes}.}
+\refitem{2}{D. Coppersmith and S. Phillips. \emph{On a question of Erdős on subsequence sums}. SIAM Journal on Discrete Mathematics 9 (1996), 173–177. \href{https://doi.org/10.1137/S0895480193244139}{doi:10.1137/S0895480193244139}.}
+\refitem{3}{Formal Conjectures contributors. \href{https://github.com/google-deepmind/formal-conjectures/blob/e93ae72c224b7bcab07254724846a14fb5a1ee9e/FormalConjectures/ErdosProblems/867.lean}{Erdős 867} and \href{https://github.com/google-deepmind/formal-conjectures/blob/e93ae72c224b7bcab07254724846a14fb5a1ee9e/FormalConjectures/ErdosProblems/839.lean}{Erdős 839}. Google DeepMind.}
+\refitem{4}{GitHub user jakehdchoi. \href{https://github.com/jakehdchoi/erdos867-upper}{Erdős Problem 867, upper bound}. Lean formalization, December 2026.}
+\refitem{5}{DotCSV. \href{https://github.com/dotcsv/ErdosProblems/blob/main/problems/839/u73rwx/submission.md}{Submission on Erdős 839}, Theorem 2. \href{https://erdosproblemaday.com/submission/u73rwx}{Public review}, 18 December 2026.}
+\refitem{6}{J. Sánchez Santamaría. \href{https://github.com/jsanchezs/erdos-839/tree/v1.0.0}{A variable-width gap count for Erdős 839 and 867}. Version 1.0, 21 December 2026.}
+\refitem{7}{J. Lores. \href{https://erdosproblemaday.com/submission/bzrw6i}{Submission on Erdős 839, public statement and review}. Erdős Problem a Day, 22 December 2026.}
+\refitem{8}{L. Narosky. \href{https://erdosproblemaday.com/submission/rd24pq}{Submission on Erdős 839, reciprocal sums}. Erdős Problem a Day, 28 December 2026.}
+\refitem{9}{Lean contributors. \href{https://github.com/leanprover/lean4/blob/v4.37.1/src/Std/Tactic/BVDecide/LRAT/Checker.lean}{LRAT checker and soundness theorem}. Lean 4.37.1.}
+\refitem{10}{\emph{A lower bound for consecutive-sum-free sets} and \emph{A quantitative limit for consecutive-sum-free sets}. Companion manuscripts, 28–29 December 2026. \code{BandTheorem.lean} and \code{RateTheorem.lean}.}}
+\newcommand{\seriesname}{Additive combinatorics\quad / \quad Erdős 839 and 867}
+\newcommand{\running}{Two periods for counting holes}
+\hypersetup{pdftitle={An upper bound for consecutive-sum-free sets},pdflang={en}}
+\linespread{1.33}
+\begin{document}
+\setlength{\parskip}{5pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont\upperTitle\par}
+\vspace{3pt}\noindent{\color{accent}Counting holes with two different repetition periods\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+
+\lead{Abstract}
+Let \(A\) be a set of positive integers in which no sum of \(2,3,4,6\) or \(8\) consecutive elements belongs to \(A\). We prove that its upper natural density is at most \(1589/2430\). The argument counts missing integers that are not sums of adjacent elements. We divide each band into five strips and use the two groups of strips at different frequencies. Three finite inequalities have independently replayable certificates. We distinguish the proof of the reduction in Lean from evaluation of the certificates.
+
+\section{Finite and asymptotic bounds}
+Throughout, consecutive means consecutive in the increasing enumeration of the selected set. There may be gaps between successive values.
+
+\lead{Theorem 1}
+Suppose \(A\subseteq[1,N]\) avoids the five lengths above. For every nonnegative integer \(m\) with \(N+1<4096^m\),
+\[
+  \boxed{\quad \abs A\le\bbeta\,(N+1)+\frac{974}{5}\,m .\quad} \tag{1}
+\]
+In particular take \(m=1+\lfloor\log_{4096}(N+1)\rfloor\). Cutting an infinite set at \(N\) preserves the hypothesis. Hence its upper natural density is at most \(1589/2430=0.6539094650\ldots\).
+
+\lead{Corollary 2}
+Let \(f(N)\) be the largest size when \emph{all} lengths at least two are forbidden. Combining (1) with the construction and limit theorem in [10] gives
+\[
+ \frac{3452551513}{6270566400}\le\lim_{N\to\infty}\frac{f(N)}{N}
+ \le\bbeta .                                                      \tag{2}
+\]
+We do not determine this limit or settle the vanishing-density questions in Erdős 839 [3].
+
+\leanitem{finite_by_depth, finite, eventual_upper, interval}
+
+\newpage
+\section{Comparison with earlier bounds}
+Freud [1] disproved the proposed \(N/2+O(1)\) upper bound in Erdős 867. Coppersmith and Phillips [2] proved a linear improvement on \(2N/3\) and asked about the limiting extremal density. We compare coefficients of the linear term for the finite maximum. An entry for a relaxed restriction also bounds \(f(N)\).
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Source & Coefficient & Approximation\\
+\midrule
+Coppersmith and Phillips [2] & \(2/3-1/512\) & 0.664714\\
+jakehdchoi [4] & \(2547/3840\) & 0.663281\\
+DotCSV [5] & \(22783/34560\) & 0.659230\\
+Sánchez Santamaría [6] & \(1771/2700\) & 0.655926\\
+Lores [7] & \(13865/21168\) & 0.654998\\
+\textbf{Theorem 1} & \(1589/2430\) & \textbf{0.653909}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{What changes}
+We use the four multipliers \(1,3,4,12\) from [5], the variable prefix method and the nearby-pair restrictions in [6]. The public review of [7] reports half weights on intermediate supports and a recurrence with scale factor 64. We had access to that statement and review only. Here, sums of long sparse blocks are tracked by their offsets. A disjoint part of the count repeats after a factor of 16 while the rest repeats after a factor of 64. We give the precise partition in Section 7.
+
+\[
+         \coefprior-\bbeta=\frac{1037}{952560}>0 .                 \tag{3}
+\]
+The logarithmic error in (1) is larger than the one reported in [7]. At \(N=10^5\), (1) gives 65,781 and the logarithmic bound in [7] gives 65,580. At \(N=10^6\) the corresponding bounds are 654,299 and 655,106, after rounding down.
+
+\lead{Different notions of density}
+The smaller number \(0.6165015635\) in [8] bounds upper logarithmic density and lower natural density. The quantity bounded in (1) is the ordinary count through each endpoint.
+
+\leanitem{gain}
+
+
+\newpage
+\section{Pair sums and unused integers}
+Fix a finite set \(A\) as in Theorem 1. A site \(z\ge0\) is \emph{forced} if \(z=a+b\) for adjacent members \(a<b\) of \(A\). A site is an \emph{unforced hole} if it is neither selected nor forced. Let \(M(n)\) and \(H(n)\) count members and unforced holes, respectively, in \([0,n)\). In particular 0 is an unforced hole. All endpoints of counting functions are integers.
+
+\lead{Lemma 3}
+For \(n\ge0\), writing \(h=\lfloor n/2\rfloor\) and \(j=\lfloor n/4\rfloor\), we have
+\[
+  2M(n)+2\bigl(H(n)-H(h)\bigr)\le 2M(j)+n+3 .                    \tag{4}
+\]
+
+\lead{Proof}
+Consecutive pairs in \(A\cap[j,h)\) remain consecutive in \(A\). Their sums strictly increase and belong to \([h,n)\), since \(2j+1\ge h\) and each summand is below \(h\). There are at least \(M(h)-M(j)-1\) such sums, even when the interval is empty. The two-term hypothesis separates them from the \(M(n)-M(h)\) selected integers in \([h,n)\). The remaining holes under consideration are disjoint from both classes. Hence
+\[
+ M(h)-M(j)-1+M(n)-M(h)+H(n)-H(h)\le n-h .
+\]
+Now \(2(n-h)\le n+1\), which proves (4). \(\square\)
+
+\lead{Where the improvement comes from}
+Set \(X=N+1\). Apply (4) successively at \(\lfloor X/4^i\rfloor\). The \(M\)-terms telescope and the geometric contribution is bounded by
+\[
+      \frac X2 \sum_{i\ge0}4^{-i}=\frac{2X}{3}.
+\]
+Thus every lower bound on the number of unforced holes in the indicated bands can be deducted. The difficulty is that a particular hole may occur in several counts. We use four multipliers and separate the portions that overlap.
+
+\lead{A small example}
+Take \(A=\{1,2,4,5\}\) and \(n=10\). The only pair entirely in \([2,5)\) is \((2,4)\). In \([5,10)\) the integer 5 is selected, 6 and 9 are forced, and 7 and 8 are unforced holes. The sum \(7=1+2+4\) illustrates why the word “unforced” refers only to pairs. A three-term sum can be an unforced hole.
+
+\leanitem{forced_supply, layer, layer_scaled}
+
+\newpage
+\section{Three local inequalities}
+For an even integer \(t\ge16\) and a width \(w\), define
+\[
+ m_i(t,w)=H\bigl(i(t+w)\bigr)-H(it),\qquad i\in\{1,3,4,12\}.
+\]
+Each column \(j=0,\ldots,w-1\) contains the \(i\) sites from \(i(t+j)\) to \(i(t+j+1)-1\) on scale \(i\). Counts on different scales are added with multiplicity. Overlap will be addressed only when we pass to the global count.
+
+\lead{Lemma 4, computer-assisted}
+For each of the following rows there is an even width \(2\le w\le W\) such that \(\sum_i p_i m_i(t,w)\ge rw\). The choice of \(w\) may depend on \(A,t\) and the row.
+\[
+\begin{array}{c|rrrr|cc}
+     &p_1&p_3&p_4&p_{12}&r&W\\ \hline
+ \mathrm L &2&2&1&2&14/15&46\\
+ \mathrm M &1&1&1&1&2/3&44\\
+ \mathrm H &2&1&2&2&7/6&40
+\end{array}                                                       \tag{5}
+\]
+After dividing rows L and H by two, their rates are \(7/15\) and \(7/12\) and their only half weights are on scales 4 and 3, respectively. The prefix condition is important. We do not assert that the inequality holds at \(w=W\).
+
+\lead{Translation to a finite problem}
+Write \(t=2u+16\). For each row index \(a\) use sites \(au+s\), initially over
+\[
+ a\in\{1,2,3,4,6,8,12,24\},\qquad
+          8a-6\le s<8a+aW/2+6 .                                  \tag{6}
+\]
+The counted rows have \(a=2i\). Neighboring sites may be used outside (6) when testing a pair. All offsets in this construction are nonnegative. If distinct labels happen to represent the same integer, the actual assignment gives them the same truth value. Our formulas need not enforce that coincidence.
+
+\lead{Proof strategy}
+Fix one row of (5) and suppose every even prefix fails. The next two sections construct a satisfying assignment under this assumption. The refutations in Section 9 therefore give Lemma 4.
+
+\leanitem{Local, Failure, bill_column, bill_eq, local_of_exclusion}
+
+
+\newpage
+\section{Which sums can be forced?}
+Assign three types of Boolean variables at a site \(z\). Let \(P(z)\) mean membership in \(A\), \(F(z)\) that \(z\) is forced, and \(U(z)\) that it is an unforced hole. In this assignment the following clauses hold wherever used.
+\[
+       \neg P(z)\lor\neg F(z),\qquad
+       P(z)\lor F(z)\lor U(z).
+\]
+The second clause is needed only on counted rows. There is no need to encode the converse implications for \(U\), since a counterexample would give exact values to these variables.
+
+\lead{Witness gaps}
+At a forced site \(z=2au+s\), write \(z=l+h\) for two adjacent elements \(l<h\) of \(A\). The gap \(g=h-l\) is positive and has the same parity as \(s\). For a candidate gap \(g\le s\), the endpoints are
+\[
+          l=au+(s-g)/2,\qquad h=au+(s+g)/2 .
+\]
+A witness variable says that these endpoints are present and no member lies strictly between them. Each of these conclusions is used as a separate implication. For a bound \(b\le s\), the disjunction of candidate witnesses uses \(1\le g\le b\) with the required parity. The empty disjunction is false.
+
+\lead{A nearby member}
+If \(x\in A\), then \(x\le l\) or \(x\ge h\). Thus \(g\le \abs{z-2x}\). For \(x=au+i\) with \(\abs{s-2i}\le8\), the conjunction \(F(z)\land P(x)\) implies the disjunction with \(b=\abs{s-2i}\). In particular the exact midpoint of a forced sum cannot be selected.
+
+\lead{A nearby forced sum}
+Distinct adjacent pairs are ordered. If the other sum is larger, write the two pairs as \(l<h\le l'<h'\). The difference of the sums is
+\[
+        (l'+h')-(l+h)=(h'-l)+(l'-h).
+\]
+It exceeds each gap. Thus \(F(z)\land F(z')\), with \(0<\abs{z-z'}\le8\) on the same row, implies a witness at \(z\) with \(b=\abs{z-z'}-1\). All tested bounds satisfy \(b\le s\) by (6).
+
+\leanitem{Next.separated, Forced.member, Forced.neighbor, PairRule.valid}
+
+\newpage
+\section{Sparse blocks and cumulative counts}
+\lead{Terminal blocks}
+Use \(D(a,j,k,v)\) when the last \(k\) selected terms through \(au+j\) exist and their sum is \(kau+v\). The case \(k=v=0\) is true. At \(y=au+j+1\), a true \(D(a,j,k,v)\) implies
+\[
+\begin{array}{rll}
+ y\notin A &\Longrightarrow& D(a,j+1,k,v),\\
+ y\in A &\Longrightarrow& D(a,j+1,k+1,v+j+1).
+\end{array}                                                       \tag{7}
+\]
+In the second case the sum is forced if \(k+1=2\). It is absent if \(k+1\in\{3,4,6,8\}\). This last conclusion only needs the premise of the update. It can be applied even if no new state is retained.
+
+The generator indexes a state by \(x=kj-k(k-1)/2-v\), the shortfall from the sum of \(k\) consecutive integers ending at \(j\). Skipping a site increases \(x\) by \(k\), and taking a site leaves \(x\) unchanged. If \(L=8a-6\), we generate implications with \(0\le x\le\min(E,k(j-L+1-k))\), and use the corresponding bound for the preceding state. The largest lengths \(K\) and caps \(E\) are
+\[
+\begin{array}{c|rrrrrrr}
+ a&1&2&3&4&6&8&12\\ \hline
+ K&8&6&8&6&4&3&2\\
+ E&96&100&12&14&12&9&9
+\end{array}
+\]
+Only lengths below \(K\) need stored states. Omitting implications outside these ranges is sound because every retained implication holds for the actual assignment.
+
+\lead{Counting}
+Read the 20 sites in each column in scale order and then in increasing order. Let \(B_i\) be the weight of holes in the first \(i\) inputs. A threshold variable means \(B_i\ge b\). An earlier threshold persists. A hole of weight \(p\) raises it by \(p\), including from \(b=0\). For each input use the next even column boundary \(w\). A transition reaching \(\lceil rw\rceil\) is forbidden, since the assumed failure gives \(B_{20w}<rw\). All thresholds actually reached are true. This completes the assignment promised in Section 4.
+
+\leanitem{Trail.take, Trail.skip, BlockRule.valid, CountRule.valid}
+
+
+\newpage
+\section{Two repetition periods}
+For \(d\ge1\) and nonnegative integers \(a\le b\) put
+\[
+ Q_d(a)=H\!\left(\left\lfloor\frac{aX}{576d}\right\rfloor\right),
+ \qquad J_d[a,b]=Q_d(b)-Q_d(a).
+\]
+The notation \(J_d[a,b]\) counts a half-open interval between the two rounded endpoints. The identity \(J_{kd}[ka,kb]=J_d[a,b]\) is exact, including rounding.
+
+\lead{Tiling a base interval}
+Let \((p_i,r,W)\) be a row of (5), \(q>0\) and \(0<s\le q\). Its weighted count obeys
+\[
+ \sum_i p_i J_d[iq,i(q+s)]
+       \ \ge\ r\left(\frac{sX}{576d}-(W+2)\right).                \tag{8}
+\]
+Start at the least even \(t\ge qX/(576d)\). If \(t<16\) the entire length is below 16 and the right side is nonpositive. Otherwise, while at least \(W\) units remain, advance by a successful width from Lemma 4. Each start remains even. We lose less than two units initially and less than \(W\) at the end. If the first start is already beyond the right endpoint, (8) is again immediate. On multiplying by \(i\), every covered interval lies between the corresponding rounded endpoints. This proves (8).
+
+\lead{The three supports}
+For L and H halve both sides of (8). The entries below are the images of the base interval in units of \(X/(576d)\). A star means half weight.
+\[
+\begin{array}{c|cccc}
+  &1&3&4&12\\ \hline
+ \mathrm L&[24,27)&[72,81)&[96,108)^*&[288,324)\\
+ \mathrm M&[27,32)&[81,96)&[108,128)&[324,384)\\
+ \mathrm H&[32,36)&[96,108)^*&[128,144)&[384,432)
+\end{array}                                                       \tag{9}
+\]
+The stars refer to the same interval. Their weights add to one. Other overlaps are controlled by the choice of \(d\) on the next page.
+
+\leanitem{Local.tiles, Local.rounded, slide_stripe, stripe_saving}
+
+\newpage
+\subsection*{Five strips in one band}
+The band of (4) for \(n=\lfloor X/d\rfloor\) corresponds to \([288,576)\). Split it at \(324,384,432,512\) and write
+\[
+\begin{aligned}
+ L_d&=J_d[324,384],\qquad R_d=J_d[432,512],\qquad C_d=L_d+R_d,\\
+ E_d&=J_d[288,324]+J_d[384,432]+J_d[512,576].
+\end{aligned}
+\]
+Here \(L_d\) denotes a strip count, distinct from test \(\mathrm L\). Write \(G_d\) for the charge from row M of (9), and \(B_d\) for the combined charge from L and H after halving. The exact rescaling identity gives
+\[
+ G_d=L_d+C_{4d}+R_{16d},\qquad B_d\le E_d+E_{4d}+E_{16d}.         \tag{10}
+\]
+For instance, the images \([81,96)\) and \([108,128)\) become the two strips in \(C_{4d}\). The starred images become the middle strip in \(E_{4d}\). Thus the two groups use disjoint strips even when they occur at different scales.
+
+\upperplots{carry}{Layer \(i\) uses parameter \(4^i d\). A dot denotes an unused strip.}
+
+\noindent\small
+A label \(\mathrm M_j\) marks a strip used by \(G_{4^j d}\), and \(\mathrm S_j\) one used by \(B_{4^j d}\). The last middle count \(\mathrm M_4\) also uses \(R_{4096d}\) in the next six layers. The marked carry is \(R_d\), reserved for the preceding group. For the first group it can simply be left unused.
+\normalsize
+
+\leanitem{split_band, center_split, side_split}
+
+
+\newpage
+\section{Summing six layers}
+By (8) with \(s=5\), and then with \(s=3,4\),
+\[
+ \begin{aligned}
+ G_d&\ge \frac{10X}{1728d}-\frac{92}{3},\\
+ B_d&\ge\left(3\cdot\frac7{15}+4\cdot\frac7{12}\right)\frac{X}{576d}
+        -48\cdot\frac7{15}-42\cdot\frac7{12}
+      =\frac{224X}{34560d}-\frac{469}{10}.
+ \end{aligned}                                                     \tag{11}
+\]
+Define \(P_d=M(\lfloor X/d\rfloor)+R_d\). Sum (4) over the six denominators \(4^i d\) for \(0\le i<6\). Take \(G\) at indices \(0,2,4\), and \(B\) at \(0,3\). Equation (10) gives
+\[
+\begin{aligned}
+ G_d+G_{16d}+G_{256d}+R_d&=\sum_{i=0}^5 C_{4^i d}+R_{4096d},\\
+ B_d+B_{64d}&\le\sum_{i=0}^5 E_{4^i d}.
+\end{aligned}
+\]
+Thus, after dividing the sum of (4) by two,
+\[
+ P_d \le P_{4096d}
+  +\left(\frac23-\frac{5(2/3)}{540}
+      -\frac{3(7/15)+4(7/12)}{567}\right)
+       \frac{4095X}{4096d}+\frac{974}{5}.                           \tag{12}
+\]
+Indeed \(540=576(1-1/16)\), \(567=576(1-1/64)\). The errors total \(9+3(92/3)+2(469/10)=974/5\). The coefficient in parentheses is exactly \(1589/2430\).
+
+\lead{Proof of Theorem 1}
+Iterate (12) from \(d=1\) to \(4096^{m-1}\), using \(P_{4096^m}=0\) if \(X<4096^m\). Since \(\abs A=M(X)\le P_1\), we obtain (1) by bounding the geometric factor \(1-4096^{-m}\) by one. The same argument applies to each finite prefix of an infinite set. Dividing by \(N\) and taking the upper limit proves the density assertion. \(\square\)
+
+\lead{The effect of changing the period}
+If all three rows were used only once in three layers, both denominators in (12) would be 567. Repeating the middle count once in two layers improves the leading coefficient by
+\[
+ \frac{10}{3}\left(\frac1{540}-\frac1{567}\right)=\frac1{3402}.
+\]
+
+\leanitem{center_pack, side_pack, six_layers, six_step, iterate}
+
+\newpage
+\section{The finite refutations}
+Each line of the formula is a disjunction of signed labels from Sections 5 and 6. A single dictionary assigns a label to every variable. The checker decodes each line and compares it with the line produced by a specified rule, including its signs. A rule that fails its side conditions produces a tautology. Every accepted line holds for the assignment of a hypothetical counterexample.
+
+\upperproofs{Variables}{Clauses}{Retained}{RUP steps}{Hints}{Total}
+
+CaDiCaL generated LRAT refutations. We traced dependencies backwards from the empty clause, retained only the input clauses used by the proof, renumbered the remaining lines and replayed each resulting refutation. RUP checks a proposed clause by assuming each of its literals false and following the listed unit propagations to a contradiction. The last clause is empty.
+
+\lead{Logical scope}
+The Lean theorem \code{Recipe.sound} uses the standard LRAT soundness theorem [9]. Thus acceptance of the data implies Lemma 4, independently of how the data were generated or reduced. The library proves \code{verified_upper} conditional on the three checks, using standard Lean axioms. All three executable checks returned true. Both a reversed literal and an unsupported empty clause were rejected.
+
+The executable \code{checks/Upper.lean} builds each instance, obtains a fresh LRAT proof from CaDiCaL and trims it before replay with \code{Recipe.accepts}. This is a separate computation. The exported theorem retains its three hypotheses. We make no claim of full kernel reduction of the large certificates.
+
+\leanitem{Recipe.sound, Binary.sound, Evidence.tests, verified_upper}
+
+\newpage
+\section*{Reproduction and references}
+From the project root, build the Lean reduction and then check the three finite cases. The second command invokes the CaDiCaL executable shipped with the Lean toolchain.
+\begin{quote}\small
+\code{lake -f Proofs.lean build FollowUp.UpperAsymptotic}\\
+\code{lake -f Proofs.lean env lean --run checks/Upper.lean}
+\end{quote}
+Append \code{low}, \code{middle} or \code{high} to the second command to check a single case. The counts in the table describe the original reduced proofs. A new solver run may give different counts. The criterion in each case is acceptance by the predicate of \code{Recipe.sound}.
+
+The paper and implementation were developed with AI assistance. The public comparison was last checked on 29 December 2026. The manuscript has not been peer reviewed. No priority claim is made.
+
+\begingroup
+\setlength{\parskip}{3pt}
+\linespread{1.09}\selectfont
+\upperrefs
+\endgroup
+\end{document}

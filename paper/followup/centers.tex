@@ -1,0 +1,236 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\atset}{A_3}
+\newcommand{\pargrid}{1\le d,e\le4,\quad 0\le j\le e}
+\newcommand{\holdouts}{\{(1,1),(1,3),(2,3),(3,1),(4,1),(4,3)\}}
+\newcommand{\omitted}{\mathcal H}
+\newcommand{\bset}{\mathcal B}
+\newcommand{\eqq}{\mathbin{\Longleftrightarrow}}
+\newcommand{\countsgrid}{%
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+\(d\backslash e\)&\(1\)&\(2\)&\(3\)&\(4\)\\
+\midrule
+\(1\)&\(1,1\)&\(1,0,1\)&\(2,0,0,2\)&\(6,0,4,0,6\)\\
+\(2\)&\(0,0\)&\(0,0,0\)&\(1,0,0,1\)&\(0,0,0,0,0\)\\
+\(3\)&\(1,1\)&\(2,0,2\)&\(0,0,0,0\)&\(1,0,1,0,1\)\\
+\(4\)&\(3,3\)&\(0,0,0\)&\(1,0,0,1\)&\(0,0,0,0,0\)\\
+\bottomrule
+\end{tabular}
+\end{center}}
+\newcommand{\casegrid}{%
+\begin{center}
+\begingroup
+\def\y{\textcolor{accent}{\textbf{P}}}%
+\def\np{\textcolor{ink}{N}}%
+\def\rs{\textcolor{rust}{\textbf{?}}}%
+\def\ct{\textcolor{accent}{\textbf{C}}}%
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\(d\backslash e\)&\(1\)&\(2\)&\(3\)&\(4\)\\
+\midrule
+\(1\)&\rs\ \rs&\y\ \np\ \y&\rs\ \np\ \np\ \rs&\y\ \np\ \y\ \np\ \y\\
+\(2\)&\np\ \np&\np\ \np\ \np&\rs\ \np\ \np\ \rs&\np\ \np\ \np\ \np\ \np\\
+\(3\)&\rs\ \rs&\ct\ \np\ \ct&\np\ \np\ \np\ \np&\ct\ \np\ \ct\ \np\ \ct\\
+\(4\)&\rs\ \rs&\np\ \np\ \np&\rs\ \np\ \np\ \rs&\np\ \np\ \np\ \np\ \np\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}}
+\newcommand{\shortdiagram}[2]{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\draw[muted,->] (0,0)--(13.7,0);
+\draw[accent,line width=1.3pt] (4.0,0)--(10.25,0);
+\foreach \z/\lab in {1.1/{-U},3.3/{-u},10.7/{v},12.8/{v'}}{
+ \fill[ink] (\z,0) circle (2.6pt);
+ \node[below,ink] at (\z,-.08) {\(\lab\)};}
+\foreach \z/\lab in {5.35/0,6.8/1,8.22/2}{
+ \draw[rust,fill=white,thick] (\z,0) circle (2.6pt);
+ \node[below,rust] at (\z,-.08) {\(\lab\)};}
+\draw[accent] (1.1,.25)--(1.1,.58)--(10.7,.58)--(10.7,.25);
+\node[above,accent] at (5.9,.58) {\small \( -U-u+v=0\)};
+\node[below,muted] at (6.85,-.7) {\small #1\enspace\(\bullet\)\qquad #2\enspace\(\circ\)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\volguy}{Richard K. Guy. \emph{Unsolved Problems in Number Theory}, 2nd ed., Springer, 1994, §E30, pp.~230--231.}
+\newcommand{\oeisfive}{OEIS Foundation. \href{https://oeis.org/A005242}{A005242}. \href{https://github.com/oeis/oeisdata/blob/4f8efae55eb242bd19daf23c3c935f98e3160dcd/seq/A005/A005242.seq}{Archived entry}.}
+\newcommand{\companion}{\emph{An eventual period of three in greedy avoidance sequences}. Companion manuscript, 2026, Theorem~4 and §7.}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad Several rules}
+\newcommand{\running}{A finite test at zero}
+\hypersetup{pdftitle={A finite test for eventual periodicity in greedy avoidance sequences},pdflang={en}}
+\linespread{1.13}
+\begin{document}
+\setlength{\parskip}{4pt}
+\notetitle{A finite test for eventual periodicity\\in greedy avoidance sequences}{Coefficient sums two and three, including OEIS A005242}
+
+\lead{Abstract}
+An eventually periodic greedy set avoiding two local sums gives a two-sided solution on the integers. A short interval about zero determines this solution uniquely. We characterize the intervals that can occur and obtain exactly 43 rule-labelled solutions across 56 pairs of rules. This excludes every eventual period in 34 cases. Continuing one half of the solution excludes five more. We give a separate proof for sums of two or three consecutive terms. The counting and nonperiodicity theorems are formalized in Lean.
+
+\section{The 56 pairs}
+Start with \(a_0=1\). Choose the least larger positive integer avoiding every output of each rule on windows completed so far. The rules are
+\[
+ F_i=a_i+a_{i+d},\qquad G_i=a_i+a_{i+j}+a_{i+e},\qquad
+ \pargrid .
+\]
+Each rule starts independently. An endpoint may be repeated. These are precisely the nonnegative integer forms of lengths two through five with positive endpoints and respective sums two and three in [1, §4.3].
+
+\lead{Theorem 1}
+Of the 56 membership words, five are periodic from the start (P). Thirty-nine have no eventual period, by an empty list of intervals (N) or by continuation (C). The proof leaves twelve undecided (?). Read each cell from \(j=0\) to \(j=e\).
+\casegrid
+The twelve exceptions have \(j\in\{0,e\}\) and \((d,e)\in\holdouts\). Outside these exceptions a word is eventually periodic exactly when \(d=1\) and \(e,j\) are even.
+
+\newpage
+\linespread{1.285}\selectfont
+\setlength{\parskip}{5pt}
+\section{Extending an assumed period in both directions}
+Let \(A=\{a_i:i\ge0\}\). Each output exceeds its last input. Thus every output is absent from \(A\), and every missing positive integer is an output. Successive outputs of \(F\) differ by at least two and those of \(G\) by at least three. In three consecutive holes only the pattern \(F,G,F\) is possible. Overlapping two such triples one apart is impossible. Hence
+\[
+                        1\le a_{i+1}-a_i\le4 .                         \tag{1}
+\]
+
+\lead{Definition}
+A two-sided solution is a strictly increasing integer sequence \((b_i)_{i\in\Int}\) with \(b_{-1}<0<b_0\). Write \(F_i(b),G_i(b)\) for its two outputs. The defining condition is
+\[
+ \Int\setminus\{b_i:i\in\Int\}
+         =\{F_i(b):i\in\Int\}\cup\{G_i(b):i\in\Int\}.                  \tag{2}
+\]
+The two sets of outputs may overlap. The same spacing argument gives (1) on this sequence. Replacing \(b_i\) by \(-b_{-1-i}\) interchanges \(j\) and \(e-j\).
+
+\lead{Lemma 2}
+If membership in \(A\) has any eventual period, then a two-sided solution exists with \(b_{i+H}=b_i+C\) for all \(i\) and positive integers \(H,C\). Its sufficiently large positive members agree with those of \(A\).
+
+\lead{Proof}
+Suppose \(x\in A\) if and only if \(x+P\in A\) above a fixed threshold, with \(P>0\). Take a sufficiently large multiple \(C\) of \(P\). Translation by \(C\) takes consecutive late terms to consecutive late terms, so \(a_{i+H}=a_i+C\) there for a fixed \(H>0\). Explicitly, \(H\) counts the selected integers in any half-open interval of length \(C\) sufficiently far to the right. Moving the interval by one removes and adds integers with the same membership status. The count is positive because \(A\) is infinite.
+
+The integer \(C\) must be absent. Otherwise \(a_i=C\) would give
+\[
+                   F_i=C+a_{i+d}=a_{i+d+H},
+\]
+in violation of avoidance. Let \(a_u\) be the first term above \(C\). Put \(b_i=a_{u+i}-C\) for \(i\ge0\) and extend backwards by \(b_{i+H}=b_i+C\). Choose \(C\) large enough that \(a_{u-1}\) is in the periodic tail. Then \(b_{-1}=a_{u-1}-C<0\). The relation for \(i\ge0\) makes the backward extension consistent. Any two indices can be translated together into this half, so strict increase holds everywhere.
+\leanitem{Centers.term_period, Centers.center_missing, Bilateral.extend}
+
+\newpage
+\section{Transferring the holes}
+For all sufficiently large indices the selections \(b_i\) are terms of \(a\), since \(b_i=a_{u+i-H}\) for \(i\ge H\). Every large term of \(a\) arises in this way. For an output \(Q\) of coefficient sum \(s\in\{2,3\}\),
+\[
+                    Q_{i+kH}(b)=Q_i(b)+ksC .
+\]
+An equality \(Q_i(b)=b_h\) would therefore give an equality on the positive tail by advancing the two indices by \(kH\) and \(ksH\), respectively. This proves avoidance.
+
+If \(x\) is absent from \(b\), then \(x+6kC\) is absent from \(b\) for every integer \(k\). For large positive \(k\) it is also absent from \(a\). Its source in \(a\) uses only late terms, since the finitely many earlier windows have bounded outputs. Thus \(x+6kC=Q_i(b)\) for some \(i\) and \(Q\). Shift \(i\) by \(-6kH/s\) to obtain \(x\). This proves (2) and Lemma 2. \(\square\)
+
+\lead{Corollary 3}
+The membership word of OEIS A005242 has no eventual period.
+
+\lead{Proof}
+The pair \((d,e,j)=(1,2,1)\) excludes sums of two or three consecutive terms. Its first terms are \(1,2,4,5,8,10,12,14,15,16,19,20,\ldots\). In a two-sided solution, zero cannot be a two-term sum, since adjoining the next term would produce that selected term as a three-term sum. A triple giving zero has both signs. Reflect if necessary and write its terms \(-U,-u,v\), with \(U>u\ge1\). In particular \(v=U+u\ge3\).
+\shortdiagram{selected}{missing}
+The integers \(1,2\) are missing. The triple after the one giving zero has sum at least three. Thus neither integer is a triple sum. Both would have to be pair sums, contradicting the spacing of at least two. Lemma 2 finishes the proof. \(\square\)
+
+The same argument works for \(d=2,e=2,j=1\), since a zero pair at distance two can be completed by its middle term. The question of Lagarias recorded by Guy [2, §E30] concerns the density of [3]. Corollary 3 leaves that question open.
+\leanitem{Bilateral.Extension.pattern, Bilateral.Pattern.reverse, Bilateral.A005242}
+
+\newpage
+\section{A bijection with finite intervals}
+Put \(m=\max(d,e)\). Consider \(2m\) strictly increasing integers
+\[
+               w_{-m}<\cdots<w_{-1}<0<w_0<\cdots<w_{m-1}.
+\]
+Let \(T(w)\) be the set of outputs of windows lying wholly inside this block. Call the block admissible if, with \(W\) its set of entries,
+\[
+     T(w)\cap W=\varnothing,\qquad
+     [w_{-m},w_{m-1}]\cap\Int\ \subseteq\ W\cup T(w).                  \tag{3}
+\]
+
+\lead{Theorem 4}
+For any \(d,e\ge1\) and \(0\le j\le e\), restriction to indices \(-m,\ldots,m-1\) is a bijection between two-sided solutions and admissible blocks.
+
+\lead{Necessity}
+A window starting before index \(-m\) ends at an index at most \(-1\). Its output is smaller than the left endpoint. A window ending beyond \(m-1\) begins at a nonnegative index. Its output is larger than the right endpoint. Thus every internal hole has an internal source.
+
+\lead{Existence}
+Adjoin the least integer above the rightmost entry that is absent from the current output set. There are only finitely many outputs to avoid. Every skipped integer was already an output. Every new window ends at an index at least \(m\) and hence uses positive terms only. Its output exceeds the new entry. Both requirements in (3) persist. Reflect, adjoin one further entry on that side using \(e-j\), and reflect back. Repeat the two steps indefinitely.
+
+Each fixed interval of indices eventually stops changing. Every proposed coincidence between an output and a term would occur in a finite stage. Every missing integer is eventually bracketed by consecutive entries and has a source at that stage. This proves (2).
+
+\lead{Uniqueness}
+At the first differing positive index \(n\ge m\), take the smaller of the two proposed terms. The other solution omits it. A window meeting an index below \(-m\) has negative output. A window ending at or beyond \(n\) is positive throughout and gives too large an output. All possible sources therefore lie in the shared part, contradicting avoidance of the smaller term. Reflection gives uniqueness on the left. \(\square\)
+\lead{Example}
+For \((d,e,j)=(1,1,0)\), the block \((-1,2)\) gives precisely the two internal holes \(1,0\). Its next entries on the right are \(3,4,6\), since \(2+3=5\). The term immediately to the left is \(-2\). The missing positive integer \(1\) illustrates why (2) alone need not recover the initial segment of the positive greedy set.
+\leanitem{Bilateral.Pattern.local_test, Bilateral.Slice.realize, Bilateral.Pattern.unique}
+
+\newpage
+\section{The exact count}
+\lead{Theorem 5}
+There are 43 two-sided solutions counted with their rule triples. The following table gives their numbers in order of increasing \(j\). In particular 34 triples have no solution, so Lemma 2 rules out all eventual periods for them.
+\countsgrid
+\lead{Exhaustion}
+By Theorem 4 and (1), each successive difference is in \(\{1,2,3,4\}\). Write the entries as \(w_0,\ldots,w_{2m-1}\) on this page only. Store the \(2m-1\) successive differences followed by \(-w_{m-1}\) as \(v_0,\ldots,v_{2m-1}\). Enumerate the integers
+\[
+    R=\sum_{i=0}^{2m-1}(v_i-1)4^i,\qquad 0\le R<2^{4m}.
+\]
+Require \(v_{m-1}>v_{2m-1}\) to ensure \(w_m>0\). Reconstruct the block from its differences and central entry. Compute the \(2m-d\) pair sums and \(2m-e\) triple sums. Reject a collision with a term or a missing integer between consecutive terms with no source. These instructions are a finite proof by exhaustive enumeration.
+
+\lead{Lean verification}
+One bit of a natural number represents one of the at most \(65\,536\) assignments. The bit columns for each input are the binary digits of \(R\). Addition with carry, equality and the tests in (3) act on all assignments at once. Shifting each number under comparison by \(-3w_0\) makes seven bits sufficient. Indeed the offsets \(w_i-w_0\) are at most 28 and \(0<-w_0\le15\).
+
+The proof first shows that every genuine solution has a surviving bit. Kernel reduction checks the masks for all 56 triples. A second test on signed integer lists verifies each survivor and the absence of duplicate labelled blocks. For example, \((-4,-2,-1,1,2,4)\) has input digits \(v=(2,1,2,1,2,1)\) and index \(R=1+16+256=273\). Theorem 4 yields a bijection with a set of size 43. See \code{FollowUp/BilateralTables.lean} for the data. Run \code{lake -f Proofs.lean build FollowUp.BilateralCensus} to check the census.
+\leanitem{Columns.Encoding.survives, Bilateral.Census.complete, Bilateral.Census.forty_three}
+
+\newpage
+\section{Five more exclusions by continuation}
+Let \(s_k=\floor{(3k+2)/2}\) for \(k\ge0\). These are the positive integers outside \(3\Int\), in increasing order. In the five P cases \(d=1\) and \(e,j\) are even. Then \(s_k+s_{k+1}=3(k+1)\), and the three inputs to \(G\) have the same residue modulo three. Thus the rules choose exactly \(\atset=\{s_k:k\ge0\}\).
+
+\lead{The C cases}
+Now take \(d=3\), still with \(e,j\) even. In this row the surviving blocks of Section 5 are particularly restrictive.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+\((e,j)\)& Admissible blocks\\
+\midrule
+\((2,0)\)&\((-4,-2,-1,1,2,4)\) or \((-5,-2,-1,1,2,4)\)\\
+\((2,2)\)&Reflections of the preceding blocks\\
+\((4,0),(4,2),(4,4)\)&\((-5,-4,-2,-1,1,2,4,5)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Lemma 6}
+After reflection if needed, \(b_k=s_k\) for all \(k\ge0\).
+
+\lead{Proof}
+The first three entries are \(1,2,4\). All outputs starting at a negative index are either at most four or divisible by three. Indeed the last crossing pair has sum \(-1+4=3\). For \((e,j)=(2,0)\) the last crossing triple has sum \(2(-1)+2=0\). For \(e=4\), crossing triples starting at \(-1,-2\) have three inputs of a common residue. Earlier ones are at most \(-4+2+2=0\).
+
+On the positive half the proposed list satisfies
+\[
+ s_k+s_{k+3}=3(k+2),\qquad 3\mid s_k+s_{k+j}+s_{k+e}.
+\]
+Consider a first disagreement above four. An extra selected multiple of three would be a pair sum of smaller, already shared entries. A missing nonmultiple would need a source. A crossing source is impossible by the preceding calculation, and a wholly positive one uses only smaller entries and gives a multiple of three. \(\square\)
+
+For a periodic extension, the identity \(b_{i+2}=b_i+3\) now holds everywhere by translating each index to the established half. It is preserved by reflection. Thus \(A\) agrees eventually with \(\atset\). This implication uses periodicity. A general two-sided solution can have a different pattern on its other half.
+\leanitem{Bilateral.initial_two, Bilateral.initial_four, Bilateral.Start.continue_right}
+
+\newpage
+\section{Why the original sequence cannot have this tail}
+For completeness we give the special case of the backward argument of [4] needed for \(d=3\) and \(e\in\{2,4\}\). The greedy set contains \(3\), as no output is that small. Suppose it agrees eventually with \(\atset\), and let \(z\) be the last disagreement. Write \(a_h\le z<a_{h+1}\). Then \(a_{h+3}=a_{h+1}+3\) and \(F_h>z\), so
+\[
+                       a_h\equiv -a_{h+1}\pmod3.
+\]
+Consequently \(z\) is a missing nonmultiple. If \(z\equiv2\), then \(a_{h+1}=z+2\) and \(a_h\le z-3\), contradicting (1). Thus \(z\equiv1\), \(a_{h+1}=z+1\) and \(a_h=z-3\).
+
+The three holes ending at \(z\) force a pair of successive outputs \(F_{i-1}=z-2,\ F_i=z\). Subtraction gives \(a_i-a_{i-1}=a_{i+3}-a_{i+2}=1\). For every \(k>i\) one has \(a_k\equiv-a_{k+3}\pmod3\). Hence the alternating nonzero residues of the tail propagate back to all indices \(k>i\), by shifting adjacent indices together through steps of three.
+
+Since \(a_i\ge2\) and \(e\ge2\), we get \(G_i\ge 2a_i+a_{i+2}>a_i+a_{i+3}=z\). Thus \(G_i,G_{i+2}\) are divisible by three. In their difference only the coefficient at position zero contributes modulo three, and that coefficient is one or two. Hence \(a_i\equiv a_{i+2}\), giving \(3\mid F_i=z\), a contradiction. This completes Theorem 1. \(\square\)
+
+\lead{Scope}
+Observation 4.3 of [1] reports two periodic pairs from a finite scan. The independent activation of [1, §1.1] gives five. The initialization and the archived counts are compared in [4]. Nonperiodicity alone cannot exclude recognition by a finite automaton in some base.
+\leanitem{Thirds.period_test, Bilateral.extra_nonperiodic, Bilateral.classify}
+
+\section*{References}
+\refitem{1}{\voltwo}
+\refitem{2}{\volguy}
+\refitem{3}{\oeisfive}
+\refitem{4}{\companion}
+\end{document}

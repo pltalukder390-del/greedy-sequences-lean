@@ -1,0 +1,202 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad Several rules}
+\newcommand{\running}{Dilations of the missing set}
+\hypersetup{pdftitle={Redundant equal pairs in greedy sequences},pdflang={en}}
+\newcommand{\adm}{\mathcal M_t}
+\begin{document}
+\setlength{\parskip}{3.5pt}
+\notetitle{Redundant equal pairs in greedy sequences}{A complete multiplier criterion, a three-state recognizer and an exact count}
+
+\lead{Abstract}
+Start at \(1\), repeatedly taking the least larger positive integer that has not been forbidden. Each consecutive pair \(x<y\) forbids \(t(x+y)\), where \(t\ge2\). We classify all \(u\ge2\) for which also forbidding \(u(x+y)\) leaves the sequence unchanged. Necessarily \(u=tm\). Remove as many factors \(2t\) as possible from \(m\). The remainder must be \(1\) or an odd number with a nontrivial common divisor with \(t\), and these conditions suffice. We compute the density of such multipliers, recognize them with three states, and exhibit counterexamples to a proposed automaticity criterion.
+
+\section{Redundancy as a property of the missing set}
+Write \(a_0=1<a_1<\cdots\) for the one-rule sequence. Let \(A=A_t\) be its set of terms and \(H=\mathbb Z_{>0}\setminus A\). Call a rule \((u,u)\) \emph{redundant} if the two-rule process starting at \(1\) gives this very sequence. A duplicate is allowed in the classification, but the examples with distinct coefficient sums use two different rules. Put \(b=2t\) and
+\[
+ \adm=\{m\ge1:mH\subseteq H\}.
+\]
+
+\lead{Theorem 1}
+For \(t,u\ge2\), the rule \((u,u)\) is redundant for \((t,t)\) exactly when \(u=tm\) for some \(m\in\adm\). More explicitly,
+\[
+ \boxed{\quad
+ \adm=\{b^e d:e\ge0,\ d=1\ \text{or}\ (d\ \text{odd and}\ \gcd(d,t)>1)\}.
+ \quad}
+\]
+
+\lead{First reduction}
+Since each output exceeds the second term of its window, every output is missing and every missing positive integer has been skipped as an earlier output. The first three terms are \(1,2,3\), as the smallest output is \(3t\). If the sequence is unchanged, \(3u\) and \(5u\) both belong to \(H\), hence both are multiples of \(t\). Thus \(t\mid 2(3u)-5u=u\).
+
+Write \(u=tm\). The new outputs, evaluated on the original sequence, form exactly \(mH\). Inclusion in \(H\) is necessary. It also suffices by induction on the common prefix. At each stage the old choice passes the new test and no smaller choice passes the old tests. This proves the reduction.
+
+\leanitem{Greedy.Dilations.divides_weight, Greedy.Dilations.joint_iff}
+\newpage
+
+\section{The two ways to miss an integer}
+The outputs increase with successive differences at least \(2t\). In particular no two holes are adjacent and all gaps between selected terms are \(1\) or \(2\). A window of gap one gives \(bx+t\). A window of gap two gives \(b(x+1)\), with \(x+1\in H\). These possibilities are disjoint modulo \(b\), so for \(x\ge1\)
+\begin{align}
+ bx\in H &\iff x\in H,                                  \label{eq:scale}\\
+ bx+t\in H &\iff x,x+1\in A.                             \label{eq:seed}
+\end{align}
+All other residue classes consist of selected positive integers. In particular any positive integer not divisible by \(t\) belongs to \(A\). Repeated division in \eqref{eq:scale} expresses every hole as \(b^e\) times one of the holes in \eqref{eq:seed}.
+
+\lead{Removing factors of \(b\)}
+Equation~\eqref{eq:scale} gives \(bm\in\adm\) if and only if \(m\in\adm\). It remains to decide multipliers with \(b\nmid m\). Clearly \(1\) works.
+
+\lead{Odd multipliers with a shared divisor}
+Suppose \(m\) is odd and \(g=\gcd(m,t)>1\). Given \(x,x+1\in A\), put
+\[
+ z=mx+\frac{m-1}{2},\qquad 2z+1=m(2x+1).
+\]
+Neither \(z\) nor \(z+1\) can be divisible by \(g\), because \(g\mid2z+1\). Thus both belong to \(A\). Equation~\eqref{eq:seed} gives
+\[
+ m(bx+t)=bz+t\in H.
+\]
+Every remaining hole is obtained from such a seed by scaling. This proves sufficiency.
+
+\lead{Even multipliers}
+Since \(t,t+1\) precede the first hole, \(t(2t+1)\in H\). If \(m=2k\in\adm\), then \(bk(2t+1)\in H\), so \(k(2t+1)\in H\) by \eqref{eq:scale}. All holes are divisible by \(t\), hence \(t\mid k\) and \(b\mid m\).
+
+\lead{What remains}
+We have ruled out every even core. To finish, we need to show that no integer \(m>1\) relatively prime to \(b\) preserves the holes. The difficulty is that such a multiplier may carry many consecutive seeds to holes. The next step uses a power of \(m\) to create a translation, then obstructs this translation with two progressions.
+
+\leanitem{Greedy.Dilations.odd_common, Greedy.Dilations.even_case}
+\newpage
+
+\section{Two progressions obstruct a translation}
+\lead{Lemma 2}
+For every \(k\ge0\), both numbers
+\[
+ b^2-t+b^3k,\qquad b^2+t+b^3k
+\]
+are holes.
+
+\begin{proof}
+The number \(z=bk+1\) is selected, so \(bz\) is selected by \eqref{eq:scale}. Its two neighbors are also selected, since neither is divisible by \(t\). The consecutive pairs \(bz-1,bz\) and \(bz,bz+1\) now give exactly the two displayed holes.
+\end{proof}
+
+\lead{Lemma 3}
+Let \(M\ge1\) with \(M\equiv1\pmod{b^3}\). For any \(D>0\) with \(b\nmid D\), there exists a positive \(w\in A\) such that \(Mw+D\in H\).
+
+\begin{proof}
+Consider
+\[
+ v=b^2-t+(b^3-1)D>0 .
+\]
+Writing \(M=1+b^3k\), we have
+\begin{align*}
+ Mv+D &= b^2-t+b^3(D+kv),\\
+ M(v+b)+D &= b^2+t+b^3\big(D+k(v+b)\big).
+\end{align*}
+Both are holes by Lemma 2. It suffices that at least one of \(v,v+b\) is selected.
+
+If \(v\) is missing then \(t\mid v\). Since \(b\mid v+D+t\), also \(t\mid D\). The assumption \(b\nmid D\) makes \(D/t\) odd, so \(b\mid D+t\), hence \(b\mid v\). Write \(v=bu\). Equation~\eqref{eq:scale} makes \(u\) a hole. Its successor is selected, and therefore \(v+b=b(u+1)\) is selected. This proves the claim uniformly for all \(t\ge2\).
+\end{proof}
+
+\lead{Example}
+Take \(t=3\), so \(b=6\). The two progressions start at \(33\) and \(39\), with common difference \(216\). For \(D=3\), the proof gives \(v=678\). The images of \(678\) and \(684\) under any of the indicated maps are holes. Their quotients \(113\) and \(114\) are adjacent, so at least one of the two inputs is selected. This simple obstruction is independent of the size of \(M\).
+
+\leanitem{Greedy.Dilations.flanking_holes, Greedy.Dilations.affine_obstruction}
+\newpage
+
+\section{Excluding every nontrivial coprime multiplier}
+Suppose \(m\in\adm\), \(m>1\) and \(\gcd(m,b)=1\). All positive powers of \(m\) preserve \(H\). Two distinct powers have the same residue modulo \(2b^3\). Since \(b\) is even, we can cancel the smaller power to obtain
+\[
+ M=m^j=1+2b^3k,\qquad j,k\ge1 .
+\]
+Extract the full power of \(b\) from \((M-1)/2\), writing
+\[
+ (M-1)/2=b^eD,\qquad e\ge1,\quad D>0,\quad b\nmid D .
+\]
+No primality of the radix is needed.
+
+Take any \(w\in A\). By \eqref{eq:scale}, \(x=b^e w\) is selected, and \(x+1\) is selected since \(t\mid x\). We get \(bx+t\in H\). Multiplying this hole by \(M\) yields
+\[
+ M(bx+t)=b\big(Mx+(M-1)/2\big)+t
+         =b\big(b^e(Mw+D)\big)+t\in H .
+\]
+Equation~\eqref{eq:seed} now forces \(b^e(Mw+D)\in A\), hence \(Mw+D\in A\) by \eqref{eq:scale}. This holds for every selected \(w\), contradicting Lemma 3. Together with the reductions in Section 2 this proves Theorem 1.
+
+\subsection{A consequence for automaticity}
+For \(t\ge3\) odd, \(m=t\) is admissible. The pair \((t,t),(t^2,t^2)\) has coefficient sums \(2t,2t^2\), both congruent to \(2\) modulo \(4\). Neither is a proper power, so they cannot be powers of a common integer. Their reciprocal sum is less than \(1\).
+
+The common sequence is \(b\)-automatic. An automaton may store the two membership bits at \(x,x+1\), starting from \((0,1)\) at \(x=0\). The pair \((0,0)\) is impossible. Equations~\eqref{eq:scale} and \eqref{eq:seed}, with all other positive residues selected, determine both bits at \(bx+r,bx+r+1\) for each digit \(r\). At \(x=0\) the middle digit \(t\) is selected as required.
+
+A least eventual period \(p\) would be divisible by \(t\), since there are arbitrarily large holes and all holes are multiples of \(t\). Then \(q=p/\gcd(p,b)<p\) and \(p\mid bq\). Applying \eqref{eq:scale} at \(x,x+q\) shows that \(q\) is also an eventual period. Thus even \((3,3),(9,9)\) refutes the necessity in [1, Conjecture 4.1].
+
+\leanitem{Greedy.Dilations.no_coprime, Greedy.Dilations.independent_family}
+\newpage
+
+\section{Recognizing and counting the multipliers}
+Call a digit \(r\in\{0,\ldots,b-1\}\) good when it is odd and \(\gcd(r,t)>1\). Let \(L\) denote the number of good digits. Among the \(t\) odd digits exactly \(\varphi(2t)\) are coprime to \(t\), so \(L=t-\varphi(2t)\).
+
+\lead{Three states}
+Theorem 1 can be evaluated from left to right in base \(b\). Use states \(Z,Y,N\) for zero, a positive accepted prefix and a positive rejected prefix. Start at \(Z\) and accept only \(Y\).
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Prefix & \(0\) & \(1\) & Good digit & Other nonzero digit\\
+\midrule
+\(Z\) & \(Z\) & \(Y\) & \(Y\) & \(N\)\\
+\(Y\) & \(Y\) & \(N\) & \(Y\) & \(N\)\\
+\(N\) & \(N\) & \(N\) & \(Y\) & \(N\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Appending zero multiplies by \(b\). For a nonzero last digit, parity and the common divisor with \(t\) depend only on that digit. The only additional case is the number \(1\). The empty word and the digits \(1,2\) reach the three states, and the empty suffix and suffix \(1\) distinguish them. This proves minimality even when \(L=0\).
+
+\lead{Theorem 4}
+Let \(R(X)=|\adm\cap[0,X)|\), using the half-open convention. For \(k\ge0\),
+\[
+ R(b^k)=L\frac{b^k-1}{b-1}+k,\qquad
+ \big|(b-1)R(X)-LX\big|\le k b^2\quad (0\le X<b^k).
+\]
+In particular the natural density of admissible multipliers is \(L/(b-1)\).
+
+\begin{proof}
+Partition the integers below \(bn\) into blocks of length \(b\). The zero digits contribute \(R(n)\), the good digits contribute \(Ln\), and the leading \(1\) contributes once if \(n>0\). Thus
+\[
+ R(bn)=R(n)+Ln+\ind{n>0}.
+\]
+The power formula follows from \(R(1)=0\). Put \(E(n)=(b-1)R(n)-Ln\). Multiplication by \(b\) adds at most \(b-1\) to \(E\). Adding \(r<b\) changes \(R\) by a number in \([0,r]\), so \(|E(bn+r)-E(n)|\le b^2\). Stripping successive digits proves the bound, and division by \(X\) gives the density.
+\end{proof}
+
+\leanitem{Greedy.Dilations.multiplier_minimal, Greedy.Dilations.multiplier_density}
+\newpage
+
+\section{Examples, scope and verification}
+The density in Theorem 4 is zero exactly when \(t\) is a power of two. In that case no odd integer can share a prime factor with \(t\) and \(\adm=\{b^e:e\ge0\}\). Otherwise the odd part of \(t\) is a good digit. The formula for \(R(b^k)\) shows that the logarithmic order of the counting error is sharp in both cases.
+
+\begin{center}
+\begin{tabular}{@{}r r l c r@{}}
+\toprule
+\(t\) & \(b\) & Good digits & Density of \(\adm\) & \(R(b^3)\)\\
+\midrule
+2 & 4  & none & \(0\) & 3\\
+3 & 6  & \(3\) & \(1/5\) & 46\\
+4 & 8  & none & \(0\) & 3\\
+5 & 10 & \(5\) & \(1/9\) & 114\\
+6 & 12 & \(3,9\) & \(2/11\) & 317\\
+9 & 18 & \(3,9,15\) & \(3/17\) & 1032\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For \(t=3\) we have \(3,6,9,15,18\in\adm\), whereas \(2,5,7,12\notin\adm\). Here the variable is the multiplier \(m\), not the new coefficient \(u=3m\). Over all coefficients \(u\), the density is divided by \(t\). Excluding the duplicate pair changes only one entry.
+
+\lead{Relation to other results}
+The recurrence for a single equal pair and its membership automaton are used in the project's earlier work on spectral criteria [2]. The additional question here is which dilations of its entire missing set stay inside that set. The counterexamples in the companion manuscript [3] have both rules essential. Here the classification concerns redundant rules.
+
+\lead{Formal verification}
+In the namespace \code{Greedy.Dilations}, Theorem 1 is \code{redundant_iff}. The recognizer is verified by \code{recognizes_multiplier} and \code{multiplier_minimal}. Theorem 4 is formalized by \code{exact_power}, \code{count_bound} and \code{multiplier_density}, using a count of good digits for \(L\). The elementary identification with \(\varphi\) is given above. The command \code{lake -f Proofs.lean build} builds the proofs. An independent enumeration tested multiplication with carries for \(2\le t\le10\), \(1\le m\le60\). Of the \(540\) pairs, \(71\) pass.
+
+\lead{Status}
+AI-assisted manuscript, without peer review or any claim of priority.
+
+\notehead{References}
+\refitem{1}{\voltwo\ See §§1.1, 4.1, 12.1.}
+\refitem{2}{\emph{Two counterexamples to a spectral criterion for greedy sequences}. Project manuscript 08, 2026. See the Lean modules \code{Conjectures.Spectral.Pair} and \code{Machine}.}
+\refitem{3}{\emph{An automatic greedy set with two essential rules of independent sums}. Companion manuscript, 2026. See \code{FollowUp.DecimalTheorem}.}
+\end{document}

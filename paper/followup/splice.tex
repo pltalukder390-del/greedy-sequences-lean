@@ -1,0 +1,352 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\spliceTitle}{Prescribed limits of reciprocal sums}
+\newcommand{\Cl}{\operatorname{Clust}}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\pn}{\operatorname{pref}}
+\newcommand{\spliceplot}{%
+\begin{center}
+\begin{tikzpicture}[x=.42cm,y=.78cm,>=Stealth]
+\foreach \y/\a/\b/\d/\p/\q/\v in {2.4/2/12/27/10/15/25,0/3/15/33/12/18/30}{
+ \draw[light,line width=1.1pt] (0,\y)--(\d,\y);
+ \foreach \x in {0,\a,\b,\d}{
+   \fill[ink] (\x,\y) circle (2pt);
+   \node[below,ink] at (\x,\y-.03) {\(\x\)};}
+ \draw[<->,accent] (\a,\y+.55)--(\b,\y+.55) node[midway,above]{\(\p\)};
+ \draw[<->,accent] (\b,\y+.55)--(\d,\y+.55) node[midway,above]{\(\q\)};
+ \draw[rust,line width=.7pt] (\a,\y-.63)--(\a,\y-.9)--(\d,\y-.9)--(\d,\y-.63);
+ \node[fill=white,text=rust,inner sep=2pt] at ({(\a+\d)/2},\y-.9){\(\v=\p+\q\)};
+}
+\end{tikzpicture}
+\end{center}}
+\newcommand{\splicerefs}{%
+\refitem{1}{P. Erdős. \emph{Some of my forgotten problems in number theory}. Hardy--Ramanujan Journal 15 (1992), 34--50. See pp. 42--43, (19)--(20). \href{https://doi.org/10.46298/hrj.1992.125}{doi:10.46298/hrj.1992.125}.}
+\refitem{2}{Formal Conjectures contributors. \href{https://github.com/google-deepmind/formal-conjectures/blob/e93ae72c224b7bcab07254724846a14fb5a1ee9e/FormalConjectures/ErdosProblems/839.lean}{Erdős problem 839}, Google DeepMind, commit \code{e93ae72}.}
+\refitem{3}{C. Davis and OpenAI Codex. \href{https://itsdavis.com/solved-conjectures/results/erdos-consecutive-reciprocal-growth/reciprocal-growth/}{Consecutive sums and a question of Erdős on reciprocal growth}. Online note, December 2026.}
+\refitem{4}{DotCSV. \href{https://erdosproblemaday.com/submission/7beev2}{Almost logarithmic reciprocal growth for sequences avoiding consecutive sums}. Public submission, 17 December 2026, §§5--6.}
+\refitem{5}{J. Alcántara. \href{https://github.com/juanfran/erdos-839-consecutive-sums/tree/94f64ae407a521d59b466ce2aff0bbcadb80d046}{Finite tests, a density limit and a larger block for consecutive sums}. Research note, 20 December 2026, §1. \href{https://erdosproblemaday.com/submission/ewdrj4}{Scope of the public check}.}
+\refitem{6}{V. Muñoz. \href{https://github.com/victormunoz/erdos-839/blob/bde1b173031fb9a3ee622798876a0be5e7b80445/README.md}{From finite reciprocal maxima to one infinite sequence}. Public note, 27 December 2026, commit \code{bde1b17}. \href{https://erdosproblemaday.com/submission/ai2a4g}{Scope of the public check}.}}
+\newcommand{\seriesname}{Additive combinatorics\quad / \quad Erdős 839}
+\newcommand{\running}{Limits of reciprocal sums}
+\hypersetup{pdftitle={Prescribed limits of reciprocal sums},pdflang={en}}
+\linespread{1.415}
+\begin{document}
+\setlength{\parskip}{5pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont\spliceTitle\par}
+\vspace{3pt}\noindent{\color{accent}Infinite sequences avoiding sums of consecutive terms\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+
+\lead{Abstract}
+We compare the reciprocal sum of one infinite sequence with the best finite sum at the same cutoff. For each \(0\le c\le1/3\) we realize exactly the interval \([0,c]\) of subsequential limits, simultaneously along any countable family of prescribed cutoff sequences. A construction with two choices per term gives an exact finite lower bound. Keeping a suffix of a maximizer controls all intermediate cutoffs and allows exponentially accurate approximation of moving targets. The proofs are formalized in Lean.
+
+\section{The limit sets}
+A strictly increasing list of positive integers is \emph{admissible} if no entry is a sum of two or more consecutive earlier entries. We identify a list with its set of terms. Write
+\[
+ H_A(N)=\sum_{\substack{a\in A\\a\le N}}\frac1a,\qquad
+ F(N)=\max_{\substack{B\subseteq[1,N]\\ B\ \mathrm{admissible}}} H_B(N).
+\]
+Throughout, \(N\) is an integer and \(\Cl\) denotes the set of finite subsequential limits. Fix a nonempty finite admissible list \(P\) of sum \(S\). Let \(X_i(m)\to\infty\) for every \(i\in\Nat\), with integer cutoffs. Monotonicity of the cutoffs is unnecessary.
+
+\lead{Theorem 1}
+For every \(0\le c\le1/3\), there is one infinite admissible \(A\) with \(A\cap[1,S]=P\) and \(H_A(N)\to\infty\) such that
+\[
+ \boxed{\quad\Cl_{m\to\infty}\frac{H_A(X_i(m))}{F(X_i(m))}=[0,c]
+          \qquad(i\in\Nat).\quad}                                      \tag{1}
+\]
+For \(c>0\) one can also require \(cF(N)-H_A(N)\to\infty\). For the same \(A\), every \(i\) and every rational \(0<q<1\),
+\[
+ \Cl_{m\to\infty}\bigl(H_A(X_i(m))-qcF(X_i(m))\bigr)=\mathbb R .           \tag{2}
+\]
+Different limits can use different subsequences. The list itself is fixed.
+\leanitem{exact_clusters, positive_clusters, Offsets.cluster}
+
+\newpage
+\linespread{1.45}\selectfont
+\section{What was known}
+Erdős [1] studied reciprocal growth under this restriction. The questions in [2] ask whether every infinite admissible sequence satisfies \(\limsup a_n/n=\infty\) and, more strongly, \(H_A(N)=o(\log N)\). Both questions remain open here. Replacing the closed cutoff by a strict one changes \(H_A(N)\) by at most \(1/N\).
+
+\lead{Large sums}
+Davis and Codex [3] constructed a sequence whose reciprocal sum grows faster than \(\log\log N\). DotCSV [4] obtains a lower bound of the form \((\log N)\exp(-C\sqrt{\log\log N})\), with any prescribed admissible prefix. Our argument uses the idea of telescoping corrections to prefix sums from [4, §§5--6] and [6]. We compare directly with \(F\) and need no external growth estimate.
+
+\lead{Two different choices of cutoffs}
+Alcántara [5, §1] gives a finite criterion for the logarithmic question. Put
+\[
+     D=\limsup_{N\to\infty}\frac{F(N)}{\log N},\qquad
+     \sum_{k=2}^{\infty}\frac{k-1}{k^{\sigma}}=1,\quad \sigma>2 .
+\]
+That note obtains upper logarithmic density at least \(D/\sigma\) for one sequence with any fixed prefix. Since \(\sigma<3\), its coefficient is larger than \(1/3\). The proof chooses cutoffs approaching the limsup defining \(D\).
+
+Muñoz [6] allows any prescribed \(X(m)\to\infty\) and constructs an infinite \(A\) starting at 1 for which
+\[
+           \limsup_{m\to\infty}\frac{H_A(X(m))}{F(X(m))}\ge\frac1{10}.
+\]
+The proof in [6] uses dilation by five and averages over bands. The comparison with (1) is for these arbitrary cutoffs. We use a single consecutive portion of a maximizer and a dilation by three. We also specify every limit point and allow countably many cutoff sequences at once.
+
+\lead{A consequence already present in [6]}
+For any eventually positive \(g\), \(F(N)/g(N)\to0\) if and only if \(H_A(N)/g(N)\to0\) for every infinite admissible \(A\) starting at 1. Our proof works with the prescribed \(P\) of §1. A failure on the finite side gives cutoffs with \(F/g\ge\delta>0\). Apply (1) with \(c=1/3\) and use a subsequence with \(H_A/F>1/4\). The other implication follows by truncation.
+\leanitem{prescribed, simultaneous, gauge_iff, logarithmic_criterion}
+
+\newpage
+\linespread{1.415}\selectfont
+\section{Two choices for each new term}
+For a finite list \(L\), write \(H(L)=\sum_{x\in L}1/x\). Call its prefix sums, including zero, \emph{cuts}. A number greater than the last entry can be appended exactly when it is not a difference of two cuts. Indeed, a positive difference is a consecutive sum, and a single entry is too small.
+
+\lead{Lemma 2}
+Let \(B=(b_1,\ldots,b_m)\) be any admissible list with all entries \(>S+1\). We can append \(m\) terms to \(P\), forming an admissible list \(C\). With \(s_i=\sum_{h\le i} b_h\), its new cuts can be chosen as
+\[
+               v_i=3s_i+e_i,\qquad e_i\in\{0,1\},\quad e_1=0 .           \tag{3}
+\]
+The assertion about \(e_1\) applies when \(m>0\). Every new term \(c_i\) satisfies \(S+1<c_i\le3b_i+1\). Moreover,
+\[
+ H(C)\ge H(P)+\tfrac13 H(B),\qquad
+ H_C(j)\le H(P)+\tfrac13 H_B(j)+2\quad(j\ge1).                            \tag{4}
+\]
+
+\lead{Construction}
+The first term is \(c_1=3b_1-S>S+1\). It exceeds every old block sum. At each later step the two candidates for \(c_i\) are
+\[
+                    y=3b_i-e_{i-1},\qquad y+1 .
+\]
+Both exceed the preceding term, which is at most \(3(b_i-1)+1\). If one candidate \(z\) is forbidden, write \(z=v-u\) with cuts \(u<v\). As \(v>S\), it is a new cut \(3s_h+e_h\), \(h<i\).
+
+If \(u=3s_k+e\) with \(e=0\) or \(1\), allowing \(s_0=0\), we get
+\[
+                       \abs{3(b_i-s_h+s_k)}\le2.
+\]
+This forces \(b_i=s_h-s_k\), impossible for a consecutive sum of earlier terms, including a single term. Hence \(u\) is an old cut in \([2,S]\).
+
+If both candidates were forbidden, their upper cuts would differ by at most \(S+1\). Distinct new cuts are farther apart. With the same upper cut, the two lower cuts would differ by 1. This cannot happen between positive old cuts, since an entry of 1 could only have been the first. This proves (3).
+\leanitem{Cut.spacing, Trace.obstruction, Trace.choose, Stage.pick, splice}
+
+\newpage
+\linespread{1.44}\selectfont
+\section{Harmonic estimates without deleting terms}
+For any nonempty initial part of the construction, put
+\[
+ R_i=\sum_{h=1}^i(3b_h-c_h)=S-e_i\ge0,\qquad R_0=0 .
+\]
+The tangent inequality follows by multiplying by the positive denominators and using \((3b-c)^2\ge0\). It gives
+\[
+    \frac{1}{c_i}\ge \frac{1}{3b_i}
+                   +\frac{R_i-R_{i-1}}{9b_i^2}.
+\]
+Summing the last fractions up to \(i\) gives at least \(R_i/(9b_i^2)\), since the weights \(1/(9b_h^2)\) decrease. This proves the lower bound in (4) for every prefix. The term \(c_1\) compensates for the later rounding errors.
+
+\lead{The upper bound}
+For a cutoff \(j\), the new terms at most \(j\) form an initial part. Each corresponding \(b_i\le c_i\le j\). Charge at most one unit to \(1/c_1\). For \(i\ge2\),
+\[
+         \frac{1}{c_i}\le\frac{1}{3(b_i-1)}
+             \le\frac{1}{3b_i}+\frac1{b_i-1}-\frac1{b_i}.
+\]
+The differences sum to at most 1 by comparison with all integers \(b\ge2\). This completes (4). We shall also use that if a new term is at most \(j\), some element of \(B\) is at most \(j\). \(\square\)
+
+\lead{Both choices may be needed}
+In the following examples take \(e_2=0\). The dots are cuts, and the brackets indicate forbidden differences.
+\spliceplot
+For \(P=(2)\), \(B=(4,5,8)\) the last choice must be 24, since 25 is blocked. For \(P=(3)\), \(B=(5,6,10)\) it must be 31, since 30 is blocked.
+\leanitem{tangent, Saved.add, extend_finite, CeilingCost.bound, controlled_splice}
+
+\newpage
+\linespread{1.57}\selectfont
+\section{Approximating moving targets}
+First \(F(N)\to\infty\). Take \(d=S+1\). The list of all integers in \((d,2d]\) is admissible and has reciprocal sum at least \(1/2\). Lemma 2 lets us extend the current list with a gain of at least \(1/6\). Iterate with the new total each time and use monotonicity of \(F\).
+
+\lead{Theorem 3}
+Suppose \(W\) is a real function on the nonnegative integers. Write \(f\uparrow\) for a nondecreasing function. Suppose that
+\[
+       W(N)\longrightarrow\infty,\qquad 3W\le F,\qquad
+       W\uparrow,\qquad (F-3W)\uparrow.                      \tag{5}
+\]
+For each \(i\) prescribe real sequences \(Y_i(m)\), \(R_i(m)\) such that all three quantities
+\[
+             Y_i(m),\qquad W(X_i(m))-Y_i(m),\qquad R_i(m)                  \tag{6}
+\]
+tend to infinity. Then one infinite admissible \(A\), with \(A\cap[1,S]=P\), satisfies
+\[
+           H_A(N)\to\infty,\qquad W(N)-H_A(N)\to\infty.                   \tag{7}
+\]
+For every \(i\), at infinitely many indices \(m\), writing \(N=X_i(m)\), \(z=Y_i(m)\), \(r=R_i(m)\), we have
+\[
+           \boxed{\quad 0\le H_A(N)-z<\min\{e^{-3z},e^{r-F(N)}\}.\quad}   \tag{8}
+\]
+The error here is absolute. For example, with \(W=F/3\), we can prescribe \(Y_i=F(X_i)/6\) and \(R_i=\sqrt{F(X_i)}\). This gives error below \(\exp(-F+\sqrt F)\) on the selected cutoffs. No claim is made about approximation at every index of the given sequence.
+
+\lead{Plan}
+At stage \(t\), insist on an extra margin of \(t\) below \(W\) wherever a new term is visible. The previous reciprocal sum may already be large. Discarding the beginning of a finite maximizer pays for that sum and for the extra margin. The same discarded part forces the last term used to reach \(z\) to be large.
+\leanitem{peak_top, under_envelope, tracking}
+
+\newpage
+\linespread{1.415}\selectfont
+\section{Selecting a suffix of a maximizer}
+In one stage, let \(P\) now denote the current list, \(S\) its total and \(h=H(P)\). Fix a nonnegative integer \(t\). Choose a request and an index so late that
+\[
+             z\ge h+1,\quad W(N)-z\ge S+h+t+7,\quad r\ge 3h+12 .          \tag{9}
+\]
+Let \(M\) attain \(F(N)\) and put \(T=\floor{N/4}\). We have \(H_M(T)\ge F(N)-4\), as at most \(N\) terms were removed, each contributing less than \(4/N\). Define
+\[
+                 L=F(N)-3z-5,\qquad
+                 d=\min\{j:H_M(j)\ge L\}.
+\]
+By (5) and (9), \(L\ge S+2\), and \(L\le H_M(T)\). Each increment is at most 1. Hence \(S+2\le d\le T\) and \(L\le H_M(d)\le L+1\). Take
+\[
+               B=M\cap(d,T],\qquad H(B)\ge F(N)-4-(L+1)=3z .
+\]
+Restricting to an interval preserves admissibility, since it retains every intervening term. This is why the removed portion must be an initial part of the truncated maximizer.
+
+Apply Lemma 2 to \(P,B\), obtaining \(C\). Its terms are at most \(N\), since \(3T+1\le N\). We have \(H(C)\ge h+z\). If a cutoff \(j\) sees any new term of \(C\), then \(d<j\), by the observation after (4). The head of \(M\) through \(d\) and the portion of \(B\) through \(j\) are disjoint and both lie in \(M\cap[1,j]\). Thus
+\[
+       L+H_B(j)\le H_M(j)\le F(j).
+\]
+Substituting in (4) gives the inequality used twice below.
+\[
+              3H_C(j)+F(N)\le F(j)+3z+3h+11 .                            \tag{10}
+\]
+This also holds with \(C\) replaced by any prefix containing a new term at most \(j\).
+
+\lead{Control before the cutoff}
+For \(j\le N\), (5) gives \(F(j)-F(N)\le 3(W(j)-W(N))\). In (10), use \(W(N)-z\ge h+t+4\) to obtain \(H_C(j)+t\le W(j)\) whenever a new term has appeared.
+\leanitem{choose_head, select_suffix, slice_bound, suffix_account, prefix_account}
+
+\newpage
+\linespread{1.53}\selectfont
+\section{The first crossing}
+Stop at the shortest prefix \(D\) of \(C\) with \(H(D)\ge z\), and call its last term \(x\). Since \(h<z\), this term is new, and
+\[
+                         0\le H(D)-z<1/x .                              \tag{11}
+\]
+Use (10) at \(j=x\), with \(H_D(x)=H(D)\). It follows that
+\[
+            F(x)\ge F(N)-3h-11,\qquad F(x)\le 1+\log x .
+\]
+The last bound follows by comparison with the full harmonic sum. For \(k\ge2\), \(1/k\le\log k-\log(k-1)\). In particular
+\[
+               1/x\le e^{3h+12-F(N)}
+                         \le \min\{e^{-3z},e^{r-F(N)}\},                \tag{12}
+\]
+where the second inequality follows from (9) and \(3W(N)\le F(N)\). This gives the required precision even if the desired sum is much smaller than \(F(N)/3\).
+
+\lead{Preserving the chosen sum}
+Let \(S_D\) be the sum of the terms of \(D\). Append one more term \(N+S_D+1\) to obtain \(E\). This exceeds all existing block sums, and
+\[
+                 H_E(N)=H(D),\qquad \sum_{a\in E}a>N .
+\]
+At later stages all new terms exceed the current total. Thus the sum observed at \(N\) will never change.
+
+\lead{Control after the cutoff}
+For \(j>N\), monotonicity and (9) give \(H_E(j)+t\le H(D)+1+t<z+2+t\le W(j)\). Together with §6 this proves
+\[
+    E\cap[1,j]\nsubseteq P\quad\Longrightarrow\quad H_E(j)+t\le W(j).             \tag{13}
+\]
+We have increased the reciprocal sum by at least 1. Since every new term exceeds \(S\), we can iterate with \(E\) as the next prefix.
+\leanitem{stop_at, harmonic_log, sharp_jump, mark_above, guard_step, envelope_step}
+
+\newpage
+\linespread{1.52}\selectfont
+\section{One list for all requests}
+Schedule the indices \(i\) so each occurs infinitely often, for example by enumerating pairs of nonnegative integers and using the first coordinate. At stage \(t\), choose \(m\ge t\) satisfying (9) for that request. This is possible by (6). Starting from the prescribed \(P=P_0\), the construction gives successive prefixes \(P_t\) and \(P_{t+1}=E\).
+
+The union \(A\) is admissible because any finite violation would already occur at some stage. It has \(A\cap[1,S]=P\) and divergent reciprocal sum because \(H(P_t)\ge t\). The choice \(m\ge t\) and preservation of the sum at each selected cutoff give (8) infinitely often for every \(i\).
+
+To verify the second assertion of (7), fix \(t\). For each \(j\), either all terms through \(j\) were in \(P_t\), or consider the last stage \(s\ge t\) that added a term through \(j\). In the latter case (13) applies with \(s\). Thus
+\[
+                 H_A(j)\le\max\{H(P_t), W(j)-t\}.
+\]
+Since \(W(j)\to\infty\), we eventually have \(W(j)-H_A(j)\ge t\). This finishes the proof of Theorem 3. \(\square\)
+
+\lead{A normalized form}
+For each \(i\), include the countable family of requests indexed by \(q\in\mathbb Q\cap(0,1)\) and \(b\in\mathbb Q\),
+\[
+       Y_{i,q,b}(m)=qW(X_i(m))+b,\qquad R_{i,q,b}(m)=W(X_i(m)).
+\]
+They satisfy (6). By (8), the subsequential limits of \(H_A-qW\) along \(X_i\) contain each rational \(b\). They contain every real number, since any open interval contains such a rational and is visited infinitely often.
+
+Taking \(b=0\) shows that every rational \(q\in(0,1)\) is a subsequential limit of \(H_A/W\) along each sequence. All values eventually lie in \([0,1]\) by (7). Hence
+\[
+               \Cl_{m\to\infty}\frac{H_A(X_i(m))}{W(X_i(m))}=[0,1].       \tag{14}
+\]
+\leanitem{follows_exists, Follows.often, Follows.margin, envelope_clusters}
+
+\newpage
+\linespread{1.5}\selectfont
+\section{Returning to the finite maximum}
+For \(0<c\le1/3\), take \(W=cF\). Then \(F-3W=(1-3c)F\) is nondecreasing, so (5) holds. Multiplying (14) by \(c\) gives (1). The additive assertion in §8 gives (2), and (7) gives the required divergence of both sums.
+
+For \(c=0\) take a slower function,
+\[
+                    W(N)=\frac{\sqrt{1+F(N)}-1}{3}.
+\]
+The increment of \(\sqrt{1+x}\) between nonnegative \(x\) and \(y\ge x\) is at most \(y-x\), by rationalizing the difference. This proves (5). For \(N\ge1\),
+\[
+               \frac{W(N)}{F(N)}=\frac1{3(\sqrt{1+F(N)}+1)}\to0 .
+\]
+By (7), \(H_A\) diverges but \(H_A/F\) tends to zero. This completes the proof of Theorem 1. \(\square\)
+
+\lead{Corollary 4. All integer cutoffs}
+For the list in §8, let \(Y\) be any nondecreasing real sequence satisfying, for some \(\delta>0\) and all large \(N\),
+\[
+                  \delta W(N)\le Y(N)\le(1-\delta)W(N).
+\]
+For every real \(b\) there are infinitely many \(N\) such that
+\[
+                    b\le H_A(N)-Y(N)<b+1/N.                             \tag{15}
+\]
+This holds for all such curves with the same \(A\). Indeed (14) supplies arbitrarily late values of \(H_A/W\) below \(\delta/2\) and above \(1-\delta/2\). As \(W\to\infty\), the difference \(H_A-Y\) is unbounded in both directions. Its upward increment at \(N\) is at most \(1/N\). Each first crossing of \(b\) from below proves (15).
+
+In particular \(Y=qW\) is allowed for every real \(q\in(0,1)\) when using all integer cutoffs. The next section explains the restriction on \(q\) in (2).
+\leanitem{linear_envelope, slow_fraction, exact_clusters, curve_hits, all_curves}
+
+\newpage
+\linespread{1.45}\selectfont
+\section{Two limitations}
+\lead{Proposition 5. Sparse cutoffs}
+Given any \(W(N)\to\infty\), there is a sequence \(X(n)\to\infty\) such that for every real function \(H\) there is a real \(0<q<1\) satisfying
+\[
+                   \abs{H(X(n))-qW(X(n))}\to\infty .                     \tag{16}
+\]
+In particular the additive conclusion (2) cannot require all real \(q\) for arbitrary cutoff sequences.
+
+\lead{Proof}
+Put \(d_n=4^{-n-1}\) for \(n\ge0\), and choose \(X(n)\ge n\) so that \(d_{n+1}W(X(n))\ge n+1\). Start with \(J_0=[1/4,1/2]\). Once \(J_n\) of length \(d_n\) is fixed, compare \(H(X(n))/W(X(n))\) with its midpoint. If this ratio is at least the midpoint, choose the leftmost closed quarter of \(J_n\) as \(J_{n+1}\). Otherwise choose the rightmost closed quarter. Every point of \(J_{n+1}\) is at distance at least \(d_{n+1}\) from the ratio. A point \(q\) of the nested intersection gives an absolute difference of at least \(n+1\) in (16). \(\square\)
+
+\lead{Why the dilation matters}
+The factor three in (3) ensures that a multiple of three of absolute value at most two vanishes. The same local rule can fail when the multiplier is two. As a finite illustration take
+\[
+           P=(1,3),\qquad B=(6,7,11,12,22,35,56).
+\]
+Both lists are admissible. Require the new cuts to be \(2s_i+e_i\), starting with \(e_1=0\), and prefer zero whenever possible. The resulting list before the last step is
+\[
+                       (1,3,8,14,23,24,43,70).
+\]
+The last candidates are \(112=8+14+23+24+43\) and \(113=43+70\). Both are forbidden. Choosing 71 instead of 70 allows one to finish with 111, as direct summation confirms. This example rules out the stated greedy choice. Whether one can improve the proportion in Theorem 1 is left open.
+\leanitem{avoid_intervals, sparse_obstruction}
+
+\newpage
+\linespread{1.16}\selectfont
+\section{Formalization and checks}
+The namespace \code{Greedy.Splice} uses a finite set of positive integers. Its intersection with any closed integer interval is a consecutive block. Conversely the first and last terms specify an interval giving that block. The infinite list is obtained by increasing enumeration of the union. The predicate \code{SumOfConsecutiveFree} agrees with the indexed predicate in [2], including the harmless single-term case.
+
+\begin{center}
+\small\linespread{1.1}\selectfont\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Main entry in \code{FollowUp/}\\
+\midrule
+Finite extension and limsup & \code{SpliceTheorem.lean}\\
+Moving targets, general upper function & \code{SpliceFollow.lean}\\
+Moving targets, \(W=F/3\) & \code{SpliceTrack.lean}\\
+Exact interval and offsets & \code{SpliceSpectrum.lean}\\
+Integer and sparse cutoffs & \code{SpliceCrossings.lean}, \code{SpliceSparse.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{flushleft}\small
+\code{lake -f Proofs.lean build}\\
+\code{lake -f Proofs.lean env lean checks/FollowUp.lean}
+\end{flushleft}
+The second command lists the axiom dependencies. An independent computation of direct consecutive sums tested 378,272 extensions, including 14,987 checks of reciprocal sums by exact fractions. The formal proofs use none of these numerical tests. This AI-assisted manuscript has not undergone external peer review.
+
+\subsection*{References}
+\linespread{1.12}\selectfont\setlength{\parskip}{3pt}
+\splicerefs
+\end{document}

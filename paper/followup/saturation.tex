@@ -1,0 +1,304 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+% The top diagram shows three partitions of moving length-nine intervals.
+\newcommand{\slidingfig}{%
+\begin{center}
+\begin{tikzpicture}[x=1.10cm,y=.86cm,font=\small]
+\foreach \j in {0,...,10} {
+  \node[muted] at (\j,3.2) {\(\j\)};
+  \draw[light!50] (\j,2.8)--(\j,.05);}
+\foreach \u in {0,1,2} {
+  \node[left,ink] at (-.6,2.5-\u) {\(t=\u\)};
+  \foreach \v in {0,1,2} {
+    \draw[accent,fill=light!24] (\u+3*\v-.44,2.15-\u) rectangle (\u+3*\v+2.44,2.85-\u);}
+  \foreach \v in {1,4,7,10}{
+    \ifnum\v<\u\relax\else
+      \pgfmathtruncatemacro{\lim}{\u+9}
+      \ifnum\v<\lim\relax \fill[accent] (\v,2.50-\u) circle (4.5pt);\fi
+    \fi}}
+\end{tikzpicture}
+\end{center}}
+\newcommand{\eightrow}{%
+\begin{center}
+\begin{tikzpicture}[x=1.42cm,y=.95cm,font=\small]
+\draw[muted,line width=.6pt] (0,0)--(9,0);
+\foreach \j/\f/\c in {1/A/accent,2/B/rust,3/C/ink,4/A/accent,5/D/muted,6/B/rust,7/C/ink,8/A/accent}{
+  \fill[\c] (\j,0) circle (11pt);
+  \node[white] at (\j,0) {\(\f\)};
+  \node[muted,below=12pt] at (\j,0) {\scriptsize\(+\j\)};}
+\draw[ink,fill=white,thick] (0,0) circle (4pt);
+\draw[ink,fill=white,thick] (9,0) circle (4pt);
+\node[ink,below=6pt] at (0,0) {\(12\,503\)};
+\node[ink,below=6pt] at (9,0) {\(12\,512\)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 30}
+\newcommand{\running}{Critical gaps and residue classes}
+\hypersetup{pdftitle={Critical gaps in greedy linear avoidance},pdflang={en}}
+\linespread{1.15}
+\begin{document}
+\setlength{\parskip}{4pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont Critical gaps in greedy linear avoidance\par}
+\vspace{4pt}\noindent{\large\color{accent}A residue criterion and the sharp bound for nineteen samples\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+
+\lead{Abstract}
+Given finitely many nonnegative linear forms on consecutive windows, let \(S_F\) be the coefficient sum of form \(F\). At the critical value \(\sum_F 1/S_F=1\), we associate to each form a residue class determined by its coefficients. If these classes miss any integer, we give an explicit bound on all gaps in the greedy sequence. This includes every critical family of two-entry forms. We also prove that nine is the least common upper bound for the nineteen infinite sequences in Thanh's critical sample [1].
+
+Start at \(a_0=1\) and append the smallest larger integer that keeps every completed window value outside the list. The observed maximum in [1, Observation 2.2] concerns a finite computation. Chapter 12, Question 2 of [1] asks for criteria for bounded gaps at and above the critical value.
+
+\lead{Theorem 1}
+Index the entries in the data file of [1] from one. For each of its nineteen critical rows the sequence exists uniquely. For their infinite continuations we have
+\[
+ \boxed{\ \max_{\text{row }e}\ \max_{i\ge0}
+      \big(a_{i+1}^{(e)}-a_i^{(e)}\big)=9.\ }                      \tag{1}
+\]
+The triple rows have gaps at most eight. For the quadruple in row 691 the terms at indices 6879 and 6880 give equality.
+\eightrow
+\noindent The letters name the rules excluding the eight interior positions. Section 7 identifies the windows. The maximum in (1) is over the sample as a whole. We do not assert that each row attains nine.
+\leanitem{all_nineteen, jump691, exact_nine}
+\newpage
+\section{The critical residue criterion}
+Let \(L\) be a finite family. Each \(F=(c_0,\ldots,c_d)\in L\) has \(d\ge1\), nonnegative integer entries and \(c_0c_d>0\). The index \(d=d_F\) can depend on \(F\). For any strictly increasing sequence of integers \(a\) indexed from zero, put
+\[
+ S_F=\sum_{j=0}^d c_j,\quad b_F=\sum_{j=0}^d j c_j,\quad
+ V_F(k)=\sum_{j=0}^d c_j a_{k+j},\quad C_F=b_F+S_F\Int.          \tag{2}
+\]
+A mark of \(F\) is a value \(V_F(k)\). A block \([x,y)\) of integers is covered if each of its \(y-x\) positions has at least one mark. A critical family satisfies
+\[
+   \sum_{F\in L}\frac1{S_F}=1.                                    \tag{3}
+\]
+Choose any positive common multiple \(M\) of the \(S_F\). Let \(h_F\) be the largest distance between successive indices of nonzero coefficients of \(F\). For example, \(h_F=1\) for a strictly positive form and \(h_F=d\) for a form supported just at its endpoints. Define
+\[
+ N=\max_{F\in L}\big\{M+S_F-1,\ (h_F+1)S_F\big\}.               \tag{4}
+\]
+
+\lead{Theorem 2}
+For a critical family, any covered interval of length at least \(N\) has exactly the following marks for each \(F\).
+\[
+  \{V_F(k):k\ge0\}\cap[x,y)=C_F\cap[x,y).                         \tag{5}
+\]
+Consequently a uniform bound on covered lengths, valid for every strictly increasing integer input, exists if and only if the classes \(C_F\) miss some integer. In that case every covered interval has length less than \(N\), and every gap of the greedy sequence is at most \(N\).
+
+The converse concerns arbitrary inputs. When the classes cover every integer, the proof supplies an input with an infinite covered tail. That input need not satisfy the greedy rule. The criterion can be tested on \(0,\ldots,M-1\).
+\leanitem{Critical.aligned, Critical.some_bound, Critical.finite_test, Critical.bounded}
+\newpage
+\section{Saturation and sliding intervals}
+For fixed \(F\) write \(s=S_F\), \(q=M/s\). Strict increase of the input and nonnegativity give
+\[
+ V_F(k+1)-V_F(k)=
+   \sum_{j=0}^{d}c_j(a_{k+1+j}-a_{k+j})\ge s.                      \tag{6}
+\]
+Hence each block of \(s\) consecutive integers has at most one mark of \(F\). Partition a covered block of length \(M\) into \(q\) successive blocks of length \(s\). The number of \(F\)-marks is at most \(q\). By (3), summing these upper bounds over all rules gives exactly \(M\). Each bound is therefore attained, and no two rules mark a common position in the block. In particular, each of the \(q\) parts contains exactly one \(F\)-mark.
+
+\lead{Sliding lemma}
+If \([x,y)\) is covered and \(y-x\ge M+s-1\), every length-\(s\) subinterval contains exactly one \(F\)-mark.
+
+\begin{proof}
+Consider \([t,t+s)\) in the given interval. If \(t\le y-M\), take the first part of \([t,t+M)\). Otherwise put
+\[
+ u=y-M-((y-M-t)\bmod s).
+\]
+The remainder lies in \([0,s)\), so \(x\le u\le y-M<t\). Also \(u+M\ge y-s+1>t\). Since \(u\equiv t\bmod s\), the requested block is one part in the partition of \([u,u+M)\).
+\end{proof}
+\slidingfig
+\noindent With \(M=9\), \(s=3\), the three shifts test all nine starts \(0,\ldots,8\) of length-three blocks. The dots illustrate one possible phase of the rule.
+\leanitem{capacity, block_hit, full_each, Critical.full, align_start, Critical.dense}
+\newpage
+\section{The phase is fixed by the coefficients}
+Fix \(F\) in a covered interval \([x,y)\) of length at least \(N\). By the sliding lemma there is a first mark \(v=V_F(k)\in[x,x+s)\). Whenever a mark \(z\) has \(z+s<y\), the block \([z+1,z+s+1)\) contains a mark. By (6) it can only be \(z+s\). Strict increase also forces it to come from the very next window. Thus the marks are precisely
+\[
+ V_F(k+t)=v+ts\qquad (t\ge0,\ v+ts<y).                            \tag{7}
+\]
+
+\lead{Recovering a consecutive input block}
+Put \(h=h_F\). The inequality \(y-x\ge(h+1)s\) guarantees that (7) holds through \(t=h\). Equality in (6) for the first \(h\) transitions gives
+\[
+ a_{k+j+t+1}-a_{k+j+t}=1\qquad(c_j>0,\ 0\le t<h).
+\]
+For any \(0\le \ell<d\), take the last support index \(j\le\ell\). Since the next one lies at distance at most \(h\), we have \(0\le\ell-j<h\). Taking \(t=\ell-j\) gives the unit increment at \(\ell\). It follows that \(a_{k+j}=a_k+j\) for every \(0\le j\le d\), including indices at which the coefficient vanishes. Therefore
+\[
+ v=\sum_{j=0}^d c_j(a_k+j)=s\,a_k+b_F.                           \tag{8}
+\]
+This proves (5), since \(v\) lies in the first \(s\) positions and all subsequent marks inside the interval occur at steps of \(s\).
+
+If the classes miss an integer then, by periodicity modulo \(M\), every length-\(M\) block contains a missed integer, contradicting (5). Conversely, if the classes cover \(\Int\), the input \(a_i=i+1\) produces every sufficiently large integer since \(V_F(k)=b_F+S_F(k+1)\). This proves the assertion for arbitrary inputs.
+\leanitem{Critical.row, bridged_run, Critical.initial, Critical.aligned, Complete.line}
+\newpage
+\section{Consequences for greedy runs}
+When testing a candidate \(z\), a new window with last entry \(z\) has value strictly larger than \(z\). Hence the only obstructions are the finitely many values of already completed windows. The least admissible choice always exists and is unique. Every integer strictly between two selected terms was rejected by an earlier window, so
+\[
+ [a_i+1,a_{i+1})\cap\Int\ \subseteq\ \bigcup_{F\in L}\{V_F(k):k\ge0\}.                           \tag{9}
+\]
+If the classes miss an integer, this interval has fewer than \(N\) positions by Theorem 2. Thus \(a_{i+1}-a_i\le N\), completing its proof.
+
+\lead{Corollary 3}
+For any critical family of two-entry forms every gap is at most \(2M\). If three-entry forms with unequal endpoints are also allowed, every gap is at most \(3M\).
+
+\begin{proof}
+For \(F=(p,q)\), \(b_F=q\) lies strictly between zero and \(S_F\). For \(F=(p,q,r)\), \(b_F-S_F=r-p\), nonzero with absolute value less than \(S_F\) under the stated hypothesis. Every class misses zero. Use (4) with \(S_F\le M\) and \(h_F\le1\) or \(h_F\le2\), respectively.
+\end{proof}
+
+\lead{Corollary 4}
+For distinct rules \(F,G\) of a critical family with \(C_F\cap C_G\ne\varnothing\), (4) can be evaluated using just those two rules, keeping the common multiple \(M\) for the entire family.
+
+\begin{proof}
+The argument giving (5) is separate for each rule. In any covered interval of the reduced length, a block of \(M\) positions includes a member of both classes. Its two marks contradict the equality of counts in Section 2.
+\end{proof}
+
+For row 801 take \((1,1),(3,1),(1,0,3)\). With \(M=4\), (4) gives 12. The first two classes meet at 1, and their individual bounds give 8.
+\leanitem{covered_gap, Critical.two_entry, Critical.short, Critical.conflict_bound}
+\newpage
+\section{The nineteen critical rows}
+The table gives the forms in the order of [1], their least common multiple \(M\), an omitted residue \(z\), the bound \(N\) from (4), the finite maximum \(g\) in [1], and the proved bound \(G\) for every index. The first column uses the original row number.
+\begingroup\small\renewcommand{\arraystretch}{1.15}
+\[
+\begin{array}{r l rrrrr}
+\toprule
+ e & L&M&z&N&g&G\\
+\midrule
+ 6 & (1,1),\,(1,2),\,(2,4) & 6 & 0 & 12 & 4 & 8\\
+ 9 & (1,1),\,(1,2),\,(3,3) & 6 & 0 & 12 & 5 & 8\\
+ 12 & (1,1),\,(1,2),\,(4,2) & 6 & 0 & 12 & 7 & 8\\
+ 17 & (1,1),\,(1,3),\,(2,2) & 4 & 0 & 8 & 4 & 8\\
+ 20 & (1,1),\,(1,3),\,(3,1) & 4 & 0 & 8 & 4 & 8\\
+ 42 & (1,1),\,(2,1),\,(2,4) & 6 & 0 & 12 & 7 & 8\\
+ 45 & (1,1),\,(2,1),\,(3,3) & 6 & 0 & 12 & 5 & 8\\
+ 48 & (1,1),\,(2,1),\,(4,2) & 6 & 0 & 12 & 4 & 8\\
+ 53 & (1,1),\,(2,2),\,(3,1) & 4 & 0 & 8 & 4 & 8\\
+ 590 & (4,2),\,(2,0,1),\,(1,1,2),\,(1,0,3) & 12 & 0 & 17 & 9 & 9\\
+ 642 & (4,2),\,(2,0,1),\,(3,0,1),\,(1,0,3) & 12 & 0 & 17 & 6 & 9\\
+ 691 & (2,4),\,(1,0,2),\,(1,1,2),\,(3,0,1) & 12 & 0 & 17 & 9 & 9\\
+ 748 & (1,3),\,(3,3),\,(1,1,1),\,(2,1,1) & 12 & 1 & 17 & 6 & 9\\
+ 751 & (2,2),\,(3,3),\,(2,0,1),\,(1,1,2) & 12 & 0 & 17 & 9 & 9\\
+ 801 & (1,1),\,(3,1),\,(1,0,3) & 4 & 0 & 12 & 5 & 8\\
+ 831 & (2,4),\,(1,0,1),\,(1,1,1) & 6 & 1 & 12 & 7 & 8\\
+ 843 & (2,2),\,(1,0,1),\,(2,1,1) & 4 & 1 & 8 & 4 & 8\\
+ 844 & (1,1),\,(2,4),\,(1,0,2) & 6 & 0 & 12 & 8 & 8\\
+ 867 & (2,1),\,(4,2),\,(1,0,1) & 6 & 3 & 12 & 6 & 8\\
+\bottomrule
+\end{array}
+\]
+\endgroup
+
+\lead{Sums \(2,3,6\)}
+With the first two forms alone, four consecutive sites cannot be covered. Indeed, the first marks at most two sites, so the second must mark both ends, leaving two adjacent interior sites for the first. In eight consecutive sites a third form of sum six must occur in the first four positions. The next four then use only the first two, again impossible [2,3]. The gap bound is eight.
+
+\lead{Sums \(2,4,4\)}
+For rows \(17,20,53,801,843\), respectively, a sum-two and a sum-four class meet at \(3,3,1,1,2\). The latter rule has two entries and the former at most three. Corollary 4 gives eight throughout.
+\leanitem{checked236, checked244, checked3446, nineteen, all_verified}
+\newpage
+\section{Why nine consecutive marks are impossible}
+The five quadruples have sums \(3,4,4,6\). The following elementary finite argument also applies if any of these sums are increased. Give the forms the names \(A,B,C,D\) in this order.
+
+\lead{Lemma 5}
+A word in which equal copies of \(A,B,C,D\) are respectively at distance at least \(3,4,4,6\) has length at most eight.
+
+\begin{proof}
+Let \(W_0\) consist of the empty word, and write \(s_A=3\), \(s_B=s_C=4\), \(s_D=6\). Generate the sets of words one letter at a time by
+\[
+ W_{n+1}=\{wX:w\in W_n,\ X\in\{A,B,C,D\},\
+          X\notin\operatorname{suffix}_{s_X-1}(w)\}.              \tag{10}
+\]
+Here a suffix longer than \(w\) means all of \(w\). The only possible new violation is at the last letter, so induction proves the recurrence exact. Its counts are
+\[
+\begin{array}{c|rrrrrrrrrr}
+ n&0&1&2&3&4&5&6&7&8&9\\
+ \#W_n&1&4&12&24&30&30&24&18&8&0
+\end{array}
+\]
+For a short check, the words of length eight up to exchanging \(B,C\) are
+\[
+ \begin{array}{ll}
+ \mathtt{ABCADBAC}&\mathtt{ABCADBCA}\\
+ \mathtt{ABCDABCA}&\mathtt{BACDABCA}.
+ \end{array}
+\]
+No representative permits another letter. The Lean proof uses four counters. A letter may be used at counter zero. After its use set its counter to \(s_X-1\), decreasing each other positive counter by one. The initial state is all zeros, and recursion for nine steps returns false.
+\end{proof}
+
+From any covered interval, choose one marking rule per position. Equation (6) produces a word as in the lemma, even if a site carries several marks. Thus the interval has length at most eight. Equation (9) yields the gap bound nine, completing the upper bound of Theorem 1.
+\leanitem{Four.feasible, no_nine, Four.uniform, all_nineteen}
+\newpage
+\section{A gap of nine in row 691}
+Write the four rules of this row in increasing order of coefficient sum, in the following order for the tie.
+\[
+ A=(1,0,2),\quad B=(1,1,2),\quad C=(3,0,1),\quad D=(2,4).       \tag{11}
+\]
+The sequence begins
+\[
+ 1,2,3,4,5,8,11,12,15,18,19,21,23,24,29,30,\ldots
+\]
+and the last eight terms of the certified prefix are
+\[
+ 12\,491,\ 12\,492,\ 12\,493,\ 12\,494,\ 12\,497,\ 12\,500,\
+ \mathbf{12\,503},\ \mathbf{12\,512}.
+\]
+
+Each row below gives the mark \(z\), its rule, the start index \(k\) and the actual window. The inputs are all well below the left endpoint.
+\[
+\begin{array}{r c r l}
+\toprule
+ z&F&k&(a_k,\ldots,a_{k+d_F})\\
+\midrule
+ 12504&A&2265&(4166,4167,4169)\\
+ 12505&B&1712&(3125,3126,3127)\\
+ 12506&C&1713&(3126,3127,3128)\\
+ 12507&A&2266&(4167,4169,4170)\\
+ 12508&D&1157&(2084,2085)\\
+ 12509&B&1713&(3126,3127,3128)\\
+ 12510&C&1714&(3127,3128,3129)\\
+ 12511&A&2267&(4169,4170,4171)\\
+\bottomrule
+\end{array}                                                       \tag{12}
+\]
+Thus the word \(\mathtt{ABCADBCA}\) is realized on a single greedy sequence. For instance \(4166+2\cdot4169=12504\) and \(2\cdot2084+4\cdot2085=12508\). The same window at 1713 produces different marks under \(B\) and \(C\).
+
+Section 8 certifies \(a_{6879}=12503\) and \(a_{6880}=12512\). These values establish the lower bound of Theorem 1. Together with Lemma 5 they also show that nine is the optimal uniform gap bound for the entire class of quadruples with coefficient sums at least \(3,4,4,6\), in some order.
+\leanitem{verified691, data691, jump691, exact_nine, sharp_four}
+\newpage
+\section{Certification of a long prefix}
+The proof of attainment includes finite data. Here is an exact specification of the verification. Let \(n=6880\). The candidate prefix \(a_0,\ldots,a_n\) is encoded by a natural number \(U\), and all earlier completed marks are stored in a second natural number \(H\).
+\[
+ \begin{aligned}
+ U&=\sum_{i=0}^n (a_i-1)\,2^{14i},\\
+ \mathcal B&=\{V_F(k): F\in\{A,B,C,D\},\ k+d_F<n\},\\
+ H&=\sum_{z\in\mathcal B}2^z .
+ \end{aligned}                                                    \tag{13}
+\]
+The data in \code{SaturationWitness.lean} give the two integers in hexadecimal. Decoding a term takes one shift, reduction modulo \(2^{14}\), and addition of one. This always gives a positive integer.
+
+\lead{Two finite checks}
+First the kernel recomputes \(H\) from \(U\) using bitwise union, which counts a repeated mark only once. Second it checks \(a_0=1\) and for every \(0\le i<n\),
+\[
+ \begin{gathered}
+ a_i<a_{i+1},\qquad \operatorname{bit}_{a_{i+1}}(H)=0,\\
+ \operatorname{bit}_z(H)=1\qquad(a_i<z<a_{i+1}).
+ \end{gathered}                                                   \tag{14}
+\]
+Both reductions use a binary tree of depth 13. Leaves with indices \(i\ge n\) contribute the neutral element of the corresponding operation. An induction on the tree proves that no index is skipped.
+
+\lead{Why one final table suffices}
+If a value \(z<a_{i+1}\) is marked by a window ending at \(j\), then \(a_j<z<a_{i+1}\). Hence \(j\le i\), so that mark was already active at step \(i+1\). The zero bit in (14) rules out every earlier obstruction. New windows are harmless by Section 4. Induction on \(i\) now identifies the decoded prefix with the unique infinite run. The two endpoint equalities are read from the verified digits.
+\leanitem{global_bit, tested_global, compact_eq, mask_ok, steps_ok, data691}
+\newpage
+\section{Data provenance and scope}
+The table in Section 5 uses \code{Vol2/scripts/scan_gap_k.json} in the \href{https://zenodo.org/records/25557017/files/Vol2\%20sources\%20and\%20data.zip}{source archive} of [1]. For each row the reciprocal sum was recomputed over the rationals. Of 910 rows, 745 lie below one, 19 equal one, and 146 lie above one. The selected vectors, their original identifiers and all upper bounds are explicit in the Lean files. We compare the archived coefficients with the formal lists up to permutation.
+
+\begin{quote}\small
+\code{lake -f Proofs.lean build FollowUp.SaturationResult}
+\end{quote}
+We checked the table digest and the classification of all rows against the archive. An independent run of \(2^{22}\) terms per critical row reproduced all nineteen finite maxima. We also recomputed both numbers in (13). The archive comparison is external to Lean. The infinite statements use only the explicitly listed forms and the checked finite certificate.
+
+At criticality, the classes in (2) cover all integers precisely when they form an exact covering system [4], by counting residues modulo \(M\). Such a system may occur, for instance for \((1,1)\) and \((1,0,1)\). Theorem 2 leaves the greedy behavior in this branch open in general. Theorem 1 addresses the nineteen specific samples. It does not classify all critical or supercritical families.
+
+For unrestricted schedules the density-one equivalence between pinwheel covering and exact covering is standard [5]. In that problem phases can be chosen. Equation (5) forces the specific phases \(b_F\) from the common sequence of inputs, on a finite interval whose length is explicit.
+
+\notehead{References}
+\refitem{1}{\voltwo}
+\refitem{2}{A. Kawamura and M. Soejima. \emph{Simple strategies versus optimal schedules in multi-agent patrolling}. Theoretical Computer Science 839 (2020), 195--206. \href{https://arxiv.org/pdf/1411.6853\#page=16}{Theorem 17}.}
+\refitem{3}{\emph{Sharp gaps and consecutive windows in greedy linear avoidance}. Companion manuscript 29, 29 December 2026.}
+\refitem{4}{O. Schnabel. \emph{On the reducibility of exact covering systems}. \href{https://math.colgate.edu/~integers/p34/p34.pdf}{Integers 15 (2015), A34}.}
+\refitem{5}{Y. Kobayashi and B. Lin. \emph{Hardness and Fixed Parameter Tractability for Pinwheel Scheduling Problems}. ISAAC 2025, LIPIcs 359, 47. \href{https://doi.org/10.4230/LIPIcs.ISAAC.2025.47}{doi:10.4230/LIPIcs.ISAAC.2025.47}.}
+\end{document}

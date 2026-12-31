@@ -1,0 +1,302 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\At}{A_3}
+\newcommand{\SSum}{S}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Dlt}{D}
+\newcommand{\slots}{\mathcal R}
+\newcommand{\sseq}{(1,1)}
+\newcommand{\mdt}{\pmod 3}
+\newcommand{\Atri}{\{x\in\mathbb Z_{>0}:3\nmid x\}}
+\newcommand{\explaincounts}{%
+\((2,3)\)&56&2&5&15\\
+\((2,4)\)&76&2&6&10\\
+\((3,4)\)&10&0&0&0\\
+\((2,5)\)&10&3&3&0\\}
+\newcommand{\changedtable}{%
+\((2,3)\)&15&15&15&13&7&3&3\\
+\((2,4)\)&4&4&5&6&6&7&10\\}
+\newcommand{\statistics}{%
+\((2,3)\)&51&0.743098&0.996700&0.999970\\
+\((2,4)\)&70&0.000521&0.000387&0.365644\\
+\((3,4)\)&10&0.006510&0.790466&0.999454\\
+\((2,5)\)&7&0.047880&0.996010&0.999957\\}
+\newcommand{\seven}{%
+\((1,0,0,0,2)\)&\(33\,549\,313\)&\(3\)\\
+\((1,0,1,0,1)\)&\(33\,549\,313\)&\(3\)\\
+\((2,0,0,0,1)\)&\(33\,549\,313\)&\(3\)\\
+\((1,0,1,2)\)&\(115\,272\)&\(3\)\\
+\((1,1,1,1)\)&\(119\,336\)&\(3\)\\
+\((2,0,0,2)\)&\(204\,673\)&\(3\)\\
+\((2,1,0,1)\)&\(115\,860\)&\(3\)\\}
+\newcommand{\oeisseq}{The OEIS Foundation. \href{https://oeis.org/A001651}{A001651}, \emph{Numbers not divisible by 3}.}
+\newcommand{\compiled}{\code{ThirdsScan.lean}}
+\newcommand{\displaycount}{%
+\begin{align*}
+ \#(2,3)&=\sum_{i=1}^{u}(i+1)=\frac{u(u+3)}2,\\
+ \#(2,4)&=\sum_{i=1}^{u}\binom{i+1}{2}+\sum_{i=1}^{v}i^2
+          =\binom{u+2}{3}+\frac{v(v+1)(2v+1)}6 .
+\end{align*}}
+\newcommand{\sampledef}{%
+ I=[2^{12},2^{25})\cap\mathbb Z,\qquad N=\# I=33\,550\,336.}
+\newcommand{\traces}{%
+\begin{array}{ll}
+ (2,3)&(1,0,2),\ (2,0,1),\ (2,0,0,0,1),\ (1,0,1,0,1),\ (1,0,0,0,2),\\[2pt]
+ (2,4)&(2,2),\ (1,2,1),\ (2,1,0,1),\ (1,1,1,1),\ (2,0,0,2),\ (1,0,1,2),\\[2pt]
+ (2,5)&(1,1,3),\ (3,1,1),\ (4,1).
+\end{array}}
+\newcommand{\tipline}[1]{\par\noindent{\small\color{accent}#1}\par}
+
+\newcommand{\gapdiagram}[2]{%
+\begin{center}
+\begin{tikzpicture}[x=1.96cm,y=1cm]
+ \draw[light,line width=0.7pt] (-.28,0)--(4.28,0);
+ \foreach \x/\c in {0/1,1/2,2/0,3/1,4/2}{
+    \draw[light] (\x,-.08)--(\x,.08);
+    \node[font=\small,text=muted] at (\x,-.4) {\(\c\)};
+ }
+ \node[muted,font=\footnotesize,anchor=east] at (-.3,-.4) {#1};
+ \foreach \x in {0,4} {\fill[accent] (\x,0) circle(3.2pt);}
+ \foreach \x/\t in {1/F,2/G,3/F}{
+   \draw[rust,fill=white,line width=1pt] (\x,0) circle(3pt);
+   \node[rust,font=\small] at (\x,.42) {\(\t\)};}
+ \node[accent,font=\small] at (0,.42) {\(a_m\)};
+ \node[accent,font=\small] at (4,.42) {\(a_{m+1}\)};
+ \node[muted,font=\footnotesize,anchor=east] at (-.3,-.9) {#2};
+ \foreach \x/\t in {0/{z-3},1/{z-2},2/{z-1},3/z,4/{z+1}}{
+    \node[ink,font=\small] at (\x,-.9) {\(\t\)};}
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad Several rules}
+\newcommand{\running}{An eventual period of three}
+\hypersetup{pdftitle={An eventual period of three in greedy avoidance sequences},pdflang={en}}
+\linespread{1.135}
+\begin{document}
+\setlength{\parskip}{4pt}
+\notetitle{An eventual period of three in\\greedy avoidance sequences}{A classification and a reanalysis of Observation 4.3 in Thanh's second volume}
+
+\lead{Abstract}
+A greedy sequence subject to several rules starts using each rule as soon as the requisite terms are available. In a published scan of 152 pairs, this convention gives exactly fourteen membership words with eventual period three. All fourteen are periodic from the start. Seven were missing from the published list. We prove the classification by tracing a hypothetical last exception backwards and by an obstruction for coprime coefficient sums. We also reproduce all 1,064 archived factor counts under a different initialization. The infinite statements are formalized in Lean.
+
+\section{The discrepancy at the third term}
+Consider the two forms \((1,1)\) and \((1,0,1,0,1)\). Begin with \(1\) and choose \(2\). At this point the short rule forbids \(1+2=3\), so the next term is \(4\). Every subsequent choice belongs to
+\[
+       \At=\Atri=\{1,2,4,5,7,8,\ldots\}.
+\]
+Indeed, consecutive terms in this list sum to the successive positive multiples of three. The long rule adds three entries of the same residue, so it never excludes a member of the list. If the first four terms are instead fixed to be \(1,2,3,4\), this argument fails at the first forbidden value.
+
+\lead{Result for the scan}
+The first two rows below are complete grids. The last two are the specific ten-pair samples of [1, §4.3]. The published column records the pairs reported as periodic. The next column counts the pairs for which \(\chi(x+3)=\chi(x)\) for all sufficiently large \(x\), where \(\chi\) is the membership indicator. The final column counts histories changed by the forced start.
+
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Sums & Pairs & Published & Eventual period 3 & Changed start\\
+\midrule
+\explaincounts
+\midrule
+Total&152&7&14&25\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 138 remaining pairs fail this particular period test. A finite scan cannot establish their aperiodicity. Nothing here rules out a different eventual period for one of them.
+
+\newpage
+\section{An exact test for the full set}
+Write \(a_0=1\). A form \(C=(c_0,\ldots,c_d)\), with \(d\ge1\), has integer coefficients, and we put
+\[
+ C_j=\sum_{i=0}^d c_i a_{j+i},\qquad
+ S(C)=\sum_{i=0}^d c_i,\qquad D(C)=\sum_{i=0}^d(-1)^i c_i.
+\]
+For now all coefficients are nonnegative, \(c_d>0\) and \(S(C)\ge2\). After each choice, register the output of every newly completed window of either rule. Choose the least larger positive integer that has not been registered. This is the independent activation in [1, §1.1]. Every output is strictly larger than its last input, so an integer is omitted precisely when it is an output. The greedy procedure is unique and continues indefinitely.
+
+\lead{Theorem 1}
+Two such forms \(F,G\) generate \(\At\) if and only if, after interchanging them if necessary,
+\[
+                  F=\sseq,\qquad D(G)\equiv0\mdt .
+\]
+
+\lead{Proof}
+The first hole of \(\At\) is \(3\). Only the window \(1,2\) is available to produce it. The equation \(c_0+2c_1=3\), with \(c_0\ge0\) and \(c_1\ge1\), forces \(c_0=c_1=1\). The increasing enumeration of \(\At\) is
+\[
+             b_{2j}=3j+1,\qquad b_{2j+1}=3j+2 .
+\]
+On it, \(b_j+b_{j+1}=3(j+1)\), so the first form alone produces this set. Every output of the other rule is positive and has residue \((-1)^jD(G)\) modulo three. Precisely when this residue vanishes does the other rule avoid every selected term. Induction over the choices finishes the proof. \(\square\)
+
+\lead{Signed partners}
+Keep \(F=\sseq\) and allow \(G\) to be signed, with nonzero endpoints. Under the three tests of [1, Definition 1.2], an output must avoid every term, whether earlier, equal to the current candidate or later. On the proposed sequence this says each output is nonpositive or divisible by three. It is sufficient because the first rule already excludes every skipped integer. If \(V_j\) denotes the output of \(G\) on \(b\), then
+\[
+                  V_{j+2q}=V_j+3qS(G).
+\]
+For \(S(G)>0\) the test is again \(3\mid D(G)\). For \(S(G)\le0\) it suffices and is necessary to check \(V_0,V_1\) individually. This recovers the two sum-one families proved in [1, Theorems 5.1 and 5.2], and supplies the converse and arbitrary lengths.
+\leanitem{Thirds.criterion, Thirds.positive_iff, Thirds.nonpositive_iff}
+
+\newpage
+\section{The grids and their first omissions}
+The scan requires both endpoints to be positive. A sum-two form has a unit at positions \(0,d\) and zeros elsewhere. We write it \(E_d\). A form of sum \(t\ge3\) has units at \(0,e\) and \(t-2\) additional units in positions \(0,\ldots,e\). Listing these positions in increasing order with ties gives a unique description, including repeated endpoints.
+
+\lead{Counting partners}
+The first grid has \(1\le d,e\le4\), hence \(4(2+3+4+5)=56\) pairs. The second has \(1\le d\le4\), \(1\le e\le3\), hence \(4(3+6+10)=76\). By Theorem 1 we need \(d=1\). For sum three, \(1+(-1)^e+(-1)^j\) is divisible by three exactly when \(e,j\) are even. For sum four, two of the four units must occupy even positions.
+
+More generally let the second degree run from \(1\) to \(D\), set \(u=\lfloor D/2\rfloor\), \(v=\lceil D/2\rceil\), and keep \(E_1\). The numbers of partners producing \(\At\) are
+\displaycount
+For \(e=2i\), a sum-four partner needs both extras in the \(i\) odd positions, with repetition. For \(e=2i-1\), it needs one position of each parity. These formulas also explain why increasing a length cap changes the count.
+
+\lead{When an imposed prefix is valid}
+Let \(C\) range over the two forms and write
+\[
+       B=\max(d,e),\qquad \lambda(C)=\sum_{i=0}^{\deg C}(i+1)c_i.
+\]
+The first omitted integer is \(w=\min_C\lambda(C)\). Every output is at least this large since \(a_i\ge i+1\). The minimizing form has \(\lambda(C)>\deg C+1\), so its first window is complete on the consecutive terms before \(w\), and it produces \(w\). Thus imposing the first \(B\) integers is valid exactly when \(B<w\).
+
+In the two grids, the first rule gives \(d+2\). Its partner gives \(e+j+3\) or \(e+j+k+4\) according to its sum. There are respectively 15 and 10 violations, including three and four of the pairs giving \(\At\). For sums \(2,3\), the violations are \(d=1,e=3,4\) (nine choices), \(d=2,e=4\) (five), and \(d=4,e=1,j=0\) (one). For sums \(2,4\) they are the ten choices with \(d=1,e=3\). Neither ten-pair sample violates the test since both degrees are at most two.
+\leanitem{Thirds.full23, Thirds.full24, Thirds.first_missing, Thirds.changes}
+
+\newpage
+\section{A tail forces a residue pattern}
+We now ask whether a different initial segment of a genuine greedy sequence can precede a periodic tail. In this section assume two nonnegative forms as in Section 2, with \(S(G)\ge3\).
+
+\lead{Lemma 2}
+If the indicator has eventual period three, exactly one residue is eventually omitted. For \(F=E_d\), the integer \(d\) must be odd and that residue must be zero. Moreover \(3\mid D(G)\).
+
+\lead{Proof}
+The outputs from a form \(C\) are strictly increasing, at successive distances at least \(S(C)\). There are arbitrarily large omitted integers. Suppose two adjacent residues were omitted. Only one class could be selected far out. All sufficiently late gaps between selected integers would be at least two, so successive late outputs of \(G\) would be separated by at least six. But two pairs of holes
+\[
+                     x,x+1\qquad\text{and}\qquad x+3,x+4
+\]
+each require an output from \(G\), since \(F\) cannot produce adjacent integers. This is impossible for large \(x\).
+
+Write \(r\) for the missing class. The terms now alternate between \(r+1,r-1\) modulo three. If \(d\) is even, \(a_i+a_{i+d}\) takes both \(2r+2\) and \(2r-2\) as residues, a contradiction. If \(d\) is odd, its residue is \(2r\), so \(2r\equiv r\) and \(r\equiv0\). The outputs of \(G\) on this tail have residues \(\pm D(G)\), as claimed. \(\square\)
+
+\lead{Lemma 3}
+Every gap between selections is at most four. Three consecutive holes must have sources \(F,G,F\), in that order.
+
+\lead{Proof}
+In a triple of holes, \(G\) covers at most one because its output spacing is at least three. The other two must be the endpoints since \(F\) cannot cover adjacent positions. Two overlapping triples starting one apart would require adjacent outputs of \(F\). Thus four consecutive holes are impossible. \(\square\)
+
+\lead{Theorem 4}
+Suppose both endpoints of \(G\) are positive and \(F=E_d\) with \(1\le d\le4\). If \(3\le S(G)\le4\), or more generally \(S(G)\ge3\) and \(d\ne3\), then
+\[
+  \chi\text{ has eventual period }3
+       \quad\Longleftrightarrow\quad A=\At
+       \quad\Longleftrightarrow\quad d=1\ \text{ and }\ 3\mid D(G).
+\]
+The upper bound on the length of \(G\) in the scan is unnecessary. The issue is the converse to an immediate implication. A periodic word can in principle have an arbitrary finite prefix. Here the two outputs constrain that prefix because their arguments lie strictly to their left. The proof uses the last place where the prefix could differ from the proposed pattern.
+\leanitem{Thirds.two_classes, Thirds.normalized_tail, Thirds.Tail.test}
+
+\newpage
+\section{Eliminating the last exception}
+\lead{Proof of Theorem 4}
+By Lemma 2 and Theorem 1 only \(d=3\) needs attention. Write \(F_i=a_i+a_{i+3}\). Suppose \(z\) is the greatest positive integer at which the selected set and \(\At\) disagree. Choose \(m\) with \(a_m\le z<a_{m+1}\). Then \(a_{m+3}=a_{m+1}+3\). The output \(F_m>z\) is a multiple of three, so \(a_m\equiv-a_{m+1}\mdt\).
+
+\lead{A forced triple}
+In particular \(a_m\) is a nonmultiple of three, so \(z\) cannot be an extra selected multiple. It must be a missing nonmultiple. If \(z\equiv2\), then \(a_{m+1}=z+2\) and \(a_m\le z-3\), violating Lemma 3. Thus \(z\equiv1\), \(a_{m+1}=z+1\) and \(a_m=z-3\). The three holes \(z-2,z-1,z\) force outputs \(F_{i-1}=z-2,F_i=z\) for some \(i\ge1\). These are successive outputs because their spacing is at least two. Taking the difference gives
+\[
+             a_i-a_{i-1}=a_{i+3}-a_{i+2}=1.                    \tag{1}
+\]
+
+\gapdiagram{Residue}{Position}
+\lead{Backwards propagation}
+Every \(F_j\) with \(j>i\) is divisible by three. The relation \(a_j\equiv-a_{j+3}\) propagates the alternating nonzero residues of the far tail backwards to all \(j>i\). More explicitly, for each adjacent pair of indices \(j,j+1\), shift both forward by \(3k\) into the clean tail. Their two residues acquire the same sign \((-1)^k\) on the way back. Since \(i\ge1\), we have \(a_i\ge2\). The next term exceeds this and cannot equal \(3\), so \(a_{i+1}\ge4\). For \(e=\deg G\ge2\), (1) gives
+\[
+         G_i\ge 2a_i+a_{i+2}>a_i+a_{i+3}=z .
+\]
+For \(e=1\), the conditions \(3\le S(G)\le4\) and \(3\mid D(G)\) force \(G=(2,2)\). In that case
+\[
+  G_i-F_i=a_i+a_{i+1}-(a_{i+2}-a_{i+1})-1\ge2+4-4-1>0 .
+\]
+
+\lead{The contradiction}
+Both \(G_i\) and \(G_{i+2}\) are therefore divisible by three. In their difference, all terms after the first cancel modulo three. Hence \(3\mid c_0(a_i-a_{i+2})\), where \(c_0\) is the first coefficient of \(G\). It equals one or two. Indeed a leading three would leave only a final unit, contrary to \(3\mid D(G)\). We obtain \(a_i\equiv a_{i+2}\), so \(3\mid a_i+a_{i+3}=z\), which is impossible. The remaining implications follow from Theorem 1. \(\square\)
+\leanitem{Thirds.anomaly, Thirds.backwards, Thirds.restore, Thirds.period_iff}
+
+\newpage
+\section{Coprime sums and the two samples}
+\lead{Theorem 5}
+Let \(s=S(F)\), \(t=S(G)\) be coprime. Suppose \(a_{j+H}=a_j+P\) for all sufficiently large \(j\), with \(H,P\) positive. Then \(H\ge\min(s,t)\).
+
+\lead{Proof}
+Choose \(u\) so that the relation holds for \(j\ge u\). Then
+\[
+     F_{j+H}=F_j+sP,\qquad G_{j+H}=G_j+tP .
+\]
+Choose a hole \(x\) larger than \(a_{u+H},F_u,G_u\). Every \(x+nP\), \(n\ge0\), is also a hole, since any hit could be shifted back to \(x\). An equality \(x+nP=F_j\) forces \(j>u\). Writing \(j=u+k+qH\) with \(0\le k<H\) gives
+\[
+          n\equiv \frac{F_{u+k}-x}{P}\pmod s
+\]
+whenever the fraction is integral. Thus at most \(H\) residue classes of \(n\) modulo \(s\) can be covered by \(F\). The same holds for \(G\) modulo \(t\). If \(H<\min(s,t)\), choose one uncovered class for each form. The Chinese remainder theorem supplies a nonnegative \(n\) in both. No rule covers \(x+nP\), a contradiction. \(\square\)
+
+\lead{Consequences}
+For sums \(3,4\), Lemma 2 would give \(H=2\) and \(P=3\). Theorem 5 rules this out for arbitrary lengths. For the \(2,5\) sample, \(d\le2\), so Theorem 4 applies. The same proof excludes an eventual period of three for any two coprime sums each at least three.
+
+\lead{Complete list}
+In every accepted pair the first form is \((1,1)\). The second forms in the four scans are as follows, with the empty \(3,4\) row suppressed.
+\begingroup\small
+\[
+ \traces
+\]
+\endgroup
+The first two rows contain all partners at the stated length limits. The last row concerns only the ten pairs sampled in [1]. In Lean, degrees and positions of the extra units specify the rows. The proofs include uniqueness of this description for the complete grids. The sample is transcribed from the published data and checked against the archived list by a separate program.
+\leanitem{Periods.Shift.coprime_bound, Thirds.sums34, Thirds.periodic25, Thirds.fourteen}
+
+\newpage
+\section{Recomputing the finite word counts}
+We count all distinct words of length \(\ell\) wholly contained in the membership word on
+\[
+                   \sampledef
+\]
+For \(\At\), the first two symbols distinguish the three starting residues. Each residue determines the whole word, so any interval of length at least \(\ell+2\) contains exactly three such words when \(\ell\ge2\). This holds regardless of its left endpoint.
+
+\lead{Two runs}
+The first uses independent activation. The comparison run forces \(1,\ldots,B\) into the set while still registering all completed windows, and then resumes greedy choice. This implements the initial segment described immediately after [1, Definition 1.2]. The following are the seven additional pairs, all with first form \((1,1)\). The counts refer to length \(1\,024\).
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Partner & Forced prefix & Independent activation\\
+\midrule
+\seven
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each length the next table counts rows whose two word counts differ. A changed history can have the same finite count. In the \(2,3\) group, twelve of the fifteen changed histories agree in count at length \(1\,024\). In the \(2,4\) group, six of ten agree at length \(16\).
+\begin{center}
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+Sums \(\backslash\ \ell\) &16&32&64&128&256&512&1024\\
+\midrule
+\changedtable
+\bottomrule
+\end{tabular}
+\end{center}
+In both smaller samples the counts agree throughout. For the forced prefix, every one of the \(152\cdot7=1\,064\) counts and all 152 maximum gaps agree with the archived data in [1]. This agreement does not identify the implementation uniquely. The source archive contains the calling script but lacks the external simulator it invokes.
+\leanitem{Thirds.phase, Thirds.finite_count, Thirds.observation}
+
+\newpage
+\section{What survives the change of convention}
+Here are the statistics corresponding to [1, Table 4.2] under independent activation. We omit precisely the fourteen rows of Section 6. All ratios use the same \(N\) as in [1], including for words of length \(1\,024\). Write \(q_\ell=p_I(\ell)/N\). Entries are rounded to six decimal places.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Sums&Rows&Median \(q_{32}\)&Min \(q_{1024}\)&Max \(q_{1024}\)\\
+\midrule
+\statistics
+\bottomrule
+\end{tabular}
+\end{center}
+The finite separation between the \(2,3\) and \(2,4\) groups remains substantial. For the former the smallest \(q_{1024}\) is \(33\,439\,636/33\,550\,336\), which rounds to \(0.997\) at three decimals. This is a finite statistic and gives no asymptotic lower bound.
+
+\lead{Reproducibility}
+The scan script \code{scan_indep23.py} and the file \code{indep23.json} are supplied with [1]. Our implementation works with actual symbols. For length 16 a bit table suffices. For longer words we bucket starting positions by their first 23 bits and order each bucket by the remaining symbols through length \(1\,024\). A separate end marker distinguishes short suffixes. Equal prefixes of length \(\ell\ge32\) are contiguous. Subtracting adjacent equal pairs from \(N-\ell+1\) counts the distinct complete words. The program separately recognizes a period-three sample by comparing symbols three positions apart.
+
+A direct Python implementation also compares exact byte slices on \([4096,8192)\) for all 152 pairs under both conventions. The long counts are finite computations outside Lean. Run \code{lake -f Proofs.lean build} to check the proofs. The formal theorems in \compiled{} concern the infinite sequences. The proofs do not depend on a simulation.
+
+\lead{Relation to earlier work}
+The set \(\At\) is classical [3]. The one-rule construction appears in [2, Proposition 1.16]. The counts reported in [1] are consistent with its stated simulator prefix. Our correction concerns their interpretation under its definition of separate activation. It leaves the broader automaticity questions in [1, §4.3] open for the remaining pairs.
+
+\section*{References}
+\refitem{1}{\voltwo}
+\refitem{2}{\basecite}
+\refitem{3}{\oeisseq}
+\end{document}

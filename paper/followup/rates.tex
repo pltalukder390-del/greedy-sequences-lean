@@ -1,0 +1,374 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\rateTitle}{A quantitative limit for consecutive-sum-free sets}
+\newcommand{\Th}{\mathcal T}
+\newcommand{\rrho}{\frac{3452551513}{6270566400}}
+\newcommand{\logscale}{\frac{(\log\log N)^3}{\log N}}
+\newcommand{\Zint}{\mathbb Z}
+\newcommand{\bnd}{\Delta}
+\newcommand{\rateplot}[2]{%
+\begin{center}
+\begin{tikzpicture}[x=.47cm,y=.85cm,>=Stealth,font=\small]
+\foreach \y/\a/\b/\u/\v in {2/42/47/30/35,0/84/95/60/71}{
+ \pgfmathtruncatemacro{\e}{\b-\a}
+ \pgfmathtruncatemacro{\d}{\e+17}
+ \foreach \start in {0,17}{
+  \draw[light,line width=1pt] (\start,\y)--(\start+\e,\y);
+  \foreach \i in {0,...,\e}{\fill[muted] (\start+\i,\y) circle (1.5pt);}
+ }
+ \foreach \x/\z in {0/\a,\e/\b,17/\u,\d/\v}{
+  \node[below,muted,font=\footnotesize] at (\x,\y-.05){\(\z\)};}
+}
+\foreach \x/\y/\s in {2/2/44,4/2/46,19/2/32,21/2/34,6/0/90,23/0/66}{
+ \fill[accent] (\x,\y) circle (3pt);
+ \node[above,ink] at (\x,\y+.03){\(\s\)};}
+\draw[->,rust,thick] (6,2)--(16,2) node[midway,above]{\(-12\)};
+\draw[->,rust,thick] (11.7,0)--(16,0) node[midway,above]{\(-24\)};
+\foreach \x in {0,17}{
+ \draw[->,accent] (\x+2,1.75)--(\x+2,.95)--(\x+6,.95)--(\x+6,.48);
+ \draw[accent] (\x+4,1.75)--(\x+4,.95);
+ \node[accent,anchor=west,font=\footnotesize] at (\x+6.25,1){\(\sum\)};}
+\node[font=\sffamily\small,muted,anchor=west] at (-.4,3.05){#1};
+\node[font=\sffamily\small,muted,anchor=west] at (16.6,3.05){#2};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\raterefs}{%
+\refitem{1}{R. Freud. \emph{Adding numbers — on a problem of P. Erdős}. James Cook Mathematical Notes, 1993, 6199–6202. \href{https://erdosproblems.ai/wiki/library/additive_combinatorics/freud_1993_adding_numbers_problem_p}{Reading notes}.}
+\refitem{2}{D. Coppersmith and S. Phillips. \emph{On a question of Erdős on subsequence sums}. SIAM Journal on Discrete Mathematics 9 (1996), 173–177. \href{https://doi.org/10.1137/S0895480193244139}{doi:10.1137/S0895480193244139}.}
+\refitem{3}{Formal Conjectures contributors. \href{https://github.com/google-deepmind/formal-conjectures/blob/e93ae72c224b7bcab07254724846a14fb5a1ee9e/FormalConjectures/ErdosProblems/867.lean}{Erdős 867} and \href{https://github.com/google-deepmind/formal-conjectures/blob/e93ae72c224b7bcab07254724846a14fb5a1ee9e/FormalConjectures/ErdosProblems/839.lean}{Erdős 839}. Google DeepMind.}
+\refitem{4}{GitHub user cakirmert. \href{https://github.com/cakirmert/erdos-867-lower-bound/blob/e7385667047a8c61d69c1812140a7bf3aacdefd9/DENSITY_LIMIT.md}{The limiting density for finite consecutive-sum-free sets}. \href{https://github.com/cakirmert/erdos-867-lower-bound/pull/1}{Public draft, pull request 1}, 1 December 2026.}
+\refitem{5}{J. Alcántara. \href{https://github.com/juanfran/erdos-839-consecutive-sums/tree/94f64ae407a521d59b466ce2aff0bbcadb80d046}{Finite tests, a density limit and a larger block for consecutive sums}. Research note, 20 December 2026, §2. \href{https://erdosproblemaday.com/submission/ewdrj4}{Scope of the public check}.}
+\refitem{6}{Y. Yu. \href{https://doi.org/10.5281/zenodo.25100983}{Erdős problem 839, lower density and upper logarithmic density at most 0.632851 for valid sequences, and an 18/35 barrier for the method}. Zenodo, 11 December 2026. See Theorem 2.}
+\refitem{7}{\emph{A lower bound for consecutive-sum-free sets}. Companion manuscript, 28 December 2026. \code{FollowUp/BandTheorem.lean}, theorem \code{consecutive_lower}.}
+\refitem{8}{OEIS Foundation. \href{https://oeis.org/A403276}{A403276}, the finite maximum considered here.}}
+\newcommand{\seriesname}{Additive combinatorics\quad / \quad Erdős 867}
+\newcommand{\running}{A quantitative density limit}
+\hypersetup{pdftitle={A quantitative limit for consecutive-sum-free sets},pdflang={en}}
+\linespread{1.36}
+\begin{document}
+\setlength{\parskip}{5pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont\rateTitle\par}
+\vspace{3pt}\noindent{\color{accent}Weighted choices and a direct comparison of two finite intervals\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+
+\lead{Abstract}
+Write \(f(N)\) for the largest size of a subset of \([1,N]\) containing no sum of two or more consecutive terms of its increasing enumeration. We prove that \(f(N)/N\) approaches a limit with error \(O((\log\log N)^3/\log N)\). We transfer an arbitrary admissible set between two large intervals. A distribution on the divisors of a factorial power keeps the cost of all relevant dilations at a point proportional to the largest one. The finite transfer and the asymptotic estimate are formalized in Lean.
+
+\section{Two finite intervals}
+A set \(A=\{a_1<\cdots<a_s\}\) is \emph{admissible} if \(a_i+\cdots+a_j\notin A\) for every \(i<j\). All intervals of sites below are integer intervals. Write \(d_N=f(N)/N\) for \(N\ge1\), and use natural logarithms.
+
+\lead{Theorem 1}
+Let \(n\ge2\) be an integer, \(K=2^n\) and \(\Th_n=2^{100n^3 K}\). If \(N,M\ge\Th_n\), every admissible \(A\subseteq[1,N]\) gives an admissible \(D\subseteq[1,M]\) with
+\[
+             \boxed{\quad \frac{\abs D}{M}\ge\frac{\abs A}{N}-\frac{15}{K} .\quad}    \tag{1}
+\]
+No relation between \(M\) and \(N\) is required.
+
+\lead{Corollary 2}
+There is a computable real number \(\lambda\) such that \(d_N\to\lambda\). We have
+\[
+ \abs{d_N-\lambda}\le\frac{15}{2^n}\quad(N\ge\Th_n),\qquad
+ \abs{d_N-\lambda}\le 12000\,\logscale\quad(N\ge 2^{3200}).          \tag{2}
+\]
+The second bound describes the rate. Even the first bound needs \(n\ge4\) to be below one. For example, \(n=11\) brings the error below \(0.01\) at the cost of the threshold \(2^{272\,588\,800}\). This makes exhaustive computation impractical.
+
+\leanitem{transfer, modulus, enclosure, explicit_rate, quantitative_limit}
+
+\newpage
+\linespread{1.36}\selectfont
+\section{Relation to earlier work}
+Erdős problem 867 [3] concerns the proposed upper bound \(N/2+O(1)\), disproved by Freud [1]. Coppersmith and Phillips [2] obtained a lower coefficient of \(13/24\) and asked for the exact lower limit. We do not determine its value. The companion construction [7] gives
+\[
+ f(N)\ge\frac{3452551513\,N-6263107378920}{6270566400},
+ \qquad\lambda\ge\rrho .
+\]
+The finite inequality is used only for the last statement about \(\lambda\).
+
+\lead{Two public drafts}
+A draft by GitHub user cakirmert [4] gives a computable limit and approximation by periodic tables. We found it in a public pull request. Alcántara [5, §2] states the rate \(O((\log\log N/\log N)^{1/3})\). That argument uses local rows indexed by products of small primes, with a common random priority order. Our use of multiplicative rows and shared choices draws on [5]. Our proof of (1) is self-contained.
+
+For an error of order \(1/K\), [5] takes uniform weights on an exponent box of side \(K^2\) and gives \(K^{12K^3}\) as a sufficient threshold. Here the logarithm of the threshold is \(O(K(\log K)^3)\). The ratio of the new error scale to the one stated in [5] is
+\[
+                  \frac{(\log\log N)^{8/3}}{(\log N)^{2/3}}\longrightarrow0 .
+\]
+This comparison concerns asymptotic bounds. Neither estimate specifies the actual error at a given endpoint.
+
+\lead{Three losses}
+We give each dilation row \(g\) an integer weight \(w_g\). A common shift copies the source to all rows at once. A deterministic choice then selects a single row where possible. Only a block crossing a grid boundary can create a forbidden sum in the resulting list. The costs below add to the constant in (1).
+
+\begin{center}
+\begin{tabularx}{.96\linewidth}{@{}Xcl@{}}
+\toprule
+Step & Density loss & Location\\
+\midrule
+Trim the source at the two ends & \(4/K\) & §5\\
+Choose compatible labels on the target & \(10/K\) & §§6--7\\
+Repair blocks crossing boundaries & \(1/K\) & §§8--9\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\newpage
+\linespread{1.39}\selectfont
+\section{Weights on divisors}
+Fix \(n,K\) as in Theorem 1. Set
+\[
+ L=nK,\qquad Q=(K!)^{16n^2},\qquad G=Q^2,\qquad F=\{g\ge1:g\mid G\}.
+\]
+For primes \(p\le K\), write \(H_p=v_p(Q)\), \(e_p(g)=v_p(g)\). Let \(I\) consist of those \(g\in F\) satisfying \(n\le e_p(g)\le 2H_p-n\) for every such \(p\). All prime indices below are restricted to \(p\le K\). For \(1\le k\le K\), every prime dividing \(k\) is included and \(e_p(k)\le n\). Thus
+\[
+       g\in I\quad\Longrightarrow\quad kg\in F,\quad k\mid g,\quad g/k\in F.       \tag{3}
+\]
+Define a distance from the center of the exponent box by
+\[
+       E(g)=\sum_p p\,\abs{e_p(g)-H_p},\qquad
+       w_g=L^{E(g)}(L+1)^{Q-E(g)},\qquad T=\sum_{g\in F}w_g .
+\]
+
+\lead{Prime cost}
+For every positive integer \(a\), \(\sum_p p\,v_p(a)\le a\). This holds for 1 and for primes. In a factorization \(a=bc\), with \(b,c\ge2\), the left side is additive and \(b+c\le bc\), so induction proves the claim. For \(g\in F\), \(E(g)\le\sum_p pH_p\le Q\). The \(w_g\) are therefore positive integers. If \(g,kg\in F\), the triangle inequality gives
+\[
+               \abs{E(kg)-E(g)}\le\sum_p p\,v_p(k)\le k .
+\]
+
+\lead{Effect of dilation}
+Write \(r=1+1/L\). As \(w_g=(L+1)^Q r^{-E(g)}\), for \(1\le k\le K\) and \(g,kg\in F\) we obtain
+\[
+         (1-k/L)w_g\le w_{kg}\le(1+2k/L)w_g .                        \tag{4}
+\]
+Indeed \(r^{-k}=(1-1/(L+1))^k\ge1-k/L\) by Bernoulli's inequality. Inverting uses \(k/L\le1/2\) and \(1/(1-u)\le1+2u\) for \(0\le u\le1/2\).
+
+This choice charges the prime \(p\) a cost of \(p\) for a unit change of exponent. Thus a single upper bound \(h/L\) controls the relative decrease for every \(k\le h\), even when \(k\) has several prime factors.
+\leanitem{divBox_up, divBox_down, prime_cost, energy_mul, tickets_close}
+
+\newpage
+\linespread{1.42}\selectfont
+\section{Boundary mass and grid scale}
+We claim that
+\[
+                        \bnd:=\sum_{g\in F\setminus I} w_g\le T/L.              \tag{5}
+\]
+For each prime \(p\le K\), \(v_p(K!)\ge\floor{K/p}\) by counting multiples. Since \(K\le 2p\floor{K/p}\),
+\[
+ pH_p\ge 8n^2K=8nL,\qquad p(H_p-n)\ge(8n-1)L\ge7nL.
+\]
+In particular \(H_p\ge n\).
+
+\lead{Moving one coordinate}
+On the lower boundary \(e_p(g)<n\), the map \(g\mapsto g'=g p^{H_p-n}\) is injective into \(F\). It leaves all other coordinates fixed and increases \(e_p(g)\) to a value at most \(H_p\). Hence \(E(g)-E(g')=p(H_p-n)\). Bernoulli's inequality gives \(r^L\ge2\), so \(w_{g'}\ge 2^{7n}w_g\). The total weight on that boundary is at most \(2^{-7n}T\).
+
+The involution \(g\mapsto Q^2/g\) preserves \(E\) and carries the upper boundary \(e_p(g)>2H_p-n\) to the lower boundary. Summing over both sides for at most \(K\) primes proves (5), because \(2KL\le 2^{7n}\). Here we used \(n\le 2^n\).
+
+\lead{Scale for the transfer}
+Take an integer width and an endpoint bound
+\[
+              W=G K^3(1+K^2)^K,\qquad U=4K G^2 W .                            \tag{6}
+\]
+The factor \((1+K^2)^K\) will absorb all generations of deletions in §9. To check that \(N,M\ge U\), first use \(K!\le K^K\) to get \(G\le 2^{32n^3K}\). Since \(K\ge4\), we have \(4K^4\le K^5\) and \(1+K^2\le K^3\). Therefore
+\[
+ U\le G^3 K^{8K}\le 2^{96n^3K+8nK}\le 2^{100n^3K}=\Th_n .
+\]
+From here on the transfer needs only (3)--(5), positive weights, and the bound \(1\le g\le G\). In particular the absolute size of \(T\) does not enter \(W\).
+\leanitem{centre_depth, shift_energy, lower_mass, walls_small, smooth_divisors, threshold_le}
+
+\newpage
+\linespread{1.26}\selectfont
+\section{A common shift between grids}
+Fix an admissible \(A\subseteq[1,N]\) and write \(X=(M/K,M]\). For a row \(g\in F\), let \(j_g(x)=\floor{x/(gW)}\). For an integer shift \(0\le u<WN\), define
+\[
+ b_u(j)=\floor{\frac{jWN+u}{WM}},\qquad
+ \phi_{g,u}(x)=gW b_u(j_g(x))+(x\bmod gW).                                \tag{7}
+\]
+This reads the source at the same offset in a block of length \(gW\). Put \(A^\circ=A\cap[2N/K,N-N/K]\). At most \(2N/K+N/K+1\le4N/K\) sites are lost.
+
+\lead{Averaging}
+There is a single \(u\) such that, writing \(\phi_g=\phi_{g,u}\),
+\[
+  F_x=\sum_{g\in F} w_g\ind{\phi_g(x)\in A},\qquad
+          \sum_{x\in X} F_x\ge \frac{M}{N}\,T\,\abs{A^\circ}.                 \tag{8}
+\]
+Fix \(g\). For \(i\in A^\circ\) and \(0\le v<WM\), put
+\[
+ r=j_g(i)WM+v,\qquad (j,u)=\operatorname{divmod}(r,WN),\qquad
+ x=gWj+(i\bmod gW).
+\]
+Then \(j_g(x)=j\). From \((u,x)\) we recover \(r=j_g(x)WN+u\), \(v=r\bmod WM\), and \(i=\phi_{g,u}(x)\). Moreover \(\abs{Mi-gr}\le MgW\) and \(\abs{Nx-gr}\le NgW\), by comparing the two remainders in each grid. Thus
+\[
+   \abs{x/M-i/N}\le gW/M+gW/N\le1/(2K),
+\]
+so \(x\in X\). This injects \(\abs{A^\circ}WM\) pairs into successful pairs \((u,x)\) for each \(g\). Multiply by \(w_g\), sum over \(g\) and average over \(WN\) shifts to prove (8).
+
+\rateplot{Target \(M=120\)}{Source \(N=80\)}
+\noindent{\small\color{muted}An illustration of (7) alone. With \(W=3,\ g=2,\ u=210\), the common block index 7 goes to 5. On the doubled row the translation doubles, taking \(44+46=90\) to \(32+34=66\).}
+\leanitem{inner_loss, in_arena, decode_encode, placements_lower, Smooth.shift}
+
+\newpage
+\linespread{1.44}\selectfont
+\section{Coherent choices at all relevant multiples}
+Fix a shift satisfying (8). For \(x\in X\), set \(h_x=\floor{M/x}\), so \(1\le h_x\le K\). Give each \(g\in F\) exactly \(w_g\) labels at \(x\), indexed by a second integer \(t\). Define
+\[
+ S(x)=\{(j_g(x),t):g\in F,\ 0\le t<w_g\},\qquad
+ D_x=\bigcup_{1\le k\le h_x}S(kx).
+\]
+The maps \(g\mapsto j_g(x)\) are injective on \(F\). Indeed for \(a<b\le G\) the arguments of the floors differ by \(x(b-a)/(abW)> M/(K G^2W)\ge4\). In particular \(\abs{D_x}\ge\abs{S(x)}=T\).
+
+\lead{Preferred labels}
+With \(h=h_x\), let \(B_x\) consist of
+\[
+ (j_g(x),t),\quad g\in I,\quad \phi_g(x)\in A,\qquad
+        0\le t<w_g-\floor{h w_g/L}.                                      \tag{9}
+\]
+Every such label lies in every \(S(kx)\), \(1\le k\le h\). In fact (3) gives \(kg\in F\), \(j_{kg}(kx)=j_g(x)\), and (4) gives \(w_{kg}\ge w_g-\floor{hw_g/L}\) by integrality.
+
+\lead{Choice lemma}
+For a finite set of sites, nonempty finite sets \(D_x\), subsets \(B_x\subseteq D_x\), and nonnegative integers \(c_x,P\) with \(c_x\abs{D_x}\le P\abs{B_x}\), one can select \(q_x\in D_x\) so that
+\[
+ q_x\in D_y,\ q_y\in D_x\Longrightarrow q_x=q_y,\qquad
+              \sum_x c_x\le P\,\abs{\{x:q_x\in B_x\}}.                      \tag{10}
+\]
+
+\emph{Proof.} If any sites remain, some label \(q\) in the union satisfies
+\[
+             \sum_{x:q\in D_x}c_x\le P\,\abs{\{x:q\in B_x\}}.
+\]
+Summing over all labels proves this by the assumed inequalities. Assign \(q\) everywhere it is available and repeat on the rest. At least one site disappears at each step. A remaining site has no earlier label, so the choices agree as required. Add the step inequalities to obtain (10). \(\square\)
+\lead{Why a single choice matters}
+The preferred label at \(x\) must also be available at a possible sum. Choosing separately for each length could assign different rows to the same point. Condition (10) lets us force agreement whenever the two chosen labels are both available at the two sites.
+\leanitem{Smooth.injective, Smooth.multiple_ticket, first_choice, common_choice}
+
+\newpage
+\linespread{1.44}\selectfont
+\section{The cost of a common choice}
+For \(x\in X\), write \(h=h_x\). We show
+\[
+          \abs{D_x}\le T+3hT/L,\qquad
+          \abs{B_x}\ge F_x-2hT/L.                                         \tag{11}
+\]
+
+\lead{Counting the union}
+Consider a label at \(kx\) supplied by row \(a\in I\). By (3) write \(a=kg\) with \(g\in F\). Its first coordinate is \(j_g(x)\), and by (4) its second coordinate is below \(w_g+\floor{2h w_g/L}\). For fixed \(g\) this one range covers \emph{every} \(k\le h\) which supplies such a label. Its length summed over \(g\) is at most \(T+2hT/L\). Rows \(a\notin I\) contribute at most \(h\bnd\le hT/L\) more labels. This proves the first bound of (11).
+
+For the second, the injective indices allow us to count the labels (9) separately for every row. Rejecting rows outside \(I\) costs at most \(\bnd\), and shortening the eligible ranges costs at most \(hT/L\). Since \(h\ge1\), (5) proves the claim.
+
+\lead{The score}
+Set \(P=LT\) and \(c_x=\max(0,LF_x-5hT)\). When the score is positive, \(F_x\le T\) and (11) give
+\[
+ \begin{aligned}
+ c_x\abs{D_x}
+ &\le (LF_x-5hT)(T+3hT/L)\\
+ &\le LTF_x-2hT^2\le LT\abs{B_x}.
+ \end{aligned}
+\]
+The zero case is immediate. Choose as in (10) and put \(C=\{x\in X:q_x\in B_x\}\). Then
+\[
+ T\abs C\ge\sum_{x\in X}F_x-\frac{5T}{L}\sum_{x\in X}h_x .
+\]
+Count pairs with \(kx\le M\) to see that \(\sum_x h_x\le M\sum_{k=1}^K1/k\le(n+1)M\). Each group \(2^i<k\le2^{i+1}\) contributes at most one to the harmonic sum. Since \(L=nK\), (8) now gives
+\[
+          \frac{\abs C}{M}\ge\frac{\abs{A^\circ}}{N}-\frac{10}{K}
+                      \ge\frac{\abs A}{N}-\frac{14}{K}.                   \tag{12}
+\]
+\leanitem{Smooth.joint_le, Smooth.prefer_ge, Smooth.local_score, Smooth.copy_size}
+
+\newpage
+\linespread{1.47}\selectfont
+\section{Why copying preserves consecutive blocks}
+Make a cut immediately before \(c\in[1,M]\) if \(j_a(k(c-1))<j_a(kc)\) for some \(a\in F\) and \(1\le k\le K\). Denote the set of cuts by \(J\). For fixed \(a,k\) the index is nondecreasing from zero to at most \(kM/(aW)\). Each change consumes at least one unit, so
+\[
+                       \abs J\le G K^2 M/W .                              \tag{13}
+\]
+Call a block \emph{uncut} if its first and last entries \(x,y\) have no \(c\in J\) with \(x<c\le y\).
+
+\lead{Claim}
+The sum \(z\) of any uncut block of \(k\ge2\) consecutive entries of \(C\) is outside \(C\).
+
+\emph{Proof.} Suppose \(z\in C\). Since \(kx\le z\le M\), we have \(k\le h_x\). By (9) write \(q_x=(j_g(x),t)\) with \(g\in I\). For every integer \(v\in[x,y]\), all the indices \(j_a(sv)\), \(a\in F,\ 1\le s\le K\), agree with those at \(x\). Together with \(h_v\le h_x\) this gives \(D_v\subseteq D_x\). Also \(q_x\in S(v)\subseteq D_v\), so (10) forces \(q_v=q_x\).
+
+The ticket \(t\) still satisfies (9) at \(v\) since \(h_v\) has not increased. Injectivity of the indices at \(v\) now gives the equivalence
+\[
+                   v\in C\quad\Longleftrightarrow\quad \phi_g(v)\in A.      \tag{14}
+\]
+On this entire interval \(\phi_g(v)=v+\delta\), where \(\delta=gW(b_u(j)-j)\) and \(j=j_g(x)\). Thus the translated block is consecutive in \(A\). The reverse implication of (14) rules out any additional source entry inside it.
+
+Finally \(kx\le z\le ky\) and monotonicity give \(S(z)=S(kx)\). By §6, \(q_x\in S(z)\subseteq D_z\). Since \(z\in C\), \(q_z\in S(z)=S(kx)\subseteq D_x\). By (10) again, \(q_z=q_x\). The unique row at \(z\) giving the first coordinate \(j\) is \(kg\), because \(j_{kg}(z)=j_{kg}(kx)=j\). Consequently
+\[
+                   \phi_{kg}(z)=z+k\delta\in A .
+\]
+This is the sum of the translated block, contradicting admissibility. \(\square\)
+\leanitem{Smooth.cut_size, Allocation.cell, Allocation.hit, Allocation.excludes}
+
+\newpage
+\linespread{1.45}\selectfont
+\section{Repair after deletion}
+A deletion may make two formerly separated entries consecutive. We count the blocks of the final set, which includes any new adjacency created along the way.
+
+Scan \(C\) in increasing order. Keep \(z\) unless some block of at least two consecutive retained entries sums to \(z\). Call the retained set \(D\). Positivity ensures that all summands are smaller than their sum, so \(D\) is admissible. Every rejected \(z\) has a witness in \(D\), since all later entries exceed that block.
+
+\lead{Charging a cut}
+A block crosses a cut \(c\) if it contains an entry below \(c\) and an entry at least \(c\). For fixed \(c\) and \(k\), at most \(k-1\) consecutive blocks of \(D\) of length \(k\) cross \(c\). Specifying how many entries lie below \(c\) determines both a suffix and a prefix. Let \(R(S)\) be the set of sums of such blocks of lengths \(2,\ldots,K\) crossing at least one \(c\in S\). Thus \(\abs{R(S)}\le K^2\abs S\).
+
+Define \(J_0=J\) and \(J_{t+1}=J\cup R(J_t)\). Then \(J\subseteq J_t\) and
+\[
+                         \abs{J_t}\le \abs J (1+K^2)^t .                   \tag{15}
+\]
+
+\lead{Bounding the number of steps}
+Every rejected \(z\) with \(Kz\le tM\) belongs to \(J_t\). The case \(t=0\) is empty. For the step to \(t+1\), take a witness in \(D\). Its length is at most \(K\) because each entry exceeds \(M/K\). If the block was consecutive in \(C\), §8 forces it to cross a cut in \(J\).
+
+Otherwise some rejected \(c\) lies strictly between its endpoints. One summand is above \(c\), and another exceeds \(M/K\), so \(Kz>Kc+M\). Thus \(Kc\le tM\), giving \(c\in J_t\) by induction. In either case \(z\in R(J_t)\).
+
+Taking \(t=K\) accounts for every rejection. Equations (6), (13) and (15) give
+\[
+           \abs{C\setminus D}\le\frac{GK^2 M}{W}(1+K^2)^K=\frac M K .
+\]
+Together with (12) this proves Theorem 1. \(\square\)
+\leanitem{Guarded.trace, Guarded.bound, Smooth.patch_cost, Smooth.compare, transfer}
+
+\newpage
+\linespread{1.47}\selectfont
+\section{Inverting the modulus}
+Take a maximizer in Theorem 1 and interchange the two endpoints. It follows that
+\[
+                 \abs{d_N-d_M}\le15/2^n\qquad(N,M\ge\Th_n).
+\]
+Hence \(d_N\) is Cauchy. Letting \(M\to\infty\) yields the first inequality of (2). Given any positive rational tolerance, choose \(n\ge2\) with \(15/2^n\) below that tolerance. Enumerating all subsets of \([1,\Th_n]\) and testing their consecutive blocks gives the desired rational approximation \(d_{\Th_n}\).
+
+\lead{Logarithmic form}
+Let \(N\ge\Th_2=2^{3200}\) and take the greatest \(n\) with \(\Th_n\le N\). Since \(\log 2\ge1/2\), we have
+\[
+   2^{n+1}\le 100n^3 2^n\log 2\le\log N,
+   \qquad (n+1)\log 2\le\log\log N.
+\]
+The strict inequality \(N<\Th_{n+1}\) implies
+\[
+ \begin{aligned}
+  \log N
+   &< 200\,2^n(n+1)^2\bigl((n+1)\log 2\bigr)\\
+   &\le 800\,2^n(\log\log N)^3 .
+ \end{aligned}
+\]
+Multiplying by \(15/2^n\) and using the first part of (2) gives the second part, completing the proof of Corollary 2. \(\square\)
+
+\lead{What the estimate controls}
+It gives a uniform bound for the ordinary density of finite maximizers. It gives neither an extremal construction of density exactly \(\lambda\) nor a matching lower bound on the error. The companion lower bound follows by dividing the finite inequality of §2 by \(N\) and passing to the limit.
+
+For infinite admissible sequences, Yu [6, Theorem 2] relates the finite upper limit to the greatest attainable ordinary upper density. That external result is not needed here. The lower density and the logarithmically weighted density asked about in Erdős problem 839 [3] are different quantities. This argument leaves those questions open.
+\leanitem{density_cauchy, enclosure, cutoff_bracket, log_upper, explicit_rate, limit_lower}
+
+\newpage
+\linespread{1.21}\selectfont
+\section{Formal statement and sources}
+The formalization defines admissibility as in [3]. For every integer interval \([a,b]\), the sum over its intersection with \(A\) must lie outside \(A\) whenever the intersection has at least two elements. Every consecutive block is obtained by taking its first and last elements as endpoints. Conversely an interval cannot skip an intervening member of \(A\).
+
+In \code{Greedy.Rates}, the function \code{optimum} enumerates subsets and checks both endpoints up to \(N+1\). Clipping to this range preserves the intersection. The output for \(N=1,\ldots,10\) agrees with [8], namely \(1,2,2,3,4,4,5,5,6,6\). This sample does not enter the proof. The theorem \code{transfer} uses cross multiplication and natural numbers. The passage to a real limit, both estimates in (2), and the lower bound from [7] are checked in the same project.
+
+\begin{flushleft}\small
+\code{lake -f Proofs.lean build}\\
+\code{lake -f Proofs.lean env lean checks/FollowUp.lean}
+\end{flushleft}
+\noindent The second command lists the axioms used by the selected declarations. The proof does not rely on a computational verification of [4] or [5]. The public check linked in [5] states its own scope. This AI-assisted manuscript has not undergone external peer review.
+
+\subsection*{References}
+\raterefs
+\end{document}

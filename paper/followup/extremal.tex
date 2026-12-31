@@ -1,0 +1,300 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\Fix}{\mathcal M}
+\newcommand{\Sum}{\mathcal P}
+\newcommand{\Exc}{\mathcal E}
+\newcommand{\slots}{\mathcal U}
+\newcommand{\gen}{H}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\CPcite}{D. Coppersmith and S. Phillips. On a question of Erdős on subsequence sums. \emph{SIAM Journal on Discrete Mathematics} \textbf{9} (1996), 173--177. \href{https://doi.org/10.1137/S0895480193244139}{doi:10.1137/S0895480193244139}.}
+\newcommand{\RFcite}{R. Freud. Adding numbers. \emph{James Cook Mathematical Notes} \textbf{6}, no.~60 (1993), 6199--6202. \href{https://erdosproblems.ai/wiki/library/additive_combinatorics/freud_1993_adding_numbers_problem_p}{Bibliographic record and reading notes}.}
+\newcommand{\modellist}[3]{
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\(N\) & 14 & 20 & 26 & 38 & 50 & 53 & 56 & 59\\
+\midrule
+#1 & 2 & 4 & 8 & 32 & 128 & \textcolor{rust}{192} & 384 & 384\\
+#2 & 1 & 2 & 3 & 5 & 7 & 7 & 8 & 8\\
+#3 & 1 & 1 & 1 & 1 & 1 & \textcolor{rust}{2} & 2 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}}
+\newcommand{\twentyplot}[3]{
+\begin{center}
+\begin{tikzpicture}[x=.684cm,y=.72cm]
+\foreach \l/\lab in {0/{\varnothing},1/{\{7\}},2/{\{8\}},3/{\{7,8\}}}{
+  \node[anchor=east,font=\small] at (0.35,-\l) {\(\lab\)};
+  \foreach \k in {1,...,20}{
+    \fill[rounded corners=1.6pt,fill=accent!93] (\k-.445,-\l-.37) rectangle (\k+.445,-\l+.37);
+    \node[font=\small,text=white] at (\k,-\l) {\(\k\)};
+  }
+}
+\foreach \l/\k in {0/3,0/6,0/9,0/15,1/3,1/6,1/9,1/12,1/17,2/3,2/6,2/9,2/13,2/18,3/3,3/6,3/9,3/12,3/15,3/18}{
+  \fill[rounded corners=1.6pt,fill=black!9] (\k-.45,-\l-.38) rectangle (\k+.45,-\l+.38);
+  \node[font=\small,text=muted] at (\k,-\l) {\(\k\)};
+}
+\foreach \l/\k in {0/7,0/8,1/8,2/7}{
+  \fill[rounded corners=1.6pt,fill=rust!91] (\k-.45,-\l-.38) rectangle (\k+.45,-\l+.38);
+  \node[font=\small,text=white] at (\k,-\l) {\(\k\)};
+}
+\foreach \k in {5.5,11.5}{\draw[ink,line width=.55pt] (\k,.46)--(\k,-3.46);}
+\end{tikzpicture}
+\par\small
+{\color{accent}\rule{8pt}{8pt}}\enspace #1\qquad
+{\color{muted!42}\rule{8pt}{8pt}}\enspace #2\qquad
+{\color{rust}\rule{8pt}{8pt}}\enspace #3
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad Extremal sets}
+\newcommand{\running}{Avoiding adjacent sums}
+\hypersetup{pdftitle={Counting extremal sets that avoid adjacent sums},pdflang={en}}
+\linespread{1.30}
+\begin{document}
+\setlength{\parskip}{5pt}
+\notetitle{Counting extremal sets that avoid\\adjacent sums}{Greedy optimality, stability and an exact product formula}
+
+\lead{Abstract}
+An increasing list in \([1,N]\) in which no two adjacent entries sum to a member has at most \(\ceil{2N/3}\) terms. We count all maximizers when \(N\equiv2\bmod 3\). Their number grows at the exponential rate \(1.1458508568\ldots\) per integer. A product formula also gives the distribution of omissions that are not adjacent sums. The extremal bound follows from a comparison principle for arbitrary monotone windows.
+
+\section{The counting problem}
+Two members of \(S\subseteq[1,N]\cap\Int\) are adjacent if no other member lies between them. Let \(\Sum(S)\) be the set of sums of adjacent pairs, including sums greater than \(N\). Call \(S\) admissible when \(S\cap\Sum(S)=\varnothing\). Put
+\[
+             e_N(S)=\abs{([1,N]\cap\Int)\setminus(S\cup\Sum(S))}.
+\]
+An integer counted here is an \emph{exception}. The term records only the absence of a witnessing pair. Inserting that integer could change adjacency.
+
+\lead{Theorem 1}
+For every \(N\ge1\) the largest size of an admissible set is \(\ceil{2N/3}\). The same bound is attained simultaneously for any family of forbidden even lengths containing two.
+
+Write \(\Fix_k\) for the maximizers at \(N=3k+2\). Let \(k_0=k\) and set
+\[
+ k_{i+1}=\max(0,\floor{(k_i-1)/4}),\quad
+ h_i=\max(0,\floor{k_i/2}-1),\quad d_i=h_i-h_{i+1}.
+\]
+\lead{Theorem 2}
+The following product has only finitely many nonconstant factors.
+\[
+    \sum_{S\in\Fix_k}z^{e_{3k+2}(S)}=\prod_{i\ge0}(1+(i+1)z)^{d_i}.
+    \tag{1}
+\]
+In particular \(\abs{\Fix_k}=\prod_i(i+2)^{d_i}\), and the largest exception count is \(h_0\).
+
+\newpage
+\linespread{1.39}\selectfont
+\section{Comparison for a single window}
+Consider a strictly increasing list \(a_0,a_1,\ldots\) of positive integers. We allow a fixed span \(d\ge0\) and an integer output \(F_i(a)\) determined by \(i\) and the entries \(a_i,\ldots,a_{i+d}\). Suppose that
+\begin{enumerate}
+\item \(F_i(a)>a_{i+d}\) and the outputs increase strictly with \(i\).
+\item If \(i\le j\) and \(a_{i+t}\le b_{j+t}\) for \(0\le t\le d\), then \(F_i(a)\le F_j(b)\).
+\end{enumerate}
+Examples include nonnegative integral linear forms with positive final coefficient and coefficient sum at least two, as well as \(a_i a_{i+d}+a_{i+d}\). Finite lists in \([1,N]\) are padded by consecutive integers above \(N\). This cannot create an output at most \(N\).
+
+A list is valid through \(N\) if its terms and outputs are disjoint there. Let \(A(x)\) and \(P_a(x)\) count terms and outputs through an integer \(0\le x\le N\). Write \(\Exc_a(x)\) for the positive integers through \(x\) in neither list. Distinctness gives
+\[
+             A(x)+P_a(x)+\abs{\Exc_a(x)}=x.                       \tag{2}
+\]
+\lead{Comparison principle}
+For any two valid lists \(a,b\), both \(A(x)-B(x)\) and \(P_a(x)-P_b(x)\) are at most
+\[
+                      q_{ba}(x)=\abs{\Exc_b(x)\setminus\Exc_a(x)}.   \tag{3}
+\]
+
+\lead{Proof}
+First suppose \(A(y)\le B(y)+q\) for every \(y<x\), with \(q\ge0\) integral. If \(F_{i+q}(a)\le x\), then \(y=a_{i+q+t}<x\) for \(0\le t\le d\). We have \(B(y)\ge A(y)-q=i+t+1\), so \(b_{i+t}\le y\). Hence \(F_i(b)\le F_{i+q}(a)\), giving \(P_a(x)\le P_b(x)+q\).
+
+Now induct on \(x\), treating both directions together. Each difference set in (3) grows by inclusion. The previous paragraph therefore proves the output bounds at \(x\), including the vacuous initial step. Subtracting (2) for the two lists gives
+\[
+        A(x)-B(x)=q_{ba}(x)-q_{ab}(x)+P_b(x)-P_a(x)\le q_{ba}(x).
+\]
+Interchange the lists to finish the induction. \(\square\)
+\leanitem{Extremal.Window.transfer, Extremal.compare_both, Extremal.compare_outputs}
+
+\newpage
+\section{Optimality and stability}
+Start at 1. Repeatedly take the least integer larger than the last choice that differs from every output of an already completed window. Each step excludes only finitely many integers. Since outputs exceed all their inputs, the resulting list \(g\) is valid and every omitted positive integer is an output. Conversely, those two properties force all decisions by induction on the integer being tested.
+
+With \(G(x)\) the greedy count, write \(D(x)=G(x)-A(x)\) and \(E(x)=\abs{\Exc_a(x)}\). Applying (3) with \(b=g\) and then interchanging the lists gives
+\[
+              0\le D(x)\le E(x),\qquad
+              g_i\le a_i\le g_{i+E(a_i)}\quad(a_i\le N).          \tag{4}
+\]
+For the last inequality a strict violation would give \(G(a_i-1)\ge i+E(a_i)+1\) against \(A(a_i-1)=i\). Thus the greedy prefix is largest at every endpoint.
+
+\lead{A converse estimate}
+For each \(x>0\) there is \(0\le y<x\) such that
+\[
+                         E(x)\le D(x)+D(y).                     \tag{5}
+\]
+If \(P_g(x)=P_a(x)\), use \(y=0\). Otherwise \(P_g(x)>P_a(x)\) by (3). Set \(i=P_a(x)\) and \(j=P_g(x)-1\). Since \(i\le j\) and \(F_i(a)>x\ge F_j(g)\), some \(t\le d\) satisfies \(a_{i+t}>g_{j+t}=y\). This gives
+\[
+            D(y)\ge(j+t+1)-(i+t)=P_g(x)-P_a(x)=E(x)-D(x).
+\]
+The witness \(y\) is at most the final input of the last greedy output through \(x\), or zero if no such output exists.
+
+Consequently \(E(N)\le2\max_{x\le N}D(x)\). The factor two is attained for the pair rule on \([1,3]\) by \(S=\{1\}\). On infinite valid lists, \(D\) is bounded exactly when \(E\) is bounded, and \(D(x)=o(x)\) exactly when \(E(x)=o(x)\). Indeed, a sublinear \(D\) has \(\max_{y\le x} D(y)=o(x)\) by separating a fixed finite prefix.
+
+For adjacent sums \(g_i=\floor{(3i+2)/2}\), since \(g_i+g_{i+1}=3(i+1)\). This proves Theorem 1 by (4). In this list any even window splits into adjacent pairs, so its sum is divisible by three. \(\square\)
+\leanitem{Extremal.finite_maximum, Extremal.sublinear_iff, Extremal.even_maximum}
+
+\newpage
+\section{Two compulsory pairs}
+We now specialize to adjacent sums. Fix \(N=3k+2\) and \(S\in\Fix_k\), with increasing list \(a\). Write \(e=e_N(S)\), \(K=P_a(N)\), \(Y=g_k\) and \(X=g_{k+1}\). By (2), \(K+e=k\). In particular the indices \(K,K+1\) are present since \(\abs S=2k+2\).
+
+\lead{Lemma 3}
+The first adjacent sum greater than \(N\) is \(N+1\). Its summands are \(a_K=Y\) and \(a_{K+1}=X\). The last two integers \(N-1,N\) belong to \(S\).
+
+\lead{Proof}
+The two bounds in
+\[
+             N<a_K+a_{K+1}\le g_k+g_{k+1}=N+1
+\]
+follow from the definition of \(K\) and (4). Equality of the upper pair forces equality term by term. Each earlier sum is at most \(3k\) since consecutive pair sums differ by at least two.
+
+By (5), \(D(N)=0\) implies \(E(N)\le D(y)\le E(y)\) for \(y\le g_k\), using \(y=0\) if \(k=0\). Thus all exceptions lie at or below \(g_k\) and there are none for \(k=0\). For \(k\ge1\) one has \(g_k<N-1\), proving the last assertion. \(\square\)
+
+\lead{Lemma 4}
+For \(k\ge1\) let \(s=\floor{(k+1)/2}\). Then \(a_{s-1}=g_{s-1}\) and \(a_s=g_s\).
+
+\lead{Proof}
+The prefix through \(X\) has \(K+2\) terms and contains all \(e\) exceptions, so it has \(X-K-2-e=X-k-2=s\) pair sums through \(X\). The last of these is at least \(g_{s-1}+g_s=3s\) by (4). Now
+\[
+     (Y,X)=
+     \begin{cases}
+       (3s+1,3s+2),&k=2s,\\
+       (3s-1,3s+1),&k=2s-1 .
+     \end{cases}                                                 \tag{6}
+\]
+All integers in \((3s,X]\) are selected. Hence the sum is exactly \(3s\). Both terms attain their lower bounds. \(\square\)
+\lead{Why this endpoint matters}
+At \(N=3k\) or \(3k+1\), the same upper bound \(g_k+g_{k+1}=3k+3\) leaves room for the first excluded sum above \(N\) to fall below its upper bound. At \(3k+2\), even one unit of slack would give an additional output inside the interval. This is where the endpoint class enters the enumeration.
+\leanitem{Pairs.Good.peak, Pairs.Good.right_end, Pairs.Good.early_pos}
+
+\newpage
+\linespread{1.34}\selectfont
+\section{The smaller set and the free choices}
+Assume \(k\ge2\) and retain \(s,Y,X\) from (6). Put
+\[
+       m=\floor{(k-1)/4}=\floor{(s-1)/2},\qquad L=3m+2.
+\]
+Let \(B=S\cap[1,g_s]\). By Lemma 4, \(B\) has \(s+1\) terms and ends in \(g_{s-1},g_s\). We first identify precisely these possible initial segments.
+
+\lead{Reduction}
+If \(s=2m+1\), the final two entries are \(L-1,L\) and \(B\) itself is in \(\Fix_m\). If \(s=2m+2\), those entries are \(L,L+2\) and deleting the last leaves a member of \(\Fix_m\). Conversely, given any \(R\in\Fix_m\), put
+\[
+                              B=R\cup\{g_s\}.                    \tag{7}
+\]
+In the odd case Lemma 3 gives the required two final entries of \(R\). In the even case \(L+1\) is an adjacent sum of \(R\) by Lemma 3, so \(L+2\) cannot be one. Appending \(L+2\) is legal. Always \(R=B\cap[1,L]\).
+
+Define
+\[
+  \slots=\bigl((g_s,Y)\cap\Int\bigr)\setminus\Sum(B).
+\]
+For any \(C\subseteq\slots\) form
+\[
+       T=B\cup C\cup\{Y,X\},\qquad
+       S=T\cup\bigl(((X,N]\cap\Int)\setminus\Sum(T)\bigr).        \tag{8}
+\]
+\lead{Why the choices are independent}
+The largest sum of \(B\) is \(3s\). Neither \(Y\) nor \(X\) occurs as a sum, by (6) and the spacing of adjacent sums. Thus \(T\) avoids \(\Sum(B)\).
+
+A new adjacent pair in \(T\) has smaller member at least \(g_s\). Its sum is at least \(2g_s+1\), which exceeds \(X\) except possibly when \(s\) is odd and \(X=3s+2\). In this case equality requires the pair \(g_s,g_s+1\), but \(g_s=L\) and \(L+1\) is already a sum of \(B\). Therefore
+\[
+                          \Sum(T)\cap[1,X]=\Sum(B).              \tag{9}
+\]
+In particular \(T\) is admissible. Every new pair after \(X\) sums to more than \(2X>N\), so \(S\) is admissible as well.
+\leanitem{Pairs.Good.stem_heart, Pairs.Heart.low_sums, Pairs.frame}
+
+\newpage
+\section{Reconstruction and an example}
+Only the final sum \(Y+X=N+1\) of \(T\) exceeds \(N\). Of the \(\abs T-2\) remaining sums, precisely \(s\) are at most \(X\), by (9). Hence (8) yields
+\[
+            \abs S=\abs T+N-X-(\abs T-2-s)=2k+2.                 \tag{10}
+\]
+Conversely, take any \(S\in\Fix_k\). Lemmas 3 and 4 recover \(B\), then \(R=S\cap[1,L]\). They force \(C=S\cap(g_s,Y)\) and \(T=S\cap[1,X]\). No exception occurs above \(X\), and all sums through \(N\) are sums of \(T\). Thus the last step of (8) is also forced. We have proved a bijection between the maximizers and all pairs \((R,C)\) specified by (7)--(8).
+
+\lead{Example}
+For \(N=20\) one has \(k=6,\ s=3,\ m=1\). The unique maximum set in \([1,5]\) is \(R=B=\{1,2,4,5\}\), with sums \(3,6,9\). Since \(Y=10\) and \(X=11\), the available set is \(\slots=\{7,8\}\). The four rows below correspond to the four possibilities for \(C\).
+\twentyplot{chosen}{adjacent sum}{exception}
+\noindent{\small\color{muted}The two vertical rules mark \(g_s=5\) and \(X=11\). Each row has fourteen chosen entries.}
+
+For instance choosing \(C=\{7\}\) gives \(T=\{1,2,4,5,7,10,11\}\). Its sums are \(3,6,9,12,17,21\). Thus exactly \(12,17\) are removed from the final interval. Choosing just \(8\) instead changes both of these exclusions, to \(13,18\).
+
+The generating polynomial in (1) is \(1+2z+z^2\) here. All four maximizers share their first four entries. For larger \(k\) even the initial segment need not be unique, and the number of available intermediate choices depends on it.
+\leanitem{Pairs.Frame.full_size, Pairs.build_spec, Pairs.Good.rebuild}
+
+\newpage
+\section{Proof of the product formula}
+Write \(h(k)=\max(0,\floor{k/2}-1)\) and \(e'=e_L(R)\). Of the \(s\) sums of \(B\), exactly \(\floor{k/2}\) lie strictly below \(Y\), by (6). The number through \(g_s\) is \(g_s-(s+1)-e'\). Indeed this is (2) for \(R\) in the odd case. In the even case the two new integers \(L+1,L+2\) are respectively a sum and a term. Subtracting gives
+\[
+ \abs{\slots}=Y-g_s-1-\bigl(\floor{k/2}-g_s+s+1+e'\bigr)=h(k)-e'.
+\]
+Since there are \(\abs T-2\) sums through \(N\), we also have
+\[
+       e_N(S)=k-\abs T+2=h(k)-\abs C=e'+\abs{\slots\setminus C}. \tag{11}
+\]
+
+For \(k=0,1\) the sole maximizer consists of the nonmultiples of three. For \(k=1\), the compulsory adjacency of \(2,4\) rules out \(3\), leaving exactly four terms. Thus \(0\le e_N(S)\le h(k)\) in all cases. Define
+\[
+           \gen_k(a,b)=\sum_{S\in\Fix_k}a^{e_N(S)}b^{h(k)-e_N(S)} .
+\]
+For fixed \(R\), the sum over all \(C\) is \(a^{e'}(a+b)^{h(k)-e'}\). Consequently
+\[
+               \gen_k(a,b)=(a+b)^{h(k)-h(m)}\gen_m(a,a+b).        \tag{12}
+\]
+Iteration gives \(\gen_k(a,b)=\prod_{i\ge0}((i+1)a+b)^{d_i}\). Setting \(a=z,\ b=1\) proves (1). The leading coefficient is \(\prod_i(i+1)^{d_i}>0\). \(\square\)
+
+\modellist{Maximizers}{Most exceptions}{At this maximum}
+\noindent At \(N=53\), (1) gives \((1+z)^6(1+2z)\). The second factor accounts for the first departure from the pattern \(2^{h(k)}\).
+\leanitem{Pairs.Good.remaining, Pairs.poly_product, Pairs.count, Pairs.most_count}
+
+\newpage
+\linespread{1.35}\selectfont
+\section{Growth and the distribution of exceptions}
+These consequences of (1) concern only \(N=3k+2\). Use natural logarithms and put
+\[
+              \lambda=\frac18\sum_{i\ge0}4^{-i}\log(i+2).
+\]
+\lead{Corollary 5}
+One has \(\log\abs{\Fix_k}=N\lambda+O(\log\log(N+3))\). In particular the \(N\)-th root of the count tends to \(\exp(\lambda)=1.1458508568\ldots\).
+
+\lead{Proof}
+The recursion gives \(0\le k/4^i-k_i\le4/3\), since each step loses at most one beyond division by four. Thus \(h_i=N/(6\cdot4^i)+O(1)\) uniformly, and \(h_i=0\) for \(i\ge J=\ceil{\log_4(k+1)}\). Telescoping yields
+\[
+     \log\abs{\Fix_k}=\sum_{i\ge0}h_i\log\frac{i+2}{i+1}.
+\]
+Replacing \(h_i\) by its approximation costs \(O(\log(J+1))\) below \(J\) and \(O(1)\) beyond it. The resulting series is \(N\lambda\). \(\square\)
+
+\lead{Corollary 6}
+Choose \(S\) uniformly from \(\Fix_k\) and put \(Z=e_N(S)\). With \(p_i=(i+1)/(i+2)\), define
+\[
+       \mu=\frac18\sum_{i\ge0}\frac{p_i}{4^i},\qquad
+       v=\frac18\sum_{i\ge0}\frac{p_i(1-p_i)}{4^i}.
+\]
+Then \(\mathbb E Z=\mu N+O(1)\) and \(\operatorname{Var} Z=vN+O(1)\), where \(\mu\approx0.091303\) and \(v\approx0.040059\). The standardized variable converges in distribution to the standard normal law.
+
+\lead{Proof}
+Dividing (1) by its value at one identifies \(Z\) in law with a sum of independent Bernoulli variables, \(d_i\) of parameter \(p_i\) for each \(i\). For \(u_i=p_i\) or \(p_i(1-p_i)\), the sum \(\sum d_i u_i\) equals \(\sum h_i(u_i-u_{i-1})\) with \(u_{-1}=0\). The differences are absolutely summable, giving the stated error terms.
+
+Let \(\sigma^2=\operatorname{Var} Z\). At fixed real \(t\) each centered summand scaled by \(\sigma\) has log characteristic function \(-t^2p_i(1-p_i)/(2\sigma^2)+O_t(\sigma^{-3})\) by Taylor expansion, uniformly since each summand is bounded by one. Summing gives \(-t^2/2+O_t(N^{-1/2})\). Lévy's continuity theorem [4] completes the proof. \(\square\)
+
+\newpage
+\linespread{1.20}\selectfont
+\section{Scope and verification}
+Freud [1, p.~6201] already identified \(2/3\) as the sharp proportion for adjacent sums alone. Coppersmith and Phillips [2, Lemma 1.1] give an upper bound \(2N/3+O(\log N)\) and observe that the nonmultiples of three work for every even length. Our comparison gives a finite endpoint formula and a way to count the sets attaining it. The single-rule setting includes the linear forms considered in [3].
+
+The restriction on the number of rules matters. The proof of (2) uses distinct outputs. Different window lengths can produce a common value. In particular the counting theorem does not determine the optimal density when all lengths are forbidden, as in [2, Open Question 1]. We also leave open the corresponding product formulas, if any, for the other two endpoint classes.
+
+\lead{Formal scope}
+The Lean library proves the comparison, optimality and stability statements for the specified windows. For the pair rule it proves the two inverse maps, the recurrence over a commutative semiring, the product, the maximum exception count and the number attaining it. The analytic corollaries in Section 8 are proved here on paper. Their numerical approximations are illustrative.
+
+In \code{FollowUp}, the two entry points are \code{ExtremalEven.lean} for comparison and \code{PairMaximum.lean} for enumeration. The printed names omit \code{Greedy}. The declaration \code{Pairs.model_iff} identifies the counted sets by their maximal cardinality among admissible sets.
+
+Run \code{lake -f Proofs.lean build} to check the proofs. An independent enumeration compared the full exception histograms with (1) for \(0\le k\le27\), through \(N=83\), without assuming either compulsory pair.
+
+\section*{References}
+\refitem{1}{\RFcite}
+\refitem{2}{\CPcite}
+\refitem{3}{\basecite}
+\refitem{4}{P. J. Hammond. \emph{Lecture Notes 9, Probability, Part B}. University of Warwick, EC9A0, slide 53. \href{https://web.stanford.edu/~hammond/Probab20B.pdf\#page=53}{Lévy's continuity theorem}.}
+\end{document}

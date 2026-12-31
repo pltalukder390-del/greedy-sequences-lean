@@ -1,0 +1,262 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+% One colour per rule, with distance between repeated labels shown by arcs.
+\newcommand{\seven}[2]{%
+\begin{center}
+\begin{tikzpicture}[x=1.54cm,y=.80cm,font=\small]
+ \draw[light,line width=1pt] (0,0)--(8,0);
+ \foreach \i in {0,8}{\draw[ink,fill=white,line width=1.2pt] (\i,0) circle (4pt);}
+ \node[below=5pt,ink] at (0,0) {\(#1\)};
+ \node[below=5pt,ink] at (8,0) {\(#2\)};
+ \foreach \i/\f/\c in {1/P/accent,2/Q/rust,3/P/accent,4/R/ink,5/P/accent,6/Q/rust,7/P/accent}{
+   \fill[\c] (\i,0) circle (10pt);
+   \node[white] at (\i,0) {\(\f\)};
+   \node[below=9pt,muted] at (\i,0) {\( +\i \)};}
+ \foreach \i in {1,3,5}{
+   \draw[accent,line width=.8pt] (\i,.48) .. controls +(.52,.94) and +(-.52,.94) .. (\i+2,.48);}
+ \draw[rust,line width=.8pt] (2,.52) .. controls +(1,1.9) and +(-1,1.9) .. (6,.52);
+\end{tikzpicture}
+\end{center}}
+\newcommand{\layered}{%
+\begin{center}
+\begin{tikzpicture}[x=.91cm,y=.72cm,font=\small]
+ \foreach \j in {1,...,15}{\draw[light!68] (\j,.4)--(\j,4.4);
+   \node[muted] at (\j,-.05) {\scriptsize\(\j\)};}
+ \foreach \i/\c in {1/accent,2/rust,3/ink,4/muted}{
+   \node[\c] at (0,\i) {\(F_{\i}\)};}
+ \foreach \i/\j/\c in {1/1/accent,1/3/accent,1/5/accent,1/7/accent,1/9/accent,1/11/accent,1/13/accent,1/15/accent,2/2/rust,2/6/rust,2/10/rust,2/14/rust,3/4/ink,3/12/ink,4/8/muted}{
+   \fill[\c] (\j-.32,\i-.27) rectangle (\j+.32,\i+.27);}
+ \draw[accent] (1,1)--(15,1);
+ \draw[rust] (2,2)--(14,2);
+ \draw[ink] (4,3)--(12,3);
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 29}
+\newcommand{\running}{Sharp gaps and consecutive windows}
+\hypersetup{pdftitle={Sharp gaps and consecutive windows in greedy linear avoidance},pdflang={en}}
+\linespread{1.15}
+\begin{document}
+\setlength{\parskip}{4pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont Sharp gaps and consecutive windows\\in greedy linear avoidance\par}
+\vspace{4pt}\noindent{\large\color{accent}Two sharp triples at and above the reciprocal threshold\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+
+\lead{Abstract}
+A greedy sequence skips every value taken by a prescribed family of linear forms on consecutive windows. We prove that the optimal uniform gap bound for three nonnegative forms of coefficient sums \(2,3,s\) is \(8\), both for \(s=5\) and for \(s=6\). Our witnesses use windows of different lengths. We also characterize equality in a bound for \(r\) forms by consecutive blocks of source windows. The argument combines a known finite covering obstruction [2] with the constraints on values produced by a single increasing sequence.
+
+Start with \(a_0=1\). At each step append the smallest larger integer that keeps the enlarged list disjoint from every completed window value. Each form has at least two nonnegative integer coefficients, with both endpoints positive. The gap at \(i\) is \(a_{i+1}-a_i\).
+
+\lead{Theorem 1}
+For three forms \(P,Q,R\) with respective coefficient sums at least \(2,3,5\), all gaps are at most \(8\). Even with the three sums fixed as in either row below, the bound cannot be decreased. The indices start at zero.
+\[
+\begin{array}{ccccc}
+\toprule
+ (S_P,S_Q,S_R)& \sum_F 1/S_F&i&a_i&a_{i+1}\\
+\midrule
+ (2,3,6)&1&48&80&88\\
+ (2,3,5)&31/30&54&97&105\\
+\bottomrule
+\end{array} \tag{1}
+\]
+\seven{x}{x+8}
+\noindent The seven integers skipped after \(x\) have exactly the sources shown, in either row. Section 5 gives the coefficients. The theorem answers part of Thanh's bounded gap question [1, Chapter 12, Question 2].
+\leanitem{bound_eight, critical_sharp, above_sharp, optimal}
+\newpage
+\section{From windows to separated sets}
+Write \(F=(c_0,\ldots,c_d)\), where \(d\ge1\), \(c_j\ge0\) are integers and \(c_0c_d>0\). Each rule has its own \(d\). For any strictly increasing integer sequence \(a\), let
+\[
+  S_F=\sum_{j=0}^d c_j,\qquad
+  V_F(k)=\sum_{j=0}^d c_j a_{k+j},\qquad
+  B_F=\{V_F(k):k\ge0\}.                                      \tag{2}
+\]
+We say that \(F\) marks the integers in \(B_F\). Two elementary properties of these marks are essential.
+
+\lead{Greedy choices}
+Suppose the current list ends at \(a_i\) and we try \(y>a_i\). Any newly completed window ending at \(y\) has value strictly above \(y\), since the last coefficient is at least one and the first term contributes positively. Thus in [1, Definition 1.2] the only possible rejection comes from a window already completed before the trial. Each of finitely many rules excludes only finitely many candidates. Taking the smallest available integer gives existence at every step, and also uniqueness.
+
+For the resulting infinite sequence and \(B=\bigcup_F B_F\),
+\[
+   (a_i,a_{i+1})\cap\Int\ \subseteq B,\qquad
+   a_j\notin B\quad (j\ge0).                                  \tag{3}
+\]
+The first assertion records all the rejected trials. For the second, each completed value exceeds its own last input and bars every future choice equal to that value.
+
+\lead{Separation}
+For every input in (2), including inputs that do not follow the greedy rule,
+\[
+ V_F(k+1)-V_F(k)=\sum_{j=0}^d c_j(a_{k+1+j}-a_{k+j})\ \ge S_F. \tag{4}
+\]
+In particular every mark of a given rule comes from a unique window. Formula (4) gives a scheduling problem. If an integer interval is entirely marked, assign each position to one rule marking it. Repeated assignments to \(F\) must be at least \(S_F\) apart. The assignment discards information about the common input. Recovering this information at equality is the point of Sections 3 and 4.
+\leanitem{terms_valid, unique_terms, marked_of_gap, separation}
+\newpage
+\section{A finite covering obstruction}
+Order the rules \(F_1,\ldots,F_r\) so that
+\[
+   S_{F_j}>2^{j-1}\qquad(1\le j\le r).                           \tag{5}
+\]
+For integer endpoints write \(I(x,y)=\{z\in\Int:x<z<y\}\). We use the following result from the proof of Kawamura and Soejima [2, Theorem 17], with minimum separations increased if necessary.
+
+\lead{Lemma 2}
+If \(I(x,y)\) is entirely marked, then \(y-x\le 2^r\). Consequently every greedy gap is at most \(2^r\).
+
+\begin{proof}
+With no rules the interval must be empty. For \(r\ge1\) put \(D=2^{r-1}\). By induction, any \(D\) consecutive marked sites require a mark of \(F_r\). Suppose \(y-x>2D\). Take such a mark \(t\) among the first \(D\) sites. The next \(D\) sites \(t+1,\ldots,t+D\) still belong to \(I(x,y)\), but none can carry \(F_r\) by (4) and (5). This contradicts the same induction hypothesis. Apply (3) for the last assertion.
+\end{proof}
+
+\lead{Equality in the covering argument}
+Let \(y=x+2D\). The same argument rules out any \(F_r\) mark before \(x+D\). The first \(D\) sites therefore force \(F_r\) at the midpoint, and separation rules it out elsewhere inside. Both open halves are now extremal for the lower \(r-1\) rules. Neither half can be extended by one marked site using those rules, by Lemma 2. In particular no lower rule can mark the midpoint.
+
+Recursing on the two halves gives the unique rule at every site. The row for \(F_j\) consists precisely of
+\[
+ x+(2t+1)2^{j-1},\qquad 0\le t<2^{r-j}.                          \tag{6}
+\]
+\layered
+\noindent For \(r=4\) the horizontal axis gives the offset from \(x\). The diagram shows the forced arrangement conditional on equality.
+\leanitem{width, split_extreme, source_unique, grid, one_grid}
+\newpage
+\section{Recovering the source windows}
+\lead{Theorem 3}
+Suppose (5) holds and \(x=a_i\). Then \(a_{i+1}-a_i=2^r\) if and only if, for each \(1\le j\le r\), there is a starting index \(k_j\) such that
+\[
+ V_{F_j}(k_j+t)=x+(2t+1)2^{j-1}\quad (0\le t<2^{r-j}).           \tag{7}
+\]
+Whenever equality holds, the \(k_j\) are unique. In particular each \(j<r\) satisfies \(S_{F_j}\le 2^j\).
+
+\begin{proof}
+By (3) and (6), equality forces every value on the right of (7). Successive values in the same row differ by \(2^j\). Skipping an input window between them would cost at least \(2S_{F_j}>2^j\) by (4) and (5). Hence the indices are consecutive. Strict increase gives uniqueness, and a row with at least two entries gives the claimed upper bound on its coefficient sum.
+
+Conversely, every offset \(1\le u<2^r\) has a unique expression \(u=(2t+1)2^{j-1}\) in the ranges in (7). All intermediate integers are therefore marked and by (3) none can be chosen. Lemma 2 now gives equality.
+\end{proof}
+
+\lead{A local test}
+Write \(F=F_j=(c_0,\ldots,c_d)\), \(k=k_j\), and \(\delta_u=a_{u+1}-a_u-1\). Once \(V_F(k)=x+2^{j-1}\) is known, (7) is equivalent to
+\[
+ \sum_{\ell=0}^{d}c_\ell\,\delta_{k+t+\ell}
+             = 2^j-S_F,\qquad 0\le t<2^{r-j}-1.                 \tag{8}
+\]
+Indeed, subtract two successive equations in (7), or telescope to recover them. Every summand is a nonnegative integer. When \(S_F=2^j\), each positive coefficient forces a run of \(2^{r-j}\) consecutive input integers. When \(S_F=2^j-1\), each transition has exactly one positive contribution. It has coefficient one and input gap two. Every other positive coefficient sees gap one.
+\leanitem{forced_windows, ceiling, equality_iff, excess_criterion, dense_support, single_extra}
+\newpage
+\section{What a gap of eight requires}
+Set \(r=3\) and write \(P=F_1\), \(Q=F_2\), \(R=F_3\). Suppose \(S_P\ge2\), \(S_Q\ge3\), \(S_R\ge5\). If \(x=a_i\) and \(a_{i+1}=x+8\), Theorem 3 gives
+\[
+ S_P=2,\qquad S_Q\in\{3,4\}.                                    \tag{9}
+\]
+Every mark in the open interval now has its own source. The entries give \(z=V_F(h)\) for some \(k,u,v\).
+\[
+\begin{array}{c|ccccccc}
+\toprule
+ z-x&1&2&3&4&5&6&7\\
+\midrule
+ F&P&Q&P&R&P&Q&P\\
+ h&k&u&k+1&v&k+2&u+1&k+3\\
+\bottomrule
+\end{array} \tag{10}
+\]
+
+\lead{The first rule}
+Since both endpoints are positive, (9) forces \(P=(1,0,\ldots,0,1)\). Write \(d\) for its last index. Formula (8) gives two blocks of four consecutive integers, with
+\[
+ \begin{aligned}
+ a_k+a_{k+d}&=x+1,\\
+ a_{k+t}&=a_k+t,&a_{k+d+t}&=a_{k+d}+t\quad (0\le t\le3).
+ \end{aligned}                                                    \tag{11}
+\]
+When \(d\le3\), the two blocks overlap. There is a single run of \(4+d\) consecutive integers beginning at \(a_k\), and \(x=2a_k+d-1\). For \(P=(1,1)\), in particular, the lower endpoint \(x\) must be even and the five terms beginning at \(x/2\) must be consecutive.
+
+\lead{The other two rules}
+The \(Q\)-values differ by four. For \(S_Q=4\), every positive coordinate advances by one. For \(S_Q=3\), one coordinate of weight one advances by two and every other positive coordinate advances by one. The middle mark requires \(V_R(v)=x+4\) but there is no second mark of \(R\) here to bound \(S_R\) from above.
+
+For an accepted \(x\), it suffices to find the three initial values in the table and these prescribed advances. They imply (7), so no separate check of the right endpoint is needed.
+\leanitem{triple, triple_forced, middle_three, short_lag}
+\newpage
+\section{Two explicit witnesses}
+The following indices are zero-based, so \(a_i\) here is \(a(i+1)\) in [1]. Each row denotes a separate greedy run. We show the window arithmetic; the next section explains how the prefixes are certified.
+
+\lead{Critical triple}
+Take
+\[
+ P=(1,1),\qquad Q=(1,0,0,1,0,1),\qquad R=(4,1,0,0,1).
+\]
+At \(a_{48}=80\), use \(k=21\), \(u=11\) and \(v=7\) in (10). The five terms at indices \(21,\ldots,25\) are \(40,41,42,43,44\). Thus
+\[
+ \begin{aligned}
+ V_P(21+t)&=(40+t)+(41+t)=81+2t && (0\le t\le3),\\
+ V_Q(11)&=24+28+30=82,& V_Q(12)&=25+29+32=86,\\
+ V_R(7)&=4\cdot11+16+24=84.
+ \end{aligned}                                                    \tag{12}
+\]
+Every site from 81 to 87 is covered, and \(a_{49}=88\). The last coordinate of \(Q\) accounts for the step from 30 to 32.
+
+\lead{Supercritical triple}
+Use the longer forms
+\[
+ \begin{aligned}
+  P&=(1,0,0,0,0,1),\\
+  Q&=(1,0,0,0,1,0,0,1),\qquad R=(2,0,2,0,0,0,0,1).
+ \end{aligned}
+\]
+Now \(a_{54}=97\), with \(k=24\), \(u=14\) and \(v=10\). The blocks in (11) are disjoint. They start at \(45\) and \(53\), respectively.
+\[
+ \begin{aligned}
+ V_P(24+t)&=(45+t)+(53+t)=98+2t && (0\le t\le3),\\
+ V_Q(14)&=25+35+39=99,& V_Q(15)&=26+36+41=103,\\
+ V_R(10)&=2\cdot14+2\cdot21+31=101.
+ \end{aligned}                                                     \tag{13}
+\]
+The seven consecutive marks imply \(a_{55}=105\). This proves sharpness in Theorem 1 for each fixed triple of sums. It does not require any claim about the frequency of the gap.
+\leanitem{critical_jump, above_jump, critical_slopes, above_slopes, optimal}
+\newpage
+\section{Verifying the finite prefixes}
+The following rows include both endpoints of the claimed gaps. Entries are read from left to right and then down. The first list ends at index 49 and the second at index 55.
+
+\notehead{\(S=(2,3,6)\)}
+\[
+\begin{array}{*{13}{r}}
+1&2&4&5&7&8&10&11&16&17&22&24&25\\
+26&28&29&30&32&34&36&37&40&41&42&43&44\\
+45&47&48&50&53&55&56&60&61&63&64&65&67\\
+68&69&71&72&74&75&76&78&79&\mathbf{80}&\mathbf{88}
+\end{array}
+\]
+\notehead{\(S=(2,3,5)\)}
+\[
+\begin{array}{*{14}{r}}
+1&2&3&4&5&6&8&9&11&13&14&16&21&22\\
+25&26&28&31&35&36&37&39&41&43&45&46&47&48\\
+49&53&54&55&56&59&62&64&65&66&68&71&73&74\\
+75&79&80&82&84&87&88&91&93&94&95&96&\mathbf{97}&\mathbf{105}
+\end{array}
+\]
+For a proposed prefix \(b_0,\ldots,b_n\) of positive integers, begin with \(T_0=\varnothing\). Let \(d_F\) denote the last index of \(F\), and evaluate (2) on \(b\). For \(0\le i<n\), form
+\[
+ T_{i+1}=T_i\cup\{V_F(i-d_F):d_F\le i\}.                       \tag{14}
+\]
+This adds precisely the windows ending at index \(i\). Check \(b_0=1\) and, for each \(i<n\),
+\[
+ b_i<b_{i+1},\qquad b_{i+1}\notin T_{i+1},\qquad
+ I(b_i,b_{i+1})\subseteq T_{i+1}.                                \tag{15}
+\]
+Induction using Section 1 shows the list is the true prefix. In Lean the sets are represented by natural numbers, with bit \(z\) set for each marked \(z\). A separate proof checks the recurrence (14) and identifies every positive bit with a completed window. The kernel verifies (14) and (15) on the supplied data.
+
+The integers \(80\) and \(97\) are the first left endpoints of gaps of eight in their respective lists. The finite checks establish attainment. The upper bound itself applies to the whole infinite run by Lemma 2.
+\leanitem{Recorded.bit, tested_of_bits, tested_prefix, critical_test, above_test}
+\newpage
+\section{Scope and independent checks}
+Thanh [1, Observation 2.2] records 19 critical tests with maximum observed gap 9. The data file \code{scan_gap_k.json} accompanying [1] already reports gaps of eight for sums \((2,3,5)\) and \((2,3,6)\), for example at rows 2 and 844 (one-based). The witnesses here use different coefficients. Theorem 1 concerns a class specified by three separate lower bounds. A critical triple with sums \(2,4,4\) does not satisfy them. We give no classification for all families with reciprocal sum at least one, and make no assertion of sharpness for \(r\ge4\).
+
+The covering bound and its induction are from [2]. It also follows from [3, Theorem 3.3(ii)]. On a path with \(2^r\) vertices take packing distances \(s_j=2^{j-1}\), where equal colors must be at distance greater than \(s_j\). The path needs \(r+1\) colors. A completely marked block of this length would give a coloring with \(r\) colors by (4) and (5). Our additional constraints (7) and (8) come from the source windows. Actual attainment in (12) and (13) requires the greedy prefix checks.
+
+\notehead{Reproduction}
+The namespace \code{Greedy.Spacing} uses lists in reverse order \(F_r,\ldots,F_1\). The two explicit lists use \code{vector}, which appends a final coefficient of one. The general theorems allow any positive last coefficient.
+\begin{quote}\small
+\code{lake -f Proofs.lean build FollowUp.SpacingResult}
+\end{quote}
+The independent replay through integer \(10^6\) retains \(542\,844\) and \(536\,799\) terms and finds five and three gaps of eight, respectively. It checks the unique sources and the two blocks in (11) each time. Among the 560 unordered triples of distinct two-entry vectors from \(\{1,2,3,4\}^2\), nine are critical. Six obey (5). Through integer \(16\,384\) their largest gap is six. These short tests are separate from the longer experiments in [1].
+
+\notehead{References}
+\refitem{1}{\voltwo}
+\refitem{2}{A. Kawamura and M. Soejima. \emph{Simple strategies versus optimal schedules in multi-agent patrolling}. Theoretical Computer Science 839 (2020), 195--206. \href{https://doi.org/10.1016/j.tcs.2020.07.037}{doi:10.1016/j.tcs.2020.07.037}. See also \href{https://arxiv.org/pdf/1411.6853\#page=16}{Theorem 17 and its proof}.}
+\refitem{3}{G. Boruzanlı Ekinci, C. Bujtás, D. Gözüpek and A. Gür. \emph{S-packing chromatic critical paths and cycles}. \href{https://arxiv.org/abs/2604.02267}{arXiv:2604.02267}, 2026.}
+\end{document}

@@ -1,0 +1,454 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\lagtitle}{Minimal automata for two-term greedy exclusions}
+\newcommand{\lagcount}{\mathcal{N}}
+\newcommand{\Ctest}{\mathsf C}
+\newcommand{\Mtest}{\mathsf M}
+\newcommand{\Stest}{\mathsf S}
+\newcommand{\Dtest}{\mathsf D}
+\newcommand{\hit}{\mathsf H}
+\newcommand{\roff}{\mathcal R}
+\newcommand{\reskey}{\mathcal K}
+\newcommand{\zerorec}{\mathsf Z}
+\newcommand{\tword}[1]{\langle #1\rangle}
+\newcommand{\markplot}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.75cm,font=\small]
+ \fill[accent!7] (-.47,-1.52) rectangle (6.47,.54);
+ \foreach \j in {-3,...,8}{
+  \node[above,muted] at (\j,.51) {\(\j\)};
+  \foreach \r in {0,-1}{
+   \draw[muted!40] (\j-.44,\r-.40) rectangle (\j+.44,\r+.40);}}
+ \foreach \r in {0,-1}{\fill[accent] (6,\r) circle (.122);}
+ \fill[rust] (-3,-1) circle (.122);
+ \node[anchor=east] at (-3.62,0) {\(n=3\)};
+ \node[anchor=east] at (-3.62,-1) {\(n=30\)};
+ \draw[accent,thick] (-.47,-1.56) -- (6.47,-1.56);
+ \node[muted] at (3,-2.08) {\(0\le j<7\)};
+ \draw[rust,-{Stealth[length=1.6mm]}] (-3,-1.60) -- (-3,-2.03) -- (-2.60,-2.03);
+ \node[anchor=west,rust] at (-2.61,-2.03) {\(207\)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 15}
+\newcommand{\running}{Two nonzero coefficients}
+\hypersetup{pdftitle={Minimal automata for two-term greedy exclusions},pdflang={en}}
+\linespread{1.17}
+\begin{document}
+\setlength{\parskip}{4pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{20}{24}\selectfont\lagtitle\par}
+\vspace{3pt}\noindent{\large\color{accent}A nine-state bound and the first change on the diagonal\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+
+\lead{Abstract}
+Take positive integers \(u,v,d\). Form an increasing sequence by always choosing the least available positive integer and excluding \(u a_i+v a_{i+d}\) once the two terms have appeared. In base \(s=u+v\), we determine the minimal automaton whenever \(d<s\). It has between three and nine states. Every size occurs, and suffixes of length at most three separate the states. Both upper bounds are sharp. We also determine the size for \(u=v\ge2\) at \(d=s\) and prove the two size criteria with a unit coefficient for arbitrary lags. The proofs have been formalized in Lean.
+
+\section{The question and the main results}
+Start at \(a_0=1\). Each exclusion is permanent. Since its value is strictly larger than \(a_{i+d}\), no choice is ever revoked. A finite stage excludes only finitely many numbers, so the rule gives a unique infinite sequence. Put \(\hit(n)=1\) when \(n\ge0\) is missing and \(0\) otherwise. In particular \(\hit(0)=1\).
+
+We write \(\lagcount(u,v,d)\) for the minimum number of states of a complete deterministic automaton accepting precisely the words that represent terms. Digits are read most significant first. Leading zeroes are allowed, and the empty word represents zero. Complementing the output preserves this minimum.
+
+Thanh proves automaticity for a much broader class [1]. His second volume gives exact finite computations and asks for an explanation of their sizes [2, Observation 3.13 and Question 3 of Section 12.1]. Here are the diagonal values for every \(t\ge2\).
+\[
+\begin{array}{c|cccc}
+d&1&2&3\le d<2t&2t\\\hline
+\lagcount(t,t,d)&3&6&7&10+\ind{t=2}
+\end{array}
+\]
+The general formula below covers unequal coefficients as well. The question about all longer lags and forms with more nonzero coefficients remains open here.
+\leanitem{Greedy.Lag.diagonal}
+
+
+\newpage
+\section{The formula below the coefficient sum}
+\lead{Theorem 1}
+Suppose \(1\le d<s=u+v\). Divide \(vd\) by \(s-1\) with a strictly positive remainder and put
+\[
+ vd=(s-1)A+R,\quad 1\le R\le s-1,\qquad E=\ind{R<d}.
+\]
+Define the following four conditions and a possible identification with the initial state.
+\[
+\begin{array}{ll}
+P=[R+v\ge s],& M=[R+v<s+d+E],\\
+Q=[R<d],&N=[R+v\le d],\\
+Z=[A=0,\ R+v=s]=[u=vd].&
+\end{array}
+\]
+In brackets a true statement has value one. The following disjoint rows give the exact minimum. The proof occupies Sections 3--7.
+\[
+\renewcommand{\arraystretch}{1.24}
+\begin{array}{ll|c}
+\multicolumn{2}{c|}{(P,M,Q,N,A)}&\lagcount(u,v,d)\\\hline
+Q & P &9\\
+Q &\neg P,\ A=1&6\\
+Q &\neg P,\ A\ge2&7+N\\\hline
+\neg Q &\neg P&4+\ind{A>0}\\
+\neg Q & P,\ \neg M&4+\ind{d>1}\\
+\neg Q & P,\ M,\ A=0&4+\ind{d>1}-Z\\
+\neg Q & P,\ M,\ A>0&6+\ind{d>2}
+\end{array}
+\]
+For example, \(u=2,v=4,d=3\) gives \(s=6,A=2,R=2\). Both \(P\) and \(Q\) hold, giving nine states. At \(v=d=2\), increasing \(u\) from \(3\) to \(4\) changes the answer from five to four because \(Z\) becomes true.
+
+\lead{Theorem 2}
+For fixed \(s\ge2\), vary \(u,v,d\) subject to the hypotheses of Theorem 1. The size \(3\) occurs exactly for even \(s\). All other attainable sizes are specified by their least base in the following table. Once attained, each of them occurs at every larger base.
+\[
+\begin{array}{c|rrrrrr}
+\lagcount &4&5&6&7&8&9\\\hline
+s_{\min}&3&4&3&4&8&6
+\end{array}
+\]
+In particular nine states are already possible in base six, while eight first occur in base eight. Section 8 supplies uniform witnesses.
+\leanitem{Greedy.Lag.Below.below}
+\leanitem{Greedy.Lag.Below.attained_iff}
+
+
+\newpage
+\section{Two tests for a missing number}
+All positive missing numbers, in order, are \(u a_i+v a_{i+d}\). Indeed, a skipped integer has already been excluded, and an exclusion comes before the excluded value can be selected. Consecutive missing numbers differ by at least \(s\). The first \(d+1\) terms are \(1,\ldots,d+1\), so the first positive hole is
+\[
+ h=s+vd.
+\]
+For an integer interval \(I\), write \(H(I)\) for the assertion that \(I\) contains a positive hole. Below the critical lag define two predicates on integer arguments.
+\[
+ \Ctest(x)=[x>0]\land\neg H([x,x+d]),\qquad
+ \Mtest(x)=[x>0]\land H([x+1,x+d]).
+\]
+The test \(\Mtest(x)\) implies that \(x\) and \(x+d+1\) are present. A hole at either endpoint would be within \(d<s\) of a second hole. Thus if \(x=a_i\), the term \(a_{i+d}\) equals \(x+d\) in the first case and \(x+d+1\) in the second. These cases exhaust all terms \(x\).
+
+Consequently the positive holes are given by the two rows below. The residues are different modulo \(s\), since \(0<v<s\). Each row therefore gives an equivalence for every positive argument \(x\).
+\[
+\begin{array}{rcl}
+ \hit(sx+vd)=1&\Longleftrightarrow& \Ctest(x),\\
+ \hit(sx+vd+v)=1&\Longleftrightarrow& \Mtest(x).
+\end{array}\tag{1}
+\]
+
+\subsection{The amount of information on either side}
+Set \(B=d-A+E,\ W=R-A,\ L=W+v-s\). We use the identities and inequalities
+\[
+ vd=sA+W,\quad 0\le A<\min(v,d),\quad B\ge1,\quad A+B=d+E<s.
+\]
+The bound on \(A\) follows by comparing \(vd\) with \((s-1)\min(v,d)\) and using \(R>0\). If \(d=s-1\) then \(R=s-1\), so \(E=0\). This proves the last strict inequality even at the endpoint. The two offsets satisfy
+\[
+ -s<L<W<L+s,\qquad -A<W<s .
+\]
+\leanitem{Greedy.Lag.Law.triple}
+\leanitem{Greedy.Lag.Below.realize}
+\leanitem{Greedy.Lag.Below.Shape.extent}
+
+
+\newpage
+\section{A finite record for a prefix}
+For \(n>0\), retain \(\hit(n)\) and the set of positions \(j\) where \(\hit(sn+j)=1\) in the half-open band
+\[
+                     -A\le j<s+B. \tag{2}
+\]
+Only five positions can occur. In the table \(x=n-A\). The last column tells when the position lies in (2).
+\[
+\begin{array}{c|r|c|c}
+ &j&\hit(sn+j)=1&j\in[-A,s+B)\\\hline
+p&L&\Mtest(x-1)&P\\
+c&W&\Ctest(x)&1\\
+m&L+s&\Mtest(x)&M\\
+q&W+s&\Ctest(x+1)&Q\\
+r&L+2s&\Mtest(x+1)&N
+\end{array}\tag{3}
+\]
+Indeed, after adding \(A\) to the offsets, the two progressions in (1) start modulo \(s\) at \(R\) and \(R+v\). The required interval is now \([0,s+d+E)\). Its possible entries are \(R,R+s\) and \(R+v-s,R+v,R+v+s\). Comparing their endpoints gives (3), including the strict upper endpoint. All numbers tested in (2) are positive.
+
+\lead{Appending a digit}
+For \(n'=sn+i\), \(0\le i<s\), the bit \(\hit(n')\) is in the record. Apply (3) with \(x'=sn+i-A\). We have \(x'-1>0\), since \(A<d<s\). The first three tests require only offsets from \(i-A\) to \(i-A+d\). The final two, when used, require at most one further site and imply \(E=1\). The largest required offset is at most \(s-1+B\). Hence equal records have equal successors. For the separate initial record use (3) directly for \(1\le i<s\), since \(i+d<h\) and any active extra site is also before \(h\). A zero digit fixes the initial record.
+
+\lead{The possible merger}
+When \(Z=1\), one has \(A=L=0\). At a positive hole \(n\) precisely \(p\) is marked, at offset zero. In fact \(\Mtest(n-1)\) holds and spacing makes \(\Mtest(n)\) false. The band contains no other mark. Digit zero returns to this same record. Each positive digit gives a present number with only \(c\) marked, exactly as from the initial record. Thus these records can be identified. Necessity is proved in Section 6.
+\leanitem{Greedy.Lag.Below.Realizes.exact}
+\leanitem{Greedy.Lag.Below.Realizes.child}
+
+
+\newpage
+\section{Recovering the record with three digits}
+The output after a suffix of length \(k\) with value \(j\) is the complement of \(\hit(s^k n+j)\), for \(0\le j<s^k\). If two words reach the same state in any recognizer, every common suffix gives equal outputs. We show that equality for \(k=0,1,2,3\) already forces equality of the records, after the possible merger.
+
+\lead{Extension lemma}
+Write \(X\sim_I Y\) if \(\hit(X+i)=\hit(Y+i)\) for all integer offsets \(i\in I\). Suppose \(D\ge d,\ \ell\le0,\ r\ge D\) and \(X+\ell,Y+\ell>0\). Then
+\[
+\begin{aligned}
+ X&\sim_{[0,D)}Y,\qquad sX\sim_{[b,c)}sY,\\
+ b&\le s\ell+vd,\qquad s(r-d-1)+vd<c
+ \quad\Longrightarrow\quad X\sim_{[\ell,r)}Y .
+\end{aligned}\tag{4}
+\]
+Indeed (1) makes the clean tests agree on every window \([i,i+d]\subseteq[\ell,r)\). To extend agreement by one site, choose such a window with that site as the new left or right endpoint. The other \(d\) sites already agree. If the new bits differed, spacing would force all other sites in the window containing the hole to be present. The other window would then be clean, a contradiction. Repeat to both boundaries.
+
+\lead{Two applications}
+Let \(n,m>0\) agree on the four suffix lengths. Set \(J=\min(0,1-A)\). First apply (4) to \(X=s^2n,Y=s^2m,D=s^2\), with the given length-three interval \([0,s^3)\). This extends the length-two agreement to \([J,s^2+B-1)\). Then use this extended interval to enlarge the length-one agreement to (2). The four endpoint checks, with \(D=s^2\) in the first row and \(D=s\) in the second, are
+\[
+\begin{array}{ll}
+0\le sJ+vd,& sD+W+s(E-2)<sD,\\
+J\le W,& sD+W+s(E-1)<sD+B-1.
+\end{array}
+\]
+These follow from \(1-A\le W<s\), \(B\ge1\) and \(W<B-1\) when \(E=1\). All lower endpoints represent positive numbers. Together with the empty suffix this recovers the entire record.
+\leanitem{Greedy.Lag.Below.Realizes.enlarge}
+\leanitem{Greedy.Lag.Below.Realizes.recover}
+
+
+\newpage
+\section{The initial state and sharpness}
+Suppose \(n>0\) agrees with zero for all suffixes of length at most three. Then \(n\) and \(sn\) are holes, so \(n\ge h\). In (3), the test \(\Ctest(n-A)\) fails because its interval contains \(n\). The last three offsets are positive, so the mark at zero forces \(L=0\). If \(A>0\), then \(\Mtest(n-A)\) holds, giving a hole at \(sn+s\). The interval \([s-d,s]\) is clean, whereas its translate by \(sn\) contains this hole. By (1) the two outputs differ on the length-two suffix with value
+\[
+                s(s-d)+vd\in(0,s^2).
+\]
+Thus \(A=L=0\), precisely the identification made in Section 4. Each reachable record needs its own state. Conversely the digit rule there gives a recognizer on these records, establishing minimality.
+
+\subsection{Why two digits can fail}
+Take \((u,v,d)=(2,5,4)\). Then \(s=7,\ h=27,\ A=3,\ B=2\). Compare the two present numbers \(3\) and \(30\). The dots give the holes at \(7n+j\). Only the shaded part is visible after a single digit.
+\markplot
+For either prefix, the second digit can hit a hole only at \(4\) or \(6\). With first digit \(i\), these tests use the ranges \([i-2,i+1]\) and \([i-2,i+2]\) of the displayed offsets. Neither sees \(-3\). At offset \(-1\) on the next scale, however, the clean test uses \([-3,1]\), so \(146\) is missing and \(1469\) is present. Applying the second row of (1) reveals this difference with the suffix \(\tword{0,0,4}\).
+\[
+ \hit(7^3\cdot3+4)=\hit(1033)=1,\qquad
+ \hit(7^3\cdot30+4)=\hit(10294)=0.
+\]
+\leanitem{Greedy.Lag.Below.Realizes.separate}
+\leanitem{Greedy.Lag.Below.Sharp.sharp}
+
+
+\newpage
+\section{Counting without a search through the sequence}
+Use six bits in the order \((\hit(n),p,c,m,q,r)\) of (3), masking the indicated entries by \(P,M,Q,N\). Keep a separate symbol \(\zerorec\) unless \(Z=1\), when it means \((1,1,0,0,0,0)\). Put \(x=n-A\). For \(1\le n<A\) the record is all zero. If \(n=A>0\) only the \(q\) bit can be set, with value \(Q\). Both conclusions follow from \(h\ge s+d\).
+
+For \(x>0\) the interval \([x,x+d+E]\) contains at most one hole. When it contains none, the record is \((0,0,1,0,Q,0)\), realized at \(x=1\). A hole at \(x+g\), \(0\le g\le d+E\), gives the following bits.
+\[
+\begin{array}{c|cccccc}
+&\hit(n)&p&c&m&q&r\\\hline
+T(g)&[g=A]&P[g<d]&[g=d+1]&M[1\le g\le d]&Q[g=0]&N[g\ge2]
+\end{array}
+\]
+In this case \(x\ge h-d-E>1\), so no positivity test is lost. Each row \(T(g)\) occurs by taking \(x=h-g\). To form the set of distinct rows it suffices to use
+\[
+       g\in\{0,1,A,\alpha,d,d+E\},\quad
+       \alpha=\begin{cases}d-1&A=1,\\1&A\ne1.\end{cases}
+\]
+Indeed an omitted \(g\) has \(2\le g<d\) and \(g\ne A\). If \(N\) holds then \(P\) fails, giving \(T(g)=T(d)\). Otherwise \(T(g)=T(\alpha)\).
+
+\lead{Finite count}
+Replace \(A,d\) in this list and the bits by \(\min(A,2),\min(d,3)\), holding the five conditions fixed. This preserves \(A<d\), the equalities at zero and one, and all comparisons in the six displayed choices of \(g\). The following restrictions suffice.
+\[
+\begin{aligned}
+ &P\lor M,\quad Q\Rightarrow(A\ge1\land M),\quad P\land Q\Rightarrow A\ge2,\\
+ &N\Rightarrow(Q\land\neg P\land d\ge3),\qquad Z\Rightarrow(A=0\land P\land M).
+\end{aligned}
+\]
+To see why \(P\land Q\) forces \(A\ge2\), note that \(Q\) first gives \(vd>R\), so \(A>0\). Then \(A=1\) would give \(u d=(d-1)(s-1)+d-R\), so \(u\ge d\), against \(u\le R<d\). The others follow from the definitions. Loop over \(4\cdot3\cdot2^5=384\) tuples and count distinct rows for those passing the restrictions. This gives the table in Section 2. The kernel checks the full loop.
+\leanitem{Greedy.Lag.Below.Realizes.roster}
+\leanitem{Greedy.Lag.Below.table_checked}
+
+
+\newpage
+\section{Fixed bases and the diagonal}
+\lead{Proof of Theorem 2}
+The formula shows that three states require \(d=1\) and \(Z=1\), hence \(u=v\). Conversely these parameters give three states. In the other cases take \(u=s-v\) and use the following choices, where \(b=\lceil s/2\rceil\). The last two columns show the division used in Theorem 1.
+\[
+\begin{array}{c|r|cc|cc}
+\lagcount&s_{\min}&v&d&A&R\\\hline
+4&3&1&1&0&1\\
+5&4&s-1&2&1&s-1\\
+6&3&2&b&1&2b-s+1\\
+7&4&2&s-1&1&s-1\\
+8&8&3&s-3&2&s-7\\
+9&6&s-2&b&b-1&s-1-b
+\end{array}
+\]
+For example the last row has \(R<d\) and \(R\ge2=s-v\), while the preceding row has \(R+v=s-4\le d\). The exclusions below the listed thresholds need only the bases \(2,\ldots,7\). Substituting \(1\le v,d<s\) gives the following complete sets, a total of \(91\) substitutions.
+\[
+\begin{array}{c|l@{\quad}c|l}
+s&\lagcount&s&\lagcount\\\hline
+2&3&5&4,5,6,7\\
+3&4,6&6&3,4,5,6,7,9\\
+4&3,4,5,6,7&7&4,5,6,7,9
+\end{array}
+\]
+
+\subsection{Equal coefficients below the threshold}
+Take \(u=v=t\ge2\). At \(d=2k<2t\) we have \(A=R=k\), so \(Q\) holds and \(P,N\) fail. This gives six states for \(k=1\) and seven thereafter. At \(d=2k+1<2t\), the quotient and remainder are \(k,t+k\). Then \(P,M\) hold and \(Q\) fails. The answer is three for \(k=0\) and seven for \(k\ge1\). This proves the diagonal formula up to the last entry. For general coefficients and \(d=1\) one has \(A=0,R=v\), yielding three states if \(u=v\) and four otherwise.
+\leanitem{Greedy.Lag.Below.spectrum}
+\leanitem{Greedy.Lag.Below.three_iff}
+\leanitem{Greedy.Lag.Edge.adjacent}
+
+
+\newpage
+\section{The change at the critical lag}
+Take \(u=v=t\ge2\) and \(d=s=2t\). For an integer \(x>0\), retain \(\Ctest(x)\) from Section 3 and define
+\[
+\begin{aligned}
+\Stest(x)&=[\hit(x)=0]\land H([x+1,x+s])\land[\hit(x+s+1)=0],\\
+\Dtest(x)&=[\hit(x+1)=\hit(x+s+1)=1].
+\end{aligned}
+\]
+All three tests are false for \(x\le0\). They give the cases \(a_{i+d}-x=s,s+1,s+2\), respectively, when \(x=a_i\). Indeed the interval \([x+1,x+s]\) can lose at most one number. If it loses one and \(x+s+1\) is also missing, spacing forces the first loss to be \(x+1\). Conversely \(\Dtest\) forces \(x\) and \(x+s+2\) to be present.
+
+All positive holes are multiples of \(t\). A positive prefix \(n\) has record \((\hit(n),f_{-1},f_0,f_1,f_2,f_3)\), with \(f_j=\hit(2tn+jt)\). The root is separate. For a child \(m=2tn+i\) set \(x=m-t\). Dividing the exclusions by \(t\) separates even and odd outputs and gives the following updates.
+\[
+\begin{array}{c|c}
+ j& f_j(m)\\\hline
+ -1&\Stest(x-1)\\
+ 0&\Ctest(x)\lor\Dtest(x-1)\\
+ 1&\Stest(x)\\
+ 2&\Ctest(x+1)\lor\Dtest(x)\\
+ 3&\Stest(x+1)
+\end{array}\tag{5}
+\]
+For example an even quotient \(2m\) comes from \(2x+s\) or \(2(x-1)+s+2\). This last possibility accounts for the extra test at the critical lag.
+
+Write \(i=bt+j\) with \(b\in\{0,1\}\), \(0\le j<t\) and put \(y=2tn+bt\). For \(n>0\) every position queried in (5) is strictly between \(y-2t\) and \(y+3t\). Only \(y-t,y,y+t,y+2t\) can be missing. They are four consecutive entries of the old record, which also determines \(\hit(m)\). At the root, digit zero fixes the root and a positive digit \(i<2t\) leads to
+\[
+                 (0,0,[t<i],0,[t\le i],0).
+\]
+This follows by applying (5) below the first hole \(2t+2t^2\).
+\leanitem{Greedy.Lag.Law.cases_step}
+\leanitem{Greedy.Lag.Law.wide_trans}
+
+
+\newpage
+\section{Ten states, with one exception}
+Here is a finite certificate for (5). Put \(a=t-1,\ b=t+1,\ e=2t-1\) on this page. Each angle bracket contains individual base-\(2t\) digits. Read the seven missing bits in the last column using the suffixes
+\[
+  \varepsilon,\quad \tword{0},\quad\tword{t},\quad
+  \tword{0,0},\quad\tword{0,t},\quad\tword{e,0},\quad\tword{e,t}.
+\]
+The final row is included only for \(t=2\). The middle column exhibits a word reaching the indicated record from the root.
+\[
+\begin{array}{c|c|c}
+(\hit,f_{-1},f_0,f_1,f_2,f_3)&w&(\hit(wz))_{z}\\\hline
+\zerorec&\varepsilon&1101010\\
+000000&\tword{1}&0001010\\
+000010&\tword{t}&0001001\\
+000101&\tword{t,t}&0010100\\
+001001&\tword{t,a}&0100110\\
+001010&\tword{b}&0100101\\
+010010&\tword{b,a}&0000001\\
+010100&\tword{t,a,a}&0011001\\
+010101&\tword{t,b}&0011000\\
+110101&\tword{t,a,0}&1011000\\\hline
+110100&\tword{b,0}\ (t=2)&1011001
+\end{array}
+\]
+All signatures are distinct. To verify closure, split a digit as in Section 9. In each half, the tests in (5) depend only on whether the offset \(j\) equals one of \(0,1,t-2,t-1\). This follows by comparing the four possible holes with the endpoints in (5). For instance, \(\Stest(x)\) checks whether \(y\) or \(y+t\) is missing, excluding a hole at \(y-t\) when \(j=0\) and one at \(y+2t\) when \(j=t-1\).
+
+Thus \(t=2,3,4,5\) exhaust the possible coincidences and interior cases. For each of those values, apply (5) to every row and every digit, checking membership in the first column. Starting at the root, three rounds of the same operations reach the entire column, since one may pad by zeroes. Reading the seven suffixes gives the last column. The Lean certificate performs these checks and transfers them to every larger \(t\) by matching the four distinguished offsets and any remaining interior offset. This proves the critical entry in Section 1.
+\leanitem{Greedy.Lag.big_certificates}
+\leanitem{Greedy.Lag.Law.critical}
+
+
+\newpage
+\section{Unit coefficients at arbitrary lags}
+\lead{Theorem 3}
+For positive parameters the following two equivalences hold, the second under the additional assumption \(d\ge2\).
+\[
+\begin{aligned}
+ \lagcount(u,1,d)=4&\quad\Longleftrightarrow\quad u\ge\max(d,2),\\
+ \lagcount(1,v,d)=5&\quad\Longleftrightarrow\quad v\ge d+1\quad(d\ge2).
+\end{aligned}
+\]
+
+If \(d<s\), substitution in Theorem 1 suffices. For \(v=1\) we get \(A=0,R=d\). For \(u=1\) we have \(A=d-1,R=v\), so for \(d\ge2\) the size is five when \(d<v\), six when \(d=v=2\) and seven when \(d=v>2\). It remains to prove that for \(d\ge s\) the respective lower bounds are five and six.
+
+\subsection{Three progressions of holes}
+Assume \(s\ge3,\ d\ge s\) and \(v\in\{1,s-1\}\). Write \(Y(x,e)=sx+v(d+e)\). The three rows below consist entirely of positive holes, with integer variables.
+\[
+\begin{array}{r|l}
+ e&x\\\hline
+ 0&1\le x<h-d\\
+ 1&x=h-d+j,\quad 0\le j\le s-2\\
+ 2&x=h-d+s-1+j,\quad 0\le j\le\min(s-2,d-s)
+\end{array}\tag{6}
+\]
+Indeed \(h\ge s+d\) and every positive number below \(h\) is present. This gives the first row, including \(h,h+s\). No other holes occur between these two or in the following \(s-1\) positions. Counting from rank one, \(h+1+j\) has rank \(h+j\) and \(h+s+1+j\) has rank \(h+s-1+j\) for \(0\le j\le s-2\). Subtracting \(d\) from the ranks gives the second and third rows, where \(x<h\) as required.
+
+Each block \([sn,sn+s)\), \(n>0\), has at most one hole. The three residues \(r_e=v(d+e)\bmod s\) are distinct. Two consecutive entries of a row in (6) have consecutive parent prefixes \(\floor{Y/s}\), at least one of which is present. Thus the first two rows furnish present prefixes marked at \(r_0,r_1\), and the third does so at \(r_2\) when \(d>s\). They differ from one another after one digit and from the present prefix \(1\), whose block has no hole. Zero differs from all of them on the empty word.
+\leanitem{Greedy.Lag.Edge.Data.second_shift}
+\leanitem{Greedy.Lag.Edge.Params.separate}
+
+
+\newpage
+\subsection{The fifth and sixth states}
+For \(d=s\), row \(2\) of (6) has just \(x=h-1\). If \(v=1\), then \(Y(h-1,2)=sh+2\), so the prefix \(h\) is missing but differs from zero on digit \(2\). This proves the five-state lower bound also in this case. If \(v=s-1\), the same entry has parent \(h+s-1\), a present number. Thus in the latter case all three residues have present parents even when \(d=s\).
+
+We now need a sixth state only when \(v=s-1\). For \(d=s,s+1\), use \(j=1\) in the middle row of (6). This gives
+\[
+ Y(h-d+1,1)=sh+2s-d-1,\qquad 0<2s-d-1<s.
+\]
+The missing prefix \(h\) therefore differs from zero and from all four present prefixes.
+
+For \(d\ge s+2\), put \(q=\floor{h/s}\) and \(n=\lceil q/s\rceil\). Here \(h=s+(s-1)d\) gives \(q>s\) and \(h>s+d\). We have
+\[
+ n\ge2,\quad s(n-1)<q\le sn,\quad n+1\le q .
+\]
+The last inequality follows from \(s(n-1)\ge3(n-1)\ge n+1\). Both \(n-1\) and \(n\) are present, with empty first-digit blocks since \(s(n+1)\le h\). Let \(r=h-sq\). At suffix length two,
+\[
+ s^2(n-1)+r<h,\qquad s^2 n+r=h+s(sn-q).
+\]
+The right-hand number is a hole by row \(0\) of (6), since \(0\le sn-q<s\) and \(h-d>s\). Replacing the single empty block by this pair gives the required sixth state. This establishes the long-lag bounds for all bases at least three.
+\leanitem{Greedy.Lag.Edge.Data.five}
+\leanitem{Greedy.Lag.Edge.Data.blanks}
+\leanitem{Greedy.Lag.Edge.Data.six}
+
+
+\newpage
+\subsection{The binary case}
+Now \(u=v=1,\ d\ge2\). Put \(h=d+2\). The first two holes are \(h,h+3\), from the pairs \((1,d+1)\) and \((2,d+3)\). When \(h\ge16\), use these six prefixes.
+\[
+ 0,\quad 1,\quad \floor{h/8},\quad \floor{h/4},\quad
+ \floor{h/2},\quad \floor{(h+3)/2}.
+\]
+Apart from zero they are present and strictly increasing. For \(k=3,2,1\) append the \(k\) low bits of \(h\) to \(\floor{h/2^k}\). This distinguishes it from all earlier positive prefixes, whose outputs still lie below \(h\). The last prefix is distinguished from the positive prefixes through \(\floor{h/4}\) using the last bit of \(h+3\). The final two prefixes have holes at opposite digits since the holes differ by three, and neither block can contain both digits as holes.
+
+For \(2\le d\le13\), use the sets \(S_d\) below. For each \(x<y\) in the same set, at least one of the seven suffixes of length at most two gives different bits.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+d&S_d&d&S_d\\\hline
+2&\{0,1,2,3,4,7\}&8&\{0,1,2,5,6,10\}\\
+3&\{0,1,2,4,8,10\}&9&\{0,1,2,5,7,14\}\\
+4&\{0,1,3,4,6,11\}&10&\{0,1,3,6,7,12\}\\
+5&\{0,1,3,5,7,8\}&11&\{0,1,3,6,8,16\}\\
+6&\{0,1,2,4,5,11\}&12&\{0,1,3,7,8,14\}\\
+7&\{0,1,2,4,6,9\}&13&\{0,1,3,7,9,15\}\\
+\end{array}
+\]
+For a direct check, generate the greedy sequence through the integer \(35\). For each pair test \(2^k x+j,2^k y+j\) with \(0\le k\le2,\ 0\le j<2^k\), ignoring tests exceeding \(35\). This suffices for all pairs. The Lean verifier also checks the proposed terms. Starting with \(a_0=1\), the increment at step \(i\) is two exactly when
+\[
+      \exists j\ge0,\qquad j+d\le i,\qquad a_j+a_{j+d}=a_i+1.
+\]
+Otherwise it is one, since adjacent integers cannot both be holes. This gives six distinct states for all binary lags under discussion and finishes Theorem 3.
+\leanitem{Greedy.Lag.Edge.Binary.certified}
+\leanitem{Greedy.Lag.Edge.Binary.binary}
+\leanitem{Greedy.Lag.Edge.observation}
+
+
+\newpage
+\section{Reproduction and scope}
+For each rule we built the automaton from (3) or (5), enumerated its reachable records and minimized by successive refinement of the output partition. We compared the results with the archive in [2] and ran a separate simulation using the original greedy rule. To check the shape theorem, run
+\begin{center}
+\code{lake -f Proofs.lean build FollowUp.ShapeTheorem}
+\end{center}
+For \(1\le u,v,d\le8\) there are \(428\) cases with \(d<s\). Their counts by minimal size are
+\[
+\begin{array}{c|rrrrrrr}
+\lagcount&3&4&5&6&7&8&9\\\hline
+\#&8&97&100&35&159&10&19
+\end{array}
+\]
+All \(428\) and the three critical diagonal entries with \(t\ge2\) match the published sizes. Direct simulation agrees at all \(431\cdot65536=28\,246\,016\) positions checked across these machines. Another \(49\) entries satisfy the long-lag lower bounds. No exact value for those \(49\) is inferred from a lower bound.
+
+\lead{Formalization}
+Within the project, \code{lake -f Proofs.lean build} builds the library. The modules \code{LagModel} and \code{LagMinimal} specify the greedy law and minimization over all finite state types. The principal entry points under \code{FollowUp} are \code{ShapeTheorem}, \code{ShapeSpectrum}, \code{ShapeSharp}, \code{LagDiagonal} and \code{EdgeTheorem}. The finite comparisons are independent of the Lean proofs.
+
+\lead{Related work}
+The grid and the size patterns being explained are due to Thanh [2]. Kapre [3] studies discrepancy and automaticity for sums at fixed relative positions. Here the quantity being minimized is the number of states recognizing membership. This manuscript does not settle the general size problem in [2].
+
+\notehead{References}
+\refitem{1}{\basecite}
+\refitem{2}{\voltwo}
+\refitem{3}{Sarvesh Kapre. \emph{Bounded and logarithmic errors in greedy sequences avoiding sums}. Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25661837}{doi:10.5281/zenodo.25661837}.}
+\end{document}

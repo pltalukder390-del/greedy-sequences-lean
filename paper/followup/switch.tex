@@ -1,0 +1,342 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\switchpicture}{%
+\begin{center}
+\begin{tikzpicture}[x=.275cm,y=.98cm,font=\small]
+  \foreach \y/\lab/\m/\D in {1.64/E/5/24,0/O/1/46}{
+    \node[ink,left] at (-1.3,\y) {\(\lab\)};
+    \draw[muted] (0,\y)--(\D,\y);
+    \draw[rust,very thick] (\m-.3,\y-.12)--(\m+.3,\y+.12)
+      (\m-.3,\y+.12)--(\m+.3,\y-.12);
+    \node[rust,above] at (\m,\y+.07) {\(M_i\)};
+    \foreach \x in {0,\D}{
+      \draw[ink] (\x,\y) circle (3.3pt);
+      \node[muted,below] at (\x,\y-.08) {\(\x\)};}}
+  \foreach \x in {0,1,6,7,9,10,14,15,19,20,24}{
+    \fill[accent] (\x,1.64) circle (2.25pt);}
+  \foreach \x in {0,2,5,6,7,9,10,13,14,18,20,25,26,28,29,31,32,36,37,41,42,46}{
+    \fill[accent] (\x,0) circle (2.25pt);}
+\end{tikzpicture}
+\end{center}}
+\newcommand{\initrows}{%
+0 & 1 & 1 & - & - & 1 & 4 \\
+1 & 1 & 1 & 3 & - & 1 & 4 \\
+2 & 1 & 1 & 2,3 & - & 1 & 4 \\
+3 & 1 & 1 & 1,2,3 & FFF & 4 & 16 \\
+7 & 1 & 4 & 12 & - & 1 & 13 \\
+8 & 4 & 1 & 11,12 & BBS & 4 & 7 \\
+12 & 1 & 4 & 3,7,8 & - & 1 & 13 \\
+13 & 4 & 1 & 2,6,7,12 & BFS & 4 & 7 \\
+17 & 1 & 4 & 2,3,8 & - & 1 & 13 \\
+18 & 4 & 1 & 1,2,7,12 & FFS & 4 & 7 \\
+}
+\newcommand{\idlerows}{%
+0 & 1 & 4 & 3,8 & - & 1 & 13 \\
+1 & 4 & 1 & 2,7,12 & BFS & 4 & 7 \\
+}
+\newcommand{\evenrows}{%
+0 & 1 & 4 & 3,8 & - & 1 & 13 \\
+1 & 4 & 1 & 2,7,12 & BFSP & 5 & 11 \\
+6 & 1 & 5 & 2,6,7 & - & 1 & 16 \\
+7 & 5 & 1 & 1,5,6,15 & F & 2 & -4 \\
+9 & 1 & 2 & 3,4,13 & - & 1 & 7 \\
+10 & 2 & 1 & 2,3,6,12 & SFF & 4 & 13 \\
+14 & 1 & 4 & 2,8,9 & - & 1 & 13 \\
+15 & 4 & 1 & 1,7,8,12 & FBS & 4 & 7 \\
+19 & 1 & 4 & 3,4,8 & - & 1 & 13 \\
+20 & 4 & 1 & 2,3,7,12 & BFF & 4 & 7 \\
+}
+\newcommand{\oddrows}{%
+0 & 1 & 4 & 3,8 & P & 2 & 17 \\
+2 & 4 & 2 & 1,6,15 & FS & 3 & 6 \\
+5 & 2 & 3 & 3,12 & - & 1 & 7 \\
+6 & 3 & 1 & 2,6,11 & - & 1 & -2 \\
+7 & 1 & 1 & 1,5,10 & F & 2 & 8 \\
+9 & 1 & 2 & 3,6,8 & - & 1 & 7 \\
+10 & 2 & 1 & 2,5,6,7 & SF & 3 & 9 \\
+13 & 1 & 3 & 2,3,4,6 & - & 1 & 10 \\
+14 & 3 & 1 & 1,2,3,5,9 & FFF & 4 & 10 \\
+18 & 1 & 4 & 1,5,6 & F & 2 & 17 \\
+20 & 4 & 2 & 3,4,15 & BSFF & 5 & 14 \\
+25 & 2 & 5 & 9,10 & - & 1 & 13 \\
+26 & 5 & 1 & 8,9,12 & B & 2 & -4 \\
+28 & 1 & 2 & 6,7,10 & - & 1 & 7 \\
+29 & 2 & 1 & 5,6,9 & S & 2 & 5 \\
+31 & 1 & 2 & 3,4,7 & - & 1 & 7 \\
+32 & 2 & 1 & 2,3,6 & SFF & 4 & 13 \\
+36 & 1 & 4 & 2,9 & - & 1 & 13 \\
+37 & 4 & 1 & 1,8,12 & FBS & 4 & 7 \\
+41 & 1 & 4 & 3,4,8 & - & 1 & 13 \\
+42 & 4 & 1 & 2,3,7,12 & BFF & 4 & 7 \\
+}
+\newcommand{\tracehead}{%
+  \(z\)&\(f\)&\(g\)&\(W\)&\(\rho\)&\(d\)&\(T(d)\)\\\midrule}
+\newcommand{\tracetag}[1]{\multicolumn{7}{c}{\color{accent}\(\mathbf{#1}\)}\\}
+\newcommand{\tracetable}{%
+\begin{center}
+\linespread{1.01}\selectfont\small\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.03}
+\begin{tabular}[t]{rrrccrr}
+\toprule\tracehead
+\tracetag{I}\initrows\midrule
+\tracetag{D}\idlerows\midrule
+\tracetag{E}\evenrows
+\bottomrule
+\end{tabular}\hfill
+\begin{tabular}[t]{rrrccrr}
+\toprule\tracehead
+\tracetag{O}\oddrows
+\bottomrule
+\end{tabular}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 21}
+\newcommand{\running}{A counterexample to the base-\(s\) conjecture}
+\hypersetup{pdftitle={Bounded gaps without base-s automaticity},pdflang={en}}
+\linespread{1.19}
+\begin{document}
+\setlength{\parskip}{4pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont Bounded gaps without base-\(s\) automaticity\par}
+\vspace{4pt}\noindent{\large\color{accent}A family of counterexamples to Thanh's Conjecture 7.9\par}
+\vspace{4pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+\lead{Abstract}
+We give a greedy sequence with largest gap five whose membership cannot be decided by any finite automaton in the base specified by the positive rule. One rule marks isolated integers. At each mark a second rule changes phase and returns to a repeating pair of gaps. The phase records the parity of the mark index. Under dilation an unbounded integer statistic evolves with multiplier \(3/2\) and a parity correction. Two equal pairs of automaton states would force the corresponding statistics to agree modulo every power of two. We formalize the entire argument in Lean.
+
+\lead{Theorem 1}
+For each integer \(L\ge5\), let \(A\) be the set selected by the simultaneous greedy rules
+\[
+  P=(5L,5L),\qquad Q=(3,-6,0,4),\qquad s=10L.
+\]
+The sequence exists uniquely for all time. Its largest gap is \(5\), and \(A\) is not \(s\)-automatic. In particular, \((25,25)\) and \((3,-6,0,4)\) refute Conjecture 7.9 of [1] in base \(50\).
+\leanitem{family, refute}
+
+\notehead{Where parity first appears}
+Write \(a_0=1\) and \(M_i=5L(a_i+a_{i+1})\). For \(L=5\) the first four marks and the first two selected terms above them are shown below. The alternation continues indefinitely.
+\begin{center}
+\begin{tabular}{c c c c c}
+\toprule
+\(i\)&\((a_i,a_{i+1})\)& \(M_i\)& \(J_i\)&\((a_{J_i},a_{J_i+1})\)\\
+\midrule
+0 & \((1,2)\)&75&32&\((76,77)\)\\
+1 & \((2,3)\)&125&53&\((126,129)\)\\
+2 & \((3,4)\)&175&75&\((176,177)\)\\
+3 & \((4,5)\)&225&96&\((226,229)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\section{Greedy selection and the first rule}
+In Definition 1.2 of [1], both ends of an integer coefficient vector must be nonzero. Interior zeros are allowed. There is no primitivity condition. With indices starting at zero, set \(a_0=1\). To choose \(a_n\), try integers \(x>a_{n-1}\) in increasing order. A vector \(C=(c_0,\dots,c_d)\) applies as soon as \(n\ge d\). Its completed values and trial value are
+\[
+ C_j=\sum_{u=0}^d c_u a_{j+u}\quad(j+d<n),
+ \qquad V_C(x)=\sum_{u=0}^{d-1}c_u a_{n-d+u}+c_dx.
+\]
+Reject \(x\) if some active rule has \(x=C_j\), \(V_C(x)=x\), or \(V_C(x)=a_j\) for some \(j<n\). Take the first surviving candidate. It follows that each completed value misses the entire sequence. The last two tests exclude its own window and all earlier terms, and the first test excludes every later term.
+\leanitem{Several.Run.avoids, missing}
+
+\lead{Lemma 2}
+For the rules of Theorem 1 there is a unique infinite sequence. It begins \(1,2,3\). Put
+\[
+ b_i=L(a_i+a_{i+1}),\qquad M_i=5b_i.
+\]
+Then \(b_0=3L\ge15\) and \(b_j-b_i\ge 2L\ge10\) for every \(j>i\). In particular \(M_0\ge75\) and successive marks are separated by at least \(50\).
+
+\begin{proof}
+For each finite prefix the completed values form a finite set. Each active trial value eventually exceeds \(x\) since the last coefficients are \(5L\) and \(4\). Thus a least choice always exists. The trial value for \(P\) exceeds \(x\) from the outset. Before \(Q\) becomes active, neither \(2\) nor \(3\) has been marked. Strict increase now gives the stated inequalities.
+
+In a proof about the completed sequence we may test membership in the full set of marks. Avoiding all marks suffices for \(P\) to accept a trial. Conversely, any actually selected term avoids all marks by the three tests. This justifies using future marks when proving minimality.
+\end{proof}
+\leanitem{exists_unique, initial, b_gap, apart, pass}
+\newpage
+\section{The signed rule as a local calculation}
+At \(y=a_n\), \(n\ge2\), let \(f=a_{n-1}-a_{n-2}\) and \(g=a_n-a_{n-1}\). For a proposed gap \(d\ge1\) the trial value for \(Q\) is
+\[
+  3a_{n-2}-6a_{n-1}+4(y+d)=y+T(d),
+  \qquad T(d)=4d+3(g-f).
+\]
+Keep two sets in addition to \(f,g\). The first lists positive offsets of completed \(Q\)-values. The second lists the distances back to selected terms in the last eight units, including the current term.
+\[
+ \begin{aligned}
+ W&=\{Q_j-y:j+3\le n,\ Q_j>y\},\\
+ B&=\{y-a_j:0\le j\le n,\ y-a_j\le8\}.
+ \end{aligned}
+\]
+\lead{Lemma 3}
+If \(T(d)\ge-8\), the signed rule accepts \(y+d\) exactly when
+\[
+ d\notin W,\qquad T(d)\ne d,\qquad -T(d)\notin B. \tag{1}
+\]
+After selecting this gap, replace \((f,g)\) by \((g,d)\) and update
+\[
+ \begin{aligned}
+ W'&=\big((W-d)\cup\{T(d)-d\}\big)\cap\Int_{>0},\\
+ B'&=\{0\}\cup\big((B+d)\cap[0,8]\big).
+ \end{aligned} \tag{2}
+\]
+\begin{proof}
+The three clauses of (1) are the three rejection tests in order, written as conditions for success. For the last one, a collision can only be with an integer at distance at most eight under the stated lower bound. Equation (2) shifts the origin by \(d\), inserts the new window value and records the newly chosen term. Previously discarded entries can never return.
+\end{proof}
+\leanitem{At.compute, At.good, At.legal, At.update}
+
+If all previous gaps are at most five, then \(4d+3(g-f)\ge4-12=-8\). We maintain this bound by induction starting at \(a_2=3\). Every selected gap in the four finite calculations below is at most five. The Lean proof also checks the lower bound at each selected trial directly.
+
+The states used at the start and at every return are
+\[
+ U=(1,1,\varnothing,\{0,1,2\}),\qquad
+ R=(1,4,\{3,8\},\{0,4,5\}).
+\]
+In Lean the lists for \(W\) may contain repetitions. At \(R\) the actual list is \([3,8,3]\). The tests use only membership.
+\newpage
+\section{Four finite calculations}
+A word lists successive gaps. Its length counts steps and its sum gives the total displacement. Consider
+\[
+ \begin{aligned}
+ I&=(1,1,1,4,1,4,1,4,1,4),\\
+ D&=(1,4),\\
+ E&=(1,5,1,2,1,4,1,4,1,4),\\
+ O&=(2,3,1,1,2,1,3,1,4,2,5,1,2,1,2,1,4,1,4,1,4).
+ \end{aligned}
+\]
+\lead{Lemma 4}
+The following transitions hold. In the column headed \(m\) we give all offsets of \(P\)-marks in the half-open interval \((y,y+\sum w]\), relative to its left endpoint.
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+\(w\)& Start &\(m\)& \(\abs{w}\)& \(\sum w\)& Return\\
+\midrule
+\(I\)& \(U\)& \(\varnothing\)&10&22&\(R\)\\
+\(D\)& \(R\)& \(\varnothing\)&2&5&\(R\)\\
+\(E\)& \(R\)& \(\{5\}\)&10&24&\(R\)\\
+\(O\)& \(R\)& \(\{1\}\)&21&46&\(R\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\switchpicture
+\noindent{\small\color{muted}Distances are measured from the start of each word. Filled dots are selected terms, crosses are marks, and circles indicate the state \(R\).}\par
+
+\begin{proof}
+Apply (1) and (2) in succession. Section 7 records every step. For instance, after the first gap of \(E\) we have \(f=4,g=1\), \(W=\{2,7,12\}\) and \(B=\{0,1,5,6\}\) in (1). Gap \(1\) hits the selected integer five units back. Gap \(2\) is in \(W\), gap \(3\) satisfies \(T(3)=3\), and gap \(4\) reaches the mark. Gap \(5\) passes since \(T(5)=11\).
+
+For any listed gap, Lemmas 2 and 3 ensure that the actual choice is no larger. A smaller choice would have to avoid all marks and pass (1), contradicting the recorded rejection. Induction along the word proves the transition and preserves the bound five.
+\end{proof}
+\leanitem{Checks.sound, init_check, idle_check, even_check, odd_check}
+\newpage
+\section{The position of every mark}
+Let \(e_i=i\bmod 2\) and \(\ell_i=\floor{i/2}\). Define
+\[
+ k_i=2b_i+i+\ell_i+e_i,\qquad J_i=2b_i+2+i+\ell_i.
+\]
+\lead{Lemma 5}
+The state at index \(k_i\) is \(R\) and \(a_{k_i}=M_i-5+4e_i\). In particular,
+\[
+ a_{J_i}=M_i+1,\qquad a_{J_i+1}=M_i+2+2e_i. \tag{3}
+\]
+\begin{proof}
+At \(a_2=3\) the state is \(U\). Word \(I\) ends at \(a_{12}=25\) in state \(R\). We can repeat \(D\) exactly \(b_0-6\) times before arriving at \(M_0-5\), since this interval contains no mark. The resulting index is \(12+2(b_0-6)=k_0\).
+
+Suppose the assertion holds at \(i\) and put \(\Delta=b_{i+1}-b_i\ge10\). In either parity the event interval contains \(M_i\) alone by the separation in Lemma 2.
+
+\emph{Even \(i\).} Word \(E\) starts at \(M_i-5\) and returns at \(M_i+19\). Its first three gaps \(1,5,1\) give (3) at \(J_i=k_i+2\). The next target is \(M_{i+1}-1\). To reach it, repeat \(D\) exactly \(\Delta-4\) times in the clear interval. The new index is
+\[
+ k_i+10+2(\Delta-4)=k_i+2\Delta+2=k_{i+1}.
+\]
+
+\emph{Odd \(i\).} Word \(O\) starts at \(M_i-1\) and returns at \(M_i+45\). Its gaps \(2,3\) give (3) at \(J_i=k_i+1\). The next target is \(M_{i+1}-5\). Now \(\Delta-10\) repetitions of \(D\) suffice, possibly zero. The new index is
+\[
+ k_i+21+2(\Delta-10)=k_i+2\Delta+1=k_{i+1}.
+\]
+This completes the induction. Since \(k_i>i\), every gap is covered. The second gap in \(E\) attains five. Finally, strict increase and (3) give the observable parity test
+\[
+ M_i+2\in A\quad\Longleftrightarrow\quad e_i=0. \tag{4}
+\]
+\end{proof}
+\leanitem{first_boundary, even_advance, odd_advance, event, sharp_gap, parity}
+\newpage
+\section{An unbounded integer statistic}
+The next step uses a selected position as the index of a new mark. According to (3),
+\[
+ \begin{aligned}
+ b_{J_i}&=L(2M_i+3+2e_i)=s b_i+L(3+2e_i),\\
+ M_{J_i}&=s(M_i+1+e_i)+5L,\\
+ 2J_i&=4b_i+4+3i-e_i.
+ \end{aligned} \tag{5}
+\]
+The middle equation is a one-digit operation in base \(s\). The last one contains the term \(3i\) arising from the alternating index increments in Lemma 5.
+
+\lead{Lemma 6}
+Define the integer height \(H_i=(2s-3)i-4b_i\). It is unbounded above and satisfies
+\[
+ 2H_{J_i}=3H_i+C(e_i),\qquad
+ C(0)=56L-12,\qquad C(1)=20L-9. \tag{6}
+\]
+\begin{proof}
+To obtain a quantity that grows more slowly than the dilation, combine the first and last equations of (5). In the expression for \(2H_{J_i}\), the terms in \(b_i\) have total coefficient \(4(2s-3)-8s=-12\). In full,
+\[
+ \begin{aligned}
+ 2H_{J_i}
+  &=(2s-3)(4b_i+4+3i-e_i)-8\big(s b_i+L(3+2e_i)\big)\\
+  &=3H_i+(56L-12)+(3-36L)e_i.
+ \end{aligned}
+\]
+Both corrections in (6) are positive. We have \(H_1=-3\) since \(a_1+a_2=5\). Thus \(H_{J_1}=10L-9>0\). Whenever \(H_i\ge0\), (6) gives \(H_{J_i}>H_i\). Iterating from \(J_1\) produces an increasing sequence of integers.
+\end{proof}
+\leanitem{twice_J, child, dilate, recurrence, one, growth, unbounded}
+
+\notehead{Example in base 50}
+Starting at index \(1\), the first two steps are \(1\mapsto53\mapsto2631\). The corresponding heights are \(-3,41,107\). All three indices are odd. This short agreement cannot continue forever. Two different heights cannot give identical parity sequences at all future steps, as the next section proves.
+\newpage
+\section{No finite automaton in base \texorpdfstring{\(s\)}{s}}
+Suppose a deterministic finite automaton recognizes membership in \(A\) by reading the base-\(s\) digits most significant first. We allow leading zeros as in [1,2]. An automaton given only on canonical words could be extended by a new start state skipping leading zeros, with the correct output for zero.
+
+Say that \(i\) and \(k\) agree if, for each \(c=1,2\), some words representing \(M_i+c\) and \(M_k+c\) end in the same state. The witnesses may depend on \(c\). Equation (4) shows that agreement implies \(e_i=e_k\), since the outputs for \(c=2\) must coincide.
+
+\lead{Lemma 7}
+Agreement propagates from \(i,k\) to \(J_i,J_k\). It implies \(H_i=H_k\).
+\begin{proof}
+Let \(e=e_i=e_k\). For each \(c=1,2\), (5) gives
+\[
+ M_{J_i}+c=s(M_i+1+e)+(5L+c),\qquad 0\le5L+c<s. \tag{7}
+\]
+Append the single digit \(5L+c\) to both words witnessing agreement at offset \(1+e\). Determinism gives equal final states. This supplies witnesses for both offsets at the new indices.
+
+Write \(\Delta=H_i-H_k\) and \(\Delta'=H_{J_i}-H_{J_k}\). Equal parity cancels the correction in (6), so \(2\Delta'=3\Delta\). For every \(n\ge0\) we prove \(2^n\mid\Delta\) simultaneously for all agreeing pairs. It holds at \(n=0\). If \(\Delta=2^nu\), then propagation and the same induction hypothesis give \(\Delta'=2^nv\). Thus \(2v=3u\), so \(u\) is even. This proves the next step. Only zero is divisible by every power of two.
+\end{proof}
+\leanitem{Sync.same, Sync.next, Sync.divisible, Sync.equal}
+
+\lead{Conclusion of Theorem 1}
+Choose one representation of each \(M_i+1,M_i+2\). Equal ordered pairs of states imply agreement, hence equal heights. An automaton with \(q\) states permits at most \(q^2\) heights. This contradicts Lemma 6. Existence and the sharp gap were proved in Lemmas 2 and 5. \(\square\)
+\leanitem{not_automatic, family, refute}
+
+\notehead{A finite distinction}
+If \(H_i\ne H_k\), let \(v\) be the exponent of two in \(H_i-H_k\). Equal parities for \(n\) successive steps would give \(2^n\mid H_i-H_k\) by (6). Thus one of the first \(v+1\) parity observations differs. Equation (7) turns this into a distinguishing suffix of length at most \(v\) on one of the two input offsets.
+\newpage
+\section{Finite verification table}
+In each row \(z\) is the displacement already made in the current word. \(W\) lists distinct positive offsets before the step. The letters of \(\rho\) give a reason for rejecting each trial \(1,\ldots,d-1\), in order. A dash denotes an empty list.
+
+\begin{itemize}
+\item \(\mathrm{P}\) reaches the mark of the positive rule. \(\mathrm{F}\) reaches an offset in \(W\).
+\item \(\mathrm{S}\) means \(T(t)=t\). \(\mathrm{B}\) means \(-T(t)\in B\) at the trial gap \(t\).
+\end{itemize}
+\tracetable
+Each row gives the successful trial value relative to the current term. For instance, in \(E\) at \(z=7\) the new value is four units back. The earlier selected positions in this word are \(0,1,6,7\), so position \(3\) is free. In \(O\), at \(z=6,26\) the target positions \(4,22\) are likewise free. This checks the two kinds of successful trials with negative \(T(d)\).
+\leanitem{Step.sound, Checks.sound, at_start, at_25}
+\newpage
+\section{Scope and reproducibility}
+Conjecture 7.9 of [1, p.~27] concerns two rules. The first has nonnegative coefficients of sum \(s\ge2\), the second has sum one, and the hypotheses require survival and bounded gaps. Here the sums are \(10L\) and \(1\). Theorem 1 refutes the conjecture and answers Question 6 in Section 12.1 of [1] negatively. The nine specific cases in Conjecture 7.10, studied in [3], have different coefficient pairs.
+
+The local verification method in [1, Chapter 6] establishes automaticity for a range of examples. Here the state \(R\) returns after every mark, yet the starting position for the next event depends on the parity of the index. This dependence persists through (7). The unbounded gaps in Kapre's single-rule example [4] concern another obstruction. The rational multiplier in (6) also occurs in the theory of rational bases [5]. The argument in Section 6 needs only elementary integer divisibility. Theorem 1 addresses the base specified by [1].
+
+\notehead{Checking the argument}
+The following command checks the nine modules ending in \code{SwitchResult}. An independent numerical test recomputed the finite table and generated the sequence directly using dot products.
+\begin{quote}\small
+\code{lake -f Proofs.lean build FollowUp.SwitchResult}
+\end{quote}
+The main declarations are \code{Greedy.Switch.family} and \code{Greedy.Switch.refute}. The finite words are evaluated by kernel reduction. Existence uses the general construction of [6]. All tables follow the zero-based indexing of Section 1.
+
+\notehead{References}
+\refitem{1}{\voltwo}
+\refitem{2}{J.-P. Allouche and J. Shallit. \emph{Automatic Sequences}. Cambridge University Press, 2003.}
+\refitem{3}{Companion manuscript 16 on Conjecture 7.10. See \code{paper/followup/ternary.tex}.}
+\refitem{4}{Sarvesh Kapre. \href{https://github.com/sarveshkapre/discoveries/tree/54d9999e2db2a6309ca0ebada0e9099acf222edc/solves/signed-greedy}{\emph{Unbounded gaps in greedy sequences avoiding linear expressions}}. 28 December 2026.}
+\refitem{5}{S. Akiyama, C. Frougny and J. Sakarovitch. \href{https://perso.telecom-paristech.fr/jsaka/PUB/Files/RBNS-rev.pdf}{\emph{Powers of rationals modulo 1 and rational base number systems}}.}
+\refitem{6}{\emph{A sharp gap of nine for two simultaneous greedy rules}. Companion manuscript 18. See \code{FollowUp/MixedExist.lean}.}
+\end{document}

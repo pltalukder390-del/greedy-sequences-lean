@@ -1,0 +1,315 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+% Cells in this diagram represent the missing positions 12+9j only.
+\newcommand{\striprow}[2]{%
+ \node[left,ink] at (-.35,#1) {\(#2\)};
+ \foreach \j in {0,...,12}
+   \fill[light!27] (\j-.405,#1-.30) rectangle (\j+.405,#1+.30);}
+\newcommand{\fillrow}[3]{%
+ \foreach \j in {#2}
+   \fill[#3] (\j-.405,#1-.30) rectangle (\j+.405,#1+.30);}
+\newcommand{\cutfigure}{%
+\begin{center}
+\begin{tikzpicture}[x=.96cm,y=.59cm,font=\small]
+ \node[left,muted] at (-.35,.9) {\(j\)};
+ \foreach \j in {0,...,12} \node[muted] at (\j,.9) {\(\j\)};
+ \striprow{0}{(1,2)}\fillrow{0}{2,5,8,11}{ink}
+ \striprow{-1}{F_{10}}\fillrow{-1}{0}{rust}
+ \striprow{-2}{F_{19}}\fillrow{-2}{1}{rust}
+ \striprow{-3}{F_{37}}\fillrow{-3}{3}{rust}
+ \striprow{-4}{F_{46}}\fillrow{-4}{4}{rust}
+ \striprow{-5}{F_{49}}\fillrow{-5}{5,...,12}{accent}
+ \draw[accent,very thick,-{Stealth[length=4pt]}] (12.42,-5) -- (12.98,-5);
+ \draw[muted,densely dashed] (4.5,.43) -- (4.5,-5.56);
+\end{tikzpicture}
+\end{center}}
+\newcommand{\sizefigure}{%
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=.44cm,font=\small]
+  \foreach \t in {0,...,16}{
+    \pgfmathtruncatemacro{\v}{3+\t-floor(\t/3)}
+    \fill[light!42] (\t-.33,0) rectangle (\t+.33,\v-2);
+    \draw[accent,line width=1.4pt] (\t-.33,\v-2) -- (\t+.33,\v-2);
+    \node[muted,below] at (\t,-.15) {\scriptsize\t};
+    \node[ink,above] at (\t,\v-2) {\scriptsize\v};}
+  \draw[muted] (-.49,0) -- (16.49,0);
+  \node[muted] at (17,-.63) {\(t\)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 28}
+\newcommand{\running}{Minimal families of greedy rules}
+\hypersetup{pdftitle={A fixed greedy sequence with arbitrarily large minimal rule families},pdflang={en}}
+\linespread{1.16}
+\begin{document}
+\setlength{\parskip}{4pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont A fixed greedy sequence with arbitrarily\\large minimal rule families\par}
+\vspace{4pt}\noindent{\large\color{accent}An inverse problem for simultaneous linear avoidance\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+
+\lead{Abstract}
+One greedy sequence admits an inclusion-minimal presentation by exactly \(n\) linear avoidance rules for every \(n\ge2\). It also has a countably infinite minimal presentation. We classify all presentations by one nonnegative integer rule with positive endpoints and any set of signed two-term rules of coefficient sum one. The arithmetic reduces to covering a punctured progression by individual points and tails. For a second sequence from the same table of Thanh [1], the presentation in this class is unique.
+
+Start at 1 and append the least larger integer for which the value of every rule on every consecutive window stays outside the enlarged list. Consider the fixed set
+\[
+ A=\{1\}\ \cup\ \{9j+r:j\ge0,\ r\in\{2,4,7,8\}\}. \tag{1}
+\]
+A family presents \(A\) if it generates its increasing enumeration. It is minimal if no proper subfamily does so. The rules considered here consist of one vector \(P=(p_0,\ldots,p_d)\) with \(d\ge1\), \(p_i\in\mathbb Z_{\ge0}\), \(p_0p_d>0\), together with
+\[
+ F_h=(-h,1+h),\qquad h\in T\subseteq\Int\setminus\{-1,0\}.
+\]
+\lead{Theorem 1}
+The numbers of minimal presentations in this class, counted as unordered sets of coefficient vectors, are
+\[
+\begin{array}{c c c c c c}
+\toprule
+ n&1&2,3&2u+4&2u+5&\aleph_0\\
+\midrule
+ \#&0&1&1&2&1\\
+\bottomrule
+\end{array}\qquad(u=0,1,2,\ldots). \tag{2}
+\]
+In particular the only minimal triple is
+\[
+ \boxed{\ (1,2),\quad(-1,2),\quad(-4,5).\ } \tag{3}
+\]
+A different, shorter presentation uses \((1,0,1),(-1,2)\). This pair is not a subset of (3), so its existence is consistent with minimality.
+\leanitem{every_size, triple, even, odd, infinite_iff, mixed_triple}
+\newpage
+\section{From greedy choices to exact coverage}
+The window for \(P\) has length \(d+1\). Its value is the dot product with \(P\). Each rule first applies when its own window is full. At a trial \(y\), every earlier window value must differ from \(y\), and every new value must differ from \(y\) and from all previously accepted terms [1, Definition 1.2]. A fixed family has at most one infinite run, by considering the first differing step.
+
+Let \(a_0=1<a_1<\cdots\) enumerate a proposed set \(D\). Write
+\[
+ V_i=\sum_{j=0}^d p_j a_{i+j},\qquad
+ W_i(h)=a_{i+1}+h(a_{i+1}-a_i).
+\]
+Every completed value of a rule used in a presentation must be absent from \(D\). This holds regardless of its sign. For the nonnegative rule,
+\[
+ V_i\ge a_i+a_{i+d}>a_{i+d},\qquad
+ V_{i+1}-V_i\ge\sum p_j\ge2. \tag{4}
+\]
+Indeed both endpoints are positive, and successive terms differ by at least one. If \(h>0\), then \(W_i(h)>a_{i+1}\).
+
+\lead{Lemma 2}
+Suppose \(h>0\) for all \(h\in T\). Then \(P\) together with the \(F_h\) for \(h\in T\) presents \(D\) if and only if
+\[
+ \{1,2,\ldots\}\setminus D=
+ \{V_i:i\ge0\}\ \cup\ \bigcup_{h\in T}\{W_i(h):i\ge0\}. \tag{5}
+\]
+
+\lead{Proof}
+For any proposed larger term all newly formed values exceed it. Thus a trial can fail only by equalling a completed value. All the values on the right are available before the corresponding integer is tested. Equality in (5) means that each prescribed term passes the tests and all intervening candidates fail. This proves both directions, including the existence of the run in the sufficient direction. \(\square\)
+\leanitem{Generates.unique, Generates.omit, Presents.covers, of_cover}
+
+The argument does not require \(T\) to be finite. On a fixed positive prefix only finitely many forward parameters can exclude any given trial \(y\), since \(W_i(h)\ge2+h\). For a general infinite family we do not assume that a next term exists. In each positive result below we verify (5) on an explicit infinite enumeration.
+\newpage
+\section{Which signed rules can occur?}
+For (1), after \(a_0=1\) the terms in block \(j\ge0\) are
+\[
+ (a_{4j+1},a_{4j+2},a_{4j+3},a_{4j+4})
+   =(9j+2,9j+4,9j+7,9j+8).
+\]
+Consequently all signed values are given by the following rows.
+\[
+\begin{array}{r r r r}
+\toprule
+i&a_i&a_{i+1}&W_i(h)\\
+\midrule
+0&1&2&2+h\\
+4j+1&9j+2&9j+4&9j+4+2h\\
+4j+2&9j+4&9j+7&9j+7+3h\\
+4j+3&9j+7&9j+8&9j+8+h\\
+4j+4&9j+8&9j+11&9j+11+3h\\
+\bottomrule
+\end{array}\tag{6}
+\]
+\lead{Lemma 3}
+No value in (6) belongs to \(A\) precisely when
+\[
+ h>0,\qquad h\equiv1\pmod3. \tag{7}
+\]
+
+\lead{Proof}
+Take \(j\) sufficiently large. If \(h\equiv0\pmod3\), then \(W_{4j+2}(h)\equiv7\pmod9\). If \(h\equiv2\pmod3\), then \(W_{4j+4}(h)\equiv8\pmod9\). Both residues give terms. The remaining nonpositive parameters have the form \(h=-2-3q\) with \(q\ge0\). In this case
+\[
+ W_{4q+2}(-2-3q)=9q+7+3(-2-3q)=1.
+\]
+Thus the exceptional first term excludes every remaining backward rule.
+
+Conversely (7) gives a first mark \(2+h\) divisible by 3. The remaining four rows have the following residues modulo 9.
+\[
+\begin{array}{c|cccc}
+ h\bmod9&4j+1&4j+2&4j+3&4j+4\\
+\midrule
+1&6&1&0&5\\
+4&3&1&3&5\\
+7&0&1&6&5
+\end{array}
+\]
+All their values exceed 1 and avoid the four term residues. \(\square\)
+\leanitem{marks9, safe9, clean9}
+
+In particular Lemma 2 applies to every presentation of \(A\) in our class, even though the signs were unrestricted at the outset.
+\newpage
+\section{The nonnegative rule is forced into two cases}
+The first two missing integers are 3 and 5. If \(V_i=3\), (4) implies \(i=0\), \(d=1\) and \(P=(1,1)\). This rule has \(V_2=4+7=11\), a term. Thus \(P\) cannot supply 3. The first row of (6) is the only remaining possibility, so \(1\in T\).
+
+No admissible signed rule supplies 5. The initial value \(2+h\) is divisible by 3, and all subsequent rows are at least 6. Therefore \(P\) is indispensable. We have \(V_0\ge4\) and \(V_{i+1}\ge V_i+2\), so \(V_0=5\). Since \(a_3=7\), this implies \(d\le2\). The two equations to solve are
+\[
+ p_0+2p_1=5\quad(d=1),\qquad p_0+2p_1+4p_2=5\quad(d=2).
+\]
+We obtain three vectors. The candidate \((3,1)\) marks \(3\cdot7+8=29\), which belongs to \(A\). Only the following two remain.
+\[
+ H=(1,0,1),\qquad B=(1,2). \tag{8}
+\]
+\leanitem{no_five, five_needs_positive, above_three, positive_choice}
+
+\notehead{What the forced rule leaves open}
+The marks of \(F_1\) are 3 and the four progressions starting at \(6,10,9,14\) with common difference 9. The missing integers left uncovered are exactly
+\[
+ 5,\qquad x_j=12+9j\quad(j\ge0). \tag{9}
+\]
+Compare the two possible nonnegative rules.
+\[
+\begin{array}{r r r}
+\toprule
+ i& V_i(H)&V_i(B)\\
+\midrule
+0&5&5\\
+4k+1&18k+9&27k+10\\
+4k+2&18k+12&27k+18\\
+4k+3&18k+18&27k+23\\
+4k+4&18k+21&27k+30\\
+\bottomrule
+\end{array}\tag{10}
+\]
+Both columns avoid \(A\). The \(H\)-column supplies 5 and every \(x_j\) by interlacing its second and fourth periodic rows. This proves that the pair \(H,F_1\) presents \(A\). The \(B\)-column supplies 5 and precisely the \(x_j\) with \(j\equiv2\pmod3\).
+\leanitem{one_two_rows, one_two_out, positive_hole, standard_cover}
+\newpage
+\section{Individual points and tails}
+Define two kinds of signed parameters, and let \(J\) index the positions in (9) still missing after \(B,F_1\).
+\[
+ u_j=9j+10,\qquad v_t=9t+4,\qquad
+ J=\{j\ge0:j\not\equiv2\pmod3\}. \tag{11}
+\]
+\lead{Lemma 4}
+For \(h\) satisfying (7), the rule \(F_h\) supplies \(x_j\) exactly when
+\[
+ h\in\{u_j\}\cup\{v_t:0\le t\le j\}. \tag{12}
+\]
+
+\lead{Proof}
+The first window gives \(2+h=x_j\) only for \(h=u_j\). Of the periodic rows in (6), only the first and third can be 3 modulo 9. Both require \(h\equiv4\pmod9\), so \(h=v_t\) for some \(t\ge0\). The two rows give \(x_{k+2t}\) and \(x_{k+t}\) for \(k\ge0\). Their union consists precisely of the indices \(j\ge t\). \(\square\)
+\leanitem{signed_hole}
+
+\lead{Theorem 5}
+The family \(P,T\) presents (1) if and only if every \(h\in T\) satisfies (7), \(1\in T\), and one of the following holds.
+\begin{enumerate}
+\item \(P=H\).
+\item \(P=B\) and for every \(j\in J\), \(T\) meets the finite set
+\[
+ E_j=\{u_j,v_0,\ldots,v_j\}. \tag{13}
+\]
+\end{enumerate}
+Necessity follows from Sections 2 and 3 and Lemma 4. Conversely, every coefficient vector so selected avoids all terms. The required marks cover (9), so (5) holds. This proves sufficiency.
+\leanitem{must_supply, alternative_cover, all_nine}
+
+\cutfigure
+\noindent{\small\color{muted}For \(t=5\) the four individual marks precede a tail. The mandatory \(F_1\) is omitted from the diagram because it marks none of the \(x_j\).}
+\newpage
+\section{All minimal presentations}
+\lead{Theorem 6}
+For \(P=H\) the unique minimal choice is \(T=\{1\}\). For \(P=B\) the complete list of minimal choices is
+\[
+ \begin{aligned}
+ T_t&=\{1,v_t\}\cup\{u_j:j\in J,\ j<t\}\quad (t=0,1,\ldots),\\
+ T_\infty&=\{1\}\cup\{u_j:j\in J\}.
+ \end{aligned}\tag{14}
+\]
+
+\lead{Proof}
+The rule \(P\) cannot be dropped since no signed rule marks 5. In a presentation containing \(P\), only \(F_1\) can mark 3. Thus both are essential. For \(H\) they already suffice, so any further rule is redundant.
+
+Suppose \(P=B\). If \(T\) contains no \(v_t\), (13) requires every \(u_j\) for \(j\in J\). This gives the minimal choice \(T_\infty\). Otherwise, take the smallest \(t\) with \(v_t\in T\). For every \(j<t\) in \(J\), no tail can supply \(x_j\), so \(u_j\) is compulsory. For \(j\ge t\) the parameter \(v_t\) already suffices. Thus \(T_t\subseteq T\) and \(T_t\) works.
+
+Each \(u_j\) appearing in (14) is the sole supplier of the corresponding \(x_j\). In \(T_t\) the sole supplier for every \(j\in J\) with \(j\ge t\) is \(v_t\). Hence every proper subfamily loses an essential mark. This proves the theorem for finite and infinite \(T\) alike. \(\square\)
+\leanitem{extract_basis, basis_incomparable, basis_minimal, minimal_nine, irreducible_iff}
+
+\notehead{What changes on deletion}
+For a finite \(T_t\), the first discrepancy after deleting a rule occurs at its smallest private mark. Indeed, until that integer the two prefixes coincide by induction. At the mark itself every remaining test permits the candidate. The first discrepancies are
+\[
+\begin{array}{c|cccc}
+ & B & F_1 & F_{u_j} & F_{v_t}\\
+\midrule
+ & 5 & 3 & x_j & x_{\min\{k\in J:k\ge t\}}
+\end{array}
+\]
+For example, \(T_0=\{1,4\}\) yields (3). Dropping its three rules in the order displayed in (3) first changes membership at 5, 3 and 12 respectively.
+\newpage
+\section{Counting by the number of rules}
+Different signed parameters give different coefficient vectors. None equals a nonnegative vector of positive endpoints. For the latter, only the \(d+1\) entries of the actual window count. Therefore a finite \(T\) contributes \(|T|+1\) rules including \(P\).
+
+Among \(0,\ldots,t-1\), precisely \(\lfloor t/3\rfloor\) indices are 2 modulo 3. Thus the size of the family associated with \(T_t\) is
+\[
+ N(t)=3+t-\lfloor t/3\rfloor. \tag{15}
+\]
+This also follows by enumerating \(J\) in increasing order via \(k\mapsto k+\lfloor k/2\rfloor\). The first few sizes, with bar heights measured above two, are shown below.
+\sizefigure
+
+For all \(u\ge0\) we obtain
+\[
+ \begin{aligned}
+ N(t)=3&\iff t=0,\\
+ N(t)=2u+4&\iff t=3u+1,\\
+ N(t)=2u+5&\iff t\in\{3u+2,3u+3\}.
+ \end{aligned}\tag{16}
+\]
+Indeed (15) gives \(2q+3,2q+4,2q+5\) in the three cases \(t=3q,3q+1,3q+2\). The sets \(T_t\) differ since each contains exactly one parameter of the form \(v_s\), namely \(v_t\). Also \(T_\infty\) is countably infinite. Together with the unique pair for \(H\), this proves Theorem 1.
+\leanitem{cut_size, cut_injective, actual_size, pair, arity, points_infinite}
+
+The two presentations with five rules illustrate why two different cutoffs can have the same size. Both sets include \(u_0,u_1\). The position \(j=2\) already comes from \(B\), so moving the start of the tail from 2 to 3 introduces no extra point.
+\[
+ T_2=\{1,10,19,22\},\qquad T_3=\{1,10,19,31\}.
+\]
+\newpage
+\section{A rigid example with period eight}
+For comparison take Thanh's other pattern from [1, Table 5.1], with the exact initial segment established in the companion paper [2].
+\[
+ D=\{1,2,3,6,7,11\}\ \cup\ \{8j+r:j\ge0,\ r\in\{13,14,15,18\}\}.
+\]
+\lead{Theorem 7}
+Within the class of Section 1 the only presentation of \(D\) is \(P=H,\ T=\{2\}\). It is minimal.
+
+\lead{Proof}
+On the four consecutive pairs starting in a periodic block the signed values are
+\[
+ 8j+14+h,\quad8j+15+h,\quad8j+18+3h,\quad8j+21+3h.
+\]
+For large \(j\), all four residues must avoid \(\{2,5,6,7\}\) modulo 8. Checking the eight residues of \(h\) leaves \(2,5\). A negative candidate is either \(-6-8q\) or \(-3-8q\), \(q\ge0\). The former gives 3 in the fourth row at \(j=3q\). The latter gives 11 in the first row at \(j=q\). Both are terms.
+
+For positive \(h\equiv5\pmod8\) the first pair marks \(2+h\), a term. For \(h=2+8q\) with \(q\ge1\) the second pair marks \(3+h\), again a term. Hence \(T\subseteq\{2\}\). Without \(F_2\), the single nonnegative rule would have to mark both 4 and 5, impossible by (4).
+
+The rule \(F_2\) misses 8 and 10. By (4) both must be sums of endpoints of consecutive windows of \(P\), since the coefficient sum is then two. The decomposition \(8=1+7\) would have next sum \(2+11=13\). The only other decomposition \(8=2+6\) has next sum \(3+7=10\), forcing \(P=H\).
+
+For completeness, in the initial six rows the two columns of marks are \((4,8,10,17,20,25)\) and \((4,5,12,9,19,17)\). The four later rows start at \((28,32,36,40)\) with increments 16 for \(H\), and \((16,17,24,27)\) with increments 8 for \(F_2\). They cover exactly the complement. Each rule is necessary by the preceding arguments. \(\square\)
+\leanitem{possible8, safe8, all_eight, minimal_eight}
+\newpage
+\section{Scope, checks and references}
+Thanh [1, Chapter 12, Question 12] asks about triples of mixed signs, including configurations with two sum-one rules. Theorem 1 answers an inverse question for the specific target (1). The two targets and their original pairs come from [1, Table 5.1]. This paper does not classify the behavior of arbitrary triples or of signed rules with more than two entries.
+
+Equation (13) is a minimal hitting set problem, a well-studied problem for finite hypergraphs [3]. Here the family of finite sets \(E_j\) is infinite. Its structure comes from the signed window values, and the nested initial intervals of tail parameters give a direct classification.
+
+\notehead{Formal proof}
+The Lean namespace \code{Greedy.Many} contains the simultaneous greedy predicate \code{Generates} on sets of forms. The equivalence \code{irreducible_iff} verifies minimality against arbitrary proper subfamilies of actual rules. The theorems \code{all_nine} and \code{minimal_nine} give the full classification. The explicit first discrepancies on deletion follow from the proof of Theorem 6 and are tested separately.
+\begin{quote}\small
+\code{lake -f Proofs.lean build FollowUp.ManyResult}
+\end{quote}
+
+An independent search tests triple candidates on integer positions 1 through 108. It uses \(\sum(i+1)p_i\le18\), \(h\in\{1,\ldots,60\}\cup\{-61,\ldots,-2\}\), and two distinct signed rules. Of 8,525,160 triples per target, only (3) matches irreducibly for \(A\), and none for \(D\). There are 1,603 single-rule deletions for \(0\le t\le64\). The checks confirm all predicted first discrepancies. The unbounded proof uses none of these data.
+
+\notehead{References}
+\refitem{1}{\voltwo}
+\refitem{2}{\emph{Twelve positions determine two greedy rules}. Companion manuscript 27, 29 December 2026.}
+\refitem{3}{T. Bläsius, T. Friedrich, J. Lischeid, K. Meeks and M. Schirneck. \emph{Efficiently enumerating hitting sets of hypergraphs arising in data profiling}. \href{https://arxiv.org/abs/1805.01310}{arXiv:1805.01310v3}, 2021.}
+\end{document}

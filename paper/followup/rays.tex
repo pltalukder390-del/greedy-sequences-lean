@@ -1,0 +1,518 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+% k=2 lo=2500 501 points, min 1051.15278, max 1789.26093
+\newcommand{\widepoints}{\draw[accent,line width=.47pt,line join=round] plot coordinates {
+(1,1516.84883) (6,1431.56836) (11,1516.85216) (16,1435.45456) (21,1452.01099) (27,1292.44804)
+(30,1573.60413) (35,1481.53863) (40,1498.05563) (45,1431.75209) (50,1503.73453) (55,1447.39253)
+(60,1452.44568) (65,1367.79413) (70,1448.77323) (75,1378.50852) (80,1368.66636) (85,1343.00002)
+(90,1378.39553) (95,1348.22476) (100,1365.10098) (105,1273.39353) (110,1362.97712) (115,1290.83363)
+(120,1273.96296) (125,1235.79615) (130,1286.15006) (135,1236.47053) (140,1236.86915) (145,1141.17554)
+(155,1154.72261) (156,1338.32359) (159,1565.13414) (163,1611.29325) (175,1389.93053) (178,1611.29015)
+(181,1767.56042) (186,1749.84492) (191,1670.51031) (196,1764.38866) (201,1668.58340) (206,1685.42393)
+(211,1618.38947) (216,1695.16705) (221,1634.10463) (226,1645.99543) (231,1561.25415) (236,1644.22187)
+(241,1565.14532) (246,1556.22214) (251,1529.90207) (256,1565.13414) (261,1539.70459) (266,1555.38273)
+(271,1460.10704) (277,1416.75088) (280,1572.62267) (285,1556.22078) (290,1479.08199) (295,1573.60370)
+(300,1479.29929) (305,1493.68062) (310,1469.19487) (315,1503.54572) (320,1477.14479) (325,1469.99726)
+(330,1389.64743) (335,1473.03477) (340,1387.71429) (345,1400.17358) (350,1338.32359) (355,1415.15476)
+(360,1348.27185) (365,1364.77516) (370,1269.05642) (375,1364.61932) (380,1284.67763) (385,1266.13564)
+(390,1244.58681) (395,1285.02116) (405,1265.23296) (406,1290.83363) (409,1452.01099) (413,1483.48676)
+(425,1292.32054) (428,1498.05563) (431,1622.80789) (436,1659.76086) (441,1640.09876) (446,1645.93342)
+(451,1560.60267) (456,1643.88002) (461,1570.37306) (466,1556.34368) (471,1517.05314) (476,1566.33194)
+(481,1516.93170) (486,1516.84883) (491,1431.56836) (496,1516.85216) (501,1435.45456) (506,1452.01099)
+(511,1431.13494) (516,1450.62502) (521,1431.52316) (527,1307.27092) (530,1431.75209) (535,1503.73453)
+(540,1447.39253) (545,1452.44568) (550,1367.79413) (555,1448.77323) (560,1378.50852) (565,1368.66636)
+(570,1343.00002) (575,1378.39553) (580,1348.22476) (585,1365.10098) (590,1273.39353) (595,1362.97712)
+(600,1290.83363) (605,1273.96296) (610,1235.79615) (615,1286.15006) (620,1236.47053) (625,1236.86915)
+(630,1141.17554) (635,1236.78955) (640,1154.72261) (645,1166.78390) (655,1167.43700) (656,1364.77516)
+(659,1460.10704) (663,1611.29015) (675,1404.67723) (678,1479.08199) (681,1764.38866) (686,1668.58340)
+(691,1685.42393) (696,1618.38947) (701,1695.16705) (706,1634.10463) (711,1645.99543) (716,1561.25415)
+(721,1644.22187) (726,1565.14532) (731,1556.22214) (736,1529.90207) (741,1565.13414) (746,1539.70459)
+(751,1555.38273) (756,1460.10704) (761,1556.06488) (766,1477.23590) (771,1460.76627) (777,1330.77153)
+(780,1573.60370) (785,1479.29929) (790,1493.68062) (795,1469.19487) (800,1503.54572) (805,1477.14479)
+(810,1469.99726) (815,1389.64743) (820,1473.03477) (825,1387.71429) (830,1400.17358) (835,1338.32359)
+(840,1415.15476) (845,1348.27185) (850,1364.77516) (855,1269.05642) (860,1364.61932) (865,1284.67763)
+(870,1266.13564) (875,1244.58681) (880,1285.02116) (885,1260.13825) (890,1265.23296) (895,1180.20175)
+(905,1190.01922) (906,1286.15006) (909,1431.52316) (913,1498.05563) (925,1309.99658) (928,1447.39253)
+(931,1645.93342) (936,1560.60267) (941,1643.88002) (946,1570.37306) (951,1556.34368) (956,1517.05314)
+(961,1566.33194) (966,1516.93170) (971,1516.84883) (976,1431.56836) (981,1516.85216) (986,1435.45456)
+(991,1452.01099) (996,1431.13494) (1001,1450.62502) (1006,1431.52316) (1011,1428.18680) (1016,1331.84808)
+(1021,1426.10628) (1027,1290.77957) (1030,1452.44568) (1035,1367.79413) (1040,1448.77323) (1045,1378.50852)
+(1050,1368.66636) (1055,1343.00002) (1060,1378.39553) (1065,1348.22476) (1070,1365.10098) (1075,1273.39353)
+(1080,1362.97712) (1085,1290.83363) (1090,1273.96296) (1095,1235.79615) (1100,1286.15006) (1105,1236.47053)
+(1110,1236.86915) (1115,1141.17554) (1120,1236.78955) (1125,1154.72261) (1130,1166.78390) (1135,1140.98043)
+(1140,1167.43700) (1145,1137.09994) (1150,1135.89496) (1155,1051.15278) (1160,1135.89495) (1165,1062.03426)
+(1170,1078.59348) (1180,1076.67079) (1181,1265.23296) (1184,1331.84782) (1188,1503.54572) (1200,1276.60744)
+(1203,1389.64743) (1206,1644.22187) (1211,1565.14532) (1216,1556.22214) (1221,1529.90207) (1226,1565.13414)
+(1231,1539.70459) (1236,1555.38273) (1241,1460.10704) (1246,1556.06488) (1251,1477.23590) (1256,1460.76627)
+(1261,1423.22523) (1266,1472.58254) (1271,1423.19523) (1276,1423.35272) (1281,1331.84782) (1286,1423.96621)
+(1291,1348.30930) (1296,1354.15174) (1301,1328.57382) (1306,1354.15056) (1311,1328.69209) (1316,1329.26339)
+(1321,1244.58701) (1327,1223.50853) (1330,1348.27185) (1335,1364.77516) (1340,1269.05642) (1345,1364.61932)
+(1350,1284.67763) (1355,1266.13564) (1360,1244.58681) (1365,1285.02116) (1370,1260.13825) (1375,1265.23296)
+(1380,1180.20175) (1385,1262.10529) (1390,1190.01922) (1395,1180.20297) (1405,1191.11316) (1406,1141.17554)
+(1409,1426.10628) (1413,1447.39253) (1425,1203.01241) (1428,1448.77323) (1431,1570.37306) (1436,1556.34368)
+(1441,1517.05314) (1446,1566.33194) (1451,1516.93170) (1456,1516.84883) (1461,1431.56836) (1466,1516.85216)
+(1471,1435.45456) (1477,1366.38010) (1480,1483.48676) (1485,1573.60413) (1490,1481.53863) (1495,1498.05563)
+(1500,1431.75209) (1505,1503.73453) (1510,1447.39253) (1515,1452.44568) (1520,1367.79413) (1525,1448.77323)
+(1530,1378.50852) (1535,1368.66636) (1540,1343.00002) (1545,1378.39553) (1550,1348.22476) (1555,1365.10098)
+(1560,1273.39353) (1565,1362.97712) (1570,1290.83363) (1575,1273.96296) (1580,1235.79615) (1585,1286.15006)
+(1590,1236.47053) (1595,1236.86915) (1605,1236.78955) (1606,1400.17358) (1609,1529.90207) (1613,1701.73823)
+(1625,1416.87111) (1628,1561.25027) (1631,1789.26093) (1636,1767.56042) (1641,1749.84492) (1646,1670.51031)
+(1651,1764.38866) (1656,1668.58340) (1661,1685.42393) (1666,1618.38947) (1671,1695.16705) (1676,1634.10463)
+(1681,1645.99543) (1686,1561.25415) (1691,1644.22187) (1696,1565.14532) (1701,1556.22214) (1706,1529.90207)
+(1711,1565.13414) (1716,1539.70459) (1721,1555.38273) (1727,1389.93053) (1730,1611.29015) (1735,1572.62267)
+(1740,1556.22078) (1745,1479.08199) (1750,1573.60370) (1755,1479.29929) (1760,1493.68062) (1765,1469.19487)
+(1770,1503.54572) (1775,1477.14479) (1780,1469.99726) (1785,1389.64743) (1790,1473.03477) (1795,1387.71429)
+(1800,1400.17358) (1805,1338.32359) (1810,1415.15476) (1815,1348.27185) (1820,1364.77516) (1825,1269.05642)
+(1830,1364.61932) (1835,1284.67763) (1840,1266.13564) (1845,1244.58681) (1855,1260.13825) (1856,1362.97712)
+(1859,1435.45456) (1863,1556.24279) (1875,1380.13555) (1878,1481.53863) (1881,1648.34082) (1886,1622.80789)
+(1891,1659.76086) (1896,1640.09876) (1901,1645.93342) (1906,1560.60267) (1911,1643.88002) (1916,1570.37306)
+(1921,1556.34368) (1926,1517.05314) (1931,1566.33194) (1936,1516.93170) (1941,1516.84883) (1946,1431.56836)
+(1951,1516.85216) (1956,1435.45456) (1961,1452.01099) (1966,1431.13494) (1971,1450.62502) (1977,1292.32054)
+(1980,1498.05563) (1985,1431.75209) (1990,1503.73453) (1995,1447.39253) (2000,1452.44568) (2005,1367.79413)
+(2010,1448.77323) (2015,1378.50852) (2020,1368.66636) (2025,1343.00002) (2030,1378.39553) (2035,1348.22476)
+(2040,1365.10098) (2045,1273.39353) (2050,1362.97712) (2055,1290.83363) (2060,1273.96296) (2065,1235.79615)
+(2070,1286.15006) (2075,1236.47053) (2080,1236.86915) (2085,1141.17554) (2090,1236.78955) (2095,1154.72261)
+(2105,1140.98043) (2106,1348.27185) (2109,1555.38273) (2113,1561.25027) (2125,1387.19956) (2128,1556.22078)
+(2131,1670.51031) (2136,1764.38866) (2141,1668.58340) (2146,1685.42393) (2151,1618.38947) (2156,1695.16705)
+(2161,1634.10463) (2166,1645.99543) (2171,1561.25415) (2176,1644.22187) (2181,1565.14532) (2186,1556.22214)
+(2191,1529.90207) (2196,1565.13414) (2201,1539.70459) (2206,1555.38273) (2211,1460.10704) (2216,1556.06488)
+(2221,1477.23590) (2227,1404.67723) (2230,1479.08199) (2235,1573.60370) (2240,1479.29929) (2245,1493.68062)
+(2250,1469.19487) (2255,1503.54572) (2260,1477.14479) (2265,1469.99726) (2270,1389.64743) (2275,1473.03477)
+(2280,1387.71429) (2285,1400.17358) (2290,1338.32359) (2295,1415.15476) (2300,1348.27185) (2305,1364.77516)
+(2310,1269.05642) (2315,1364.61932) (2320,1284.67763) (2325,1266.13564) (2330,1244.58681) (2335,1285.02116)
+(2340,1260.13825) (2345,1265.23296) (2355,1262.10529) (2356,1235.79615) (2359,1450.62502) (2363,1481.53863)
+(2375,1279.87195) (2378,1503.73453) (2381,1640.09876) (2386,1645.93342) (2391,1560.60267) (2396,1643.88002)
+(2401,1570.37306) (2406,1556.34368) (2411,1517.05314) (2416,1566.33194) (2421,1516.93170) (2426,1516.84883)
+(2431,1431.56836) (2436,1516.85216) (2441,1435.45456) (2446,1452.01099) (2451,1431.13494) (2456,1450.62502)
+(2461,1431.52316) (2466,1428.18680) (2471,1331.84808) (2477,1309.99658) (2480,1447.39253) (2485,1452.44568)
+(2490,1367.79413) (2495,1448.77323) (2500,1378.50852)
+};}
+% k=3 lo=187500 500 points, min 1140.55816, max 1666.48314
+\newcommand{\closepoints}{\draw[rust,line width=.47pt,line join=round] plot coordinates {
+(1,1515.32619) (6,1468.38824) (11,1478.09090) (16,1431.56605) (21,1478.10145) (27,1365.80816)
+(30,1479.29930) (35,1460.10706) (40,1488.89302) (45,1469.19489) (50,1477.23592) (55,1420.61933)
+(60,1477.14481) (65,1423.22525) (70,1419.85083) (75,1389.64745) (80,1423.19524) (85,1389.93054)
+(90,1387.71431) (95,1331.84784) (100,1387.19958) (105,1338.32360) (110,1348.30931) (115,1330.77155)
+(120,1348.27187) (125,1328.57384) (130,1330.76919) (135,1269.05644) (140,1328.69210) (145,1281.39766)
+(155,1244.58702) (156,1404.67724) (159,1518.14497) (163,1544.90081) (175,1428.18682) (178,1542.95215)
+(181,1603.56915) (186,1666.48314) (191,1614.88490) (196,1604.07871) (201,1586.98764) (206,1613.54337)
+(211,1598.24111) (216,1601.67076) (221,1544.89291) (226,1602.14806) (231,1552.15746) (236,1544.47510)
+(241,1518.20435) (246,1551.38580) (251,1515.96804) (256,1518.14497) (261,1461.52841) (266,1516.24847)
+(271,1462.98105) (277,1415.58923) (280,1493.68064) (285,1556.06490) (290,1493.68327) (295,1503.54574)
+(300,1460.76629) (305,1509.32328) (310,1469.99728) (315,1472.58255) (320,1416.87112) (325,1473.03478)
+(330,1423.35274) (335,1416.75090) (340,1400.17360) (345,1423.96623) (350,1404.67724) (355,1415.15478)
+(360,1354.15176) (365,1415.43173) (370,1364.77518) (375,1354.15058) (380,1331.05020) (385,1364.61934)
+(390,1329.26340) (395,1331.73556) (405,1329.26319) (406,1330.77155) (409,1478.10145) (413,1490.43481)
+(425,1331.84810) (428,1488.89302) (431,1583.32988) (436,1581.14854) (441,1518.38690) (446,1581.40216)
+(451,1530.59302) (456,1535.11130) (461,1517.40617) (466,1535.36729) (471,1515.32964) (476,1517.55869)
+(481,1461.52872) (486,1515.32619) (491,1468.38824) (496,1478.09090) (501,1431.56605) (506,1478.10145)
+(511,1431.99063) (516,1442.05733) (521,1389.47808) (527,1385.03061) (530,1469.19489) (535,1477.23592)
+(540,1420.61933) (545,1477.14481) (550,1423.22525) (555,1419.85083) (560,1389.64745) (565,1423.19524)
+(570,1389.93054) (575,1387.71431) (580,1331.84784) (585,1387.19958) (590,1338.32360) (595,1348.30931)
+(600,1330.77155) (605,1348.27187) (610,1328.57384) (615,1330.76919) (620,1269.05644) (625,1328.69210)
+(630,1281.39766) (635,1284.67765) (640,1244.58702) (645,1282.55078) (655,1248.48205) (656,1415.43173)
+(659,1462.98105) (663,1542.95215) (675,1426.10630) (678,1493.68327) (681,1604.07871) (686,1586.98764)
+(691,1613.54337) (696,1598.24111) (701,1601.67076) (706,1544.89291) (711,1602.14806) (716,1552.15746)
+(721,1544.47510) (726,1518.20435) (731,1551.38580) (736,1515.96804) (741,1518.14497) (746,1461.52841)
+(751,1516.24847) (756,1462.98105) (761,1472.58265) (766,1459.73676) (771,1472.84558) (777,1366.38012)
+(780,1503.54574) (785,1460.76629) (790,1509.32328) (795,1469.99728) (800,1472.58255) (805,1416.87112)
+(810,1473.03478) (815,1423.35274) (820,1416.75090) (825,1400.17360) (830,1423.96623) (835,1404.67724)
+(840,1415.15478) (845,1354.15176) (850,1415.43173) (855,1364.77518) (860,1354.15058) (865,1331.05020)
+(870,1364.61934) (875,1329.26340) (880,1331.73556) (885,1266.13565) (890,1329.26319) (895,1276.60746)
+(905,1265.33388) (906,1330.76919) (909,1389.47808) (913,1488.89302) (925,1348.30960) (928,1420.61933)
+(931,1581.40216) (936,1530.59302) (941,1535.11130) (946,1517.40617) (951,1535.36729) (956,1515.32964)
+(961,1517.55869) (966,1461.52872) (971,1515.32619) (976,1468.38824) (981,1478.09090) (986,1431.56605)
+(991,1478.10145) (996,1431.99063) (1001,1442.05733) (1006,1389.47808) (1011,1446.53577) (1016,1389.93968)
+(1021,1389.21905) (1027,1292.44806) (1030,1477.14481) (1035,1423.22525) (1040,1419.85083) (1045,1389.64745)
+(1050,1423.19524) (1055,1389.93054) (1060,1387.71431) (1065,1331.84784) (1070,1387.19958) (1075,1338.32360)
+(1080,1348.30931) (1085,1330.77155) (1090,1348.27187) (1095,1328.57384) (1100,1330.76919) (1105,1269.05644)
+(1110,1328.69210) (1115,1281.39766) (1120,1284.67765) (1125,1244.58702) (1130,1282.55078) (1135,1244.58682)
+(1140,1248.48205) (1145,1198.62073) (1155,1198.62112) (1156,1331.05020) (1159,1472.84558) (1163,1493.68327)
+(1175,1358.46874) (1178,1509.32328) (1181,1598.24111) (1186,1601.67076) (1191,1544.89291) (1196,1602.14806)
+(1201,1552.15746) (1206,1544.47510) (1211,1518.20435) (1216,1551.38580) (1221,1515.96804) (1226,1518.14497)
+(1231,1461.52841) (1236,1516.24847) (1241,1462.98105) (1246,1472.58265) (1251,1459.73676) (1256,1472.84558)
+(1261,1458.83697) (1266,1456.78359) (1271,1393.32424) (1277,1380.13557) (1280,1469.99728) (1285,1472.58255)
+(1290,1416.87112) (1295,1473.03478) (1300,1423.35274) (1305,1416.75090) (1310,1400.17360) (1315,1423.96623)
+(1320,1404.67724) (1325,1415.15478) (1330,1354.15176) (1335,1415.43173) (1340,1364.77518) (1345,1354.15058)
+(1350,1331.05020) (1355,1364.61934) (1360,1329.26340) (1365,1331.73556) (1370,1266.13565) (1375,1329.26319)
+(1380,1276.60746) (1385,1285.02118) (1390,1265.33388) (1395,1283.21117) (1405,1263.40669) (1406,1281.39766)
+(1409,1389.21905) (1413,1420.61933) (1425,1297.03497) (1428,1419.85083) (1431,1517.40617) (1436,1535.36729)
+(1441,1515.32964) (1446,1517.55869) (1451,1461.52872) (1456,1515.32619) (1461,1468.38824) (1466,1478.09090)
+(1471,1431.56605) (1476,1478.10145) (1481,1431.99063) (1486,1442.05733) (1491,1389.47808) (1496,1446.53577)
+(1501,1389.93968) (1506,1389.21905) (1511,1373.67599) (1516,1387.24903) (1521,1373.68484) (1527,1292.32056)
+(1530,1389.64745) (1535,1423.19524) (1540,1389.93054) (1545,1387.71431) (1550,1331.84784) (1555,1387.19958)
+(1560,1338.32360) (1565,1348.30931) (1570,1330.77155) (1575,1348.27187) (1580,1328.57384) (1585,1330.76919)
+(1590,1269.05644) (1595,1328.69210) (1600,1281.39766) (1605,1284.67765) (1610,1244.58702) (1615,1282.55078)
+(1620,1244.58682) (1625,1248.48205) (1630,1198.62073) (1635,1260.13827) (1640,1198.62112) (1645,1198.55008)
+(1655,1198.48789) (1656,1331.73556) (1659,1393.32424) (1663,1509.32328) (1675,1356.49535) (1678,1416.87112)
+(1681,1602.14806) (1686,1552.15746) (1691,1544.47510) (1696,1518.20435) (1701,1551.38580) (1706,1515.96804)
+(1711,1518.14497) (1716,1461.52841) (1721,1516.24847) (1726,1462.98105) (1731,1472.58265) (1736,1459.73676)
+(1741,1472.84558) (1746,1458.83697) (1751,1456.78359) (1756,1393.32424) (1761,1456.72767) (1766,1405.82273)
+(1771,1410.83544) (1777,1307.27094) (1780,1473.03478) (1785,1423.35274) (1790,1416.75090) (1795,1400.17360)
+(1800,1423.96623) (1805,1404.67724) (1810,1415.15478) (1815,1354.15176) (1820,1415.43173) (1825,1364.77518)
+(1830,1354.15058) (1835,1331.05020) (1840,1364.61934) (1845,1329.26340) (1850,1331.73556) (1855,1266.13565)
+(1860,1329.26319) (1865,1276.60746) (1870,1285.02118) (1875,1265.33388) (1880,1283.21117) (1885,1265.23298)
+(1890,1263.40669) (1895,1206.53273) (1905,1213.47830) (1906,1282.55078) (1909,1373.68484) (1913,1419.85083)
+(1925,1293.49963) (1928,1389.93054) (1931,1517.55869) (1936,1461.52872) (1941,1515.32619) (1946,1468.38824)
+(1951,1478.09090) (1956,1431.56605) (1961,1478.10145) (1966,1431.99063) (1971,1442.05733) (1976,1389.47808)
+(1981,1446.53577) (1986,1389.93968) (1991,1389.21905) (1996,1373.67599) (2001,1387.24903) (2006,1373.68484)
+(2011,1376.90290) (2016,1327.73392) (2021,1385.99277) (2027,1279.87197) (2030,1387.71431) (2035,1331.84784)
+(2040,1387.19958) (2045,1338.32360) (2050,1348.30931) (2055,1330.77155) (2060,1348.27187) (2065,1328.57384)
+(2070,1330.76919) (2075,1269.05644) (2080,1328.69210) (2085,1281.39766) (2090,1284.67765) (2095,1244.58702)
+(2100,1282.55078) (2105,1244.58682) (2110,1248.48205) (2115,1198.62073) (2120,1260.13827) (2125,1198.62112)
+(2130,1198.55008) (2135,1180.20176) (2140,1198.48789) (2145,1178.76903) (2155,1140.55816) (2156,1276.60746)
+(2159,1410.83544) (2163,1416.87112) (2175,1307.28158) (2178,1416.75090) (2181,1518.20435) (2186,1551.38580)
+(2191,1515.96804) (2196,1518.14497) (2201,1461.52841) (2206,1516.24847) (2211,1462.98105) (2216,1472.58265)
+(2221,1459.73676) (2226,1472.84558) (2231,1458.83697) (2236,1456.78359) (2241,1393.32424) (2246,1456.72767)
+(2251,1405.82273) (2256,1410.83544) (2261,1369.01054) (2266,1410.75491) (2271,1369.49828) (2277,1309.99659)
+(2280,1400.17360) (2285,1423.96623) (2290,1404.67724) (2295,1415.15478) (2300,1354.15176) (2305,1415.43173)
+(2310,1364.77518) (2315,1354.15058) (2320,1331.05020) (2325,1364.61934) (2330,1329.26340) (2335,1331.73556)
+(2340,1266.13565) (2345,1329.26319) (2350,1276.60746) (2355,1285.02118) (2360,1265.33388) (2365,1283.21117)
+(2370,1265.23298) (2375,1263.40669) (2380,1206.53273) (2385,1262.10530) (2390,1213.47830) (2395,1223.50854)
+(2405,1223.91425) (2406,1198.62073) (2409,1385.99277) (2413,1389.93054) (2425,1227.03682) (2428,1387.19958)
+(2431,1468.38824) (2436,1478.09090) (2441,1431.56605) (2446,1478.10145) (2451,1431.99063) (2456,1442.05733)
+(2461,1389.47808) (2466,1446.53577) (2471,1389.93968) (2476,1389.21905) (2481,1373.67599) (2486,1387.24903)
+(2491,1373.68484) (2496,1376.90290)
+};}
+\newcommand{\baseframe}{%
+\foreach \v in {1000,1200,1400,1600,1800}{
+  \draw[light!65] (0,\v)--(2500,\v);
+  \node[left,muted] at (0,\v) {\(\v\)};
+}
+\draw[muted] (0,1800)--(0,1000)--(2500,1000);
+\node[ink,above] at (0,1800) {\(F(x)\)};
+\node[ink,right] at (2500,1000) {\(x\)};}
+\newcommand{\graphs}{%
+\begin{center}
+\begin{tikzpicture}[x=.0052cm,y=.0068cm,font=\small]
+\baseframe
+\fill[rust!14] (1250,1000) rectangle (1300,1800);
+\widepoints
+\draw[rust] (1250,1000) rectangle (1300,1800);
+\foreach \x/\lab in {0/1,625/1.25,1250/1.50,1875/1.75,2500/2}{
+  \draw[muted] (\x,1000)--(\x,980);
+  \node[muted,below] at (\x,980) {\(\lab\)};
+}
+\end{tikzpicture}
+\par\vspace{2pt}
+\begin{tikzpicture}[x=.0052cm,y=.0068cm,font=\small]
+\baseframe
+\closepoints
+\foreach \x/\lab in {0/1.500,625/1.505,1250/1.510,1875/1.515,2500/1.520}{
+  \draw[muted] (\x,1000)--(\x,980);
+  \node[muted,below] at (\x,980) {\(\lab\)};
+}
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 24}
+\newcommand{\running}{Binary words and a scaling limit}
+\hypersetup{pdftitle={Binary words and a rough scaling limit},pdflang={en}}
+\linespread{1.19}
+\begin{document}
+\setlength{\parskip}{4pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont Binary words and a rough scaling limit\par}
+\vspace{3pt}\noindent{\large\color{accent}How far must the starting threshold vary to realize every word?\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+
+\lead{Abstract}
+We determine the growth order of the interval of starts needed to generate every binary word of a given length from a greedy counting function. The underlying construction provides three descendants of each term. Their heights generate long arithmetic progressions in every translated interval. These progressions also force oscillations of the scaling limit at every point. The limit is continuous and has no finite right derivative.
+
+Fix an integer \(L\ge5\) and put \(s=10L,\ B=100L-15\). Start at \(a_0=1\). Append the least larger integer for which both expressions
+\[
+ 5L(a_i+a_{i+1}),\qquad 3a_i-6a_{i+1}+4a_{i+3}
+\]
+miss the entire enlarged list on all completed windows [1,2]. With \(A(n)=\#\{j:a_j<n\}\), set
+\[
+ D(n)=BA(n)-40Ln,\quad R(n)=\frac{2D(sn)-3D(n)}{B}. \tag{1}
+\]
+Write \(d=2\) for \(L=5\), and \(d=3\) otherwise. A start \(n\ge0\) generates a binary word \(w_0\cdots w_{m-1}\) if \(R(s^i n)=d+w_i\) for \(0\le i<m\).
+
+\lead{Theorem 1}
+Let \(U_m\) be the shortest length of an interval of consecutive nonnegative starts generating all \(2^m\) words. Let \(V_m\) be the least length for which every such interval does so. With \(\alpha=\log_s(3/2)\),
+\[
+ U_m\asymp_L V_m\asymp_L 2^{m/\alpha}. \tag{2}
+\]
+Every positive start has a nonperiodic error sequence, even after deleting any finite prefix. Whether a single fixed start exhibits every binary block is a separate question.
+\leanitem{uniform_cover, no_short_cover, distinct_tails}
+
+\notehead{The scale in (2)}
+For fixed \(L\), the constants in (2) are independent of \(m\) and the location of the interval. The proof compares the \(2^m\) required residues with the range of \(D\) on an interval of length \(W\). This range has order \(W^\alpha\), even far from the origin.
+\newpage
+\section{A second consequence of the same construction}
+\lead{Theorem 2}
+For \(x\ge0\) the limit
+\[
+ F(x)=\lim_{k\to\infty}(2/3)^kD(\floor{s^k x}) \tag{3}
+\]
+exists uniformly. We have \(F(0)=0\), \(F(x)>0\) for \(x>0\) and \(F(sx)=\tfrac32 F(x)\). For every interval \(I\subset[0,\infty)\) of length \(0<h\le1\),
+\[
+ \sup_{u,v\in I}|F(u)-F(v)|\asymp_L h^\alpha. \tag{4}
+\]
+In particular \(F\) is continuous and has no finite right derivative anywhere on the half-line. The graph on any nondegenerate compact interval has box dimension \(2-\alpha\).
+\leanitem{uniform_error, limit_scale, limit_positive, local_lower, no_right_derivative}
+
+\notehead{Facts from the greedy construction}
+The construction is infinite and unique [2]. Put \(g_i=a_{i+1}-a_i\), \(M_i=5L(a_i+a_{i+1})\), \(e=i\bmod2\) and
+\[
+ k_i=2L(a_i+a_{i+1})+i+\floor{i/2}+e.
+\]
+Starting at \(a_{k_i}=M_i-5+4e\), the gaps form \(E\) for even \(i\) and \(O\) for odd \(i\). Between these words the gaps are copies of \((1,4)\).
+\[
+\begin{array}{rl}
+ E=&(1,5,1,2,1,4,1,4,1,4),\\
+ O=&(2,3,1,1,2,1,3,1,4,2,5,1,2,1,2,1,4,1,4,1,4).
+\end{array}
+\]
+The endpoints are \(M_i+19\) and \(M_i+45\), respectively, and all gaps are at most five. Manuscript [3] proves
+\[
+ R(n)=2A(sn)-3A(n)-8Ln\in\{0,1,2,3,4\},\qquad D(n)>0\quad(n\ge2).
+\]
+We use the precise rule for \(R\) only at selected terms. At general thresholds its range already controls the approximation in (3).
+\newpage
+\section{Which starts stay in the binary alphabet?}
+Call \(n\) a \emph{good start} if \(n=a_{i+1}\) for some \(i\ge0\), with the additional condition \(g_i=1\) when \(L=5\). This is a sufficient condition that is convenient for the construction.
+
+\lead{Lemma 3}
+If \(n\) is good, then \(R(n)\in\{d,d+1\}\) and \(sn\) is good. In fact, \(R(n)\) is the unique integer in this pair congruent to \(D(n)\) modulo two.
+
+\begin{proof}
+For \(n=a_{i+1}\), equation (5) of [3] gives \(R(n)=3+e\) unless \(L=5,\ e=1,\ g_i=1\), in which case it gives \(2\). Since \(B\) is odd, (1) determines the parity. Write \(x=sn\). Then
+\[
+ x-M_i=5L g_i\ge25,\quad M_{i+1}-x=5L g_{i+1}\ge25. \tag{5}
+\]
+Suppose \(i\) is even. Starting at \(M_i+19\), each pair \((1,4)\) reaches a multiple of five with its first gap. The grid point \(x\) lies in this stretch, at least six past its start and at least twenty before the next word. Thus \(x\) is selected with incoming gap one.
+
+For odd \(i\), every multiple of five from the endpoint \(M_i+45\) through the idle stretch is selected. If \(L=5\), goodness forces \(x-M_i=25\). In the shorter range \(25\le x-M_i<45\), all possibilities can be read directly from \(O\).
+\[
+\begin{array}{c|rrrr}
+ x-M_i&25&30&35&40\\ \hline
+ j-k_i\quad(a_j=x) &12&15&17&19\\
+ a_{j-1}-M_i&24&28&31&36
+\end{array}
+\]
+In particular the exceptional entry has incoming gap one, as required.
+\end{proof}
+\leanitem{good_digit, forward_even, forward_odd, forward}
+
+Consequently, the word beginning at a good start can be computed using only \(D(n)\), even when the individual integers \(s^i n\) are very large. Each step is an integer update \(D(sn)=(3D(n)+B R(n))/2\).
+\newpage
+\section{Three descendants of a term}
+For a term \(a_i\) define its height as in [2,3] by
+\[
+ H_i=(20L-3)i-4L(a_i+a_{i+1}),\qquad
+ D(a_i)=5H_i+20L g_i. \tag{6}
+\]
+In particular \(H_i\equiv i\pmod2\). We use this parity to select three terms with the same incoming and outgoing gaps. For \(v=0,1,2\), let
+\[
+ j_v=k_i+\begin{cases}5+2v&i\equiv0\pmod2,\\16+2v&i\equiv1\pmod2.\end{cases}
+\]
+These indices are in the last three pairs of gaps in \(E\) or \(O\). Partial sums of the words give the following table. Each term has incoming gap one and outgoing gap four, so each is a good start.
+\begin{center}
+\begin{tabular}{c c c c}
+\toprule
+\(i\bmod 2\)& \(j_0-k_i\)& \(a_{j_v}-M_i\)&\(2H_{j_v}-3H_i\)\\
+\midrule
+0&5&\(5+5v\)&\(88L-30-12v\)\\
+1&16&\(31+5v\)&\(132L-99-12v\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check the last column, use \(a_{j_v+1}=a_{j_v}+4\) and \(2k_i=4L(a_i+a_{i+1})+3i+e\) in (6). For fixed parity, raising the parent height by six raises every child height by nine. At a fixed parent the three heights decrease in steps of six.
+
+Since \(M_i=s a_i+5L g_i\) and \(g_i\le5\), each child satisfies
+\[
+ s a_i\le a_{j_v},\qquad a_{j_v}+5\le s(a_i+5).
+\]
+Iterating \(r\) times places every descendant value \(a_j\) in
+\[
+ s^r a_i\le a_j,\qquad a_j+6\le s^r(a_i+6). \tag{7}
+\]
+For the upper estimate, \(a_{j_v}+6\le s(a_i+5)+1\le s(a_i+6)\). The extra unit makes the interval invariant under iteration.
+\leanitem{height_parity, triples, triple, inherit_interval}
+\newpage
+\section{Long arithmetic progressions in every interval}
+Suppose a generation contains all heights \(b-6u\), \(0\le u\le K\), with \(K\) an integer. Their parities agree. The table gives the next heights in the form \(b'-9u-6v\) for \(0\le v\le2\), where \(b'\) is independent of \(u,v\). For each \(0\le w\le3K\) we can write
+\[
+ w+2=3u+2v,\qquad 0\le u\le K,\quad 0\le v\le2.
+\]
+For \(w=3q,3q+1,3q+2\) take \((u,v)=(q,1),(q+1,0),(q,2)\), respectively. Thus the next generation contains \(b'-6-3w\) throughout this range.
+
+Starting from any term, the first generation gives \(K=2\), and the second gives a progression of step three with indices \(0\) to \(6\). From such a progression keep its even indices to get step six again. Consequently generation \(t+2\) contains all heights \(b_t-3w,\ 0\le w\le M_t\), where
+\[
+ M_0=6,\qquad M_{t+1}=3\floor{M_t/2},\qquad M_t\ge3+3(3/2)^t. \tag{8}
+\]
+The bound follows by subtracting three before each step. All these terms have outgoing gap four, so (6) gives discrepancies of the form
+\[
+ 5b_t+80L-15w\qquad (0\le w\le M_t). \tag{9}
+\]
+
+\lead{Lemma 4}
+Every interval \([N,N+11s^{t+2})\) of nonnegative integer starts contains good representatives of all the values in one progression (9). The initial value may depend on \(N,t\).
+\begin{proof}
+Choose the first \(i\) with \(s^{t+2}a_i\ge N\). Since \(a_0=1\) and \(g_i\le5\), this value is at most \(N+5s^{t+2}\). Now apply (7) at depth \(t+2\).
+\end{proof}
+Since \(15\) is odd, all residues modulo \(2^m\) occur whenever \(2^m\le(3/2)^t\).
+\leanitem{decompose, every_other, spread, levels, anchor, residues, window_lower}
+\newpage
+\section{Words and residue classes}
+\lead{Lemma 5}
+For each binary word \(w\) of length \(m\) there is a single residue \(z_w\bmod 2^m\) with the following properties. Every good \(n\) such that \(D(n)\equiv z_w\) generates \(w\). Conversely, any \(n\) generating \(w\), good or otherwise, has \(D(n)\equiv z_w\).
+
+\begin{proof}
+Use induction, starting with modulus one for the empty word. If the tail has length \(m\) and residue \(z\), prefix a bit \(b\) by choosing \(y\) to satisfy
+\[
+ 3y+B(d+b)\equiv2z\pmod{2^{m+1}}. \tag{10}
+\]
+This determines \(y\) uniquely. If \(D(n)\equiv y\) and \(n\) is good, reduction modulo two forces \(R(n)=d+b\) by Lemma 3. Dividing the resulting congruence in (1) by two gives \(D(sn)\equiv z\pmod{2^m}\). Goodness persists, so induction applies.
+
+For the converse take two starts \(n,k\) with the same first \(m\) errors. Iterating (1) and subtracting gives
+\[
+ 2^m(D(s^m n)-D(s^m k))=3^m(D(n)-D(k)).
+\]
+Hence \(2^m\mid D(n)-D(k)\). A good start with the prescribed residue exists by Lemma 4, so the conclusion holds for all starts generating the word.
+\end{proof}
+\leanitem{force_step, force_word, word_residue, same_residue, covers_residues}
+
+\notehead{A fixed ray}
+For \(n\ge2\), \(D(s^i n)\) increases strictly with \(i\) by (1) and positivity. The same holds at \(n=1\) since \(D(1)<0<D(s)\). Two identical tails at different positions would give a positive integer divisible by every \(2^m\), which is impossible. More precisely, equal blocks of length \(m\) beginning at \(i<j\) require
+\[
+ D(s^j n)-D(s^i n)\ge2^m.
+\]
+\leanitem{orbit_increasing, repeated, distinct_tails}
+\newpage
+\section{The optimal order of the covering length}
+Put \(C=4B,\ E_0=(2s+1)C,\ V=2(2C+E_0)\). From (1), both \(|D(n+1)-D(n)|\) and \(|2D(sn)-3D(n)|\) are bounded by \(C\). Replacing \(sn\) by an integer \(y\) with \(n=\floor{y/s}\) gives
+\[
+ |2D(y)-3D(\floor{y/s})|\le E_0.
+\]
+Iterate \(k\) times and sum the geometric errors. For integers \(u,K\ge0\) and \(s^k u\le y\le s^k(u+K)\) the final argument differs from \(u\) by at most \(K\). Thus
+\[
+ |(2/3)^kD(y)-D(u)|\le KC+\bigl(1-(2/3)^k\bigr)E_0. \tag{11}
+\]
+For \(N\le y\le N+s^k\) apply (11) at \(N,y\) with \(u=\floor{N/s^k}\) and \(K=2\). This gives \(|D(y)-D(N)|\le V(3/2)^k\).
+
+\begin{proof}[Proof of Theorem 1]
+Let \(t_m\) be the least integer \(t\ge0\) with \((3/2)^t\ge2^m\), and \(b\) the least with \((3/2)^b\ge2V\). Lemmas 4 and 5 give \(V_m\le11s^{t_m+2}\).
+
+Suppose \([N,N+W)\) generates all words and \(m\ge1\). All residues of \(D\) occur there by Lemma 5, since each residue occurs at a good start somewhere. One value differs from \(D(N)\) by \(2^{m-1}\) modulo \(2^m\), hence by at least \(2^{m-1}\) in absolute value. Choose the least \(k\ge0\) with \(W\le s^k\). The last bound gives
+\[
+ 2^{m-1}\le V(3/2)^k,\qquad t_m\le k+b,\qquad s^{t_m}\le s^{b+1}W.
+\]
+The final inequality also holds for \(m=0\). Since \(s^{t_m}\) lies between \(2^{m/\alpha}\) and \(s\,2^{m/\alpha}\), this proves (2).
+\end{proof}
+\leanitem{precise_law, window_upper, necessary, lower, uniform_cover, no_short_cover}
+
+\notehead{Local range of the integer discrepancy}
+For every \(W\ge11s^2\), let \(t\) be largest with \(11s^{t+2}\le W\). Lemma 4 gives a range at least \(45(3/2)^t\) in any \(W\) consecutive positions. Since \(W<11s^{t+3}\), this is at least a constant times \(W^\alpha\). Applying (11) at the least \(k\) with \(W\le s^k\) bounds the range above by \(2V(3/2)^k\). These estimates are uniform in the starting position.
+\newpage
+\section{Building a continuous limit from integer counts}
+Write \(\rho=2/3,\ P=C+E_0\) and \(F_k(x)=\rho^kD(\floor{s^kx})\). Since
+\[
+ s^j\floor{s^kx}\le\floor{s^{k+j}x}\le s^j(\floor{s^kx}+1),
+\]
+equation (11) with \(K=1\) yields \(|F_{k+j}(x)-F_k(x)|\le P\rho^k\). The sequence is uniformly Cauchy on the whole half-line, and its limit satisfies
+\[
+ |F(x)-F_k(x)|\le P\rho^k,\qquad F(x)=\rho^kF(s^kx). \tag{12}
+\]
+The second identity follows by shifting the index in the defining limit. At an integer \(n\), summing (1) without rounding gives a sharper inequality
+\[
+ D(n)\le F(n)\le D(n)+4B. \tag{13}
+\]
+Here \(0\le R\le4\) and the successive error weights are \(\rho^j/3\), which sum to one. Also \(F(0)=0\).
+
+\notehead{Positivity}
+By the lower bound in [3], \(D(n)\ge(70L-30)(3/2)^k\) whenever \(n+5\ge8s^k\). For \(x\ge8\) take \(n=\floor{s^kx}\) to obtain \(F(x)\ge70L-30\). Every positive real number reaches this range after multiplication by a power of \(s\), so (12) gives \(F(x)>0\) for all \(x>0\).
+
+\notehead{Continuity}
+The approximants are step functions. To prove continuity of their limit, first take \(0\le x\le y\le x+1\). The floors differ by at most one. Since the counting increment is zero or one, \(|D(n+1)-D(n)|\le100L\). Apply (12) at \(k=0\), then rescale to get
+\[
+ 0\le y-x\le s^{-k}\quad\Longrightarrow\quad
+ |F(y)-F(x)|\le (2P+100L)\rho^k. \tag{14}
+\]
+Taking \(k\) large proves uniform continuity.
+\leanitem{sample_bound, converges, uniform_error, integer_limit, continuous_profile}
+\newpage
+\section{No finite right derivative}
+We prove the following uniform lower bound. For every \(x\ge0\) and \(k\ge0\) there are \(y,z\in[x,x+s^{-k}]\) with
+\[
+ F(y)-F(z)\ge13\rho^k. \tag{15}
+\]
+
+\begin{proof}
+First take the unit interval beginning at \(x\). Choose \(t\ge0\) with \(P\rho^t<1/2\), and put \(r=t+3\), \(N=\lceil s^r x\rceil\). The integer interval of Lemma 4 has length \(11s^{t+2}\le s^r\). All its points \(n\) give grid positions \(n/s^r\in[x,x+1]\). By (8) and (9) two of the points, \(i,j\), satisfy
+\[
+ D(i)-D(j)=15M_t\ge45(3/2)^t.
+\]
+At \(u=i/s^r,\ v=j/s^r\) the difference \(F_r(u)-F_r(v)\) is at least \(45\rho^3=40/3\). Each error from (12) is at most \(P\rho^r<1/6\). Therefore \(F(u)-F(v)\ge13\). Applying this to the unit interval beginning at \(s^k x\), then using (12), proves (15).
+\end{proof}
+\leanitem{window_lower, normalized_gap, unit_lower, local_lower}
+
+\notehead{The exact exponent}
+Bracket any length \(h\in(0,1]\) between \(s^{-k-1}\) and \(s^{-k}\). Apply (15) on a subinterval at the smaller scale and (14) at the larger scale, using \(\rho=s^{-\alpha}\). Continuity permits passage to the closure of the interval. This proves (4).
+
+\notehead{Right difference quotients}
+By (15) at least one of the two points, say \(w\), has \(|F(w)-F(x)|\ge(13/2)\rho^k\). In particular \(w>x\) and
+\[
+ \left|\frac{F(w)-F(x)}{w-x}\right|
+ \ge \frac{13}{2}(s\rho)^k.
+\]
+Since \(s\rho>1\), these quotients are unbounded in every right neighborhood of \(x\). This includes \(x=0\).
+\leanitem{fine_grid, small_mesh, steep, no_right_derivative}
+\newpage
+\section{Graph dimension and finite checks}
+Fix a compact interval \([a,b]\) with \(0\le a<b\). Let \(N(h)\) be the minimum number of axis-parallel squares of side \(h\) covering its graph. Partition \([a,b]\) into intervals of length \(h\), with a possible shorter interval at the right end. On each full interval the vertical projection of the graph is an interval by continuity. Its length is between \(c h^\alpha\) and \(C' h^\alpha\) by (4), where \(c,C'>0\) are uniform.
+
+Each column needs at most \(2+C'h^{\alpha-1}\) squares. Each full column requires at least \(c h^{\alpha-1}\) squares meeting it, and a square meets at most three full columns, including boundary contacts. Summation gives
+\[
+ N(h)\asymp_{L,a,b} h^{\alpha-2},\qquad
+ \lim_{h\downarrow0}\frac{\log N(h)}{\log(1/h)}=2-\alpha .
+\]
+This completes the box dimension assertion of Theorem 2. The argument does not determine the Hausdorff dimension.
+
+\notehead{The first good starts completing a collection}
+The table gives the least \(n\) for which the good starts at most \(n\) generate every word of length \(m\). The last column gives the last new word of length nine, in reading order. These initial segments need not be shortest among translated intervals.
+\begin{center}
+\begin{tabular}{r r r r r r c}
+\toprule
+\(L\)&\(m=5\)&6&7&8&9&\(w_0\cdots w_8\)\\
+\midrule
+5 &441&565&6825&8126&189527&\code{001110101}\\
+6 &81&439&1674&11206&651746&\code{000111000}\\
+9 &81&220&1020&12419&39596&\code{000101100}\\
+13&81&161&839&11439&19555&\code{000100101}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(L=6\), only 435 of the 512 words have appeared by \(500\,000\). At \(a_{267397}=651746\) the discrepancy is \(8205\), with final new word \(000111000\). The other rows finish earlier. The inequalities in Theorem 1 describe the asymptotic order and allow large constants.
+\newpage
+\section{A numerical view of the limit}
+For \(L=5\), the upper plot samples \(F\) on \([1,2]\). The lower plot magnifies the shaded interval \([1.50,1.52]\) horizontally by a factor of \(50\) while retaining the same vertical scale.
+\graphs
+The plotted points use good integers \(n\) with \(x=n/50^k\). The top panel uses \(k=2\) and 501 points, the bottom \(k=3\) and 500 points. For each \(n\) compute \(D(n)\) from the original tests. The parity in (1) then selects the digit in \(\{2,3\}\) for 40 iterations. Plot the rational approximation
+\[
+ (2/3)^{40+k}D(50^{40}n).
+\]
+By (1) the omitted tail is at most \(4B(2/3)^{40+k}\). Including rounding to five decimal places, each stored ordinate has error less than \(10^{-4}\). The segments between samples are visual guides only.
+\newpage
+\section{Scope, prior work and verification}
+Our sequence comes from the simultaneous rules of Thanh [1] and the counterexample in [2]. We use the exact local counts from [3]. Here a three-way choice of positions forces arithmetic progressions of discrepancy values inside intervals prescribed in advance.
+
+For rational-base minimal words, the correspondence between residues and finite prefixes is classical. See [4, Corollary 2.4 and Section 3.1]. The normality conjecture in [4] asks about each fixed minimal or maximal word. The manuscript [5] addresses the factor complexity of a single word. Our starts vary inside an interval of the original greedy sequence. The necessity of finding suitable residues there leads to the exponent in (2). No normality assertion is made.
+
+For comparisons with other summatory limits and continuous nowhere differentiable functions, see [6,7]. The bounds here follow from counting on translated intervals. They require neither a regular linear representation nor a tent function expansion.
+
+\notehead{Reproduction}
+\begin{quote}\small
+\code{lake -f Proofs.lean build FollowUp.RaysResult}
+\end{quote}
+The namespace is \code{Greedy.Switch.Rays}. The theorem \code{family} combines the integer covering bounds, nonperiodicity, real convergence, continuity, oscillation and the right derivative obstruction. The conversions to asymptotic notation and box dimension are given in the text. An independent computation checks the gap words against the original rules through \(700\,000\), then uses the parity recurrence. The plots are independent of the proofs.
+\notehead{References}
+\refitem{1}{\voltwo}
+\refitem{2}{\emph{Bounded gaps without base-\(s\) automaticity}. Companion manuscript 21, 2026.}
+\refitem{3}{\emph{Positive discrepancy at every scale}. Companion manuscript 23, 2026.}
+\refitem{4}{M. Andrieu, S. Eliahou and L. Vivion. \href{https://arxiv.org/abs/2510.11723}{A normality conjecture on rational base number systems}. arXiv:2510.11723.}
+\refitem{5}{maxilism. \href{https://github.com/maxilism/rational-base-words}{Factor complexity of minimal words in rational bases}. GitHub manuscript, 2026.}
+\refitem{6}{C. Heuberger and D. Krenn. \href{https://arxiv.org/abs/1810.13178}{Asymptotic analysis of regular sequences}. arXiv:1810.13178.}
+\refitem{7}{P. Allaart and K. Kawamura. \href{https://arxiv.org/abs/1110.1691}{The Takagi function: a survey}. arXiv:1110.1691.}
+\end{document}

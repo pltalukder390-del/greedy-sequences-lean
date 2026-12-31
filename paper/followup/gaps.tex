@@ -1,0 +1,228 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\windowplot}{%
+\begin{center}
+\begin{tikzpicture}[x=.72cm,y=.68cm]
+\foreach \j in {-10,...,9}{
+  \node[text=muted,font=\scriptsize] at (\j,.96) {\(\j\)};
+  \draw[light,thin] (\j-.45,-.43) rectangle (\j+.45,.43);
+}
+\foreach \j in {-9,-8,-7,-6,-5,-4,-3,0,1,2,3,4,6,7,8}{
+  \fill[accent] (\j-.45,-.43) rectangle (\j+.45,.43);
+  \node[white,font=\sffamily\bfseries] at (\j,0) {1};
+}
+\foreach \j in {-2,-1,5}{
+  \fill[rust] (\j-.45,-.43) rectangle (\j+.45,.43);
+  \node[white,font=\sffamily\bfseries] at (\j,0) {0};
+}
+\foreach \j in {-10,9}{\node[muted,font=\sffamily\bfseries] at (\j,0) {?};}
+\draw[ink,thick] (-3,-.68) -- (-3,-.93) -- (0,-.93) -- (0,-.68);
+\node[ink,font=\small] at (-1.5,-1.39) {\(b-3\;\longrightarrow\; b\)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\initialrows}{%
+\(S,T\) & \(1,2,4,\mathbf{5},\mathbf{8}\) & 3\\
+\(T,U\) & \(1,2,3,4,5,6,8,9,\mathbf{10},\mathbf{13}\) & 3\\
+\(V,T\) & \(1,2,3,4,\mathbf{6},\mathbf{9}\) & 3\\
+\(S,V\) & \(1,2,4,7,8,9,12,13,14,16,19,20,22,\mathbf{24},\mathbf{28}\) & 4\\}
+\newcommand{\rulerows}{%
+\(S\) & \(2x\) & \(I(x)\)\\
+\(S\) & \(2x+1\) & \(\chi(x)=\chi(x+1)\)\\
+\midrule
+\(T\) & \(4x\) & \(\varnothing\)\\
+\(T\) & \(4x+1\) & \(\chi(x-1)=\chi(x)=0\)\\
+\(T\) & \(4x+2\) & \(I(x)\)\\
+\(T\) & \(4x+3\) & \(\chi(x)=\chi(x+1)=1\)\\}
+\newcommand{\edgesrows}{%
+\(226\)&1&0\\
+\(738\)&1&1\\
+\(902\)&0&0\\}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad Several rules}
+\newcommand{\running}{Short gaps and a forced window}
+\hypersetup{pdftitle={Short gaps and a forced window in greedy sequences},pdflang={en}}
+\begin{document}
+\setlength{\parskip}{4pt}
+\notetitle{Short gaps and a forced window\\in greedy sequences}{Direct proofs for the two examples in Thanh's Question 4}
+
+\lead{Abstract}
+In a greedy set avoiding two nonnegative linear expressions, each expression produces a strictly increasing list of forbidden values. Separation within each list bounds the gaps in the selected set. For coefficient sums at least three, the gap bound is three. We obtain the same bound for the ordinary sum paired with any positive two-term form of sum four. For two examples we then prove a residue-class inclusion and determine the longest fixed window around an even end of a gap of three. The main arguments use neither a transition table nor a search through long prefixes.
+
+\section{The examples}
+Start with \(a_0=1\). After each choice, evaluate each rule on every newly completed window of consecutive terms. The next term is the least larger integer outside all the forbidden values accumulated so far. For two successive entries \(x<y\) we write
+\[
+ S=x+y,\qquad T=x+3y,\qquad U=4(x+y),\qquad V=x+2y .
+\]
+A pair of letters specifies which two rules are in force. A \emph{hole} is a positive integer that is never selected. We write \(\chi\) for membership and set \(\chi(0)=0\).
+
+\lead{Theorem 1}
+The largest gap in each of \(ST,TU,VT\) is three. In \(SV\) it is four. Every positive integer congruent to \(28\bmod 32\) belongs to \(ST\). In \(TU\), suppose \(b-3,b\) are consecutive terms with \(b\) even. Then \(b\equiv 2\bmod 4\), and the only holes in \([b-9,b+8]\) are
+\[
+                         b-2,\quad b-1,\quad b+5 .
+\]
+Each of the two positions just outside this interval can take either bit.
+
+\lead{Relation to the question}
+Thanh [1, Table 3.1] gives computational certificates for the gap bounds of \(ST,TU\) and asks for hand proofs in §12.1. For \(VT\), §9.4 records the upper bound ten. Section 9.2 lists the class \(28\bmod32\) from a finite interval. Section 9.3 reports the central fifteen positions of our window. We prove the assertions for all indices.
+\newpage
+
+\section{Separation and a first large gap}
+For a rule \(F=(c_0,\ldots,c_{\ell-1})\) write
+\[
+ F_i=\sum_{j=0}^{\ell-1}c_j a_{i+j},\qquad s_F=\sum_j c_j.
+\]
+Assume \(\ell\ge2\), the coefficients are nonnegative integers, the last is positive and \(s_F\ge2\). Every \(F_i\) exceeds \(a_{i+\ell-1}\). At any finite stage only finitely many values are forbidden, so the run exists and grows without bound. An output is always a hole. Conversely every hole is an output, since its rejection required a completed window.
+
+\lead{Lemma 2}
+For two such rules \(F,G\), if \(s_G\ge3\) all gaps are at most four. If also \(s_F\ge3\) all gaps are at most three.
+
+\begin{proof}
+The inequality \(F_{i+1}-F_i\ge s_F\) follows term by term. The same holds for \(G\). Hence two neighboring holes must come from different lists. Three consecutive holes must have sources \(F,G,F\), as \(G\) cannot cover both ends. This is impossible if \(s_F\ge3\). Four consecutive holes would force that same pattern twice, with a shift by one, also impossible.
+\end{proof}
+
+\lead{Lemma 3}
+For any increasing integer sequence, suppose two sums of successive terms are \(z,z+2\). Then \(z+1=2m\) and all of \(m-1,m,m+1\) are selected.
+
+\begin{proof}
+Let the pairs be \((u,v)\) and \((w,t)\) in that order. Then \(u<v\le w<t\). Both \(w-u\) and \(t-v\) are at least one, and they add to two. Hence \(w=v=u+1\) and \(t=v+1\).
+\end{proof}
+
+\lead{Proposition 4}
+Pair \(S\) with \(G=px+qy\), where \(p,q>0\) and \(p+q=4\). Every gap is at most three.
+
+\begin{proof}
+Take the first larger gap. Its first three holes have sources \(S,G,S\). Lemma 3 gives a middle hole \(2m\) surrounded at half scale by three selected integers \(m-1,m,m+1\). Write \(2m=4x+qg\) using an earlier pair \(x,x+g\). Thus \(1\le g\le3\). For \(q=2\), the sum of this pair is \(m\), a contradiction. For odd \(q\), parity forces \(g=2\). Its sum is then \(2x+2=m+2-q\), again one of the selected integers.
+\end{proof}
+
+\leanitem{Greedy.Several.Run.gap_three, gap_four, Greedy.ShortGaps.sum_four_positive}
+\newpage
+
+\section{Sharpness and the two inverse rules}
+These initial segments, computed by applying the minimum rule at each step, prove sharpness. Each final pair realizes the stated gap. The finite checks in \code{GapWitnesses.lean} verify every earlier pair and every skipped candidate.
+\begin{center}
+\begin{tabular}{@{}clc@{}}
+\toprule
+Rules & Initial terms & Gap\\
+\midrule
+\initialrows
+\bottomrule
+\end{tabular}
+\end{center}
+
+In what follows, \(I(x)\) means that \(x\) is an isolated hole, so the three membership bits at \(x-1,x,x+1\) are \(101\). For any run beginning at one with gaps at most three, the following table characterizes the outputs from successive pairs. We take \(x\ge1\). The row with \(\varnothing\) is impossible.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Rule & Output & Necessary and sufficient condition\\
+\midrule
+\rulerows
+\bottomrule
+\end{tabular}
+\end{center}
+
+Indeed, from a pair \(u,u+g\) we obtain \(2u+g\) and \(4u+3g\) for \(S\) and \(T\). With \(g\in\{1,2,3\}\), an even sum requires a gap of two. An odd sum \(2x+1\) comes either from \(x,x+1\) or from \(x-1,x+2\). The latter pair consists of consecutive terms precisely when both middle positions are holes. Two adjacent positive holes must be flanked by selected integers. For \(T\), the residue modulo four determines the gap. In the row for \(4x+1\), the proposed pair is \(x-2,x+1\). At \(x=1,2\) the condition fails because one is selected.
+
+\lead{A useful consequence}
+For \(ST\), the two rules never produce the same even integer. At \(4x\) only \(S\) is possible. At \(4x+2\), a collision would require \(I(x)\) and \(I(2x+1)\). The first forces \(2x\) to be a hole, the second requires it to be selected. The integer two is selected directly. This proves and extends Observation 9.8(b) of [1].
+
+\leanitem{Greedy.Binary.unique_even, Greedy.Binary.Bounded.S_odd, T_one}
+\newpage
+
+\section{Why the class 28 modulo 32 is full}
+Throughout this section the rules are \(S,T\). We give a proof that does not require constructing a binary automaton.
+
+\lead{Lemma 5}
+If \(4x\) is a hole, then both \(2x\) and \(4x\) are isolated holes.
+
+\begin{proof}
+The inverse table gives \(I(2x)\). The neighbors \(4x-1,4x+1\) cannot be ordinary sums, since in each case the two middle bits at half scale differ. If either neighbor is a \(T\)-output, the same input pair has ordinary sum \(2x-1\). Indeed for \(4x-1\) the input is \(x-1,x\), and for \(4x+1\) it is \(x-2,x+1\). But \(2x-1\) is selected. This proves the claim.
+\end{proof}
+
+\lead{Lemma 6}
+For \(x\equiv3\pmod4\), \(x>0\), the position \(4x+2\) cannot be an isolated hole.
+
+\begin{proof}
+Assume it is. Since neither neighbor is an ordinary sum, the half-scale bits must alternate,
+\[
+           \chi(2x)=\chi(2x+2)\ne\chi(2x+1).
+\]
+If \(I(x)\) holds, \(2x\) is a hole. So is \(2x+2\), a multiple of four. Lemma 5 forces its half \(x+1\) to be a hole, contrary to \(I(x)\).
+
+The only remaining source of \(4x+2\) requires \(I(2x+1)\). First suppose \(x+1\) is a hole. As a multiple of four it is isolated by Lemma 5. Thus \(x\) is selected and \(2x+1\) cannot come from \(S\). Nor can it come from \(T\), since \(2x+1=4((x+1)/2)-1\) and the same input would give ordinary sum \(x\). This contradicts \(I(2x+1)\).
+
+Hence \(x+1\) is selected. Selection of \(4x+3\) now forbids selection of \(x\) by the last row of the table. Selection of \(4x+1\) forces \(x-1\) to be selected. We have recovered \(I(x)\), the case just ruled out.
+\end{proof}
+
+If \(32j+28\) were a hole for some \(j\ge0\), its half \(16j+14=4(4j+3)+2\) would be isolated. This contradicts Lemma 6. In particular there is no exceptional initial term in this residue class. The companion paper [2] classifies the other dyadic classes.
+
+\lead{A scaling law}
+For every \(n\ge1\), \(\chi(8n)=\chi(4n)\). Indeed \(8n\) is a hole exactly when \(I(4n)\) holds, and Lemma 5 says that this is equivalent to \(4n\) being a hole. Thus the class just proved gives all of \(2^t(32j+28)\) for \(j,t\ge0\). Conversely \(108\) is the first missing multiple of four, as reported in [1, Observation 9.8(a)], and \(108\cdot2^t\) is always missing.
+
+\leanitem{Greedy.Binary.four_isolated, no_fourteen, twenty_eight, scaling}
+\newpage
+
+\section{Two descents for the second pair}
+Only \(T\) and \(U\) now forbid entries. We still use \(S\) to denote the ordinary sum of two consecutive terms. Being such a sum no longer implies being a hole.
+
+\lead{Lemma 7}
+If \(z,z+1\) are positive holes with \(z\) even, then \(z=4m\) for an ordinary sum \(m\). The pair \(m-2,m+1\) consists of consecutive selected terms. In particular \(m-1,m\) are holes.
+
+\begin{proof}
+The two sources differ, and \(U\) can produce only multiples of four. Thus \(z=4m\) comes from \(U\) and \(4m+1\) from \(T\). Inverting the latter gives the stated pair.
+\end{proof}
+
+\lead{Lemma 8}
+Suppose \(m-1,m\) are holes and \(m\) is an ordinary sum. The pair giving \(m\) has gap one or two.
+
+\begin{proof}
+If the gap is three, \(m\) is odd. Lemma 7 applied at \(m-1\) gives \(m=4u+1\), where \(u\) is an ordinary sum. The pair giving \(m\) with gap three must be \(2u-1,2u+2\). Its two intervening holes \(2u,2u+1\) allow a second application of Lemma 7. Consequently \(2u=4v\) and \(v-1,v\) are holes. But \(u=2v\) is an even ordinary sum, requiring the selected pair \(v-1,v+1\). This contradicts the first of those holes.
+\end{proof}
+
+\lead{Lemma 9}
+Under the hypotheses of Lemma 8, \(m+2\) is not an ordinary sum.
+
+\begin{proof}
+Otherwise Lemma 3 gives \(m+1=2t\) with \(t-1,t,t+1\) selected. Apply Lemma 7 at the even integer \(m-1\). We obtain \(m=4u+1\), with \(u-1,u\) holes and \(u\) an ordinary sum. Thus the selected triple is \(2u,2u+1,2u+2\).
+
+Write \(u=y+(y+g)\) using successive terms. Lemma 8 gives \(g=1\) or \(2\). On these same terms rule \(T\) produces
+\[
+                    y+3(y+g)=2u+g,
+\]
+one of the three selected integers. This contradiction proves the lemma.
+\end{proof}
+
+\lead{Example}
+At the even endpoint \(b=902\), we have \(b-2=4\cdot225\) and \(225=112+113\). One scale lower, \(224=4\cdot56\) and \(56=27+29\). If \(227\) were an ordinary sum, Lemma 3 would require \(114\) to be selected. In fact \(27+3\cdot29=114\) forbids it. This is precisely the obstruction in Lemma 9.
+
+\leanitem{Greedy.ShortGaps.even_start, shorter_sum, no_next_sum}
+\newpage
+
+\section{The longest fixed interval}
+Let \(b\) be an even end of a gap of three. Applying Lemma 7 at \(b-2\) gives \(b=4m+2\), where \(m\ge3\) is an ordinary sum and \(m-1,m\) are holes. We show the exact bits at the offsets indicated below. The two question marks will be justified separately.
+\windowplot
+
+\lead{Proof of the window}
+The \(T\)-output \(4m+1\) comes from \(m-2,m+1\). Every earlier \(T\)-output is at most \((m-3)+3(m-2)=4m-9\). Since the two holes \(m-1,m\) come from different lists of spacing at least four, neither list can hit \(m+2\). Thus \(m+2\) is selected and the next \(T\)-output is \(4m+7\). All later ones are at least \(4m+11\).
+
+The \(U\)-list has spacing at least eight and contains \(4m\). In \([4m-7,4m+10]\) its only other candidate is \(4m+8\), which would require the ordinary sum \(m+2\). Lemma 9 excludes this candidate. Taking the union of the lists gives exactly the three holes in Theorem 1. \(\square\)
+
+The same interval and bits follow if \(U\) is replaced by any nonnegative rule of coefficient sum greater than eight whose outputs are multiples of four. In that case spacing and divisibility alone exclude the second candidate. The descent is needed for the boundary case \(U=4S\).
+
+\lead{Maximality}
+The following even ends realize both bits at either exterior position. The table can be checked by the greedy definition through \(911\), or by the proved automaton [2].
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\(b\) & \(\chi(b-10)\) & \(\chi(b+9)\)\\
+\midrule
+\edgesrows
+\bottomrule
+\end{tabular}
+\end{center}
+Hence no larger interval containing this one is fixed. In Lean the universal window and its maximality are \code{Greedy.ShortGaps.even_gap} and \code{Greedy.Binary.TU.maximal_window}. Run \code{lake -f Proofs.lean build} from the project root.
+
+\lead{Status}
+AI-assisted manuscript, without peer review or a claim of priority.
+\notehead{References}
+\refitem{1}{\voltwo\ See §§3.3, 9.2–9.4, 12.1.}
+\refitem{2}{\emph{Dyadic classes and uniform frequencies in two greedy sets}. Companion manuscript, 2026.}
+\end{document}

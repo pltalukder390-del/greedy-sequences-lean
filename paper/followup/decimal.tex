@@ -1,0 +1,239 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad Several rules}
+\newcommand{\running}{Independent sums and decimal automaticity}
+\hypersetup{pdftitle={An automatic greedy set with two essential rules of independent sums},pdflang={en}}
+\begin{document}
+\setlength{\parskip}{3.8pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\notetitle{An automatic greedy set with two essential\\rules of independent sums}{A counterexample to Conjecture 4.1 in Thanh's second volume}
+
+\lead{Abstract}
+Starting at \(1\), choose the least larger integer that has not been forbidden. Each consecutive pair \(x<y\) forbids both \(3x+7y\) and \(263x+37y\). The selected set is nonperiodic even after any finite prefix is removed, yet a ten-state decimal automaton recognizes it. The coefficient sums \(10\) and \(300\) are multiplicatively independent. Each rule contributes an infinite arithmetic progression of values missed by the other. We give an infinite family, determine its minimal automaton sizes, and compute a natural density of \(3299/3630\) in the example. Its counting error grows at most quadratically in the digit length, and an exact formula on a subsequence shows that this order is sharp.
+
+\section{The question and the construction}
+For distinct nonnegative forms of sums \(S_i\ge2\), Thanh~[1, §§1.1, 4.1] asks whether, under \(\sum_i S_i^{-1}<1\) and failure of eventual periodicity, automaticity forces all sums to be powers of one integer. The converse is established in [1]. We disprove the proposed necessity even for two primitive pairs with positive coefficients. Throughout, automaticity refers to membership, with the most significant digit read first and leading zeros allowed.
+
+For a positive integer \(m\equiv3\pmod {10}\), use the two rules
+\[
+ F(x,y)=3x+7y,\qquad G_m(x,y)=(100m-37)x+37y .
+\]
+Write \(A_m\) for the selected set and \(\chi(n)\) for its indicator, with \(\chi(0)=0\). A \emph{hole} is a positive integer outside \(A_m\). An output of one rule is \emph{exclusive} if the other rule never produces it on the same sequence.
+
+\lead{Theorem 1}
+The set \(A_m\) is not eventually periodic. Its minimal complete decimal membership automaton has exactly \(3m+1\) states. For \(m\equiv3\pmod{100}\), both exclusive sets contain infinite arithmetic progressions. The first difference from the set defined by \(F\) alone occurs at \(900m+37\).
+
+\lead{Corollary}
+Every \(m=3+3700j\), \(j\ge0\), gives a counterexample with both pairs primitive. Indeed \(100m-37\equiv4\pmod{37}\). The reciprocal sum is at most \(31/300\). Since \(10\) is not a proper power, a common integer base would have to be \(10\). Yet \(100m>100\) is not divisible by \(1000\). For \(m=3\), the second rule first changes membership at \(2737\).
+
+\leanitem{Greedy.Decimal.essential_family, Greedy.Decimal.conjecture_4_1_essential}
+\newpage
+
+\section{A recurrence with a periodic exception}
+When only finitely many terms have been selected, only finitely many values have been forbidden. The next term therefore exists. Each new output exceeds \(y\), so every output is a hole, and a skipped positive integer must be an output of a completed window. This also verifies the other two legality tests of [1, §1.2]. The minimum rule gives uniqueness by induction.
+
+\lead{Lemma 2}
+All gaps have size one or two. All holes end in \(4\) or \(7\).
+
+\begin{proof}
+Write \(y=x+g\). The two outputs are \(10x+7g\) and \(100mx+37g\). If there were a first gap \(g\ge3\), the first two skipped integers in that gap would both be outputs of earlier windows, whose gaps were at most two. Their last digits would belong to \(\{4,7\}\), which cannot hold for consecutive integers. This proves both assertions.
+\end{proof}
+
+Consequently the first rule produces \(10u+7\) exactly when \(u,u+1\) are both selected. It produces \(10u+4\) exactly when \(u\) is a hole, from the pair \(u-1,u+1\). These are equivalences because the last digit determines the gap.
+
+\lead{Lemma 3}
+For all \(u\ge0\),
+\begin{align}
+ \chi(10u+4)=0 &\iff u>0\ \text{and}\ \chi(u)=0, \label{eq:four}\\
+ \chi(10u+7)=0 &\iff \chi(u)\chi(u+1)=1\ \text{or}\ u\equiv3\pmod{10m}.
+ \label{eq:seven}
+\end{align}
+Every other positive integer is selected.
+
+\begin{proof}
+First suppose \(g=2\). The number \(x+1\) is a hole, so \(x\) ends in \(3\) or \(6\). As \(m\) ends in \(3\), \(mx\) ends in \(9\) or \(8\). Both \(mx,mx+1\) are selected, so \(10mx+7\) is a hole. The second output is
+\[
+ G_m(x,x+2)=10(10mx+7)+4.
+\]
+The first rule already produces it. This proves \eqref{eq:four}, including \(u=0\).
+
+For \(g=1\) the second output is \(100mx+37=10(10mx+3)+7\). We show that this is a hole for \emph{every} integer \(x\ge0\). At \(x=0\), the pair \(3,4\) produces \(37\) by \eqref{eq:four}. For \(x>0\) the first rule produces this value exactly when \(mx\) is selected, since \(10mx+3\) is selected and \eqref{eq:four} tests the following integer. If \(mx\) is a hole, then \(x\) ends in \(8\) or \(9\), so \(x,x+1\) are selected and the second rule produces the value. Every second output ending in \(7\) has this form, proving \eqref{eq:seven}.
+\end{proof}
+
+\leanitem{Greedy.Decimal.gap, Greedy.Decimal.miss4, Greedy.Decimal.miss7}
+\newpage
+
+\section{What each rule contributes}
+Let \(\mathcal F\) and \(\mathcal G\) denote the output sets on the joint sequence, and \(\mathcal H\) its set of holes. The proof of Lemma 3 gives the exact identity
+\begin{equation}
+ \mathcal G\setminus\mathcal F
+   =\{100h+37:h\in\mathcal H,\ m\mid h\}.                     \label{eq:only}
+\end{equation}
+In particular, a second output arising from a gap of two never contributes to this difference. This is how an independent coefficient sum enters the membership test only through a congruence.
+
+\lead{Two progressions}
+The consecutive terms \(10j+1,10j+2\) show that \(100j+17\in\mathcal F\) for \(j\ge0\). Neither \(37\) nor \(74\), the possible second outputs modulo \(100\), equals \(17\). If \(m\equiv3\pmod{100}\), take \(h=m(100j+9)\). It ends in \(27\). Every such number is a hole because its parent in \eqref{eq:seven} ends in \(2\), followed by \(3\). Hence
+\[
+ 100j+17\in\mathcal F\setminus\mathcal G,\qquad
+ 100m(100j+9)+37\in\mathcal G\setminus\mathcal F.
+\]
+Each exclusive set has positive lower density. In particular the joint sequence cannot solve either one-rule problem. An exclusive hole would then have no rule left to account for it.
+
+\lead{The first difference}
+If \(mx\) is a hole, \(x\) ends in \(8\) or \(9\). With \(m\equiv3\pmod{100}\), \(8m\) ends in \(24\). Its parent in \eqref{eq:four} ends in \(2\), so \(8m\) is selected. The choice \(x=9\) works by the preceding paragraph. Equation~\eqref{eq:only} now makes \(900m+37\) the first exclusive output of \(G_m\).
+
+To see why this is the first change on deleting \(G_m\), test the integers in increasing order. The decision at \(s\) depends only on selected terms strictly below \(s\), since each output exceeds both inputs. Until the first exclusive output, each prohibition of the second rule is already a prohibition of the first on that common prefix. At the first exclusive output the one-rule process selects the integer.
+
+\lead{Why 2737 is missing}
+Take \(m=3\). The selected pair \(2,3\) forces \(27=3\cdot2+7\cdot3\). The pair \(26,28\) then forces \(274\), so \(273,274\) cannot be the pair generating \(2737\) under \(F\). But \(9,10\) are both selected and \(263\cdot9+37\cdot10=2737\). This is the first instance of \eqref{eq:only}.
+
+\lead{No eventual period}
+If a least eventual period \(p>0\) existed, choose a hole \(100j+17\) beyond the onset. Translating it by \(p\) and \(2p\) must again give holes. The last digits \(7,7+p,7+2p\) modulo \(10\) can all belong to \(\{4,7\}\) only if \(10\mid p\). Applying \eqref{eq:four} to \(10u+4\) and \(10u+4+p\) for large \(u\) gives a smaller eventual period \(p/10\).
+
+\leanitem{Greedy.Decimal.exclusive_iff, Greedy.Decimal.first_difference}
+\newpage
+
+\section{The exact number of states}
+For a positive prefix with value \(u\), remember \(r=u\bmod m\) and one of three labels
+\[
+ \ms H:\ \chi(u)=0,\qquad
+ \ms T:\ \chi(u)=1,\ \chi(10u+7)=0,\qquad
+ \ms B:\ \chi(u)=\chi(10u+7)=1.
+\]
+Both \(\ms T\) and \(\ms B\) accept. A separate rejecting state represents zero. By \eqref{eq:seven}, if the label is \(\ms H\) then \(10u+7\) is selected, as a hole cannot end in \(3\).
+
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Current label & \(0,1,2,5,8,9\) & \(3\) & \(4\) & \(6\) & \(7\)\\
+\midrule
+\(\ms T\) & \(\ms T\) & \(\ms T\) & \(\ms T\) & \(\ms B\) & \(\ms H\)\\
+\(\ms B\) & \(\ms T\) & \(\ms T\) & \(\ms T\) & \(\ms T\) & \(\ms T\)\\
+\(\ms H\) & \(\ms T\) & \(\ms T\) if \(r=0\), else \(\ms B\) & \(\ms H\) & \(\ms T\) & \(\ms T\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Append a digit \(d\) and update the residue to \((10r+d)\bmod m\). From zero, the digit \(0\) stays put and any \(d>0\) gives label \(\ms T\) with residue \(d\bmod m\). Equations~\eqref{eq:four} and~\eqref{eq:seven} give the table. For example, from \(\ms H\), \(10u+3\) is selected but \(10u+4\) is missing. The periodic exception makes the label at \(10u+3\) equal to \(\ms T\) precisely when \(m\mid u\). This proves the upper bound.
+
+\lead{Reachability}
+The integers \(100i+17,100i+1,100i+16\) have respective labels \(\ms H,\ms T,\ms B\). The last integer cannot trigger the periodic exception and its successor is a hole. Since \(m\equiv3\pmod{10}\), multiplication by \(100\) permutes residues modulo \(m\). Each label occurs in every residue class.
+
+\lead{Separation}
+The empty suffix tests acceptance. The digit \(0\) separates zero from every positive prefix. The digit \(7\) separates \(\ms T\) from \(\ms B\). For unequal residues represented by \(u,v\), append a common string of length \(L\) and value \(w\), followed by the two digits \(17\). Choose \(10^L\ge m\) and \(0\le w<m\) so that
+\[
+ 100(10^L u+w)+17\equiv0\pmod m.
+\]
+Such \(w\) exists, and replacing \(u\) by \(v\) breaks the congruence. Both resulting numbers are holes. For any hole \(y\), the number \(100y+37\) is missing exactly when \(m\mid y\), by \eqref{eq:four} and \eqref{eq:seven}. Thus the suffix \(37\) completes the separation. Any recognizing automaton needs at least \(3m+1\) states. This proves Theorem 1.
+
+\leanitem{Greedy.Decimal.exact_size}
+\newpage
+
+\section{Counting in the ten-state example}
+Fix \(m=3\) and put \(A(X)=|A_3\cap[1,X]|\) for integers \(X\ge0\). Write \(H(X)=X-A(X)\) and let \(Z(X)\) count the holes divisible by \(3\) up to \(X\).
+
+\lead{Theorem 4}
+For \(0\le X<10^k\),
+\[
+ \big|3630A(X)-3299X\big|\le15000k^2 .
+\]
+For every \(k\ge1\), the integer \(N_k=(100^k-1)/33\) satisfies
+\begin{equation}
+ 3630A(N_k)-3299N_k=330k^2+300k+363.                \label{eq:sharp}
+\end{equation}
+In particular, \(A_3\) has natural density \(3299/3630\). The maximal absolute error up to \(X\) is of order \((\log X)^2\).
+
+\lead{Exact recurrences}
+For \(n\ge1\), put \(W(n)=\max(0,\floor{(n-4)/10})\). Then
+\begin{align}
+ Z(10n)&=\floor{n/3}-Z(n),                         \label{eq:z}\\
+ H(10n)&=n-1-H(n)+Z(W(n)).                         \label{eq:h}
+\end{align}
+Indeed, each selected \(y\ge2\) ends exactly one consecutive pair. Its first output is \(10y-3g\), which lies at most \(10n\) precisely for \(y\le n\). These outputs increase strictly and each is congruent to \(y\) modulo \(3\). By \eqref{eq:only}, the remaining holes up to \(10n\) are \(100h+37\) with \(h\) a hole divisible by \(3\) and \(h\le W(n)\). They are all \(1\) modulo \(3\). This proves both identities.
+
+\lead{Uniform bound}
+Define \(D(n)=33Z(n)-n\) and \(C(n)=3630H(n)-331n\). Equations~\eqref{eq:z} and~\eqref{eq:h} give
+\begin{align*}
+ D(10n)&=-D(n)-11(n\bmod3),\\
+ C(10n)&=-C(n)+110D(W(n))-11\big(n-10W(n)\big)-3630 .
+\end{align*}
+Here \(0\le n-10W(n)\le13\). Moving from \(10n\) to \(10n+r\), \(0\le r\le9\), adds at most two holes. It changes \(D\) by at most \(75\) and \(C\) by at most \(10239\). Starting with \(D(0)=C(0)=0\), induction on the digit length gives \(|D(X)|\le100k\) and \(|C(X)|\le15000k^2\) for \(X<10^k\). Indeed, the next step adds at most \(97\) to the bound for \(D\), and \(11000k+14012\) to that for \(C\). At \(n=0\) use the direct bounds for the first decade. This yields the density by division by \(X\).
+
+\lead{Why the denominator is 3630}
+If \(Z(n)\) and \(H(n)\) have linear coefficients \(z\) and \(h\), respectively, the two recurrences require \(10z=1/3-z\) and \(10h=1-h+z/10\). This gives \(z=1/33\), \(h=331/3630\) and \(1-h=3299/3630\). The bounds above justify both linear approximations.
+
+\leanitem{Greedy.Decimal.Count.exact_H, Greedy.Decimal.Count.selected_bounds}
+\newpage
+
+\section{The quadratic term}
+Write \(N_0=0\). Then \(N_{k+1}=100N_k+3\). Every \(N_k\) is divisible by \(3\), and every nonzero one ends in \(03\), allowing a leading zero. No number ending in \(1,2,3\) is a hole. Thus \eqref{eq:z} applied twice gives
+\[
+ Z(100n+3)=3n+Z(n),\qquad D(N_k)=-3k
+ \quad (n=N_k).
+\]
+For \(n=N_k\) with \(k\ge1\), equation~\eqref{eq:h} twice gives
+\begin{align*}
+ H(100n+3)&=9n+H(n)+Z(n-1)-Z(W(n))\\
+           &=9n+H(n)+2Z(n)-(n-3)/30.
+\end{align*}
+For the last line, \(Z(n-1)=Z(n)\), and \(Z(W(n))=Z(\floor{n/10})\) because \(\floor{n/10}\) is either zero or ends in zero. Applying \eqref{eq:z} to \(n-3\) gives the stated expression. Hence
+\[
+ C(N_{k+1})=C(N_k)+220D(N_k)-630=C(N_k)-660k-630.
+\]
+Starting at \(C(3)=-993\) proves \eqref{eq:sharp}. Since the digit length of \(N_k\) is \(2k-1\), and successive lengths differ by two, the uniform order cannot be improved. The quadratic term comes from the repeated contribution of the linear error \(D(N_k)\).
+
+\begin{center}
+\begin{tabular}{@{}r r r r r@{}}
+\toprule
+\(k\) & \(N_k\)& \(Z(N_k)\) & \(A(N_k)\) & \(3630A(N_k)-3299N_k\)\\
+\midrule
+1 & 3 & 0 & 3 & 993\\
+2 & 303 & 9 & 276 & 2283\\
+3 & 30\,303 & 918 & 27\,541 & 4233\\
+4 & 3\,030\,303 & 91\,827 & 2\,753\,988 & 6843\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{A finite prefix can be misleading}
+For \(m=3\), up to one million we find \(88\,155\) exclusive outputs of \(F\), \(303\) exclusive outputs of \(G_3\), and \(2727\) common outputs. Thus \(91\,185\) integers are excluded and \(908\,815\) selected. For \(m=3703\), the second rule has no exclusive output up to one million. Theorem 1 places the first at \(3\,332\,737\). The coefficients can make this agreement as long as desired, while the minimum automaton size grows with \(m\).
+
+\leanitem{Greedy.Decimal.Count.selected_sharp, Greedy.Decimal.Count.density}
+\newpage
+
+\section{Scope and verification}
+The two sums here are \(10\) and \(100m\). Conjecture 4.1 in [1, p.~13] quantifies over all families satisfying its hypotheses. One such example refutes its necessary condition. The theorem giving automaticity for sums that are powers of one base is unaffected. No assertion is made here about the specific sums \(2,3\) singled out separately in [1, §12.1, question 11].
+
+The argument uses the image of each rule on the joint run. For a gap of two the second image lies inside the first. For a gap of one the union forces an entire progression, although the two rules divide responsibility for its members. Neither deleting repeated forms nor requiring a positive lower density of exclusive outputs removes these examples.
+
+\subsection{Formal statements}
+The formalization uses Lean 4.37.1 and Mathlib at the same release. Sequence indices start at zero, with \(a_0=1\). The predicate \code{Greedy.Several.Run} enforces strict increase, all legality tests and minimality at every step. The output predicate quantifies over the entire sequence. The following names are relative to \code{Greedy.Decimal}.
+
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Lean declaration & Scope\\
+\midrule
+\code{essential_family} & Positive primitive counterexamples for \(m=3+3700j\), with existence, uniqueness and both deletions.\\
+\code{first_difference} & Agreement below \(900m+37\) and opposite membership there for \(m\equiv3\pmod{100}\).\\
+\code{exact_size} & Existence at \(3m+1\) states and a lower bound for any complete decimal DFA, for \(m\equiv3\pmod{10}\).\\
+\code{Count.selected_bounds} & Uniform integer bound by digit length.\\
+\code{Count.selected_sharp} & Exact count on \(N_k\), including its defining equation.\\
+\code{Count.density} & Integer tolerance formulation of natural density.\\
+\bottomrule
+\end{tabularx}\end{center}
+
+\subsection{Reproduction from the project root}
+\begin{flushleft}\small
+\code{lake -f Proofs.lean build}\\
+\code{lake -f Proofs.lean env lean checks/FollowUp.lean}
+\end{flushleft}
+The first command builds the proofs. The second lists their axiom dependencies. A separate finite check compared direct greedy simulation with the digit recurrence and the minimized automaton. The proofs cover all positions.
+
+\lead{Status}
+This is an AI-assisted research manuscript without peer review. No claim of priority is made.
+
+\notehead{Reference}
+\refitem{1}{\voltwo\ See §§1.1--1.2, 3.1, 4.1 and 12.1.}
+\end{document}

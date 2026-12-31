@@ -1,0 +1,335 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+% The top row illustrates free separation, the bottom rows forced residues.
+\newcommand{\phasepairs}{%
+\begin{center}
+\begin{tikzpicture}[x=1.07cm,y=0.84cm,font=\small]
+\foreach \j in {0,...,11}{
+  \draw[light!65] (\j,0.10)--(\j,3.1);
+  \node[muted] at (\j,3.38) {\(\j\)};}
+\foreach \j/\f/\c in {0/F/accent,1/G/rust,2/U/ink,3/F/accent,4/G/rust,5/V/muted,6/F/accent,7/G/rust,8/U/ink,9/F/accent,10/G/rust,11/V/muted}{
+  \fill[\c] (\j,2.6) circle (9pt);
+  \node[white] at (\j,2.6) {\(\f\)};}
+\draw[light,thick] (-.5,1.95)--(11.5,1.95);
+\foreach \j in {1,4,7,10}{
+  \fill[accent] (\j,1.34) circle (4pt);
+  \fill[rust] (\j,.40) circle (4pt);
+  \draw[muted,densely dashed] (\j,1.13)--(\j,.63);}
+\node[accent] at (-.75,1.34) {\(F\)};
+\node[rust] at (-.75,.40) {\(G\)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\startfig}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.78cm,font=\small]
+\foreach \j in {-2,...,10}{
+  \draw[light!60] (\j,0.1)--(\j,3.1);
+  \node[muted] at (\j,3.40) {\(\j\)};}
+\draw[ink,thick] (-.35,2.77)--(10.35,2.77);
+\foreach \m in {1,5,10}{
+ \draw[accent,fill=light!40] (\m-2.36,1.35) rectangle (\m+.36,2.05);
+ \draw[accent,thick] (\m,2.77)--(\m,2.05);
+ \fill[accent] (\m,2.77) circle (4pt);
+ \foreach \j in {0,1,2} \fill[accent] (\m-\j,1.70) circle (2.7pt);}
+\foreach \m in {2,6,7}{
+  \fill[rust] (\m,.52) circle (4pt);
+  \draw[rust,thin] (\m,.52)--(\m,1.05)--(\m+2,1.05);}
+\node[ink,left] at (-2.45,2.77) {\(z\)};
+\node[accent,left] at (-2.45,1.70) {\(t\)};
+\node[rust,left] at (-2.45,.52) {\(E\)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 31}
+\newcommand{\running}{Bounded gaps beyond density one}
+\hypersetup{pdftitle={Bounded gaps beyond density one in greedy linear avoidance},pdflang={en}}
+\linespread{1.26}
+\begin{document}
+\setlength{\parskip}{5pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont Bounded gaps beyond density one\par}
+\vspace{4pt}\noindent{\large\color{accent}Counting empty windows in greedy linear avoidance\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+\lead{Abstract}
+A greedy sequence avoids the values of a finite family of nonnegative linear forms on consecutive terms. Write \(\rho\) for the sum of the reciprocals of their coefficient sums. Two forms that force the same residue somewhere give an explicit gap bound on a range extending above \(\rho=1\). At equality, whenever a bound holds uniformly for all increasing inputs, we give one polynomial in the number of forms, their sums and the distances between nonzero coefficients. We construct supercritical families with maximum greedy gap between \(r-2\) and \(r+3\) for every family size \(r\ge4\). The upper endpoint is sharp for arbitrary increasing inputs.
+
+\lead{A covering that the rules cannot realize}
+Consider the four forms
+\[
+ F=(2,1),\quad G=(1,0,2),\quad U=(1,4),\quad V=(1,5).
+\]
+Values of each form on increasing integer inputs have minimum separations \(3,3,5,6\), respectively. Their reciprocals sum to \(31/30\). The top row can repeat forever with these separations. The lower rows show where \(F,G\) must fall when every three consecutive places meet each row on a sufficiently long block.
+\phasepairs
+The forced rows coincide. Section 3 counts the cost of escaping this coincidence. Theorem 1 gives the bound 810 here. By exploiting the specific coefficients, we prove that the largest greedy gap is exactly seven.
+\leanitem{first_conflict, family_scheduled, small_uniform}
+\newpage
+\section{The pair criterion}
+Let \(L\) be a list of \(r\) rules. Write \(F=(c_0,\ldots,c_d)\) with \(d=d_F\ge1\), \(c_j\) nonnegative integers and \(c_0c_d>0\). On a strictly increasing sequence \(a\colon\Nat\to\Int\) a mark from \(F\) is any \(V_F(i)\), where
+\[
+ V_F(i)=\sum_{j=0}^d c_ja_{i+j},\qquad s_F=\sum_{j=0}^d c_j,
+ \qquad b_F=\sum_{j=0}^d j c_j .                                    \tag{1}
+\]
+Let \(h_F\) be the largest difference between consecutive indices with nonzero coefficients. Define the prescribed classes and the parameter
+\[
+ R_F=b_F+s_F\Int,\qquad \rho=\sum_{F\in L}\frac1{s_F}.                \tag{2}
+\]
+An interval of integers is covered if every point bears at least one mark. Write \(\mathcal U(L,N)\) if for every increasing integer input, each covered interval has length strictly less than \(N\). Length counts integers.
+
+\lead{Theorem 1}
+Choose two entries \(F,G\) at different positions of \(L\) with \(R_F\cap R_G\ne\varnothing\). Take
+\[
+ \begin{aligned}
+ C&=\max(s_F,s_G),\\
+ B&=\max\{\operatorname{lcm}(s_F,s_G),(h_F+1)s_F,(h_G+1)s_G\}.
+ \end{aligned}                                                       \tag{3}
+\]
+If \(\rho<1+1/(BC)\), then \(\mathcal U(L,N)\) holds with
+\[
+ \boxed{\quad N=B\left(1+\floor{\frac{C(r-\rho)}
+               {1-BC(\rho-1)}}\right).\quad}                        \tag{4}
+\]
+The greedy sequence starts at \(a_0=1\) and always takes the least larger integer preserving disjointness of chosen terms and completed marks. A new window ending at a positive candidate \(z\) has value strictly above \(z\), as both endpoints have positive coefficients. Only finitely many earlier marks need be avoided. This proves existence and uniqueness. All integers strictly between successive terms are marked, so \(\mathcal U(L,N)\) gives \(a_{i+1}-a_i\le N\).
+\leanitem{Clash.general, Clash.greedy, Uniform.gap}
+\newpage
+\section{An inequality for empty windows}
+Fix \(I=[x,y)\cap\Int\) of length \(\ell=y-x\ge0\). For each \(F\) put \(s=s_F\). Its marks have separation at least \(s\), since each input coordinate increases by at least one. Let \(m_F\) count its marks in \(I\). Let \(E_F\) count integers \(t\) for which \([t,t+s)\subseteq[x,y)\) has no mark from \(F\). We claim
+\[
+                      E_F+s\,m_F\le\ell+s-1.                         \tag{5}
+\]
+Each mark \(z\) uses the \(s\) starts \(z-s+1,\ldots,z\). These sets of starts are disjoint and lie in \([x-s+1,y)\). The \(E_F\) empty starts also lie there and use none of those positions. This proves (5), including when \(\ell<s\).
+\startfig
+\noindent{\small For \(s=3\), \(I=[0,11)\), the marks \(1,5,10\) account for nine starts. The three empty starts are \(2,6,7\). The unused start \(-2\) lies outside \(I\).\par}
+
+Let \(J\) count the marks shared by the chosen pair in \(I\). If \(I\) is covered, then \(\ell+J\le\sum_T m_T\), even when some marks occur in three or more rows. Divide (5) by \(s\) and sum over all rules. Keeping two empty-window terms gives
+\[
+ \frac{E_F}{s_F}+\frac{E_G}{s_G}+J
+       \le(\rho-1)\ell+r-\rho.
+\]
+In particular, for a covered interval,
+\[
+ W(I):=E_F+E_G+J\ \le\ C\big((\rho-1)\ell+r-\rho\big).               \tag{6}
+\]
+\leanitem{distinct_starts, window_budget, pair_budget, scaled_budget}
+\newpage
+\section{Every long block incurs a loss}
+We show that \(W(I)\ge1\) whenever \(I\) has length \(B\), regardless of coverage. It suffices to treat the case \(E_F=E_G=0\). Fix rule \(F\), write \(s=s_F\), \(h=h_F\), and choose the first mark \(v=V_F(i)\) in \([x,x+s)\). Such a mark exists by the definition of \(E_F\).
+
+\lead{The row is forced}
+If \(z=V_F(i+j)\) lies in \(I\) and \(z+s<y\), then \([z+1,z+s+1)\) contains a mark. By separation it must be \(z+s\) and must come from the next index. Thus \(V_F(i+j)=v+js\) for every \(j\ge0\) with \(v+js<y\). In particular this holds up to \(j=h\), by (3). For \(0\le j<h\),
+\[
+ 0=V_F(i+j+1)-V_F(i+j)-s
+  =\sum_{q=0}^{d_F}c_q\,(a_{i+j+q+1}-a_{i+j+q}-1).                 \tag{7}
+\]
+Every term is nonnegative. Each \(q\) in the support of \(F\) therefore forces unit steps at indices \(i+q,\ldots,i+q+h-1\). These ranges cover every index from \(i\) to \(i+d_F-1\), since adjacent support indices differ by at most \(h\). Consequently
+\[
+ v=s\,a_i+b_F,\qquad R_F\cap I\subseteq\{V_F(j):j\ge0\}.           \tag{8}
+\]
+The same holds for \(G\). The common residue recurs every \(\operatorname{lcm}(s_F,s_G)\) positions, so some point in \(I\) is marked by both. This proves \(W(I)\ge1\).
+
+\lead{Proof of Theorem 1}
+For disjoint subintervals, all empty starts counted internally are distinct and remain empty starts in the larger interval. The same is true of joint marks. Hence \(W\ge k\) on \(k\) adjacent blocks of length \(B\). Under full coverage, (6) yields
+\[
+             \big(1-BC(\rho-1)\big) k\le C(r-\rho).                   \tag{9}
+\]
+Taking \(k=N/B\) violates (9). Any longer covered interval would contain one of length \(N\), which proves the assertion. \(\square\)
+\leanitem{Dense.mark, Clash.pays, loss_split, Clash.many, Clash.bound}
+\newpage
+\section{A polynomial bound at equality}
+Assume \(\rho=1\), and let \(S=\max_F s_F\), \(H=\max_F h_F\). Define
+\[
+ P=\big(S(r-1)+1\big)\max\{S^2,(H+1)S\}.                             \tag{10}
+\]
+\lead{Theorem 2}
+The following conditions are equivalent.
+\begin{enumerate}
+\item Some integer lies outside the union of the classes \(R_F\).
+\item The uniform bound \(\mathcal U(L,P)\) holds.
+\item The uniform bound \(\mathcal U(L,N)\) holds for some integer \(N\).
+\end{enumerate}
+
+\lead{Proof}
+Let \(M\) be a common multiple of all sums. In a full period the total number of residues, counted with multiplicity, is \(\sum_F M/s_F=M\). If an integer is missed, some residue belongs to two classes. For this pair \(C\le S\) and \(\operatorname{lcm}(s_F,s_G)\le S^2\). Theorem 1 gives (10). Conversely, if the classes cover the integers, put \(a_i=i+1\). Its marks \(s_F(i+1)+b_F\) cover an infinite tail, ruling out any uniform bound. \(\square\)
+
+The equivalence of (1) and (3) above appears in [2] with a bound involving \(M\). The polynomial here is in the numerical parameters. The converse uses an arbitrary input, which need not be greedy.
+
+\lead{Example with 43 distinct forms}
+Start with \(F,G\) on the first page. For \(m\in\{2,3,5,7,11,13\}\) include all \((j,18m-j)\), \(1\le j\le m\). The reciprocal sum is \(2/3+6/18=1\), and all classes miss zero. Their least common period is \(540\,540\). The bound from [2] using the full window lengths and the bound from (4) for \(F,G\) are respectively
+\[
+ \max_T\{M+s_T-1,(d_T+1)s_T\}=540\,773,\quad
+                9(3\cdot42+1)=1\,143 .
+\]
+Neither numerical bound is asserted to be optimal.
+\leanitem{conflict_exists, polynomial_iff, polynomial_gaps, comparison}
+\newpage
+\section{A supercritical family}
+Fix \(n\ge0\), put \(m=n+1\) and \(p=3n+6=3(m+1)\). Use \(r=n+4\) distinct rules
+\[
+ L_n=\{F=(2,1),\ G=(1,0,2),\ U=(1,p-2)\}
+       \cup\{T_j=(j,p-j):1\le j\le m\}.                             \tag{11}
+\]
+Write \(D_n\) for the maximum greedy gap. The following result includes a sharp uniform bound, in the sense defined in Section 1.
+
+\lead{Theorem 3}
+For all \(n\ge0\),
+\[
+ \boxed{\ n+2\le D_n\le n+7,\qquad
+             \min\{N\in\Int:\mathcal U(L_n,N)\}=n+7.\ }                       \tag{12}
+\]
+In addition \(D_0=7\), \(D_1=8\), \(D_2=9\). The maximum exists since the gaps are positive integers with a finite bound. We prove (12) in Sections 5--8.
+
+\lead{Why the general criterion applies}
+For \(M=p(p-1)\) the density is
+\[
+ \rho=\frac23+\frac1{p-1}+\frac m p=1+\frac1M .                      \tag{13}
+\]
+Deleting any one rule removes at least \(1/p>1/M\). The prescribed classes of \(F,G\) both equal \(1+3\Int\). Thus \(C=3,\ B=9\), and \(M\ge30>27\). Formula (4) gives 810 for \(n=0\), and at most \(45(n+3)\) for \(n>0\) since \(M\ge72\) then. The next two sections improve these bounds.
+
+The minimum separations alone permit a periodic covering. Use \(F,G\) at positions \(0,1\) modulo three. Cycle through \(U,T_1,\ldots,T_m\) at the remaining positions. Each of these labels repeats after \(p\) steps.
+
+\lead{Greedy lower bound}
+The first two terms are \(1,2\). The \(T_j\) mark \(2p-j\), excluding \(m\) consecutive positions. The gap crossing them has size at least \(m+1=n+2\).
+\leanitem{supercritical, order_lower, greedy_bounds, exact_uniform}
+\newpage
+\section{Two marks per input index}
+Call the marks from \(F,G\) fast. Put together the marks
+\[
+ P_i=2a_i+a_{i+1},\qquad Q_i=a_{i-1}+2a_{i+1}\quad(i\ge1),
+                                                                         \tag{14}
+\]
+with \(P_0\) alone at index zero. If \(g_i=a_{i+1}-a_i\), then
+\[
+ \begin{array}{c|cc}
+ - & P_i & Q_i\\ \hline
+ P_{i+1} & 2g_i+g_{i+1} & g_{i-1}+g_i+g_{i+1}\\
+ Q_{i+1} & g_i+2g_{i+1} & g_{i-1}+2g_{i+1}
+ \end{array}                                                           \tag{15}
+\]
+The row mark minus the column mark is at least three in every entry. Thus any three distinct fast marks \(u<v<w\) satisfy
+\[
+                  v-u\ge3\qquad\vee\qquad w-v\ge3.                 \tag{16}
+\]
+In particular there are at most two fast marks in four consecutive positions. More generally, a finite set of fast positions in which successive differences are at most two has size at most two.
+
+\lead{The case \(n=0\)}
+Now \(U,T_1\) have separations 5 and 6. If seven consecutive positions were covered, every subinterval of length four would need both a \(U\) and a \(T_1\) mark. Two adjacent such subintervals lie within five consecutive positions. They must use the very same \(U\) mark and the very same \(T_1\) mark. Sliding across the seven positions puts both at the common midpoint, leaving the first three to be covered by fast marks alone, contrary to (16).
+
+\lead{The other marks}
+Assume \(n\ge1\) and suppose that \(I=[x,x+n+7)\) is covered. It has at most one \(U\) mark and at most one mark of each \(T_j\), since \(p-1\ge n+7\). From an input step of length \(g\) ending at \(t\), all the \(T_j\) marks have the form
+\[
+                  pt-jg,\qquad 1\le j\le m.                          \tag{17}
+\]
+\leanitem{clusters_apart, fast_three, sparse_two, small_seven, rest_band}
+\newpage
+\section{Why the interval is too long}
+For the input step in (17) the last possible mark is at most \(pt-1\). For any later step, the starting input is at least \(t\), and the first possible mark is at least \(pt+p-m\). The distance between the two sets of marks is at least
+\[
+                  p-m+1=2n+6\ge n+7\qquad(n\ge1).
+\]
+Hence all \(T_j\) marks in \(I\) come from a single step if any occur. Call their set \(T\). In particular \(|T|\le n+1\).
+
+\lead{No two elements of \(T\) can be adjacent}
+If two were adjacent, (17) would give \(g=1\), so the diameter of \(T\) would be at most \(n\). Every run of four positions in \(I\) meets \(T\) by (16), since \(U\) can supply only one additional position. In particular the last four meet \(T\). This forces the first three to miss \(T\), as their distance from the last four is at least \(n+1\). The first four also meet \(T\), forcing the last three to miss \(T\). Both disjoint triples would then need the unique possible \(U\) mark. This is impossible.
+
+\lead{Counting the other positions}
+Cut \(I\) at its \(U\) mark, omitting that point. If it has none, cut just beyond the right end. On each side the positions outside \(T\) are fast. Consecutive such positions differ by at most two, since otherwise two consecutive positions would belong to \(T\). By (16) there are at most two on either side. We obtain the contradiction
+\[
+              n+7=|I|\le |T|+1+2+2\le n+6.                          \tag{18}
+\]
+This proves \(\mathcal U(L_n,n+7)\), and therefore the greedy upper bound. The next section constructs an interval of length \(n+6\), showing precisely where the method reaches its limit.
+\leanitem{band_separation, one_band, band_diameter, no_adjacent}
+\leanitem{extra_count, free_segment, special_place, exact_width_upper}
+\newpage
+\section{Inputs attaining the uniform bound}
+For \(n\ge6\), set \(k=\lfloor n/3\rfloor\), \(e=n-3k\), and
+\[
+ t=2p-5,\qquad H=(n+2)t,\qquad b=3H=pt .
+\]
+Take the following initial string, then continue by unit steps. The part \(H-k,\ldots,H-2\) is a singleton if \(k=2\).
+\[
+ t-1,t,t+1,t+2,\ H-k-A,\ H-k-B,\ H-k,\ldots,H-2,\ H,H+1.              \tag{19}
+\]
+Choose \(A,B\) according to the table. The string is strictly increasing since \(H>t+k+8\) and \(A>B>0\). The last two columns are the fast marks from the triple ending at \(H-k\), measured relative to \(b\).
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\(e\)&\(A\)&\(B\)&\(P-b=-3k-2B\)&\(Q-b=-3k-A\)\\
+\midrule
+0&3&1&\(-3k-2\)&\(-3k-3\)\\
+1&3&2&\(-3k-4\)&\(-3k-3\)\\
+2&5&2&\(-3k-4\)&\(-3k-5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+These two marks are \(b-n-3,b-n-2\) in some order. The first pair \(t-1,t\) gives \(b-n-1,\ldots,b-1\) by (17). The last triple \(H-2,H,H+1\) gives \(b,b+1\). Finally, \(t+1,t+2\) gives \(b+2\) under \(U\), since \(t=2p-5\). The interval \([b-n-3,b+3)\) is covered.
+
+For \(n=3,4,5\) the following strings suffice. In each case continue with any strictly increasing tail above the last term. The integer \(x\) starts a covered interval of length \(n+6\). For \(n=0,1,2\) the greedy examples in the next section supply such inputs.
+\begin{center}
+\begin{tabular}{@{}crl@{}}
+\toprule
+\(n\)&\(x\)&Initial string\\
+\midrule
+3&399&\(26,27,28,29,130,132,135,137\)\\
+4&551&\(30,31,32,33,182,183,185,188\)\\
+5&957&\(45,46,47,48,317,319,320,322,323\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\leanitem{two_left, two_right, tail_special, attained_large, attained_all}
+\newpage
+\section{Greedy examples and finite certificates}
+For the first three parameters we certify the following equalities for the greedy sequence. Indices start at zero. Each displayed difference equals the upper bound in (12), finishing the proof of Theorem 3.
+\begin{center}
+\begin{tabular}{@{}crrrrc@{}}
+\toprule
+\(n\)&\(i\)&\(a_i\)&\(a_{i+1}\)&\(D_n\)&Lean\\
+\midrule
+0&751&1\,351&1\,358&7&\code{endpoints0}\\
+1&1\,495&2\,664&2\,672&8&\code{endpoints1}\\
+2&7\,571&13\,385&13\,394&9&\code{endpoints2}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the jump from 1351 to 1358, the relevant input windows lie in three short strings of consecutive terms. Specifically, \(225,226\), \(270,271\) and \(449,450,452,453\) produce all six interior positions.
+\[
+ \begin{array}{r@{\ }c@{\ }l@{\qquad}r@{\ }c@{\ }l}
+ 1352&=&2\cdot450+452,& 1355&=&225+5\cdot226,\\
+ 1353&=&449+2\cdot452,& 1356&=&450+2\cdot453,\\
+ 1354&=&270+4\cdot271,& 1357&=&2\cdot452+453 .
+ \end{array}                                                         \tag{20}
+\]
+\lead{What the kernel checks}
+For a row let \(N=i+1\). Pack the proposed terms minus one as digits in base \(2^w\), with \(w=11,12,14\) respectively. Using the method of [2], recompute a bit table of all window values ending at indices below \(N\). Check that the string starts at one and increases, that each successor has a zero bit, and that every intervening integer has a one bit. A mark smaller than a chosen term necessarily ends before its index. Thus no future window can incorrectly justify an earlier omission. The checked string is the greedy prefix by induction.
+
+\lead{Computation beyond the three certificates}
+At \(2^{22}\) terms for every \(0\le n\le50\), 48 rows reached the bound. The other three first reached it later, at the following indices.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+\(n\)&\(i\)&\(a_i\)&\(a_{i+1}\)&\(a_{i+1}-a_i\)\\
+\midrule
+43&27\,211\,546&47\,829\,508&47\,829\,558&50\\
+44&10\,501\,018&18\,496\,367&18\,496\,418&51\\
+50&7\,825\,693&13\,911\,401&13\,911\,458&57\\
+\bottomrule
+\end{tabular}
+\end{center}
+\leanitem{tested_global, tested_prefix, greedy_first_three}
+\newpage
+\section{Reproduction and scope}
+Run the following command at the project root. Each \code{Defect} theorem is in namespace \code{Greedy.Defect}.
+\begin{quote}\small
+\code{lake -f Proofs.lean build FollowUp.DefectExtremal}
+\end{quote}
+An independent computation checked the 51 first occurrences in two ways. One scan marks future positions directly. A second maintains the next mark of each increasing row in a priority queue. Each scan traverses \(90\,772\,451\) chosen terms in total. The two agree on all indices and endpoints. The rows \(3\le n\le50\) are computational evidence outside the Lean certificates. We leave open whether \(D_n=n+7\) for all \(n\).
+
+\lead{Connection with Thanh's question}
+Question 2 in Chapter 12 of [1] asks for bounded-gap criteria at and above density one. Among the 146 supercritical rows in Observation 2.2, Theorem 1 with (3) applies to twelve. Numbering the JSON entries from one, it gives 90 for rows 2, 5, 8, 11, 28, 41, 44, 47, 879, then 224 for row 579 and 540 for rows 762 and 910. Some have stronger spacing bounds [3]. The comparison with the original archive is external to the formal proofs. The family in (11) is a separate construction.
+
+At density one the link between freely chosen periodic covering phases and exact covering is known [4]. Our classes in (2) are prescribed by coefficients. Kapre [5] treats signed forms for \(\rho<1\). Here we use nonnegativity in both separation and (7). The results give sufficient criteria and leave the general supercritical question open.
+
+\notehead{References}
+\refitem{1}{\voltwo}
+\refitem{2}{\emph{Critical gaps in greedy linear avoidance}. Companion manuscript 30, 29 December 2026.}
+\refitem{3}{\emph{Sharp gaps and consecutive windows in greedy linear avoidance}. Companion manuscript 29, 29 December 2026.}
+\refitem{4}{Y. Kobayashi and B. Lin. \emph{Hardness and Fixed Parameter Tractability for Pinwheel Scheduling Problems}. ISAAC 2025, LIPIcs 359, 47. \href{https://doi.org/10.4230/LIPIcs.ISAAC.2025.47}{doi:10.4230/LIPIcs.ISAAC.2025.47}.}
+\refitem{5}{S. Kapre. \href{https://sarveshkapre.com/research/greedy-rules/}{\emph{Gaps and exact periods in greedy sequences}}. Working note, 29 December 2026.}
+\end{document}

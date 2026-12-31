@@ -1,0 +1,335 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+% Shared data and diagrams for both language editions.
+\newcommand{\Vst}[2]{V_{#1}(#2)}
+\newcommand{\startrows}[4]{%
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\(b\) & #1 & #2 & #3\\
+\midrule
+\((u,0),\ u\ge0\)& \(1\le h\le u+1\)& \(2u+2\)& \(h=u+1,\ i=2u\)\\
+\((0,u+1),\ u\ge1\)& \(1\le h\le u\)& \(2u+2\)& \(h=u,\ i=4u\)\\
+\((0,1)\), \(s=2\)& #4& ---& ---\\
+\(s\ge3\)& #4& ---& ---\\
+\bottomrule
+\end{tabular}
+\end{center}}
+\newcommand{\isolatedexample}{%
+\begin{center}
+\begin{tikzpicture}[x=.51cm,y=1cm,font=\small]
+\foreach \n in {0,13,26} \fill[rust] (\n,0) circle(3pt);
+\foreach \n in {1,...,12,14,...,25} \fill[accent] (\n,0) circle(2.6pt);
+\foreach \n/\v in {0/75,12/87,14/89,26/101} \node[below,text=ink] at (\n,-.07){\(\v\)};
+\foreach \n/\v in {0/40,13/41,26/42} \node[above,text=rust] at (\n,.11){\(z_{\v}\)};
+\draw[accent,{Bar}-{Bar},thick] (1,.22)--node[above]{\(m=12\)}(12,.22);
+\draw[accent,{Bar}-{Bar},thick] (14,.22)--node[above]{\(m=12\)}(25,.22);
+\draw[muted,densely dotted] (13,-.15)--(13,-.85);
+\foreach \n in {1,...,25} \fill[rust] (\n,-1.5) circle(2.4pt);
+\foreach \n/\v in {0/246,26/272} {
+ \fill[accent] (\n,-1.5) circle(3.1pt);
+ \node[below,text=ink] at (\n,-1.60){\(\v\)};}
+\draw[rust,{Bar}-{Bar},thick] (1,-1.23)--node[above,fill=white,inner sep=1pt]{\(D=25\)}(25,-1.23);
+\node[below,text=ink] at (13,-1.60){\(g_{133}=26\)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\sharpdiagram}{%
+\begin{center}
+\begin{tikzpicture}[x=.59cm,y=1cm,font=\small]
+\foreach \n in {2,...,20} \node[muted] at (\n,.04){\(\n\)};
+\foreach \x in {2,...,6,11,...,14,20} \fill[accent] (\x,.55) circle (3.2pt);
+\foreach \x in {7,...,10,15,...,19} \fill[rust] (\x,-.48) circle (3.2pt);
+\draw[accent,{Bar}-{Bar},thick] (6,.88)--node[above]{\(g_4=5\)}(11,.88);
+\draw[accent,{Bar}-{Bar},thick] (14,.88)--node[above]{\(g_8=6\)}(20,.88);
+\draw[rust,{Bar}-{Bar},thick] (10,-.81)--node[below]{\(E_3=5\)}(15,-.81);
+\node[anchor=east,text=accent] at (1.1,.55){\(A\)};
+\node[anchor=east,text=rust] at (1.1,-.48){\(Z\)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\witnessrows}{%
+\((2,1,0)\)&1&5&4&5&13\\
+\((10,1,0)\)&1&17&19&27&49\\
+\((8,0,0)\)&1&14&133&246&272\\
+\((100,0,2)\)&2&152&1622&3080&3377\\
+\((0,1,3,7)\)&3&11&19&22&75\\}
+\newcommand{\surveyrows}{%
+3&100&60\,602&1622&\((100,0,2)\)&2\\
+4&20&68\,962&65&\((20,20,20,0)\)&2\\
+5&9&81\,902&43&\((9,9,9,9,0)\)&2\\
+6&6&141\,986&39&\((6,6,6,6,6,0)\)&2\\}
+\newcommand{\pairrows}{%
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\(p\)&\(w_{2n+1}-w_{2n}\)&\(w_{2n+2}-w_{2n+1}\)\\
+\midrule
+\(2k\)& \([k+u,k+2u]\)& \([k,k+u-1]\)\\
+\(2k+1\)&\([k+u+1,k+2u]\)& \([k,k+u]\)\\
+\bottomrule
+\end{tabular}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 33}
+\newcommand{\running}{Staircases from a single term}
+\hypersetup{pdftitle={A classification of greedy staircases from a single starting term},pdflang={en}}
+\linespread{1.17}
+\begin{document}
+\setlength{\parskip}{5pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont A classification of greedy staircases\\from a single starting term\par}
+\vspace{4pt}\noindent{\large\color{accent}Move order, sharp bounds and the three-coordinate case\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 30 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+\lead{Abstract}
+Starting from a positive integer, take the least larger integer avoiding a family of sums whose indices move one at a time. We prove that with at least three summands every start gives unbounded gaps, in every move order. With two summands the order determines the last start with bounded gaps. Both orders admit sharp uniform bounds, attained at different indices.
+
+\section{The problem and the classification}
+Fix \(s\ge2\) and an ordered list \(b=(b_0,\ldots,b_{s-1})\) of nonnegative integers with minimum zero. Repetitions are allowed. Start at \(a_0=h\ge1\). For \(k\ge0,\ 0\le r<s\) the forbidden sums are
+\[
+ z_{sk+r}=\sum_{v=0}^{s-1}a_{k+b_v+\ind{v<r}}.                       \tag{1}
+\]
+Going to the next row advances coordinate \(r\) by one. Append the least integer above the last term that avoids all sums already defined. Put \(g_i=a_{i+1}-a_i\).
+
+\lead{Theorem 1}
+The table gives all starts with bounded gaps, the best common bound for those starts and a witness for equality. The smaller of the two lags in each pair rule is \(u\).
+\startrows{Bounded starts}{Sharp bound}{Equality at \(g_i\)}{None}
+For \(A=\{a_i:i\ge0\}\), bounded gaps, automaticity of \(A\) in some integer base and automaticity in base two are equivalent. In all other cases
+\[
+                  \max_{0\le i\le n}g_i=\Theta(\sqrt n).
+\]
+Automaticity means that a finite automaton reading the digits of an integer in a fixed base at least two decides membership. Only one initial term is prescribed here.
+
+\newpage
+\linespread{1.36}\selectfont\setlength{\parskip}{6pt}
+\section{Runs, gaps and a threshold}
+Write \(Z=\{z_j:j\ge0\}\), \(E_j=z_{j+1}-z_j\) and \(d=\max b\). Each sum exceeds each of its summands. At any step there are only finitely many old sums to exclude, and a sum formed later cannot hit an old term. Each integer skipped above \(h\) was already a forbidden sum when skipped. Thus \(A,Z\) partition the integers from \(h\) onwards. Subtracting adjacent rows of (1), including at a block boundary, gives
+\[
+                    E_{sk+r}=g_{k+b_r}.                              \tag{2}
+\]
+In particular the marks \(z_j\) increase strictly. A run of \(l\) consecutive marks forces some gap of length at least \(l+1\). Conversely, a step of length \(m+1\) between successive marks leaves \(m\) consecutive selected integers.
+
+\lead{The earlier dichotomy}
+Paper 32 [2] allows arbitrary finite seeds. We need the following form. Suppose a strictly increasing sequence of positive integers and the marks in (1) are complementary strictly above a positive cutoff \(c\). Put
+\[
+             T=2+\floor{\frac{sd}{s-1}},\qquad H=T-1.                \tag{3}
+\]
+The gaps are bounded exactly when \(g_i\le T\) for every \(a_i>c\). In this case \(A\) is \(s\)-automatic. Otherwise the maximum gap has the order in Theorem 1 and \(A\) is automatic in no integer base.
+
+\lead{Lemma 2}
+The test may include the endpoint \(a_i=c\). Indeed, let \(a_i\ge c\) and \(G=g_i>T\). Choose \(b_v=0\). Then \(z_{si+v}>a_i\) and \(E_{si+v}=G\). Between these marks lie \(G-1\) consecutive terms, starting at \(a_k\), say. Beginning at \(z_{sk}\), formula (2) gives \(s(G-2-d)\) unit steps since every source index lies in \([k,k+G-3]\).
+
+The first mark of this run exceeds \(a_k\). The gap enclosing the run has left endpoint at least \(a_k>c\) and length at least
+\[
+               s(G-2-d)+2>G .
+\]
+The strict inequality is equivalent to \((s-1)(G-2)>sd\). The test in [2] now gives unboundedness. The converse follows directly from that test.\hfill\(\square\)
+\leanitem{Run.copy, Run.bounded_iff, Run.bound_from_cutoff, Run.peak_order}
+
+\newpage
+\section{Locating the first nonunit step}
+In Sections 3--6 assume for a contradiction that \(s\ge3\) and the gaps are bounded. Applying Lemma 2 with \(c=h\) yields \(g_i\le T\) for every \(i\).
+
+\lead{The initial run}
+Let \(W=\sum b_v\). Since \(a_j\ge h+j\), the first sum is at least \(sh+W\). Thus every integer from \(h\) to \(h+d\) is selected. Substitution in (1) gives
+\[
+ z_0=sh+W=h+I+1,\qquad I=(s-1)h+W-1,\qquad
+ a_i=h+i\quad(0\le i\le I).                                         \tag{4}
+\]
+We must have \(I<H\). Otherwise the first \(H\) gaps would be units and (2) would give \(s(H-d)\) initial unit steps of the marks. Hence \(g_I\ge s(H-d)+2>T\). For the last inequality write \(d=(s-1)n+v\) with \(0\le v<s-1\). Then \(H-d=n+1\) and \(T=sn+v+2\).
+
+\lead{The order of copies}
+For \(i\ge b_v\) put
+\[
+             \Vst v i=s(i-b_v)+v,\qquad E_{\Vst v i}=g_i.             \tag{5}
+\]
+For a fixed \(i\) larger offsets copy the gap earlier, with ties broken by coordinate order. Take \(b_r=d\). Two maximal offsets would give \(I\ge2d+s-2\ge H\), so \(r\) is unique. Of the remaining coordinates let \(t\) be the first to copy \(g_I\). Write
+\[
+ e=b_t<d,\qquad X_i=\Vst r i,\qquad Y_i=\Vst t i .
+\]
+By (4), \(I\ge d+e+s-2>d\). Before \(Y_I\), any nonunit step \(E_j\) must come from a gap \(g_i\) with \(i\ge I\), and only \(j=X_i\) is possible.
+
+\lead{The first large gap}
+Thus \(z_0,\ldots,z_{X_I}\) are consecutive. Since \(E_{X_I}=g_I>1\), the integer immediately after the last of these marks is selected. Setting \(m_0=X_I+1\) gives
+\[
+   g_I=m_0+1,\qquad z_{X_I}+1=a_{I+1},\qquad m_0\ge e+2.             \tag{6}
+\]
+\leanitem{Run.first_index, Run.get_lead, Lead.only_top, Lead.root_gap}
+
+\newpage
+\section{Before the second coordinate intervenes}
+Starting at \((k,m)=(I,m_0)\), maintain the following relations
+\[
+\begin{aligned}
+ &k\ge I,\qquad X_k<Y_I,\qquad m=m_0+(s-1)(k-I),\\
+ &g_k=m+1,\qquad z_{X_k}+1=a_{k+1},\\
+ &g_j=1\qquad(k-e-1\le j<k).
+\end{aligned} \tag{7}
+\]
+They hold initially by (4) and (6). The step \(E_{X_k}=m+1\) leaves exactly \(m\) consecutive selected integers \(a_{k+1},\ldots,a_{k+m}\) between its endpoints. Hence
+\[
+ z_{X_k+1}=a_{k+m}+1,\qquad g_j=1\quad(k<j<k+m).                    \tag{8}
+\]
+
+\lead{One iteration}
+Put \(L'=\min(sm,Y_I-X_k)\). For \(0<q<L'\) a nonunit step \(E_{X_k+q}\) could only come from \(g_i\) with \(k<i<k+m\). Indeed, \(X_{k+m}=X_k+sm\) and no other coordinate has yet copied a nonunit gap. Equation (8) rules out such a step. Thus the \(L'\) marks from \(z_{X_k+1}\) through \(z_{X_k+L'}\) are consecutive and \(g_{k+m}\ge L'+1\).
+
+If \(X_{k+m}<Y_I\), then \(L'=sm\) and the step after the last mark is \(g_{k+m}>1\). Consequently
+\[
+          g_{k+m}=sm+1,\qquad z_{X_{k+m}}+1=a_{k+m+1}.
+\]
+Replacing \((k,m)\) by \((k+m,sm)\) preserves (7). The last line uses \(m\ge m_0\ge e+2\) together with (8).
+
+\lead{Termination}
+Each replacement strictly increases the integer \(X_k<Y_I\). We therefore reach a pair satisfying
+\[
+              X_k<Y_I\le X_{k+m},\qquad L=Y_I-X_k .                  \tag{9}
+\]
+At this pair \(g_k=m+1\) and \(g_{k+m}\ge L+1\). Both gaps are at most \(T\) by assumption, so
+\[
+                            m,L\le H.                               \tag{10}
+\]
+\leanitem{Climb.after, Climb.step, Lead.last_top, LastTop.bounds}
+
+\newpage
+\section{Eliminating the last index}
+Express \(m,L\) using (7) and (9). In the weighted sum below the terms in \(k-I\) cancel. Using \(I\ge d+e+s-2\) gives
+\[
+\begin{aligned}
+ (s-1)L+sm
+  &=(s-1)\big(s(d-e)+t-r\big)+s\big(s(I-d)+r+1\big)\\
+  &\ge s(s-1)d+se+s^2(s-2)+s+(s-1)t+r.
+\end{aligned} \tag{11}
+\]
+On the other hand (10) implies
+\[
+ (s-1)L+sm\le(2s-1)\left(1+\frac{sd}{s-1}\right).                  \tag{12}
+\]
+For \(s\ge4\) we have \((s-1)^2\ge2s-1\), so the coefficient of \(d\) in (11) is at least that in (12). The constant \(s^2(s-2)+s\) alone exceeds \(2s-1\). This rules out bounded gaps for every \(s\ge4\).
+
+\lead{Constraints for three coordinates}
+Now let \(s=3\). From (11) and \(2L\le3d+2\) we have
+\[
+         3m\ge3d+3e+10+2t+r,\qquad
+         m\ge d+e+4,\qquad d\ge2e+6.                               \tag{13}
+\]
+The second inequality uses integrality of \(m\), the third uses \(2m\le3d+2\).
+
+The remaining coordinate \(v\) has \(b_v=0\). Indeed \(b_r=d>e\), and \(t\) copies \(g_I\) before \(v\), so \(b_v\le e\) and the minimum offset is zero. For \(i\ge d\) set \(U_i=\Vst v i\) and write
+\[
+           D=Y_i-X_i=3(d-e)+t-r,\qquad F=U_i-X_i=3d+v-r.
+\]
+Both differences are independent of \(i\). We shall use
+\[
+            H<D<F<3m,\qquad F-D<3(e+1).                            \tag{14}
+\]
+Indeed \(D\ge3(d-e)-2\ge3d/2+7>H\). The order of the copies gives \(D<F\). The remaining inequalities follow from \(F\le3d+2\), \(m\ge d+e+4\) and \(F-D=3e+v-t\).
+\leanitem{Climb.balance_bound, Run.four, LastTop.size_three, Lead.three_order}
+
+\newpage
+\section{Three coordinates and two runs}
+At the last pair \((k,m)\) of Section 4 we have \(E_{Y_k}=E_{U_k}=m+1\) by (5). All steps strictly between these are units. To see this, consider their source coordinates.
+\begin{itemize}
+\item For \(r\) or \(t\) the source is \(g_{k+q}\) with \(1\le q<m\) by \(0<D<F<3m\). Apply (8).
+\item For \(v\) the source is \(g_{k-q}\) with \(0<3q<F-D<3(e+1)\). Apply the last line of (7).
+\end{itemize}
+
+Each step of length \(m+1\) leaves \(m\) consecutive selected integers. The two resulting runs are separated by the consecutive marks from \(z_{Y_k+1}\) to \(z_{U_k}\). Let \(a_j\) be the last term of the first run. Then \(j\ge m-1\ge d\) and
+\[
+              g_{j-q}=g_{j+q}=1\qquad(1\le q<m).                    \tag{15}
+\]
+For \(X_j<l<Y_j\) a step \(E_l\) at coordinate \(r\) reads \(g_{j+q}\), while a step at \(t\) or \(v\) reads \(g_{j-q}\). In either case \(1\le q<m\) since \(F<3m\). By (15) the \(D\) marks \(z_{X_j+1},\ldots,z_{Y_j}\) are consecutive. They force some \(g_i\ge D+1>T\), contradicting Lemma 2.\hfill\(\square\)
+
+\lead{Example}
+Take \(b=(8,0,0)\), \(h=1\). Then \(I=9,\ m_0=4\) and the last pair is \((13,12)\). We have \(D=25,\ F=26\), two runs of 12 selected integers and \(a_{45}=87\). The top row shows the marks \(75,88,101\). The bottom row shows the 25 consecutive omissions forced by the two runs. Selected integers are green and marks brown.
+\isolatedexample
+Indeed \(X_{45}=111\) and \(Y_{45}=136\). The marks from \(z_{112}=247\) to \(z_{136}=271\) are consecutive. They lie between \(a_{133}=246\) and \(a_{134}=272\), so this gap exceeds the threshold \(T=14\).
+\leanitem{Climb.secondary, LastTop.isolate, Isolated.unit, Run.three, single_many}
+
+\newpage
+\section{The two move orders}
+For \(s=2\) write the ordered offsets as
+\[
+                 P_u=(u,0),\qquad R_u=(0,u+1),\qquad u\ge0.
+\]
+For a fixed input sequence denote the marks of \(P_u\) by \(w\). By (1)
+\[
+ \begin{aligned}
+ w_{2k}&=a_k+a_{k+u},& w_{2k+1}&=a_k+a_{k+u+1},\\
+ w_{2k+1}-w_{2k}&=g_{k+u},&w_{2k+2}-w_{2k+1}&=g_k.
+ \end{aligned}                                                     \tag{16}
+\]
+For \(R_u\) we have \(z_l=w_{l+1}\). The calculation in (4) gives initial runs of length \(h+u\) and \(h+u+1\), respectively. Under \(R_u\) the omitted mark \(w_0=2h+u\) is the last term of the initial run. Thus \(A\) and the full sequence \(w\) are complementary above \(c=w_0\). We may apply Lemma 2 to \(P_u\) with threshold \(2u+2\).
+
+\lead{Sources of consecutive steps}
+The \(2u+1\) steps starting at \(w_p\) read exactly the indices in \([k,k+2u]\), where \(k=\floor{p/2}\). Split the steps by parity as follows, taking reversed intervals to be empty.
+\pairrows
+If the initial run has length at least \(2u+2\), choose \(p=0\) or \(1\) so that \(w_p=z_0\). All source gaps in the table are units. The first \(2u+2\) marks are consecutive, so the gap after the initial run is at least \(2u+3\). Lemma 2 gives unboundedness, including for the reverse order where the left endpoint equals \(c\).
+
+If the initial run has length at most \(2u+1\), suppose \(g_i\) is the first gap exceeding \(2u+2\). At least \(2u+1\) unit steps begin at \(z_l=a_i+1=w_p\). Their sources give consecutive terms \(a_k,\ldots,a_{k+2u+1}\). Longer than the initial run, these terms all lie beyond \(z_0\). The two successive marks enclosing them differ by at least \(2u+3\). This step reads a gap \(g_j\) with \(a_j\) below the left mark. Thus \(a_j<a_k\le a_i\), using \(a_k<w_p=a_i+1\). This contradicts minimality since \(j<i\).
+
+\newpage
+\section{Where the bounds are attained}
+Section 7 gives the conditions \(h\le u+1\) and \(h\le u\) for boundedness, with \(g_i\le2u+2\) in both cases. We prove sharpness.
+
+\lead{Moving the offset \(u\) first}
+For \(P_u\) take \(h=u+1\). The initial run ends at \(a_{2u}=3u+1\) and the first \(2u\) gaps are units. By (16) the first \(2u\) steps of the marks are also units. The upper bound then gives
+\[
+                  g_{2u}=2u+2,\qquad a_{2u+1}=5u+3.
+\]
+For \(u=0\) there is just one initial term and the first mark is \(2\). See also [2].
+
+\lead{Moving the zero offset first}
+For \(R_u\) take \(h=u\ge1\). The initial run ends at \(a_{2u}=3u\) and
+\[
+               E_{2k}=g_k,\qquad E_{2k+1}=g_{k+u+1}.
+\]
+The first \(2u-1\) steps are units, giving \(2u\) consecutive marks from \(3u+1\) to \(5u\). The next step \(E_{2u-1}=g_{2u}\) must exceed one, so \(a_{2u+1}=5u+1\) and \(g_{2u}=2u+1\). This step crosses \(2u\) consecutive selected integers and ends at \(z_{2u}=7u+1\). Thus \(a_{4u}=7u\).
+
+The \(2u\) steps starting at \(E_{2u}\) read \(g_u,\ldots,g_{2u-1}\) and \(g_{2u+1},\ldots,g_{3u}\), all units. Combining with the upper bound gives
+\[
+               g_{4u}=2u+2,\qquad a_{4u+1}=9u+2.                   \tag{17}
+\]
+\sharpdiagram
+\noindent Here \(b=(0,3)\) and \(h=2\). The gap \(g_4=5\) appears as the step \(E_3\), and after the next run \(g_8=6\) attains the sharp bound. Applying the dichotomy of Section 2 completes the proof of Theorem 1.\hfill\(\square\)
+\leanitem{reverse_shift, Run.reverse_iff, Run.reverse_jump, reverse_uniform}
+
+\newpage
+\linespread{1.06}\selectfont\setlength{\parskip}{3pt}\renewcommand{\arraystretch}{1.10}
+\section{Computations and scope}
+\lead{First threshold crossing}
+With \(d=\max b\), let \(i\) be the first positive index with \(g_i>T\). We generated these examples by merging ordered lists and checked each term independently by recording a sum as soon as its last input became available.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(b\)& \(h\)&\(T\)&\(i\)&\(a_i\)&\(a_{i+1}\)\\
+\midrule
+\witnessrows
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Finite survey}
+With \(0\le b_v\le B,\ \min b=0,\ h\in\{1,2\}\), there are \(2((B+1)^s-B^s)\) inputs per row. The table gives the largest first crossing index observed and one attaining input. The survey covers \(353\,452\) cases.
+\begin{center}
+\begin{tabular}{@{}rrrrlr@{}}
+\toprule
+\(s\)& \(B\)&Inputs&Max.\ \(i\)& \(b\)&\(h\)\\
+\midrule
+\surveyrows
+\bottomrule
+\end{tabular}
+\end{center}
+These maxima apply only to the stated ranges. For \(0\le u\le250\) we checked the sharp jumps and the first unbounded start in each order. For \(R_0\) only the latter exists.
+
+\lead{Relation to earlier results}
+Problems 4 and 6 in Section 1.9.6 of Thanh [1] concern gaps and automaticity for staircases. Paper 32 [2] gives the finite-seed dichotomy and the start range for \(P_u\). For a single term we rule out bounded gaps for all \(s\ge3\) and settle the reverse order, including the sharp example. For longer seeds the general test of [2] still applies.
+
+\lead{Verification}
+Run the following command at the project root.
+\begin{quote}\small
+\code{lake -f Proofs.lean build FollowUp.AscentResult}
+\end{quote}
+The main theorem is \code{Greedy.Stair.start_classification}.\\See \code{pair_uniform} and \code{reverse_uniform} for sharpness. The proof is independent of the survey.
+\par\noindent{\small\color{muted}This AI-assisted manuscript is unrefereed and makes no claim of priority.}
+\notehead{References}
+\refitem{1}{\basecite}
+\refitem{2}{Paper 32 in this series. \emph{A gap dichotomy for greedy staircase families}. 29 December 2026.}
+\end{document}

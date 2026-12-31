@@ -1,0 +1,394 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\strideplot}{%
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=.76cm,font=\small]
+  \draw[muted,{Stealth}-] (.1,0)--(13,0);
+  \foreach \j in {0,...,12}{
+    \draw[muted] (13-\j,-.13)--(13-\j,.13);}
+  \foreach \j/\k in {0/{g_i},3/{g_{i-s}},6/{g_{i-2s}},9/{g_{i-3s}},12/{g_{i-4s}}}{
+    \fill[accent] (13-\j,0) circle (2.9pt);
+    \node[ink,below] at (13-\j,-.12) {\(\k\)};}
+  \fill[rust] (10,0) circle (3pt);
+  \foreach \x in {1,4,7,10}{
+    \draw[accent,{Stealth}-] (\x,.45) to[bend left=30] (\x+3,.45);}
+  \foreach \x/\s in {1/{1-B_{4s}},4/{1-B_{3s}},7/{1-B_{2s}},10/{-N},13/{z}}{
+    \node[ink] at (\x,1.55) {\(\s\)};}
+\end{tikzpicture}
+\end{center}}
+\newcommand{\cubics}{%
+\begin{center}
+\begin{tikzpicture}[x=13cm,y=1.47cm,font=\small]
+  \draw[light] (0,1)--(1,1) (0,2)--(1,2) (0,3)--(1,3);
+  \draw[light] (.5,-.75)--(.5,3);
+  \draw[muted,-{Stealth}] (0,-.82)--(0,3.42) node[above] {\(J\)};
+  \draw[muted,-{Stealth}] (0,0)--(1.04,0) node[right] {\(r\)};
+  \foreach \j in {0,1,2,3}{\node[muted,left] at (0,\j) {\(\j\)};}
+  \foreach \x/\s in {.25/{1/4},.5/{1/2},.75/{3/4},1/{1}}{
+    \draw[muted] (\x,0)--(\x,-.06);
+    \node[muted] at (\x,-1.02) {\(\s\)};}
+  \draw[accent,line width=1.15pt] plot[domain=0:1,samples=120] (\x,{3-16*\x+27*\x*\x-13*\x*\x*\x});
+  \draw[ink,line width=.92pt,dashed] plot[domain=0:1,samples=120] (\x,{(1-2*\x)*(1-2*\x)*(3-2*\x)});
+  \draw[rust,line width=1pt,densely dotted] plot[domain=0:1,samples=120] (\x,{3-14*\x+15*\x*\x-3*\x*\x*\x});
+  \fill[ink] (.5,0) circle (2pt);
+  \fill[rust] (.5,-.625) circle (2pt);
+  \foreach \x/\y/\txt/\co in {.34/2.47/{(13{,}13)}/accent,.60/2.47/{(8{,}11)}/ink,.84/2.47/{(3{,}11)}/rust}{
+    \node[\co] at (\x,\y) {\(\txt\)};}
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 20}
+\newcommand{\running}{One exceptional prefix sum}
+\hypersetup{pdftitle={Bounded greedy gaps with one exceptional prefix sum},pdflang={en}}
+\linespread{1.21}
+\begin{document}
+\setlength{\parskip}{5pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont Bounded greedy gaps with\\one exceptional prefix sum\par}
+\vspace{3pt}\noindent{\large\color{accent}A polynomial test and a four-coefficient family\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+\lead{Abstract}
+Consider an integer linear rule of sum one with positive last coefficient. Suppose exactly one prefix sum exceeds one. We prove a sufficient condition for bounded greedy gaps by keeping the earlier gaps at multiples of one lag. The test is positivity of an explicit polynomial on the unit interval. It is exact for a system of inequalities on normalized gaps. We prove that this system admits a geometric solution whenever it admits any solution, and give an example in which the actual gaps are nevertheless eventually periodic. For a class of four coefficients the test requires only a fixed number of integer operations.
+
+\section{A family beyond the ordered prefix test}
+Let \(m\ge4\) be an integer. Apply Thanh's rule [1] starting from \(1,2,3\) with coefficients
+\[
+ Q_m=(-m^2,\ (m+1)^2,\ -2m-3,\ 3).
+\]
+The sequence continues forever and the successive gaps are eventually periodic. When any nonnegative rule with positive first and last coefficients is imposed simultaneously as in [2], the sequence also continues forever and has bounded gaps. The ordered prefix test of [5] fails on every member of this family.
+
+We prove this in Section 9. The mechanism is that a large gap needs an earlier large gap at a particular lag. Asking how that earlier gap arose changes the bound.
+\leanitem{Greedy.Mixed.Stride.family}
+\leanitem{Greedy.Mixed.Stride.earlier_fails}
+
+\newpage
+\section{The rule and the polynomial}
+Let \(Q=(c_0,\ldots,c_{d-1},z)\) have lag \(d\ge2\), integer entries, sum one and \(z>0\). The first term is \(a_0=1\). At \(a_i\) try integers \(x>a_i\) in increasing order. When \(i+1\ge d\), set \(k=i+1-d\) and form
+\[
+ v_k(x)=\sum_{j=0}^{d-1}c_j a_{k+j}+zx .
+\]
+Reject \(x\) if it is an old mark \(v_j(a_{j+d})\) with \(j<k\), or \(v_k(x)=x\), or \(v_k(x)\) is a previous term. These are (R1)--(R3) of [1]. Before activation \(Q\) rejects nothing. Choose the least integer passing all active rules.
+
+A partner \(F\) may also act [2, Definition 1.2]. For every positive increasing history it must leave a choice in each block of \(w\) consecutive integers above \(a_i\). Take \(w=1\) for no partner. For a nonnegative partner of positive lag with positive endpoints, \(w=2\) works. Its new mark is above the trial and consecutive old marks differ by at least two.
+
+Number the prefix sums by distance from the current gap, setting
+\[
+ B_j=\begin{cases}\sum_{k=0}^{d-1-j} c_k & 1\le j<d,\\
+ 0 & j\ge d.\end{cases}
+\]
+Assume \(B_s=N+1\) with \(N\ge1\), and \(B_j\le1\) at every other positive lag. Define
+\[
+ J(r)=z(1-r)+r-(1-r)\sum_{j\ge1}B_{js}r^j.\tag{1}
+\]
+\lead{Theorem 1}
+If \(J>0\) on \([0,1]\), every infinite run has bounded gaps. For a single rule they are eventually periodic. If \(z>1\), a unique infinite run exists in either model. For \(z=1\), the bounds are conditional on survival.
+\leanitem{Greedy.Mixed.Stride.passes}
+\leanitem{Greedy.Mixed.Stride.combined}
+
+\newpage
+\section{A local inequality from distant collisions}
+Write \(g_i=a_{i+1}-a_i\). Summation by parts transforms the trial at \(i\) into
+\[
+ v_k(x)=a_i+z(x-a_i)-\sum_{j=1}^{d-1} B_j g_{i-j}.\tag{2}
+\]
+Fix positive integers \(K,P\) with \(P\ge z-1\) and \(-P\le B_j\) for all \(j\). Choose a horizon \(M\ge1\) and \(b\ge0\) with \(2^b>PdK\), and set
+\[
+ H=w(dPb+M+3),\qquad G=K H .
+\]
+\lead{Lemma 2}
+Suppose all gaps before \(g_i\) are at most \(G\), that \(g_i\ge2H\), and that \(0\le\ell\le i\le\ell+M\). Then \(\ell>0\). If \(i-\ell\ge d\), we also have
+\[
+ z g_i+\sum_{j=1}^{i-\ell}(1-B_j)g_{i-j}<zH.\tag{3}
+\]
+\lead{Proof}
+Look at the last \(H\) integers before \(a_{i+1}\). At least \(dPb+M+3\) pass the partner. There are at most \(dPb\) old windows marking these trials. Indeed, for a window with first and last entries \(u,v\), put \(X=a_i+H-v\). Its mark is at most \(v+P(v-u)\), whence
+\[
+ H\le X\le P(v-u)\le PdG .
+\]
+When a second window starts at or after the first ends, the earlier \(X\) is at least \(1+1/P\) times the later one. Among \(dPb+1\) starts, taking every \(d\)-th would give \(Pb\) such comparisons. This would force \(PdG\ge(1+1/P)^{Pb}H\ge2^bH>PdG\), as in [4,5].
+
+At most one trial is fixed, since the endpoint is legal. At most \(M+1\) trials mark \(a_\ell,\ldots,a_i\) by injectivity. Thus some trial \(x\ge a_{i+1}-H\) marks a term before \(a_\ell\). This forces \(\ell>0\), and (2) gives (3) by expanding \(a_i-a_\ell\). \(\square\)
+\leanitem{Greedy.Mixed.Ordered.needed}
+
+\newpage
+\section{Keeping a progression of lags}
+The sole negative coefficient on the left of (3) is \(-N\) at \(j=s\). Move it to the right. All other past terms are nonnegative, so we can keep those at \(2s,3s,\ldots,(T+1)s\) and discard the rest. Write
+\[
+ w_j=1-B_{js}\quad(j\ge2),\qquad
+ U_T(t)=\sum_{j=2}^{T+1}w_j t^j,\qquad
+ L=\sum_{j=2}^{T+1} j w_j .
+\]
+For any \(T\ge0\), once \(i-\ell\ge h=d+s(T+1)\), (3) implies
+\[
+ z g_i+\sum_{j=2}^{T+1} w_j g_{i-js}
+ < N g_{i-s}+zH.\tag{4}
+\]
+\strideplot
+{\small\noindent\color{muted}Figure 1. The gaps are read to the left. In this illustration \(s=3\), \(T=3\). Terms beyond the original window have coefficient one.}
+
+\lead{A finite test}
+Choose \(A\ge1\) and check
+\[
+ N\frac{q+1}{A}\le z+U_T(q/A)\qquad(q=0,1,\ldots,A).\tag{5}
+\]
+The last inequality, at \(q=A\), matters. It lets the argument in Section 5 increase the ratio past one. Multiplying by \(A^{T+1}\) gives an integer test with no rounding,
+\[
+ N(q+1)A^T\le zA^{T+1}+
+ \sum_{j=2}^{T+1}w_j q^j A^{T+1-j}.
+\]
+The coefficients \(w_j\) eventually equal one. The persistence of these terms is essential for identifying the polynomial (1).
+\leanitem{Greedy.Mixed.Stride.extract}
+\leanitem{Greedy.Mixed.Stride.zone}
+\leanitem{Greedy.Mixed.Stride.test_iff}
+
+\newpage
+\section{Turning the test into a bound}
+Assume (5). Set
+\[
+ E_0=4,\quad E_{q+1}=4+z+LE_q,\quad
+ M=h(A+1),\qquad K=A E_{A+1}.
+\]
+Use these numbers in Lemma 2. Suppose \(g_n>G\) for the first time. Taking \(\ell=\max(0,n-M)\) in the lemma gives \(\ell>0\), so \(n=\ell+M\). We prove for \(0\le q\le A+1\) that
+\[
+ (q/A)g_i\le g_{i-s}+E_q H
+ \qquad(\ell+qh\le i\le n,\ i\ge s).\tag{6}
+\]
+
+The claim holds at \(q=0\). Suppose it holds at \(q\le A\), and let \(i\ge\ell+(q+1)h\). Put \(t=q/A\) and \(u=(q+1)/A\). Since \(t\le1\), successive applications of (6) give
+\[
+ t^j g_i\le g_{i-js}+jE_q H\qquad(1\le j\le T+1).
+\]
+All required indices are available since \(h\ge s(T+1)\). If \(g_i\ge2H\), apply (5), the last estimate and (4), in that order, to obtain
+\[
+ \begin{aligned}
+ N u g_i &\le [z+U_T(t)]g_i\\
+ &\le z g_i+\sum_{j=2}^{T+1} w_j g_{i-js}+L E_qH\\
+ &<N g_{i-s}+(z+LE_q)H.
+ \end{aligned}
+\]
+This proves the next step since \(N\ge1\). If \(g_i<2H\), it follows directly from \(u\le2\) and \(E_{q+1}\ge4\). Taking \(q=A+1\), \(i=n\) in (6) would give
+\[
+ g_{n-s}\ge g_n+g_n/A-E_{A+1}H>g_n,
+\]
+contrary to the choice of \(n\). Thus (5) implies \(g_i\le G\) for every \(i\).
+\leanitem{Greedy.Mixed.Stride.lift_ratio}
+\leanitem{Greedy.Mixed.Stride.wins}
+\leanitem{Greedy.Mixed.Stride.effective}
+
+\newpage
+\section{Eliminating the two test parameters}
+Define \(F_T(t)=z-Nt+U_T(t)\). Since \(w_j=1\) when \(js\ge d\), expansion of (1) and cancellation give, for \(T\ge d\),
+\[
+ J(t)=(1-t)F_T(t)+t^{T+2}.\tag{7}
+\]
+\lead{Theorem 3}
+There exist integers \(T\ge0\) and \(A\ge1\) satisfying (5) if and only if \(J(t)>0\) for every \(0\le t\le1\).
+
+\lead{Proof}
+Suppose (5) holds. For \(0\le t\le1\) put \(q=\lfloor At\rfloor\), allowing \(q=A\). Monotonicity of \(U_T\) gives
+\[
+ z+U_T(t)\ge z+U_T(q/A)\ge N(q+1)/A>Nt.
+\]
+Enlarging \(T\) to at least \(d\) preserves this strict inequality. Now (7) gives positivity throughout, including \(J(1)=1\).
+
+Conversely, compactness gives an integer \(D\ge1\) with \(D J(t)\ge1\) everywhere. Set \(A=2DN\) and \(T=d+A\). We show that \(F_T(t)\ge1/(2D)\). If \(t^{T+2}<1/(2D)\), then (7) gives \((1-t)F_T(t)>1/(2D)\), proving the claim. Otherwise the last \(A\) terms in \(U_T(t)\) yield
+\[
+ F_T(t)\ge z-Nt+A t^{T+2}\ge z-Nt+N\ge1.
+\]
+At \(t=q/A\) the bound \(F_T(t)\ge N/A\) is exactly (5). \(\square\)
+
+This proves the bound in Theorem 1. For a single rule use [1, Proposition 6.1] to get periodic gaps after a finite prefix. For \(z>1\), sufficiently large trials mark a number larger than themselves and avoid all old marks of \(Q\). The partner leaves at least one such choice, proving survival. Minimality gives uniqueness.
+\leanitem{Greedy.Mixed.Stride.truncate}
+\leanitem{Greedy.Mixed.Stride.finite_iff}
+
+\newpage
+\section{What the test characterizes exactly}
+In (4), divide by a hypothetical record size and suppress the error. This suggests a system for normalized gaps read at stride \(s\), indexed backwards. Define a feasible sequence by \(x_0=1\), \(0<x_i\le1\) for all \(i\), and
+\[
+ z x_i+\sum_{j=2}^{T+1}w_j x_{i+j}\le N x_{i+1}
+ \quad(i,T\ge0).\tag{8}
+\]
+This system forgets the exact positions of chosen integers. We use it to study the strength of the inequality argument.
+
+\lead{Theorem 4}
+The following conditions are equivalent.
+\begin{enumerate}
+\item \(J(r)\le0\) at some point of the closed unit interval.
+\item There exists a feasible sequence for (8).
+\item For some \(0<r<1\), the sequence \(x_i=r^i\) is feasible.
+\end{enumerate}
+
+\lead{Proof}
+If \(J(r)\le0\), then \(0<r<1\) because \(J(0)=z\) and \(J(1)=1\). Equation (7) shows \(F_T(r)\le0\) for \(T\ge d\). Since \(F_T\) increases weakly with \(T\), this holds for every \(T\). Multiplying by \(r^i\) yields (8) with \(x_i=r^i\).
+
+For the converse suppose \(J>0\), and choose \(T,A\) by Theorem 3. By induction on \(q\) we have \((q/A)x_i\le x_{i+1}\) for every \(i\), starting at \(q=0\). If it holds for \(q\le A\), then \(x_{i+j}\ge(q/A)^j x_i\). Using (8) and (5) gives
+\[
+ N x_{i+1}\ge [z+U_T(q/A)]x_i\ge N(q+1)x_i/A.
+\]
+At \(q=A+1\) the claimed inequality would imply \(x_1>1\), a contradiction. \(\square\)
+
+By Theorem 1 any actual run with unbounded gaps requires a geometric solution of (8). Section 11 shows why the converse fails.
+\leanitem{Greedy.Mixed.Stride.exact_model}
+\leanitem{Greedy.Mixed.Stride.necessary_decay}
+
+\newpage
+\section{Comparison and a shortcut}
+\lead{The order criterion}
+Let \(t=1-r\). The recurrence of [5] starts at zero and reads \(B_{d-1},\ldots,B_1\) in that order. An entry \(B\) changes its value by
+\[
+ v\longmapsto\max\{v,rv+tB\}.
+\]
+Write \(V(t)\) for the final value. Each update is nondecreasing in \(v\), so the result is at least the value obtained by keeping the second branch precisely at lags divisible by \(s\). Hence
+\[
+ V(t)\ge t\sum_{j\ge1}B_{js} r^{j-1},\qquad
+ \Delta(1-r)=zt+r-rV(t)\le J(r).
+\]
+In particular the full test of [5] implies Theorem 1's hypothesis whenever there is only one exceptional prefix. Section 9 proves strict enlargement within this class.
+\leanitem{Greedy.Mixed.Stride.dominates}
+\leanitem{Greedy.Mixed.Stride.stronger}
+
+\lead{A square inequality}
+Using only \(w_2=1-B_{2s}\), the sufficient condition
+\[
+ \boxed{\ N^2\le4z(1-B_{2s}).\ }\tag{9}
+\]
+Indeed \(F_d(r)\ge z-Nr+w_2 r^2\). Under (9) the latter is nonnegative by the identity
+\[
+ 4z(z-Nr+w_2r^2)=(2z-Nr)^2+(4zw_2-N^2)r^2.
+\]
+At \(r>0\), equation (7) turns this nonnegative estimate into the strict inequality \(J(r)>0\), even if equality holds in (9). At \(r=0\) we have \(J(0)=z\).
+
+For example the six entries \((-30,31,6,-12,3,3)\) give \(B_1,\ldots,B_4=-5,7,1,-30\). Here \(s=2\), \(N=6\), and \(36\le4\cdot3\cdot31\). This case illustrates how a negative prefix sum at twice the exceptional lag can help.
+\leanitem{Greedy.Mixed.Stride.square}
+
+\newpage
+\section{Four entries and a strict improvement}
+For positive integers \(p,b,z\), consider
+\[
+ Q=(-p,\ p+b+1,\ -z-b,\ z).
+\]
+Here \(s=1\), \(B_1=b+1\), \(B_2=-p\), \(N=b\). The polynomial (1) becomes
+\[
+ J(r)=z-(z+b)r+(1+b+p)r^2-pr^3.\tag{10}
+\]
+On \(0<r<1\), \(J(r)>0\) is equivalent to
+\[
+ b+1<\frac{z}{r}+\frac{1}{1-r}+pr .
+\]
+The last term records the effect of two consecutive uses of (4). In [5], the negative prefix enters first and the recurrence discards it. Here increasing \(p\) improves the inequality. At fixed \(b,z\), (9) alone proves boundedness as soon as \(b^2\le4z(1+p)\).
+
+\lead{Proof for \(Q_m\)}
+Take \(p=m^2\), \(b=2m\), \(z=3\). Condition (9) holds. In fact a short certificate is \(T=1\), \(A=2m\). For \(t=q/A\),
+\[
+ z+U_1(t)-N(t+1/A)
+ = 2-2mt+(m^2+1)t^2
+ = 1+(mt-1)^2+t^2.
+\]
+Theorem 1 yields the two conclusions in Section 1. For comparison, the order recurrence gives \(V(t)=(2m+1)t\), so
+\[
+ \Delta(1/3)=\frac{13-4m}{9}<0\qquad(m\ge4).
+\]
+The height of \(Q_m\) is \((m+1)^2\), already 25 when \(m=4\). If \(3\nmid m\), at least two prefinal coefficients are nonzero modulo 3. The negative prefix mass is \(m^2\), and the excess above one is \(2m\). Thus the exclusions used in the four-entry table of [3] do not cover this subfamily.
+\leanitem{Greedy.Mixed.Stride.as_cubic}
+\leanitem{Greedy.Mixed.Stride.short_proof}
+
+\newpage
+\section{A fixed number of integer comparisons}
+For the cubic (10), compute
+\[
+ \begin{aligned}
+ a&=1+b+p,\qquad D=a^2-3p(z+b),\qquad u=3p-a,\\
+ W&=27p^2 z-9pa(z+b)+2a^3 .
+ \end{aligned}
+\]
+\lead{Theorem 5}
+The polynomial is strictly positive on \([0,1]\) if and only if at least one of the following conditions holds.
+\[
+ \begin{array}{rl}
+ \mathrm{(i)}&D\le0,\\
+ \mathrm{(ii)}&u\le0\,,\qquad  D\le u^2,\\
+ \mathrm{(iii)}&W>0\,,\qquad  4D^3<W^2 .
+ \end{array}\tag{11}
+\]
+\lead{Proof}
+Put \(v=3pr-a\). A direct expansion gives
+\[
+ 27p^2J(r)=f(v)=W+3Dv-v^3 .
+\]
+For \(r<0\) all four terms of (10) are positive. Thus the question is equivalent to positivity of \(f\) on \(v\le u\). We know \(f(u)=27p^2>0\). For \(v\le u\),
+\[
+ f(v)-f(u)=(u-v)(u^2+uv+v^2-3D).
+\]
+This is nonnegative in case (i), since \(u^2+uv+v^2\ge0\). It is also nonnegative in case (ii), since then \(uv\ge u^2\) and \(v^2\ge u^2\).
+
+In the remaining case \(D>0\), put \(h=\sqrt D\). Then \(-h<u\), so positivity requires \(f(-h)=W-2h^3>0\), precisely (iii). Conversely, for \(v\le2h\) use
+\[
+ f(v)-f(-h)=(2h-v)(v+h)^2\ge0.
+\]
+For \(2h\le v\le u\) we have \(u^2+uv+v^2\ge3D\), so \(f(v)\ge f(u)>0\). This completes the proof. \(\square\)
+\leanitem{Greedy.Mixed.Stride.tri_pos}
+\leanitem{Greedy.Mixed.Stride.decide_four}
+
+\newpage
+\section{Three tests of the boundary}
+Fix \(z=3\) and label a cubic by its parameters \((p,b)\) in (10).
+\cubics
+{\small\noindent\color{muted}Figure 2. The solid curve stays above zero. The dashed curve touches zero. The dotted curve crosses it twice. The values below are verified by exact arithmetic.}
+
+\lead{A longer test}
+At \((13,13)\), (9) fails by one, since \(169>168\). The rule is \((-13,27,-16,3)\). With \(A=116\), the minimum integer slack in (5), after clearing denominators, is \(27760\) at \(q=50\) for \(T=3\). For \(T=1\) it is \(-1748\) at \(q=54\). Lean checks both truth values directly. The listed minima are separately reproduced in Python.
+
+\lead{A double root}
+At \((8,11)\), \(J(r)=(1-2r)^2(3-2r)\). The polynomial is nonnegative on the interval, yet every integer certificate (5) fails. The geometric model \(x_i=2^{-i}\) is feasible.
+
+\lead{A feasible model with periodic gaps}
+At \((3,11)\) we have \(J(1/2)=-5/8\). For \((-3,15,-14,3)\) all prefinal coefficients except one are divisible by 3. The residue criterion [3,6] proves eventual periodicity for the unique single-rule run. Thus feasibility of (8) does not imply unbounded gaps.
+\leanitem{Greedy.Mixed.Stride.beyond_square}
+\leanitem{Greedy.Mixed.Stride.zero_fails}
+\leanitem{Greedy.Mixed.Stride.example_limit}
+
+\newpage
+\section{Finite comparison and reproduction}
+For an integer height bound \(H_0\), enumerate triples in the following range, using \(Q=(-p,p+b+1,-z-b,z)\),
+\[
+ 3\le z\le p,\qquad b>z,\qquad p+b+1\le H_0.
+\]
+Keep a triple only when at least two of the three prefinal coefficients are nonzero modulo \(z\). These choices remove the last-coefficient-two case, the divisibility test, and the two exclusions by prefix masses in [3]. The height here equals \(p+b+1\). Each triple specifies a distinct rule.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(H_0\)& Retained & Order [5] & Square (9) & Full (11)\\
+\midrule
+20  & 207    & 124    & 167    & 180\\
+30  & 1044   & 480    & 779    & 825\\
+40  & 3016   & 1146   & 2141   & 2244\\
+60  & 12321  & 3642   & 8271   & 8571\\
+100 & 66328  & 14617  & 42249  & 43290\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the order column \(V(t)=(b+1)t\), hence \(\Delta(t)=1+(z-b-2)t+(b+1)t^2\). Its minimum is interior for this range. Strict positivity is equivalent to \((b-z)^2<4z\). All counts are cumulative in height and the columns overlap.
+
+\lead{Reproduction}
+The table is a computation separate from the Lean theorems. An independent test removes repeated factors by a polynomial gcd and counts distinct roots by Sturm's theorem [7] over exact rationals. Since both endpoint values are positive, absence of roots is equivalent to strict positivity.
+\begin{quote}\small
+\code{lake -f Proofs.lean build FollowUp.StrideGate}
+\end{quote}
+At height 100 the two calculations agree for every retained triple. The full test covers 28,673 more triples than the order test within this range. No asymptotic frequency is asserted.
+
+\newpage
+\section{Relation to earlier work}
+Thanh [1] formulated the single-rule problem and reduced eventual periodicity to boundedness at coefficient sum one. Kapre [3] gave a six-entry counterexample to Conjecture 1.20. That work and the seven-entry example in this project's first collection concern the unrestricted question. Our positive-last assumption and single exceptional prefix are substantial restrictions.
+
+The use of record gaps, counting old marks at a distance, and the local inequality with an earlier anchor originate in the distance argument of [3]. We use its finite version in [4,5]. The step taken here is to keep the contributions at multiples of \(s\) when passing from (3) to (4). Repeated use of (4) gives a polynomial condition that is necessary and sufficient for excluding (8). It supplies sufficient conditions for both the single and simultaneous greedy rules.
+
+The minimum length of an unbounded example under the original initial conditions remains undetermined here. The present argument also gives no general automaticity result for the simultaneous model.
+\notehead{References}
+\refitem{1}{\basecite}
+\refitem{2}{\voltwo}
+\refitem{3}{Sarvesh Kapre. \href{https://github.com/sarveshkapre/discoveries/tree/54d9999e2db2a6309ca0ebada0e9099acf222edc/solves/signed-greedy}{\emph{Unbounded gaps in greedy sequences avoiding linear expressions}}. 28 December 2026. See \href{https://github.com/sarveshkapre/discoveries/blob/54d9999e2db2a6309ca0ebada0e9099acf222edc/solves/signed-greedy/Barriers.md}{\emph{Two distance bounds for a shorter counterexample}} and the \href{https://github.com/sarveshkapre/discoveries/tree/54d9999e2db2a6309ca0ebada0e9099acf222edc/solves/signed-greedy/shorter/height14}{finite exclusions}.}
+\refitem{4}{\emph{A sharp gap of nine for two simultaneous greedy rules}. Companion manuscript 18, 29 December 2026.}
+\refitem{5}{\emph{Prefix order and bounded gaps in signed greedy sequences}. Companion manuscript 19, 29 December 2026, Sections 2--6.}
+\refitem{6}{\emph{Sufficient conditions for periodic gaps at coefficient sum one}. First collection, manuscript 05. See \code{Conjectures/Unit/Bounded.lean}.}
+\refitem{7}{\href{https://encyclopediaofmath.org/wiki/Sturm_theorem}{\emph{Sturm theorem}}. Encyclopedia of Mathematics.}
+\end{document}

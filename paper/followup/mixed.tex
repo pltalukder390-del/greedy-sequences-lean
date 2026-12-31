@@ -1,0 +1,329 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\gapnine}{%
+\begin{center}
+\begin{tikzpicture}[x=1.31cm,y=.55cm,font=\small\sffamily]
+  \node[ink] at (0,1) {\(h\)};
+  \node[accent] at (0,0) {\(P\)};
+  \node[rust] at (0,-1) {\(Q\)};
+  \foreach \i in {1,...,9}{
+    \node[muted] at (\i,1) {\i};
+    \draw[light!65] (\i-.43,.46) rectangle (\i+.43,-1.46);}
+  \foreach \i in {1,4,6,8}{\fill[accent] (\i,0) circle (3.2pt);}
+  \foreach \i in {1,2,3,5,7}{\fill[rust] (\i,-1) circle (3.2pt);}
+  \draw[ink,line width=.95pt] (8.56,.48) rectangle (9.44,-1.48);
+\end{tikzpicture}
+\end{center}}
+\newcommand{\packplot}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.80cm,font=\small]
+  \draw[muted,-{Stealth}] (0,0)--(13.1,0);
+  \draw[line width=2pt,accent] (.6,0)--(4.1,0);
+  \draw[line width=2pt,rust] (5.15,0)--(7.7,0);
+  \foreach \x/\t in {.6/{a_j},4.1/{e_j},5.15/{a_k},7.7/{e_k},10.2/{a_n},12/{T}}{
+    \fill[ink] (\x,0) circle (1.9pt);
+    \node[ink,below] at (\x,-.08) {\(\t\)};}
+  \draw[muted,dashed] (12,.05)--(12,1.86);
+  \draw[accent,{Stealth}-{Stealth}] (4.1,1.48)--(12,1.48)
+      node[midway,above] {\(X_j\)};
+  \draw[rust,{Stealth}-{Stealth}] (7.7,.52)--(12,.52)
+      node[midway,above] {\(X_k\)};
+  \draw[light] (4.1,.09)--(4.1,1.60) (7.7,.09)--(7.7,.64);
+\end{tikzpicture}
+\end{center}}
+\newcommand{\scaleplot}{%
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=.88cm,font=\small]
+  \foreach \x/\t in {1/{a_{i-1}},5/{a_i},11/{a_{i+1}}}{
+    \node[ink] at (\x,2.20) {\(\t\)};
+    \fill[ink] (\x,1.80) circle (2.1pt);}
+  \draw[accent,{Stealth}-{Stealth}] (1.1,1.8)--(4.9,1.8)
+      node[midway,above] {\(g\)};
+  \draw[rust,{Stealth}-{Stealth}] (5.1,1.8)--(10.9,1.8)
+      node[midway,above] {\(k\)};
+  \draw[muted,{Stealth}-{Stealth}] (1,.98)--(11,.98)
+      node[midway,above] {\(g+k\)};
+  \draw[light,line width=.8pt] (1,.22)--(11,.22);
+  \foreach \x in {2,...,10}{\draw[muted] (\x,.09)--(\x,.35);}
+  \foreach \x/\t in {1/{M_{i-1}},11/{M_i}}{
+    \fill[accent] (\x-.08,.06) rectangle (\x+.08,.38);
+    \node[ink,below] at (\x,-.06) {\(\t\)};}
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 18}
+\newcommand{\running}{A sharp gap of nine}
+\hypersetup{pdftitle={A sharp gap of nine for two simultaneous greedy rules},pdflang={en}}
+\linespread{1.15}
+\begin{document}
+\setlength{\parskip}{4pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont A sharp gap of nine for two\\simultaneous greedy rules\par}
+\vspace{3pt}\noindent{\large\color{accent}The first pair in Thanh's Observation 7.8\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+\lead{Abstract}
+When \(x<y\) are consecutive selected integers, mark \(x+y\) and \(4y-3x\). Begin at 1 and always select the next unmarked integer. We prove that the largest gap is nine. A packing argument first gives a bound of 25. A finite graph then controls what happens between consecutive marks of the first kind. The graph permits multiple continuations at a state, so this proof of bounded gaps leaves the question of automaticity open.
+
+\section{The result}
+With zero-based indexing the sequence starts as follows.
+\[
+ 1,2,4,7,8,9,13,14,18,19,20,21,26,28,29,31,33,35,36,38,\ldots
+\]
+\lead{Theorem 1}
+Under Definition 1.2 of [1] the pair \(P=(1,1)\), \(Q=(-3,4)\) has a unique infinite greedy sequence \(a\). It satisfies
+\[
+ \max_{i\ge0}(a_{i+1}-a_i)=9,\qquad
+ a_{35\,382}=74\,011,\qquad a_{35\,383}=74\,020.
+\]
+Thanh observed a gap of nine in a finite computation and asked whether gaps stay bounded [1, p.~27]. We prove a more general bound for pairs containing a form of coefficient sum one in Sections 2--5. Sections 6--10 prove the exact result for the displayed pair.
+\leanitem{Greedy.Mixed.sharp_first}
+
+\lead{The nine trials}
+A dot marks a rejection of \(74\,011+h\). Section 6 identifies the windows that produce these marks. The empty last column is the accepted trial.
+\gapnine
+
+\newpage
+\section{Rules and their prefix sums}
+A rule \(E=(c_0,\ldots,c_{d-1},z)\) has lag \(d\ge1\) and integer coefficients with \(c_0z\ne0\). It evaluates a consecutive window by taking the indicated linear combination. At \(a_n\), try \(x>a_n\) in increasing order. The rule is active if \(n+1\ge d\). In that case complete the new window with \(x\), obtaining \(v_E(x)\). The three tests of [1] reject \(x\) if
+\begin{enumerate}[label=\textnormal{(R\arabic*)},leftmargin=3.1em]
+\item a previously completed window marked \(x\),
+\item \(v_E(x)=x\), or
+\item \(v_E(x)=a_j\) for some \(j\le n\).
+\end{enumerate}
+A trial must pass both rules. Write \(\Delta_i=a_{i+1}-a_i\). For a rule \(Q\) of coefficient sum one, put \(C_j=\sum_{i=0}^j c_i\) for \(0\le j<d\), so \(C_{d-1}=1-z\). Expanding and cancelling consecutive terms gives the completed value and the trial value, respectively,
+\[
+ \begin{aligned}
+ Q_k&=a_{k+d}-\sum_{j=0}^{d-1} C_j\Delta_{k+j},\\
+ v_Q(a_n+h)&=a_n+zh-\sum_{j=0}^{d-2} C_j\Delta_{n+1-d+j}.
+ \end{aligned}
+\]
+To see the cancellation, substitute \(a_{k+i}=a_{k+d}-\sum_{j=i}^{d-1}\Delta_{k+j}\) in the ordinary dot product. The coefficient of each gap is the negative sum of the coefficients to its left. Changing the last gap to \(h\) gives the second line.
+\leanitem{Greedy.Mixed.abel}
+
+\lead{Two classes}
+Call \(F\) positive if its coefficients are nonnegative with positive endpoints. Its trial exceeds \(x\) on every positive history. Call \(Q\) outward if its sum is one, \(C_j\le0\) for all \(j<d\) and \(c_0<0\). The first identity, with the final term replaced by the trial, shows that \(v_Q(x)>x\) on increasing histories. Strictness comes from the first positive gap and \(C_0<0\).
+
+In this pairing only (R1) is active. Finitely many marks exist at each stage, so there is a least legal choice. This proves existence and uniqueness, including for the pair in Theorem 1.
+\leanitem{Greedy.Mixed.exists_run}
+
+\newpage
+\section{Counting distant marks}
+Assume only that \(Q\) has coefficient sum one. Choose an integer \(p\ge1\) with every \(C_j\ge-p\). Suppose all gaps up to \(a_n\) are at most \(G\). Fix a positive integer \(H\), let \(T=a_n+H\), and count completed windows indexed by
+\[
+ I=\{k\ge0:k+d\le n,\ Q_k\ge T\}.
+\]
+\lead{Lemma 2}
+If \(m\) is a nonnegative integer with \((p+1)^mH>p^m(pdG)\), then \(\lvert I\rvert\le dm\). The count includes separate windows that mark the same integer.
+
+\lead{Proof}
+Write \(e_k=a_{k+d}\) and \(X_k=T-e_k\). Section 2 gives \(Q_k\le e_k+p(e_k-a_k)\). Hence for \(k\in I\),
+\[
+ H\le X_k\le p(e_k-a_k)\le pdG.
+\]
+If \(j,k\in I\) and \(j+d\le k\), then \(e_j\le a_k\). Consequently
+\[
+ X_j\ge X_k+e_k-a_k\ge (1+1/p)X_k.
+\]
+\packplot
+Read the indices of \(I\) in increasing order. If the list has \(dm+1\) entries, take entries numbered \(0,d,\ldots,md\). The corresponding indices differ by at least \(d\) at each step. Iteration forces the first distance to be at least \((1+1/p)^mH>pdG\), a contradiction. \(\square\)
+
+This bound is useful with \(H\) proportional to a proposed gap cap. Then the number of distant marks stays bounded independently of the scale \(G\).
+
+For example, when \(G\le2H\), any integer \(m>\log(2pd)/\log(1+1/p)\) suffices. The factor \(d\) outside \(m\) accounts for overlapping windows. Windows separated by exactly \(d\) indices may share an endpoint, which preserves \(e_j\le a_k\).
+\leanitem{Greedy.Mixed.packing}
+\leanitem{Greedy.Mixed.count_live}
+
+\newpage
+\section{From the count to a gap bound}
+Suppose that, on any increasing positive history, every block of \(w\) consecutive trials above the last term contains a trial legal for \(F\). Positive \(F\) have this property with \(w=2\). Indeed, shifting a completed window one place to the right increases its value by at least the coefficient sum, which is at least two. Thus its marks cannot occupy consecutive integers.
+
+\lead{Theorem 3}
+Let \(Q\) be outward. In every infinite run of the pair, all gaps are at most \(G\) whenever positive integers \(H,G\) and a nonnegative integer \(m\) satisfy
+\[
+ (p+1)^m H>p^m(pdG),\qquad H+w(dm+1)\le G+1,
+\]
+where \(p\) is as in Lemma 2.
+
+\lead{Proof}
+Assume the preceding gaps are at most \(G\). Starting at \(a_n+H\), form \(dm+1\) disjoint blocks of \(w\) consecutive trials. They end no later than \(a_n+G\). Choose one trial passing \(F\) in each block. At most \(dm\) of these distinct trials can be old \(Q\)-marks by Lemma 2. A surviving trial also passes (R2) and (R3). The greedy choice is no larger. Induction proves the claim. \(\square\)
+
+\lead{A bound of 25}
+Take \(Q=(-3,4)\) and any positive \(F\). Put \(p=3,d=1,m=9,H=6,G=25\). The twenty trials at offsets 6 through 25 contain ten disjoint pairs, and
+\[
+ 4^9\cdot6=1\,572\,864>1\,476\,225=3^9\cdot75.
+\]
+For a general outward rule choose \(2^b>2pd\), \(m=pb\), \(H=2(dm+1)\), \(G=2H-1\). Bernoulli's inequality gives \((1+1/p)^p\ge2\), so Theorem 3 gives \(G=4(dpb+1)-1\) for positive \(F\).
+\leanitem{Greedy.Mixed.three_four}
+\leanitem{Greedy.Mixed.outward_log}
+
+\lead{Dependence on the coefficients}
+In particular every positive \(F\) paired with \((-p,p+1)\) gives an infinite run with gaps at most \(4pb+3\), where \(b=\lfloor\log_2(2p)\rfloor+1\). The length of the positive rule does not occur in this estimate. It enters only through the separation of its marks.
+
+\newpage
+\section{Allowing positive prefix sums}
+The packing lemma permits arbitrary signs. To control the other two tests, put
+\[
+ R=\sum_{j=0}^{d-2}\max(C_j,0).
+\]
+\lead{Theorem 4}
+Suppose \(F\) is positive, \(Q\) has coefficient sum one and \(R<z\). Take \(p\) as in Lemma 2, \(2^b>2pd\) and \(m=pb\). The greedy sequence exists uniquely for all time. All gaps are at most
+\[
+ G=4z(dm+2).
+\]
+\lead{Existence}
+If \(z=1\), every prefix sum is nonpositive, including the final one, and \(c_0\ne0\) forces \(c_0<0\). Section 2 applies. If \(z\ge2\), the new value has the form \(zx+c\) for a fixed history. For large enough \(x\) it exceeds \(x\), and all old marks are smaller. The least admissible trial therefore exists. The formal construction also works for \(z<0\), since for large trials the new value is negative.
+
+\lead{Gap bound}
+Set \(U=2(dm+2)\) and \(H=(2z-1)U\). Then \(G=2zU\le2H\). As before, Lemma 2 gives at most \(dm\) old \(Q\)-marks beyond offset \(H-1\). For an active trial at offset \(h\ge H\), the induction hypothesis on earlier gaps gives
+\[
+ v_Q(a_n+h)-a_n\ge zH-RG=zU(2z-1-2R)>0.
+\]
+This excludes (R3). Test (R2) removes at most one trial, since an affine function has at most one fixed point unless it is the identity, which would preclude continuation. The \(U\) trials beginning at offset \(H\) end at \(G-1\) and supply at least \(dm+2\) choices passing \(F\). At least one passes both rules. \(\square\)
+
+For instance, \(Q=(r,-2r,r+1)\) has \(R=r<r+1\) for every integer \(r\ge1\). Its first prefix sum is positive.
+\leanitem{Greedy.Mixed.mixed_log}
+
+\newpage
+\section{Pending marks and a gap of nine}
+Return to \(P=(1,1)\), \(Q=(-3,4)\). Write \(M_i=a_i+a_{i+1}\) and \(N_i=a_{i+1}+3\Delta_i\). Immediately after selecting \(a_i\), let \(u\) be the nonnegative integer with
+\[
+ \operatorname{bit}_{h-1}(u)=1\quad\Longleftrightarrow\quad
+ \exists\,j<i,\quad a_i+h=N_j,\qquad h\ge1.
+\]
+If the next gap is \(k\), the new integer is
+\[
+ B(u,k)=\floor{u/2^k}\ \mathbin{\mathrm{OR}}\ 2^{3k-1}.
+\]
+The shift removes past positions. The new bit records the mark produced by the last gap. Bitwise OR allows coincident marks. At every trial one must also avoid \(M_j\) for \(j<i\). The positive marks increase strictly with \(j\).
+\leanitem{Greedy.Mixed.Exact.Pending.next}
+
+\lead{An attained value}
+The table lists the consecutive terms that account for every dot on page 1. Each offset is measured from \(74\,011\).
+\begin{center}\small
+\begin{tabular}{@{}crr@{\qquad\qquad}crr@{}}
+\toprule
+\multicolumn{3}{c}{\(P(x,y)=x+y\)}&\multicolumn{3}{c}{\(Q(x,y)=4y-3x\)}\\
+\cmidrule(lr){1-3}\cmidrule(lr){4-6}
+\(h\)&\(x\)&\(y\)&\(h\)&\(x\)&\(y\)\\
+\midrule
+1&37\,005&37\,007&1&74\,004&74\,006\\
+4&37\,007&37\,008&2&74\,009&74\,010\\
+6&37\,008&37\,009&3&74\,010&74\,011\\
+8&37\,009&37\,010&5&74\,000&74\,004\\
+&&&7&74\,006&74\,009\\
+\bottomrule
+\end{tabular}
+\end{center}
+The prefix certificate checks the first \(35\,383\) gaps. It verifies each declared gap against both rules, including all skipped integers. In particular it proves the two endpoint equalities in Theorem 1. This supplies the lower bound independently of the graph argument.
+\leanitem{Greedy.Mixed.Exact.Data.witness}
+
+\newpage
+\section{Two readings of a gap graph}
+Give a finite directed graph a distinguished vertex \(s\). Each vertex \(q\) carries a positive incoming length \(L(q)\) and a pending mask \(U(q)\). An edge to \(q\) has length \(k=L(q)\) in \(\{1,\ldots,9\}\). The first gap \(1\) ends at \(s\), where \(L(s)=1\) and \(U(s)=4\). An extra initial vertex for generating this first gap can be discarded.
+
+A path through term \(a_i\), \(i\ge1\), starts at \(s\) at index 1 and reads the subsequent gaps up to \(a_i\). It is called the parent path. A second path, the child, reads terms up to the larger position \(M_{i-1}\), including all decisions on the intervening integers. We use a finite relation with entries \((p,q,b)\). At this boundary the parent is at \(p\). The child is at \(q\) and its last selected number lies \(b\) positions behind the boundary.
+
+\lead{The local condition}
+Include \((s,s,1)\) at \(M_0=3\). From each entry, test every parent edge \(p\to p'\). Put \(g=L(p)\), \(k=L(p')\). The next boundary lies \(g+k\) steps ahead because \(M_i-M_{i-1}=a_{i+1}-a_{i-1}\).
+\scaleplot
+At each interior integer increment \(b\). If bit \(b-1\) of \(U(q)\) is set, leave the state unchanged. Otherwise take a child edge \(q\to q'\) of length \(b\) with \(U(q')=B(U(q),b)\) and reset \(b\) to zero. At the last integer increment \(b\) unconditionally, since it is a positive mark. Require the resulting triple with parent \(p'\) to belong to the relation.
+\leanitem{Greedy.Mixed.Exact.Board.cross}
+
+\lead{First transition}
+The first two parent gaps are \(1,2\). From \(M_0=3\) to \(M_1=6\) the child takes 4, skips 5 by its mask and skips 6 by the boundary rule. On taking 4 its mask changes from \(4\) to \(B(4,2)=33\). The new distance to the last selection is 2.
+
+\newpage
+\section{Why finite closure suffices}
+\lead{Lemma 5}
+Suppose the graph and relation of Section 7 satisfy the local condition. Every path reading the actual terms through \(a_i\), \(i\ge1\), yields a path through the last selected term at or below \(M_{i-1}\). The child mask at that point is exact.
+
+\lead{Proof}
+For \(i=1\), the terms begin \(1,2,4\). At the boundary \(3\) the last selection was 2, and its mask is \(4=2^2\), representing the mark at 5. The required triple is \((s,s,1)\).
+
+Extend the parent by an edge corresponding to its next true gap \(k\). Strict increase of the \(M_j\) leaves no positive mark strictly between \(M_{i-1}\) and \(M_i\). At each interior trial the bit in the local condition is therefore the entire rejection test. A set bit forbids that integer. A clear bit forces immediate selection by the greedy rule, and Section 6 gives the updated mask. The right endpoint is always rejected. It is a completed mark by the time it is reached, since \(M_i>a_{i+1}\). The prescribed triple at the next boundary reestablishes the induction hypothesis. \(\square\)
+\leanitem{Greedy.Mixed.Exact.Board.extend}
+
+\lead{The final induction}
+The certificate supplies a path through \(a_{25}=50\). Shorter paths follow by truncation. Assume a path through \(a_{n-1}\) with \(n\ge26\). Since \(a_j\ge j+1\), the bound 25 from Section 4 gives
+\[
+ a_n\le a_{n-1}+25\le a_{n-1}+a_{n-2}=M_{n-2}.
+\]
+Apply Lemma 5 with \(i=n-1\) and truncate the child path at \(a_n\). Thus every actual gap is a graph length and is at most nine. Together with Section 6, this proves Theorem 1 once the finite checks in Section 9 have been made. \(\square\)
+\leanitem{Greedy.Mixed.Exact.Board.all}
+\leanitem{Greedy.Mixed.Exact.Board.bounded}
+
+\lead{Why the induction is well founded}
+Only the first \(n-1\) gaps are supplied when extending through the term with index \(n\). The path obtained for that index need not continue indefinitely. Each individual gap is bounded by applying the argument to a sufficiently long finite path. The coarse estimate was proved without using any graph.
+
+\newpage
+\section{The finite certificate}
+\lead{Discovery}
+For the search alone, let a vertex store the pending mask together with the last nine gaps clipped at 5. More precisely, start with \(u=v=0\). Appending gap \(k\) sends
+\[
+ (u,v)\longmapsto
+ \bigl(B(u,k),\ (5v+\min(k,5)-1)\bmod 5^9\bigr).
+\]
+Insert the first twenty observed gap edges. Maintain a queue of pairs consisting of a relation entry and an outgoing parent edge. Apply the local scan, inserting any new child edges and the resulting relation entry. Whenever an entry or edge is inserted, queue its combinations with all matching edges or entries already present. The search stops on an attempted excessive gap or an empty queue.
+
+Here the queue empties with \(18\,081\) vertices and \(585\,972\) triples. We merge vertices with equal masks and identical labelled continuations by iterated partition refinement [4]. We then construct and check the relation anew. These steps produce the following finite data.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Object&Count\\
+\midrule
+Graph vertices including the initial vertex&9\,809\\
+Directed gap edges&16\,342\\
+Relation entries&330\,859\\
+Parent branches tested&583\,790\\
+Distinct starting child codes&11\,574\\
+Interior updates stored&76\,670\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Checked conclusion}
+The graph contains the required initial path. All branches satisfy Section 7 and the relation is closed. The proof uses the final tables only. The depth, clipping threshold and merging heuristic have no logical role in Theorem 1.
+\leanitem{Greedy.Mixed.Exact.Data.valid}
+\leanitem{Greedy.Mixed.Exact.Data.prepared}
+
+\newpage
+\section{Formal verification and reproduction}
+\lead{Prefix}
+Row \(i\) of the prefix table stores \(a_i\), its pending mask and a cut \(c\) counting old positive marks below the proposed \(a_{i+1}\). Check \(c\le i\) and the two endpoint comparisons when defined,
+\[
+ c>0\ \Longrightarrow\ M_{c-1}<a_{i+1},\qquad
+ c<i\ \Longrightarrow\ a_{i+1}<M_c .
+\]
+Monotonicity proves that the proposal avoids every old positive mark. Its pending bit must be clear. Every intervening integer has a set bit or a checked positive-mark witness. Induction on the rows proves equality with the true sequence and verifies each mask update.
+\leanitem{Greedy.Mixed.Exact.PrefixData.Checked.correct}
+
+\lead{Relation}
+Encode a child state and its age by \(16q+b\). Equal starting codes share a stored list of interior updates. Zero denotes an unused entry. Each nonzero step checks the preceding code and verifies the mask, edge length and state change as applicable. A branch requests \(g+k-1\) interior steps. It adds one for the final positive mark and checks a pointer to the resulting triple. The induction in Section 8 interprets these purely finite tests.
+\leanitem{Greedy.Mixed.Exact.Board.checked}
+
+\lead{Reproduction}
+With the project's Lean toolchain, run the following commands from the repository root. The finite checks use kernel reduction.
+\begin{flushleft}\small
+\code{lake -f Proofs.lean build FollowUp.MixedSharp}\\
+\code{lake -f Proofs.lean build FollowUp.MixedThreshold}
+\end{flushleft}
+The 18 modules in \code{FollowUp/MixedData} provide the graph and its certificates. The theorem proofs require no external data files.
+
+\lead{Separate checks}
+To inspect the proof in smaller pieces, \code{MixedData.Witness} proves the endpoint equalities, \code{MixedData.Complete} proves closure, and \code{MixedSound} turns closure and a short starting path into a global bound. All three module names take the prefix \code{FollowUp.}
+
+\newpage
+\section{Relation to previous work}
+Thanh [1] lists the pair in Observation 7.8 and reports the observed gap of nine. The two tests involving a new window are part of the signed formulation in [1, 2]. Chapter 6 of [1] certifies particular automatic sets by checking local implications on states and adjacent states. Here a path reads the gaps themselves and the relation compares two positions in the same gap sequence. It does not assign a membership bit to every binary input.
+
+Kapre [3] gives a counterexample to unrestricted periodicity for a single sum-one rule. The same project bounds the number of distant marks by comparing spans and distances. Section 3 uses a geometric separation estimate on ordered windows. This yields explicit bounds for a sum-one rule paired with a rule that leaves a choice in every short interval. The family theorem for coefficient sums at least two in [3] has different hypotheses.
+
+\lead{Scope}
+Our gap graph may accept more than one infinite word. Its vertex count measures the size of this certificate. Neither minimality nor base-two automaticity follows. The implication in Conjecture 7.9 of [1] would settle the latter question, since Theorem 1 verifies both its existence and boundedness hypotheses for this pair.
+
+For example, vertex 9 of the stored graph has outgoing gaps 1 and 2. The finite relation allows both possibilities. The greedy sequence itself is unique, since the tests select the least admissible integer at each stage.
+
+\notehead{References}
+\refitem{1}{\voltwo}
+\refitem{2}{\basecite}
+\refitem{3}{Sarvesh Kapre. \href{https://github.com/sarveshkapre/discoveries/tree/54d9999e2db2a6309ca0ebada0e9099acf222edc/solves/signed-greedy}{\emph{Unbounded gaps in greedy sequences avoiding linear expressions}}. 28 December 2026. See \href{https://github.com/sarveshkapre/discoveries/blob/54d9999e2db2a6309ca0ebada0e9099acf222edc/solves/signed-greedy/Barriers.md}{\emph{Two distance bounds for a shorter counterexample}} and the \href{https://sarveshkapre.com/research/greedy-rules/}{note on families of rules}.}
+\refitem{4}{Edward F. Moore. \emph{Gedanken-Experiments on Sequential Machines}. In \emph{Automata Studies}, Princeton University Press, 1956, 129--154. \href{https://doi.org/10.1515/9781400882618-006}{doi:10.1515/9781400882618-006}.}
+\end{document}

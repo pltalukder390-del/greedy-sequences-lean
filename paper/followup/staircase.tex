@@ -1,0 +1,374 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\stairfirst}{%
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=.82cm,font=\small]
+\foreach \n in {1,...,13}{
+  \draw[light!65] (\n,.1)--(\n,2.40);
+  \node[muted] at (\n,1.27) {\(\n\)};}
+\foreach \n in {1,2,3,4,5,13}
+  \fill[accent] (\n,2.03) circle (4pt);
+\foreach \n in {6,7,8,9,10,11,12}
+  \fill[rust] (\n,.53) circle (4pt);
+\draw[accent,{Bar}-{Bar},thick] (5,2.7)--node[above] {\(g_4=8\)}(13,2.7);
+\foreach \j/\k in {6/0,9/3,12/6}{
+  \draw[rust] (\j-.23,.17) -- (\j-.23,-.03) -- (\j+.23,-.03)--(\j+.23,.17);
+  \node[rust] at (\j,-.43) {\(z_{\k}\)};}
+\end{tikzpicture}
+\end{center}}
+\newcommand{\blankmove}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.80cm,font=\small]
+\foreach \v/\p/\c in {2/p/rust,0/t/accent}{
+ \node[anchor=east] at (1.7,\v) {\(\p\)};
+ \draw[\c,thick,-{Stealth}] (1.8,\v)--(3.20,\v);
+ \draw[\c,thick,fill=\c!6] (3.75,\v) circle (0.48);
+ \node[\c] at (3.75,\v) {\(S\)};
+ \draw[\c,thick,-{Stealth}] (4.25,\v)--node[above] {\(q^k\)}(7.15,\v);
+ \draw[fill=\c!9,draw=\c,thick] (7.45,\v-.27) rectangle (11.50,\v+.27);
+ \node[\c] at (9.475,\v) {\(\varnothing\)};
+ \node[below] at (7.45,\v-.27) {\(\p w\)};
+ \node[below] at (11.50,\v-.27) {\((\p+1)w\)};}
+ \draw[muted,densely dashed] (3.75,.49)--(3.75,1.51);
+\end{tikzpicture}
+\end{center}}
+\newcommand{\stairgrow}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.77cm,font=\small]
+\draw[ink] (0,1.1)--(3.2,1.1);
+\foreach \n in {0,3.2} \fill[accent] (\n,1.1) circle (3.5pt);
+\node[ink] at (1.6,1.64) {\(G\)};
+\node[below] at (0,1) {\(a_i\)};
+\node[below] at (3.2,1) {\(a_{i+1}\)};
+\draw[muted,-Stealth,thick] (3.7,1.1)--(4.45,1.1);
+\foreach \n in {4.93,8.53} \fill[rust] (\n,1.1) circle (3.5pt);
+\foreach \n in {1,...,7} \fill[accent] (4.93+.45*\n,1.1) circle (2.1pt);
+\node[accent] at (6.73,1.64) {\(G-1\)};
+\node[below] at (4.93,1) {\(z_m\)};
+\node[below] at (8.53,1) {\(z_{m+1}\)};
+\draw[muted,-Stealth,thick] (9,1.1)--(9.75,1.1);
+\foreach \n in {10.2,13.8} \fill[accent] (\n,1.1) circle (3.5pt);
+\foreach \n in {1,...,13} \fill[rust] (10.2+.257*\n,1.1) circle (1.8pt);
+\node[rust] at (12,1.64) {\(\ge sr+1\)};
+\node[below] at (10.2,1) {\(a_j\)};
+\node[below] at (13.8,1) {\(a_{j+1}\)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 32}
+\newcommand{\running}{Staircase families and square-root growth}
+\hypersetup{pdftitle={A gap dichotomy for greedy staircase families},pdflang={en}}
+\linespread{1.34}
+\begin{document}
+\setlength{\parskip}{6pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont A gap dichotomy for greedy staircase families\par}
+\vspace{4pt}\noindent{\large\color{accent}Finite decisions, automatic sets and square-root growth\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+\lead{Abstract}
+A staircase moves \(s\) indices one step to the right, one index at a time. The greedy sequence avoids the sums prescribed by the \(s\) successive configurations. For every finite seed we give a finite test for bounded gaps. One sufficiently large gap after the seed forces the running maximum through index \(n\) to have order \(\sqrt n\). In this case no integer base admits a finite automaton recognizing the selected integers. In the other case base \(s\) works. For the pair of lags \(d,d+1\) with a single starting term \(h\), boundedness is equivalent to \(h\le d+1\), and the optimal uniform bound is \(2d+2\).
+
+\lead{A first example}
+Start at \(1\). Forbid the sums with index offsets
+\[
+ \{0,1,2\},\qquad\{0,1,3\},\qquad\{0,2,3\}.
+\]
+The first five terms are consecutive. Every integer from \(6\) to \(12\) is a forbidden sum. The resulting gap \(13-5=8\) already certifies unbounded growth.
+\stairfirst
+\noindent{\small\textcolor{accent}{Selected terms} and \textcolor{rust}{forbidden sums}. The seven sums read from left to right come from three successive base indices.\par}
+
+\lead{Scope}
+Thanh [1, \S1.9.6, Questions 4 and 6] asks when staircase gaps diverge in size and whether the unbounded branch is automatic. Our answers concern the staircase families defined below. Individual gaps need not tend to infinity.
+\leanitem{Greedy.Stair.greedy_staircase, three_example}
+\newpage
+\section{The ordered list of forbidden sums}
+Index from zero. Let \(s\ge2\), \(d\ge0\), and choose a list \(b_0,\ldots,b_{s-1}\) from \([0,d]\cap\Int\) containing zero. Repetitions are allowed. The order records which coordinate moves next. For \(k\ge0\) and \(0\le r<s\), put
+\[
+ t_{ru}=b_u+\ind{u<r},\qquad
+ z_{sk+r}=\sum_{u=0}^{s-1} a_{k+t_{ru}} .                              \tag{1}
+\]
+The final configuration after all \(s\) moves is the initial one at \(k+1\). We keep the base \(k\ge0\) even in phases with all \(t_{ru}>0\). For example \(b=(2,1,0)\) gives the three rows on page 1.
+
+This coding also covers a staircase of multisets without labeled coordinates. For each height \(j\), the fall in the number of entries at most \(j\) from the first to the final configuration equals the initial multiplicity of \(j\). Thus exactly that many moves start at \(j\), and we can label them by distinct initial entries. Subtracting a common minimum, or dropping leading zeros in separate rows, changes only finitely many starting marks on a fixed input.
+
+\lead{Greedy rule}
+Prescribe positive terms \(a_0<\cdots<a_N=c\). At each later step append the least integer above the last term that avoids every sum in (1) whose indices are already available. There are only finitely many such sums. Any sum using the candidate is strictly larger than the candidate. Thus a seed avoiding all of its completed sums remains legal, and the construction is the unique greedy continuation.
+
+Write \(A=\{a_i:i\ge0\}\) and \(Z=\{z_l:l\ge0\}\). Every skipped integer above \(c\) was forbidden when skipped. Every forbidden sum is larger than every summand, so a selected integer above \(c\) cannot be forbidden later. We have
+\[
+                  x>c\quad\Longrightarrow\quad
+                  (x\in A\ \Longleftrightarrow\ x\notin Z).           \tag{2}
+\]
+The main theorem requires only (1), (2) and a strictly increasing sequence in \(\Nat\). The first \(c+1\) positions may be arbitrary. Changing finitely many initial marks merely requires enlarging this cutoff for a given sequence.
+
+\lead{The copy identity}
+Let \(g_i=a_{i+1}-a_i\) and \(e_l=z_{l+1}-z_l\). Just one summand changes at each step, including the last phase. Hence
+\[
+             e_{sk+r}=g_{k+b_r}>0,\qquad
+             s a_k\le z_{sk}\le s a_{k+d}.                            \tag{3}
+\]
+In particular the \(z_l\) already list the holes in increasing order above \(c\).
+\leanitem{GreedyList.valid, GreedyList.least_valid, generated_run, Run.copy}
+\newpage
+\section{Statement and two counting inequalities}
+Put \(M(n)=\max_{0\le i\le n}g_i\) and set
+\[
+                     T=2+\floor{\frac{sd}{s-1}}.                     \tag{4}
+\]
+A set is \(q\)-automatic if a finite automaton recognizes membership from base-\(q\) digits, most significant first, allowing leading zeros. All bases here are integers at least two.
+
+\lead{Theorem 1}
+Under (1) and (2) exactly one of the following alternatives holds.
+\begin{enumerate}
+\item Whenever \(a_i>c\) one has \(g_i\le T\). The gaps are bounded and \(A\) is \(s\)-automatic.
+\item Some \(a_i>c\) has \(g_i>T\). Then \(M(n)=\Theta(\sqrt n)\) and \(A\) is not automatic in any base.
+\end{enumerate}
+A computable finite prefix determines the alternative. The strict inequality \(a_i>c\) excludes the gap leaving the last seed term. The test below checks that gap separately.
+
+\lead{What determines the exponent}
+A consecutive block of \(s r\) unit steps in the mark list, aligned with the start of a row, forces \(r\) consecutive unit steps in the selected list by (3). The reverse operation may lose \(d\) steps at the boundary. In either direction two passages between lists change the index on the scale \(s^2\) while changing a large gap on the scale \(s\). The constants below make this comparison uniform.
+
+\lead{Rank estimates}
+For all \(x,i,j\in\Nat\) we have
+\[
+\begin{aligned}
+ x\le a_i,\ x\le z_j&\quad\Longrightarrow\quad x\le i+j+c+1,\\
+ a_i\le x,\ z_j\le x&\quad\Longrightarrow\quad i+j\le x+c+1.
+\end{aligned}                                                       \tag{5}
+\]
+For the first inequality, every integer below \(x\) lies among \(0,\ldots,c\), the first \(i\) selected values or the first \(j\) marks. For the second, these two initial lists lie below \(x\), are individually injective, and intersect in at most \(c+1\) values.
+
+\lead{Consecutive blocks}
+A block of \(r\) steps starting at \(k\) means \(a_{k+t}=a_k+t\) for \(0\le t\le r\), and similarly for \(z\). Above \(c\), a gap of size \(G\ge2\) contains a block of \(G-2\) steps in the opposite list. Conversely a block of \(r\) steps above \(c\), with an earlier value in the opposite list, lies inside an opposite gap of size at least \(r+2\). Both facts follow from (2).
+\leanitem{Partition.high, Partition.low, Partition.between, Partition.around}
+\newpage
+\section{From a large gap to an earlier gap}
+Define two constants depending only on the data and an initial segment.
+\[
+ C=s(c+1)+c+2+s^2d,\qquad H=s(a_{C+1}+z_{c+1}+2).                    \tag{6}
+\]
+\lead{Backward step}
+If \(G=g_i>H\), then for some \(j\)
+\[
+              C<j,\qquad s^2j\le i+C,\qquad G\le s g_j .              \tag{7}
+\]
+Indeed \(i>C\), since earlier gaps are at most \(a_{C+1}\). Let \(z_l=a_i+1\) and write \(sk=l+u\) for the next multiple of \(s\), allowing \(u=0\). Put \(r=\floor{(G-2-u)/s}\). Because \(0\le u<s\), we have \(G\le s(r+2)\). The \(sr\) mark steps starting at \(sk\) are all unit steps inside this gap.
+
+Take a phase \(v\) with \(b_v=0\). Reading steps \(s(k+t)+v\) for \(0\le t<r\) in (3) gives a block of \(r\) steps in \(A\) starting at \(a_k\). If \(a_k\le z_{c+1}\), the block cannot reach the excluded value \(z_{c+1}>c\). Thus \(r<z_{c+1}\), contrary to \(G>H\).
+
+Choose \(z_m<a_k\) immediately preceding the block. Then \(e_m\ge r+2\). By (3), \(e_m=g_j\) with \(j=\floor{m/s}+b_{m\bmod s}\). Hence \(G\le s g_j\) and \(j>C\). Finally (5) gives
+\[
+ k+m\le a_k+c+1,\qquad s a_k\le z_{sk}\le i+1+sk+c+1 .
+\]
+Multiply the first inequality by \(s\) and eliminate \(a_k\). As \(s^2j\le sm+s^2d\), this proves (7).
+
+\lead{Uniform estimate}
+In (7) we have \(j<i\) and \(s^2(j-C)\le i-C\). Strong induction gives \(g_i^2\le H^2(i-C)\) for \(i>C\). The case \(g_i\le H\) starts the induction and \(g_i^2\le s^2g_j^2\) carries it through. Including the initial terms gives
+\[
+                         g_i^2\le H^2(i+1)\quad(i\ge0).                \tag{8}
+\]
+\leanitem{Run.extract, Run.parent, Run.shifted_square, Run.square}
+\newpage
+\section{One large gap forces a sequence of larger gaps}
+Assume \(a_i>c\) and \(G=g_i\ge d+2\). Write \(m=si+v\), where \(b_v=0\). The step \(e_m=G\) begins at \(z_m\ge s a_i>a_i\). Its interior gives \(G-1\) consecutive terms beginning at \(a_k=z_m+1\).
+
+Set \(r=G-2-d\). For \(0\le t<r\), each \(g_{k+t+b_u}=1\). Equation (3) gives \(sr\) consecutive unit steps in \(Z\) starting at \(V=z_{sk}\). Since \(V\ge s a_k>a_k\), these lie inside a gap \(g_j\) with \(j\ge k>i\). Moreover
+\[
+  j+sk\le V+c+1,\qquad V\le s(a_k+d),\qquad
+  a_k\le k+m+c+2.
+\]
+Here we used (5) twice and \(a_{k+d}=a_k+d\). With \(P=s(s+c+1+d)+c+1\), it follows that
+\[
+             i<j\le s^2i+P,\qquad g_j\ge s(G-2-d)+2 .               \tag{9}
+\]
+
+\stairgrow
+\noindent{\small Reading a single gap of size \(G\) twice. The middle block contains \(G-1\) terms. At most \(d\) of its unit steps are lost when fitting complete rows.\par}
+
+\lead{Iteration}
+Write \(U(G)=(s-1)(G-2)-sd\). By (4), \(G>T\) means \(U(G)\ge1\), and in particular \(G\ge d+2\). Now (9) yields \(U(g_j)\ge sU(G)\). Also \(j+P\le s^2(i+P)\). Iterating \(t\) times gives an index \(j_t\) with
+\[
+             j_t+P\le s^{2t}(i+P),\qquad
+             (s-1)g_{j_t}\ge U(g_{j_t})\ge s^t.                     \tag{10}
+\]
+For \(n\ge i+P\) choose \(t\) with \(s^{2t}(i+P)\le n<s^{2t+2}(i+P)\). We then have \(j_t\le n\). Combining (8) and (10) gives
+\[
+ \frac{\sqrt n}{s(s-1)\sqrt{i+P}}< M(n)\le H\sqrt{n+1}.             \tag{11}
+\]
+Conversely, without such an \(i\), only the finitely many gaps beginning at values at most \(c\) can exceed \(T\). This proves both growth assertions.
+\leanitem{Run.lift_gap, Run.chain, Run.bounded_iff, Run.peak_order}
+\newpage
+\section{Why unbounded gaps rule out every base}
+By \(a_i\ge i\), estimate (8) implies \(g_i/a_i\to0\). Cobham's gap theorem [3] already implies the nonautomaticity assertion. We give a direct proof of the part used here. It is also the argument checked in Lean.
+
+\lead{Moving a vacant interval}
+Suppose a deterministic finite automaton in base \(q\) recognizes \(A\). Choose a word reaching each reachable state. The values represented by these finitely many words are bounded by a number \(J\). For \(w=q^k\), if the interval
+\[
+                          [pw,(p+1)w)
+\]
+misses \(A\), then so does \([tw,(t+1)w)\) for some \(0\le t\le J\). Indeed append each possible suffix of length \(k\) to a word for \(p\). All are rejected. Replacing the prefix by its chosen representative leaves the state before each suffix unchanged.
+
+\blankmove
+\noindent{\small The same state and all the same suffixes give two empty intervals of length \(w\). Only the second location has a uniform bound in units of \(w\).\par}
+
+\lead{Contradiction}
+Choose \(w>\max(a_0,H^2J)\). If the gaps are unbounded, some gap contains at least \(2w\) unselected integers. It contains an entire aligned interval as above. Its transferred copy cannot start at zero, since \(a_0<w\). Take the last term \(a_i<tw\). Then \(i+1\le tw\) and \(g_i>w\), contrary to
+\[
+                        g_i^2\le H^2(i+1)\le H^2Jw<w^2 .
+\]
+The argument uses neither a density assumption nor any bound on the lengths of the words reaching the original empty intervals.
+\leanitem{aligned, Quadratic.automatic_bounded, Run.no_base}
+\newpage
+\section{A local rule valid up to the first failure}
+Fix a proposed bound \(B\ge1\) and let
+\[
+ L=(d+1)B,\qquad R=2L+c+1,\qquad
+ K(p)=\bigl(\min(p,R),\,(\chi_A(p+t))_{-R\le t\le R}\bigr).           \tag{12}
+\]
+Use \(\chi_A(0)\) at negative arguments, as in the natural-number implementation. The tag distinguishes centers below \(R\) individually, so this convention has no effect on comparisons. For a cutoff \(X\) assume only
+\[
+                         a_{i+1}\le X\ \Longrightarrow\ g_i\le B.    \tag{13}
+\]
+
+\lead{Lemma 2}
+Suppose \(K(p)=K(q)\) and \(0\le r<s\). If \(sp+r+R\) and \(sq+r+R\) are both at most \(X\), then
+\[
+                          K(sp+r)=K(sq+r).                            \tag{14}
+\]
+For distinct centers the tags give \(p,q\ge R\). Let \(x\) be a mark in the first child window, from the row \(k,\ell\) in (1). Let \(u=\max_j t_{\ell j}\). Since \(a_{k+u}\le x\le X\), (13) bounds the span \(a_{k+u}-a_k\) by \(uB\le L\), even if \(a_k\) is unused in the sum. Hence
+\[
+ sp-R\le x\le s(a_k+L),\qquad s a_k\le x\le sp+s-1+R .
+\]
+As \(R+sL\le sR\), these inequalities and integrality give \(p-R\le a_k\) and \(a_k+L\le p+R\). Thus the entire consecutive list \(a_k,\ldots,a_{k+u}\) lies in the parent window.
+
+Equality of the two parent windows translates this list by \(q-p\) to consecutive terms, preserving every intervening absence. The same row therefore marks \(x+s(q-p)\). Reverse the translation for the converse. Both child windows lie strictly above \(c\), so (2) transfers membership. This proves (14).
+
+With a global gap bound, (14) defines transitions on all attained keys. Read the center bit for the output and start at \(K(0)\). This proves \(s\)-automaticity.
+\leanitem{Shape.close_row, Shape.transport, Run.key_step, Run.automatic}
+\newpage
+\section{A finite decision and an earlier stopping rule}
+Call \(p\) new if no smaller nonnegative center has the same key. Put
+\[
+           Q=(R+1)2^{2R+1},\qquad F=s^Q+R .                           \tag{15}
+\]
+\lead{Theorem 3}
+The inequalities \(g_i\le B\) for \(i<F\) imply the same inequalities at every index.
+
+Suppose \(i\) is the first index with \(g_i>B\). Set \(X=a_i+B\). Since \(X<a_{i+1}\), hypothesis (13) holds. If \(X<R\), then \(i\le a_i<R\). Otherwise set \(p=X-R\). Its window ends with the pattern \(1\,0^B\). An earlier occurrence of its key would give an earlier term followed by \(B\) unselected integers, a contradiction. Thus \(p\) is new.
+
+Whenever a new center \(m\) satisfies \(m+R\le X\), its parent \(\floor{m/s}\) is new too. An earlier parent with the same key would, by (14) with digit \(m\bmod s\), produce an earlier copy of the child. Iterated division from \(p\) to zero therefore visits distinct keys, at most \(Q\) in all. It follows that \(p<s^Q\) and \(i<F\).
+
+For a seed ending at \(a_N=c\), choose
+\[
+                   B=\max(T,g_0,\ldots,g_N).                          \tag{16}
+\]
+By (11), a violation now proves unboundedness. Without a designated seed one may instead take \(B=\max(T,a_{c+1})\). This proves the finite assertion of Theorem 1.
+
+\lead{Stopping early}
+It suffices to find \(D\ge1\) with no new center in \([D,sD)\) and check all gaps with \(a_i+B<sD+R\). A first later failure would give a new center \(p\ge sD\). Dividing repeatedly gives a new center in the excluded band. Conversely, finitely many keys have only finitely many first occurrences, so testing \(D=1,s,s^2,\ldots\) eventually stops on the bounded branch.
+
+This last test uses only the prefix through the first selected value at least \(sD+R\). It determines all window bits in question and all the required successors. The negative outcome has its own certificate, namely a pair of successive terms whose difference exceeds (16).
+
+\leanitem{FirstLarge.new, Run.parent_new, Run.universal_test, Run.certificates}
+\newpage
+\section{Tests from one initial term}
+In this section and the next, prescribe just \(a_0=h\ge1\) and continue greedily. Thus \(c=h\), and each row takes effect as soon as its terms exist. Write \(W=\sum_{u<s}b_u\).
+
+\lead{Proposition 4}
+A sufficient condition for unbounded gaps is
+\[
+                         (s-1)h+W\ge T .                              \tag{17}
+\]
+Indeed \(a_i\ge h+i\), so \(z_0\ge sh+W\ge h+T\). By (2), the first \(T\) terms are consecutive. With \(r=T-1-d\ge1\), (3) gives a block of \(sr\) unit steps starting at \(z_0\). Its enclosing gap in \(A\) starts beyond \(h\), since \(h+1\) precedes the block. That gap has size at least \(s(T-1-d)+2>T\). The last inequality follows by applying the calculation of \(U\) in (9) to \(G=T+1\).
+
+\lead{Arithmetic progressions}
+For \(s\ge3\) and \(\delta\ge0\) take \(b_u=(s-1-u)\delta\), \(d=(s-1)\delta\). Then \(T=s\delta+2\) and \(W\ge s\delta\). Thus (17) holds for every positive starting term. The three-summand example on page 1 has \(T=5\).
+
+\lead{Short certificates}
+Here are four first violations of (16) for \(h=1\). Indices start at zero. The last two examples do not satisfy (17).
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(b\)& \(B\)& \(i\)& \(a_i\)& \(a_{i+1}\)& \(g_i\)\\
+\midrule
+\((0,1)\)   &4&21&37&43&6\\
+\((2,1,0)\) &5&4&5&13&8\\
+\((10,1,0)\)&17&19&27&49&22\\
+\((100,0,0)\)&152&1485&2606&2908&302\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table is computed independently of Lean. It illustrates that a test using only the length of the initial consecutive block can miss later growth.
+\leanitem{Run.weight_escape, ap_unbounded, ap_no_base, three_example}
+\newpage
+\section{A sharp boundary for consecutive lags}
+For \(s=2\) and \(b=(d,0)\), the marks in increasing order are
+\[
+        z_{2k}=a_k+a_{k+d},\qquad z_{2k+1}=a_k+a_{k+d+1}.              \tag{18}
+\]
+\lead{Theorem 5}
+For every \(d\ge0\) and \(h\ge1\) the gaps are bounded exactly when \(h\le d+1\). In that range \(g_i\le2d+2\) for all \(i\). For \(h=d+1\) equality holds at \(i=2d\).
+
+If \(h\ge d+2\), apply (17) with \(W=d\) and \(T=2d+2\). For the other direction observe that \(z_0\ge2h+d\), hence \(a_d=h+d\) and \(z_0=2h+d\). The first consecutive run has length \(h+d\le2d+1\).
+
+Suppose \(g_i\ge2d+3\) is the first such gap. Its interior has at least \(2d+1\) unit mark steps starting at some \(l\) with \(z_l=a_i+1\). By (3), \(e_{2k}=g_{k+d}\) and \(e_{2k+1}=g_k\). In the first \(2d+1\) steps the source indices are exactly the following two intervals, in interleaved order.
+\[
+\begin{array}{c|cc}
+  l &e_{2t}&e_{2t+1}\\
+  \hline
+  2k   &[k+d,k+2d]&[k,k+d-1]\\
+  2k+1 &[k+d+1,k+2d]&[k,k+d]
+\end{array}
+\]
+Empty intervals are allowed. Thus \(a_k,\ldots,a_{k+2d+1}\) are consecutive. This block is too long to lie before \(z_0\), so some gap \(e_m\) enclosing it is at least \(2d+3\). Its source \(g_j\) has \(a_j<z_m<a_k\). Also \(a_k\le a_{k+b_{l\bmod2}}<z_l=a_i+1\), so \(j<i\), a contradiction.
+
+At \(h=d+1\), the first run ends at \(a_{2d}=3d+1\). Its \(2d\) unit steps give \(2d\) unit mark steps starting at \(z_0\). The upper bound just proved forces \(a_{2d+1}=5d+3\). This includes \(d=0\).
+
+For \(d=2\), the starts \(1,2,3\) therefore have bounded gaps. Every start \(h\ge4\) has square-root growth of the running maximum by Theorem 1. Specifying a longer seed changes the hypotheses of Theorem 5, even if its first term is unchanged.
+
+\leanitem{Run.pair_descent, pair_classification, sharp_start, pair_uniform}
+\newpage
+\section{Finite computations}
+A finite computation implements the stopping rule of Theorem 3. It merges the mark rows in order. An independent implementation marks all sums as their final required term becomes available. They agree on the first \(500\) terms for each of \(876\) inputs, including seeds with gaps and rows with positive minimum offset.
+
+For \(h=1\) and \(b=(1,0)\) a band with \(D=32\) works after generating \(42\) terms. For \(b=(0,2)\) the test uses \(D=131\,072\) and \(136\,554\) terms. Direct byte comparisons verify the bands independently of the rolling binary representation used to find them.
+
+\lead{Reachable states}
+A second method follows Thanh [2, \S3.2]. Keep individual states for \(p<R\), compute their children from the prefix, and explore all reachable windows for \(p\ge R\). If \(u_0<\cdots<u_m\) are the positions of ones in such a window, numbered from zero, the child for digit \(r\) has zeros exactly at positions in \([0,2R]\) of the form
+\[
+                    \sum_{v<s}u_{j+t_{\ell v}}-(s-1)R-r,              \tag{19}
+\]
+where all subscripts must exist and \(j\ge0\). This is the localization argument of Lemma 2. Check the initial gaps through the computed prefix and reject any reachable window ending in \(1\,0^B\). If all gaps obey the bound, all transitions are correct. If a first failure exists beyond the prefix, (13) makes the transitions correct along the path to its window. Thus the check is exact.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\(b\)& \(h\)& states before reduction& minimal states\\
+\midrule
+\((1,0)\)&1&24&4\\
+\((1,0)\)&2&25&6\\
+\((0,2)\)&1&4815&128\\
+\((2,0)\)&1&132439&3308\\
+\((2,0)\)&2&138010&3339\\
+\((2,0)\)&3&50&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+We refine classes by output and successor classes until stable. All six machines agree with direct generation on \(0\le x<10^5\). These numerical counts are outside the formal proof. The value \(3308\) reproduces [2, Observation 10.3].
+\newpage
+\section{Prior work and verification}
+Thanh [1, Proposition 1.25 and Theorem 1.26] gives the alternating order and the sharp bound \(6\) for \(b=(2,0)\), \(h=1\). Proposition 1.29 there treats the periodic case \(b=(1,0)\), \(h=1\). Our two-lag descent uses the same idea with variable \(d\) and \(h\). In particular the value \(6\) at the standard start is already known.
+
+The automaton construction for bounded gaps and the finite closure method have precedents in [1, Theorem 1.9] and [2, Theorems 3.1, 3.10 and 3.12]. The extra ingredients here are a universal gap threshold for staircases, backward and forward index control, and a test with a specified finite endpoint for every seed. They answer Questions 4 and 6 of [1, \S1.9.6] in the model (1)--(2). They leave open the analogous classification for general families that do not have the staircase order.
+
+\lead{Reproduction}
+Run the following command from the project root. The formal results belong to namespace \code{Greedy.Stair}. The general result is in \code{StairResult.lean} and the sharp example in \code{StairSharp.lean}.
+\begin{quote}\small
+\code{lake -f Proofs.lean build FollowUp.StairResult}
+\end{quote}
+The formalization includes the greedy construction, both alternatives, the finite bound and the repeated-band criterion. The Python implementation and minimization counts serve as separate computational checks. The bound in (15) is a termination guarantee. Even short offset lists can make direct evaluation of (15) impractical.
+
+\notehead{References}
+\refitem{1}{\basecite}
+\refitem{2}{\voltwo}
+\refitem{3}{F. Durand and M. Rigo. \emph{On Cobham's theorem}. EMS Press, 2021. \href{https://doi.org/10.4171/AUTOMATA-2/4}{doi:10.4171/AUTOMATA-2/4}. See also \href{https://www-fourier.univ-grenoble-alpes.fr/sites/default/files/files/fichiers/cobham010711.pdf}{the preprint}, Theorem 2.8.}
+\end{document}

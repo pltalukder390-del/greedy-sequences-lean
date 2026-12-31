@@ -1,0 +1,301 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+% The row diagrams use integer coordinates, one cell per possible trial.
+\newcommand{\showline}[3]{%
+  \node[left,ink] at (.2,#1) {\(#2\)};
+  \foreach \i in {1,...,24}
+    {\fill[light!33] (\i-.425,#1-.29) rectangle (\i+.425,#1+.29);}
+  \foreach \i in {#3}
+    {\fill[accent] (\i-.425,#1-.29) rectangle (\i+.425,#1+.29);}}
+\newcommand{\twodemo}{%
+\begin{center}
+\begin{tikzpicture}[x=.563cm,y=.68cm,font=\small]
+   \foreach \i in {1,...,24} {\node[muted] at (\i,.92) {\scriptsize\i};}
+   \showline{0}{A_8}{1,2,3,6,7,11,13,14,15,18,21,22,23}
+   \showline{-1}{A_9}{1,2,4,7,8,11,13,16,17,20,22}
+   \draw[rust,line width=.8pt] (11.515,.4) rectangle (12.485,-1.4);
+   \draw[ink,line width=.5pt] (11.5,.43) -- (11.5,.63);
+\end{tikzpicture}
+\end{center}}
+\newcommand{\splitdemo}{%
+\begin{center}
+\begin{tikzpicture}[x=.555cm,y=.67cm,font=\small]
+  \foreach \i in {2,4,...,24} {\node[muted] at (\i,.88) {\scriptsize\i};}
+  \showline{0}{A_8}{1,2,3,6,7,11,13,14,15,18,21,22,23}
+  \showline{-1}{C}{1,2,3,6,7,11,12,13,17,18,19,21,24}
+  \showline{-2.3}{A_9}{1,2,4,7,8,11,13,16,17,20,22}
+  \showline{-3.3}{D}{1,2,4,7,8,11,12,15,16,19,20,24}
+  \showline{-4.3}{E}{1,2,4,7,8,11,12,15,16,20,21,23}
+  \foreach \y in {-1,-3.3,-4.3}
+    {\fill[rust] (11.575,\y-.29) rectangle (12.425,\y+.29);}
+  \draw[muted,densely dashed] (11.5,.46) -- (11.5,-4.88);
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 27}
+\newcommand{\running}{Recognizing two periodic greedy sequences}
+\hypersetup{pdftitle={Twelve positions determine two greedy rules},pdflang={en}}
+\linespread{1.16}
+\begin{document}
+\setlength{\parskip}{4pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont Twelve positions determine two greedy rules\par}
+\vspace{3pt}\noindent{\large\color{accent}An inverse theorem for periods eight and nine\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+
+\lead{Abstract}
+Thanh reported two periodic patterns in a search over pairs of linear avoidance rules [1, Table 5.1]. We prove both patterns, including their least periods and earliest starting points. We then determine every pair compatible with the first eleven integer positions in a class with unbounded length and coefficients. Each pattern has several explanations through eleven, but a unique explanation through twelve.
+
+Start with 1. Append the least larger integer for which no consecutive window has a rule value in the enlarged list. Our rules are
+\[
+ P=(p_0,\ldots,p_d),\quad L_k=(k,1-k),\qquad k\in\Int\setminus\{0,1\},
+\]
+where \(d\ge1\), the \(p_i\) are nonnegative integers and \(p_0p_d>0\). Write \(A\) for the resulting set. Put \(H=(1,0,1)\) and
+\[
+ U_8=\{1,2,3,6,7,11\},\qquad U_9=\{1,2,4,7,8,11\}.
+\]
+
+\lead{Theorem 1}
+For \(m=8,9\), the condition \(A\cap[1,12]=U_m\) is equivalent to the corresponding pair in the table. The entire set \(A_m\) then follows from the indicated tail and \(U_m\).
+\[
+\begin{array}{c c c c c}
+\toprule
+m&P&k&b_m&A_m\cap[b_m,\infty)\\
+\midrule
+8&H&-2&12& n\ge12,\quad n\bmod8\in\{2,5,6,7\}\\
+9&H&-1&2& n\ge2,\quad n\bmod9\in\{2,4,7,8\}\\
+\bottomrule
+\end{array}\tag{1}
+\]
+For each \(d'>0\), membership repeats with period \(d'\) from \(c\) exactly when \(m\mid d'\) and \(c\ge b_m\). Observing through 11 leaves two pairs for \(U_8\) and three for \(U_9\).
+\twodemo
+\noindent{\small\color{muted}Filled cells are terms. The outlined position is missing in both sequences.}
+\leanitem{identify8, identify9, complete8, complete9}
+\newpage
+\section{A test for the missing integers}
+We index the accepted terms as \(a_0=1<a_1<\cdots\). The rule \(P\) assigns to a block of \(d+1\) terms its dot product with \(P\). Each rule first applies when its own window is full [1, Definition 1.2]. At a new trial we must avoid all previous values. Each newly formed value must also avoid both the trial and the preceding terms.
+
+Write \(S=\sum p_i\). Positivity at both ends and the strict increase give
+\[
+ V_i=\sum_{j=0}^d p_j a_{i+j}\ \ge a_i+a_{i+d}>a_{i+d},
+ \qquad V_{i+1}-V_i\ge S\ge2. \tag{2}
+\]
+Thus \(P\) can exclude only through an earlier completed value. It cannot supply two consecutive missing integers. If it supplies marks differing by two, these come from consecutive windows, \(S=2\), and only the two endpoints carry weight.
+\leanitem{above_ends, forced_sum, two_ends}
+
+Write the signed rule in one of two ways, with \(h\ge1\). For a candidate \(x+g\) after \(x\),
+\[
+ F_h=L_{-h},\quad F_h(x,x+g)=x+(h+1)g,\qquad
+ B_h=L_{h+1},\quad B_h(x,x+g)=x-hg. \tag{3}
+\]
+At each step there are arbitrarily large candidates beyond the finite set of old values. With \(B_h\), take \(g\) large enough that \(x-hg\le0\). This gives existence at every step, and greedy minimality gives uniqueness.
+
+\lead{Lemma 2}
+For \(P,F_h\), a proposed increasing enumeration starting at 1 is the greedy enumeration if and only if, writing \(W_i=F_h(a_i,a_{i+1})\),
+\[
+ \{1,2,\ldots\}\setminus A=\{V_i:i\ge0\}\cup\{W_i:i\ge0\}. \tag{4}
+\]
+For \(P,B_h\), a trial \(x+g\) skipped after \(x\) must equal some \(V_i\) if \(x-hg\) is absent.
+
+\lead{Proof}
+Both \(V_i\) and \(W_i\) exceed the last term of their windows. They are available before any trial they exclude. Thus every skipped integer must be in the union and none of the terms can be there. Conversely, equality in (4) forbids all earlier candidates and permits every prescribed term. For \(B_h\) a completed value lies below its last input, so only the new value \(x-hg\) could interfere with a later trial. This proves the second assertion. \(\square\)
+\leanitem{real_run, back_mark, Coincidence.of_coverage, Coincidence.images_iff}
+\newpage
+\section{The two endpoint sums}
+Assume \(A\cap[1,11]=U_8\). These are the first six terms. We use no hypothesis on term seven until the end of the section.
+
+\notehead{Forward rule}
+If \(h=1\), the pair \((1,2)\) marks the term 3. If \(h=3\), the pair \((2,3)\) marks 6. If \(h\ge4\), the least possible forward mark is \(2+h\ge6\). This leaves both 4 and 5 to \(P\), contrary to (2). Hence \(h=2\). Its values on the five adjacent pairs are
+\[
+ 4,\quad5,\quad12,\quad9,\quad19.
+\]
+The missing 8 and 10 must both be \(P\)-values. By (2) these are consecutive endpoint sums \(a_i+a_{i+d}\) and \(a_{i+1}+a_{i+d+1}\). In particular \(i\le1\), since \(a_2+a_3=9\). There are just two decompositions of 8.
+\[
+\begin{array}{c c c c}
+\toprule
+i&d&a_i+a_{i+d}&a_{i+1}+a_{i+d+1}\\
+\midrule
+0&4&1+7&2+11=13\\
+1&2&2+6&3+7=10\\
+\bottomrule
+\end{array}
+\]
+Only \(P=H\) survives. The forward mark 12 is already present.
+\leanitem{eight_front, rule_eight, two_ends}
+
+\notehead{Backward rule}
+The step from 2 to 3 rules out \(h=1\) because it would hit 1. If \(h\ge3\), the trials 4 and 5 after 3 have nonpositive backward values. Again \(P\) cannot mark both. For \(h=2\) the trials 5 after 3 and 8 after 7 have backward values \(-1\) and 5, both absent. Thus \(P\) supplies 5 and 8.
+
+By (2) a mark before 5 could only be 3, a term. Hence \(V_0=5\), and \(a_3=6\) gives \(d\le2\). Solving \(V_0=5\) yields the following list.
+\[
+\begin{array}{c|ccc}
+ P&(1,2)&(3,1)&(2,0,1)\\
+ V_1&8&9&10
+\end{array}
+\]
+Only \((1,2)\) can mark 8. For this pair \(V_2=15\), so 12 lies between consecutive marks. The trial 12 after 11 gives \(11-2=9\), absent. Therefore this alternative must take 12. The forward case alone can have \(A\cap[1,12]=U_8\).
+\leanitem{two_marks, eight_back, no_back_twelve}
+\newpage
+\section{The missing integer three}
+Let \(A\cap[1,11]=U_9\). This time the missing 3 determines the signed rule. We first rule out any contribution from \(P\) at that position.
+
+\notehead{The first missing integer}
+We have \(V_0\ge a_0+a_d\ge3\). If any \(V_i\) equals 3, then \(V_0=3\), \(d=1\), and both coefficients are 1. This would make \(V_2=4+7=11\), a term. Thus the signed rule must exclude the trial 3 after 2.
+
+For \(B_h\) the value \(2-h\) must hit 1. Thus \(h=1\), which makes the accepted step \(4\to7\) hit 1 again. This contradiction rules out every backward rule. For \(F_h\), the only completed pair is \((1,2)\), so \(2+h=3\). This forces \(F_1\).
+\leanitem{no_three, nine_back, nine_coefficient}
+
+\notehead{The next missing block}
+The forward marks on the observed prefix are
+\[
+ 3,\quad 6,\quad10,\quad9,\quad14.
+\]
+The first five adjacent pairs exhaust the marks at most 12, since any later forward window ends at 12 or higher. In particular \(P\) must supply 5. As in the preceding argument, this forces \(V_0=5\) and \(d\le2\), since we have excluded \(V_0=3\) and \(a_3=7\).
+
+If \(d=1\), the initial equation is \(p_0+2p_1=5\). If \(d=2\), it reads \(p_0+2p_1+4p_2=5\). Under the endpoint constraints the full list is
+\[
+\begin{array}{c c c c}
+\toprule
+P&V_0&V_1&V_2\\
+\midrule
+(1,0,1)&5&2+7=9&4+8=12\\
+(1,2)&5&2+8=10&4+14=18\\
+(3,1)&5&6+4=10&12+7=19\\
+\bottomrule
+\end{array}\tag{5}
+\]
+The last two rows leave 12 strictly between consecutive positive marks. No forward mark supplies it. As 11 is the last accepted term of the prefix, those two pairs must take 12. The first row already marks 12. This proves necessity in the second row of (1).
+\leanitem{nine_candidates, rule_nine, through_eleven9}
+
+The remaining task is to show that every surviving pair actually produces the prescribed prefix and that the two infinite tails are forced.
+\newpage
+\section{The covering for period eight}
+Let \(P=H\) and use \(F_2\). After the six terms of \(U_8\) take the following four terms for each \(j\ge0\), in order.
+\[
+ (a_{4j+6},a_{4j+7},a_{4j+8},a_{4j+9})
+       =8j+(13,14,15,18). \tag{6}
+\]
+Here and below, adding a scalar to a row adds it to every entry. This enumeration is increasing, with the asserted residues from 12. Its values \(V_i=a_i+a_{i+2}\) and \(W_i=3a_{i+1}-2a_i\) are as follows.
+\[
+\begin{array}{r r r r}
+\toprule
+i&a_i&V_i&W_i\\
+\midrule
+0&1&4&4\\
+1&2&8&5\\
+2&3&10&12\\
+3&6&17&9\\
+4&7&20&19\\
+5&11&25&17\\
+\midrule
+4j+6&8j+13&16j+28&8j+16\\
+4j+7&8j+14&16j+32&8j+17\\
+4j+8&8j+15&16j+36&8j+24\\
+4j+9&8j+18&16j+40&8j+27\\
+\bottomrule
+\end{array}\tag{7}
+\]
+\leanitem{oct_cases, oct_inc, oct_spec, oct_avoid, oct_out}
+
+Every entry in the last two columns avoids the proposed set. The missing integers are exactly
+\[
+ \{4,5,8,9,10,12\}
+ \ \cup\ \bigcup_{j\ge0}\bigl(8j+\{16,17,19,20\}\bigr).
+\]
+The initial rows cover the finite set. The first two tail rows of \(W_i\) cover \(16+8j\) and \(17+8j\). For the next class, \(W_4=19\) supplies its first member and \(W_{4j+9}=27+8j\) supplies the rest.
+
+The last class begins with \(V_4=20\). From there it splits into two progressions because the window sum advances twice as fast as the terms.
+\[
+ 20+8(j+1)=
+ \begin{cases}
+ V_{4t+6}=28+16t,&j=2t,\\
+ V_{4t+8}=36+16t,&j=2t+1.
+ \end{cases}
+\]
+This proves (4). Row \(i=4\) accounts for both 19 and 20, and its three-term window straddles the boundary. Looking at tail residues alone would miss this check.
+\leanitem{oct_cover, oct_pair, table8}
+\newpage
+\section{The covering for period nine}
+For \(P=H\) and \(F_1\) take \(a_0=1\). For \(j\ge0\), set
+\[
+ (a_{4j+1},a_{4j+2},a_{4j+3},a_{4j+4})
+          =9j+(2,4,7,8). \tag{8}
+\]
+The first two terms of the next block are \(9j+11,9j+13\). Hence this list increases and begins with the six terms of \(U_9\). The following calculations include all windows that cross into a new block.
+\[
+\begin{array}{r r r r}
+\toprule
+ i&a_i&V_i=a_i+a_{i+2}&W_i=2a_{i+1}-a_i\\
+\midrule
+0&1&5&3\\
+\midrule
+4j+1&9j+2&18j+9&9j+6\\
+4j+2&9j+4&18j+12&9j+10\\
+4j+3&9j+7&18j+18&9j+9\\
+4j+4&9j+8&18j+21&9j+14\\
+\bottomrule
+\end{array}\tag{9}
+\]
+The missing integers are precisely
+\[
+ \{3,5\}\ \cup\ \bigcup_{j\ge0}\bigl(9j+\{6,9,10,12,14\}\bigr).
+\]
+The two columns of values lie in this complement. The exceptional row accounts for 3 and 5. The forward values cover four of the five progressions, and the remaining progression splits according to parity.
+\[
+ 12+9j=
+ \begin{cases}
+ V_{4t+2}=12+18t,&j=2t,\\
+ V_{4t+4}=21+18t,&j=2t+1.
+ \end{cases}
+\]
+By Lemma 2 this is the required greedy sequence.
+\leanitem{nonet_cases, nonet_spec, nonet_avoid, nonet_out, nonet_cover, table9}
+
+\notehead{Why two different periods occur}
+With four terms per block, translating a block by \(m\) translates each forward value by \(m\) and each endpoint sum by \(2m\). For \(F_2\) there are three distinct forward residues \(0,1,3\) modulo 8. Together with four term residues, they leave one residue for the endpoint sums to complete. For \(F_1\) the four forward residues \(0,1,5,6\) modulo 9 are distinct. The same mechanism completes the one remaining class. In both tables the endpoint sums also produce repeated marks. Uniqueness of the greedy run and the two exact coverings make this count conclusive for these two rules.
+\newpage
+\section{Optimality of the three bounds}
+\lead{Period and onset}
+Write \(R_m\) for the four residues in (1). Any eventual period \(d'>0\) must preserve \(R_m\) by translation modulo \(m\), as each residue occurs at arbitrarily large integers. Modulo 8 the unique longest run of consecutive residues in \(R_8\) starts at 5 and has length three. Modulo 9 the unique longest run in \(R_9\) starts at 7 and has length two. A translation preserving the set fixes that starting point, so \(m\mid d'\).
+
+In both cases \(b_m-1\) belongs to the set, but its residue does not belong to the tail. For any positive multiple of \(m\), translating \(b_m-1\) by that multiple lands in the tail and changes its membership. This proves the lower bound on \(c\) even for larger periods. The converse follows from (1).
+\leanitem{primitive8, primitive9, oct_exact, nonet_exact}
+
+\lead{Observation length}
+The remaining alternatives are listed below. Direct testing by (2)–(3) gives the first seven terms in each case.
+\[
+\begin{array}{c c r l}
+\toprule
+ &P& k &(a_0,\ldots,a_6)\\
+\midrule
+ C&(1,2)&3&(1,2,3,6,7,11,12)\\
+ D&(1,2)&-1&(1,2,4,7,8,11,12)\\
+ E&(3,1)&-1&(1,2,4,7,8,11,12)\\
+\bottomrule
+\end{array}\tag{10}
+\]
+For \(C\) the backward trial excludes 4 after 3 and excludes 9 and 10 after 7. The positive rule supplies 5 and 8. For \(D,E\) the forward values supply \(3,6,10,9\) and the positive rule supplies 5. None of the seven terms is excluded. All three runs continue indefinitely by Section 1.
+\splitdemo
+\noindent{\small\color{muted}The first differing position in each comparison is 12. Rows \(D\) and \(E\) agree longer with each other.}
+\leanitem{test8, test9, test31, options8, options9, sharp8, sharp9}
+\newpage
+\section{Scope and verification}
+Thanh recorded the two rule pairs and the tail residues in the discussion of [1, Table 5.1]. The request for an explanation appears in [1, Chapter 12, Question 10]. Our proof establishes the infinite patterns and the optimality of the periods and onsets. The inverse statements in Theorem 1 and (10) concern the observations \(U_8,U_9\). No claim is made that these are all pairs with eventual period eight or nine. The signed rule here has two entries and sum one.
+
+\notehead{A finite independent check}
+To check all observations up to a given integer \(M\), every positive rule satisfies the lower bound
+\[
+ V_i\ge V_0\ge\sum_{j=0}^d (j+1)p_j.
+\]
+If the sum exceeds \(M\), that rule is invisible through \(M\). One may represent this entire class by \((M,1)\). Likewise \(h\ge M-1\) is invisible for either signed orientation. Indeed, \(W_i\ge2+h>M\), and at any trial \(x+g\le M\) we have \(x-hg\le0\). Use \(h=M-1\) for each such class.
+
+A finite search enumerates all remaining coefficient vectors and adds these representatives. For \(M=11\) it checks \(129\times20\) pairs. For \(M=12\) it checks \(184\times22\) pairs. No inactive class matches. A second test evaluates the tables through integer position \(10^6\), with 500,001 terms in \(A_8\) and 444,445 terms in \(A_9\).
+
+\notehead{Lean and reproducibility}
+In \code{Greedy.Twelve}, \code{options8} and \code{options9} classify the observations through 11. The theorems \code{identify8} and \code{identify9} classify them through 12. The predicate \code{Mirror.Exact} in the two completion theorems quantifies over all positive periods and all starting points. These proofs use no output of the finite search.
+\begin{quote}\small
+\code{lake -f Proofs.lean build FollowUp.TwelveResult}
+\end{quote}
+
+\notehead{References}
+\refitem{1}{\voltwo}
+\end{document}

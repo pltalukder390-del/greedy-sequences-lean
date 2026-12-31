@@ -1,0 +1,409 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\rhotitle}{Reciprocal sums with three forbidden lengths}
+\newcommand{\dens}{0.6146501964}
+\newcommand{\ratec}{\rho}
+\newcommand{\sscore}{\mathcal S}
+\newcommand{\trg}{\mathcal T}
+\newcommand{\absval}[1]{\lvert #1\rvert}
+\newcommand{\wm}[3]{\mathcal H_{#1}(#2,#3)}
+\newcommand{\wordpic}[3]{%
+\begin{center}
+\begin{tikzpicture}[x=1.09cm,y=.92cm,font=\small]
+ \foreach \i in {0,...,9}{
+   \draw[muted!22] (\i,.52) -- (\i,-2.57);
+   \node[above,muted] at (\i,.49){\(\i\)};
+ }
+ \node[anchor=east,font=\small] at (-.54,0){#1};
+ \node[anchor=east,font=\small] at (-.54,-2){#2};
+ \foreach \r in {0,-2}{
+   \foreach \i in {0,...,9}{
+    \draw[muted!45] (\i-.42,\r-.37) rectangle (\i+.42,\r+.37);}}
+ \foreach \i/\z in {0/1,1/2,3/4,4/5,7/8,9/10}{
+   \fill[accent!12] (\i-.41,-.36) rectangle (\i+.41,.36);
+   \node[accent] at (\i,0){\(\z\)};}
+ \foreach \i/\z in {2/3,5/6,8/9}{
+   \fill[rust!11] (\i-.41,-.36) rectangle (\i+.41,.36);
+   \node[rust] at (\i,0){\(\z\)};}
+ \foreach \i/\z in {1/4,2/5,5/8,7/10}{
+   \fill[accent!12] (\i-.41,-2.36) rectangle (\i+.41,-1.64);
+   \node[accent] at (\i,-2){\(\z\)};}
+ \foreach \i/\z in {0/3,3/6,6/9}{
+   \fill[rust!11] (\i-.41,-2.36) rectangle (\i+.41,-1.64);
+   \node[rust] at (\i,-2){\(\z\)};}
+ \draw[rust,thick] (2,-.39) -- (2,-.78) -- (8,-.78) -- (8,-.39);
+ \draw[-{Stealth[length=2mm]},rust,thick] (8,-.78) -- (9,-.78) -- (9,-1.53);
+ \node[fill=white,text=rust] at (5,-.78){\(3+9=12\)};
+ \node[fill=white,text=muted,font=\footnotesize] at (5,-1.31){\(1+2+4+5=12\)};
+ \draw[rust,very thick] (8.58,-2.37) rectangle (9.42,-1.63);
+ \node[rust] at (9,-2){\(12\)};
+ \node[anchor=east,muted] at (-.54,.86){#3};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\hirrefs}{%
+\refitem{1}{Formal Conjectures contributors. \href{https://github.com/google-deepmind/formal-conjectures/blob/e93ae72c224b7bcab07254724846a14fb5a1ee9e/FormalConjectures/ErdosProblems/839.lean}{Erdős 839}. Google DeepMind. See also \href{https://erdosproblemaday.com/problem/839}{Erdős Problem a Day, problem 839}.}
+\refitem{2}{Jordi Lores. \href{https://erdosproblemaday.com/submission/7s27im}{Erdős 839, public statement and review of the interval bound}. 22 December 2026.}
+\refitem{3}{Leandro Narosky. \href{https://github.com/leoxs22/erdos-problems/blob/5859cfca9530d9a8e0a6b8d92c8f6fa497972202/839/proof.md}{A word-frequency inequality for Erdős problem 839}. Commit \code{5859cfc}. \href{https://erdosproblemaday.com/submission/rd24pq}{Public review}, 28 December 2026.}
+\refitem{4}{Yi Yu. \href{https://doi.org/10.5281/zenodo.25100983}{Preprint on the density questions for Erdős 839}. Zenodo, December 2026.}
+\refitem{5}{Victor Munoz. \href{https://github.com/victormunoz/erdos-839}{From finite reciprocal maxima to one infinite sequence}. 27 December 2026.}
+\refitem{6}{Cinna Davis and OpenAI Codex. \href{https://itsdavis.com/solved-conjectures/results/erdos-consecutive-reciprocal-growth/}{Erdős's reciprocal growth question for consecutive sums}. Construction, proof and verification notes.}
+\refitem{7}{DotCSV. \href{https://erdosproblemaday.com/submission/u73rwx}{Erdős 839, public statement and review}. 18 December 2026.}
+\refitem{8}{Lean contributors. \href{https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/}{Lean Language Reference}, entries for \code{decide} and native evaluation.}}
+\newcommand{\seriesname}{Additive combinatorics\quad / \quad Erdős 839}
+\newcommand{\running}{Reciprocal sums and short blocks}
+\hypersetup{pdftitle={Reciprocal sums with three forbidden lengths},pdflang={en}}
+\linespread{1.42}
+\begin{document}
+\setlength{\parskip}{6pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\rhotitle\par}
+\vspace{3pt}\noindent{\color{accent}A sharp additive constant on every interval\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+
+\lead{Abstract}
+For a set of positive integers avoiding sums of two, three and four consecutive elements, we bound the sum of reciprocals in every interval. The logarithmic coefficient is \(\dens\). At this and every larger coefficient, we determine the least possible additive constant. We use four-term sums to identify holes in whole windows of pair sums. A second set of inequalities controls the two ends of the interval. The proof includes finite integer tables and a Lean formalization. Both vanishing questions in Erdős 839 remain open.
+
+\section{The interval theorem}
+Write the elements of a finite or infinite set \(A\) of positive integers in increasing order \(a_0<a_1<\cdots\). Put \(P_k=\{p_i^{(k)}\}\), where \(p_i^{(k)}=\sum_{j=0}^{k-1}a_{i+j}\) whenever these terms exist. Throughout, consecutive refers to positions in this list. Call \(A\) admissible if \(A\cap(P_2\cup P_3\cup P_4)=\varnothing\). All logarithms are natural.
+
+\lead{Theorem 1}
+Let \(\rho=6146501964/10^{10}\). For any admissible \(A\), integers \(1\le X\le N\), and real \(c\ge\rho\),
+\[
+ \boxed{\quad H_A(X,N):=\sum_{a\in A\cap[X,N]}\frac1a
+ \ \le\ c\log\frac{N}{X}+\max\{1,\tfrac32-c\log 2\}.\quad} \tag{1}
+\]
+For each fixed \(c\) in this range, the constant is best possible. In particular, at \(c=\rho\) it is \(1.0739569493\ldots\). The assertion of optimality concerns the constant only.
+
+\lead{Corollary 2}
+For every infinite admissible set,
+\[
+ \limsup_{N\to\infty}\frac{H_A(1,N)}{\log N}\le\rho,\qquad
+ \liminf_{N\to\infty}\frac{\abs{A\cap[1,N]}}{N}\le\rho .             \tag{2}
+\]
+\leanitem{sharp_family, finite_family, optimal_family, upper_log, lower_natural}
+
+\newpage
+\section{Comparison and proof strategy}
+Erdős 839 [1] imposes all lengths \(k\ge2\) and asks whether the two quantities in (2) must vanish. For the second quantity this is equivalent to asking whether \(\limsup a_i/i=\infty\). The relaxation to three lengths allows a direct comparison with [2,3].
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrl@{}}
+\toprule
+Source & Coefficient & Additive term\\
+\midrule
+J. Lores [2] & \(0.6183978119\) & \(\max\{1,3/2-c\log 2\}\)\\
+L. Narosky [3] & \(0.6165015635\) & \(O(1)\)\\
+\textbf{Theorem 1} & {\bfseries\color{accent}\dens} & \(\max\{1,3/2-c\log 2\}\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The gain over [3] is exactly \(18513671/10^{10}\). The first row is based on the public statement and review. We did not have access to Lores's private proof. That review describes a reflected endpoint argument, the use of four-term sums and a split into short and long intervals. We make no claim of priority for these ideas. Earlier numerical work includes [4].
+
+\lead{What changes}
+We retain the two linked word distributions, the period six and the length ten of [3]. Its proof transfers visible prefixes of sums exactly. We use that transfer as well. Our extra inequality locates a four-sum relative to the \emph{entire} target pattern of pair sums. A rule for choosing the origin gives an injection even when the hole lies beyond the first or last visible pair sum. The integer certificate replaces the two special four-sum tests of [3] by this one family.
+
+\lead{Why the endpoints matter}
+Averaging prefix counts alone gives the coefficient in (1) with additive constant \(56.6885612206\). For the sharp result we bound the final windows by two short tables of differences. At the initial end we keep the contribution from pairs whose larger entry is at most 143. It nearly cancels one third of the reciprocal mass between 72 and 143.
+
+Results transferring finite maxima to a single sequence [5] and lower constructions [6,7] address different parts of the growth question. We use none of them in the proof.
+
+\newpage
+\section{Windows and transmission of sums}
+It suffices to handle infinite \(A\). Given a finite set, append \(5M,25M,\ldots\) where \(M=1+N+\max(A\cup\{0\})\). Any sum of two to four terms is larger than its final term. If the sum were an appended term it would exceed four times every earlier entry, an impossibility. This extension preserves \(A\cap[X,N]\).
+
+Let \(W=\{0,\ldots,9\}\). For \(k=2,3\) and origin \(n\ge1\), record the word
+\[
+ r=n\bmod 6,\qquad U=(A-n)\cap W,\qquad V=(P_k-n)\cap W .
+\]
+We use the term word for any such triple with \(U,V\subseteq W\) disjoint and \(V\) spaced by at least \(k\). These constraints follow from admissibility and \(p_{i+1}^{(k)}-p_i^{(k)}=a_{i+k}-a_i\ge k\). Throughout, residues are reduced modulo six.
+
+Let \(S_k(U)\) be the set of sums of \(k\) consecutive entries of sorted \(U\), with no truncation. Write \(T(S,t)=(S-t)\cap W\). An integer table specifies \(\phi_k(r,V)\) and a number \(b_k\le\phi_k(r,\{0\})\) for every \(r\). Set \(I_k(n)=\phi_k(r,V)\) when \(0\in V\), and zero otherwise. Define \(O_k(n)=0\) if \(0\notin U\). If \(0\in U\), put \(S=S_k(U)\) and use
+\[
+ O_k(n)=
+ \begin{cases}
+ b_k & S=\varnothing,\\
+ \phi_k(kr+t,T(S,t)) & S\ne\varnothing,\quad t=\min S .
+ \end{cases}
+\]
+
+\lead{Lemma 3}
+For \(n=a_i\), one has \(O_k(n)\le I_k(p_i^{(k)})\), with equality if \(S\ne\varnothing\).
+
+\emph{Proof.} Write \(p_i=p_i^{(k)}\). For \(j>i\), the intervals \([a_\ell,a_{\ell+k}]\) with \(i\le\ell<j\) cover \([a_i,a_{j+k-1}]\). Thus
+\[
+ p_j-p_i=\sum_{\ell=i}^{j-1}(a_{\ell+k}-a_\ell)
+          \ \ge\ a_{j+k-1}-a_i .                                   \tag{3}
+\]
+If \(S\) is empty then \(a_{i+k-1}\ge n+10\), so only offset zero occurs at \(p_i\). Otherwise \(p_i=kn+t\), and (3) puts every block giving a later sum below \(p_i+10\) entirely inside the source window. Conversely every block read there is consecutive in \(A\). This proves the assertion.\hfill\(\square\)
+\leanitem{free_stream, real_word, isolated, exact_image, transmitted}
+
+\newpage
+\section{A four-term sum in a second window}
+Use \(k=2\). Write \(S=S_2(U)\). Choose \(v<v'\) with exactly one intervening element of \(V\), put \(q=v+v'\), and choose a cut \(t\). We retain the tuple \((n,v,v',t)\) precisely under the conditions
+\[
+ \begin{gathered}
+ U\ne\varnothing,\quad \min U\le t\le\max U,\quad j=q-t\in W,\quad q\notin S,\\
+ v>0\quad\Longrightarrow\quad U\cap(0,t)=\varnothing .
+ \end{gathered}                                                     \tag{4}
+\]
+\lead{Lemma 4}
+With \(y=2n+t\), the pair pattern at \(y\) is exactly \(T(S,t)\). The map \((n,v,v',t)\mapsto(y,j)\) is injective, and \(y+j\notin A\cup P_2\).
+
+\emph{Proof.} A consecutive pair with sum in \([y,y+9]\) and first entry below \(n\) has second entry above \(n+t\), skipping \(n+\min U\). A second entry above \(n+9\) would force the first below \(n+t\), skipping \(n+\max U\). Thus both entries are visible. The converse follows by reading the pair in \(U\). As \(q\notin S\), offset \(j\) misses \(P_2\).
+
+The sums \(n+v,n+v'\) have indices \(i,i+2\) in \(P_2\). Hence \(y+j=p_i^{(4)}\notin A\). Strict increase of the four-sums recovers \(i\), and therefore both pair sums. A second origin \(m>n\) for the same \((y,j)\) would imply \(v>0\). Its cut \(t'=y-2m\) guarantees a member \(z\in A\) with \(n<m\le z\le m+t'=y-m<n+t\), contradicting (4). The origin determines all offsets.\hfill\(\square\)
+
+\wordpic{Origin 1}{Origin 3}{Offset}
+For \(A=\{1,2,4,5,8,10\}\), teal shading marks members and orange shading marks pair sums. Take \(v=2,v'=8,t=1\). The outlined hole lies beyond every visible pair sum in the lower row. Its table weight is \(367623642\).
+\leanitem{reflection, four_read, report_empty, first_cut, event_injective}
+\newpage
+\section{The local inequalities}
+Write \(F^- = F\cap[0,8]\), \(F^+=(F\cap[1,9])-1\) for the two overlapping nine-site windows. The integer table gives numbers \(Z_k(r,U^-,V^-)\) and \(J(r,U)\). Denote the former by \(z_k(n)\), so that \(z_k(n+1)=Z_k(r+1,U^+,V^+)\). For a formal word the latter expression defines the exit value even without a sequence.
+
+For \(k=2\), give offset \(j\notin V\) a weight \(\gamma(r,V,j)\ge0\). Sum over the available holes and over all tuples in (4), respectively, to form
+\[
+ \begin{aligned}
+ C_0(n)&=\sum_{j\in W\setminus(U\cup V)}\gamma(r,V,j),\\
+ Q(n)&=\sum_{(v,v',t)}\gamma(2r+t,T(S_2(U),t),v+v'-t).
+ \end{aligned}                                                       \tag{5}
+\]
+By Lemma 4 a term of \(Q(n)\) occurs once in \(C_0(2n+t)\), with distinct slots across all origins. The origin of the target window is part of the slot. A single integer can be seen in several windows.
+
+\lead{Finite assertion A}
+Set \(D=10^{10}\), \(R=6146501964\), \(f(n)=\mathbf1_A(n)\). Write
+\[
+ \Delta_k=z_k(n)-z_k(n+1)+kI_k(n)-O_k(n).
+\]
+The following hold for each word of the corresponding length type, with \(f(n)\) read as the indicator of \(0\in U\).
+\[
+ \begin{aligned}
+ \Delta_2+Df(n)+J(r,U)+2C_0(n)-Q(n)&\le R-2,\\
+ \Delta_3-J(r,U)&\le 2 .
+ \end{aligned}                                                       \tag{6}
+\]
+The same tests give
+\[
+ \begin{aligned}
+ \abs{I_k(n)}&\le B=10299990251,\qquad 0\le C_0(n)\le C=3216810494,\\
+ \abs{z_k(n)}&\le L=35587433448.
+ \end{aligned}                                                       \tag{7}
+\]
+The two windows use the same \(r,U\), so \(J\) cancels when (6) is added. This allows separate tests for each \(k\) without forming a joint distribution on the two sum patterns.
+\leanitem{checks, audit_sound, local_combined, charge_bound}
+
+\newpage
+\section{Reading the integer certificate}
+The two arrays in \code{checks/Harmonic.lean} contain signed decimal integers in index order, starting at zero. Define
+\[
+ d_b(F)=\sum_{j\in F} b^j,\qquad u=d_2(U),\quad v=d_2(V),\quad h=6(k-2)+r.
+\]
+In \code{cells} of length \(316076\), entries \(0,\ldots,7\) are \(D,R-2,2,b_2,b_3,B,C,L\) in this order. Here \(b_2=6180144068\) and \(b_3=831323736\). The next four rows of the table below specify all remaining addresses. The last row refers to \code{terminalData} of length \(6144\) used in Section 8.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrll@{}}
+\toprule
+Entry & Base & Offset from base & Array\\
+\midrule
+\(\phi_k(r,V)\)& \(8\)&\(1024h+v\)& I\\
+\(\gamma(r,V,j)\)& \(12296\)&\(10(1024r+v)+j\)& I\\
+\(Z_k(r,U^-,V^-)\)& \(73736\)&\(19683h+d_3(U^-)+2d_3(V^-)\)& I\\
+\(J(r,U)\)& \(309932\)&\(1024r+u\)& I\\
+\(\Psi_k(r,V^-)\)& \(0\)&\(512h+d_2(V^-)\)& II\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{Verification of A}
+Loop over \(k\in\{2,3\}\) and the \(1024\) masks \(v\). Discard a mask with two set bits at distance less than \(k\). For each remaining \(v\), take all submasks \(u\) of \(1023-v\) and all six residues. Compute (4) by reading the first and last of every consecutive triple of sorted \(V\), then trying every cut in \(W\). Test the sign of each usable weight, the isolated bounds on \(b_k\), and (6)–(7). The numbers of tests and the two maxima in (6) are
+\[
+ (149760,\ 6146501962),\qquad (95616,\ 2).
+\]
+
+\lead{How the table was found}
+We optimized frequencies of overlapping words with equal prefix and suffix marginals after a shift. The two lengths have matching marginals on \(r,U\). The additional inequalities compare the two counts in (5) after dilation by two. We rounded dual variables to integers, then recomputed the maxima directly. Only the integer tests enter the proof. The last command in Section 12 checks these conditions on the supplied arrays.
+\leanitem{Table.sheet, Table.accepts, Table.sound, plot, Rules}
+\newpage
+\section{Passing from words to intervals}
+For a function \(F\) on positive integers abbreviate \(\sum_{y<i\le t}F(i)\) by \(F(y,t]\), where \(0\le y\le t\). Set
+\[
+ g=I_2+C_0,\qquad h=I_3+0.008D,\qquad
+ E=4L+6B+10C=236317780238 .
+\]
+\lead{Lemma 5}
+Every admissible sequence satisfies
+\[
+ \begin{aligned}
+ D f(y,t]\ \le\ &R(t-y)+E\\
+ &+g(2y,2t]-2g(y,t]+h(3y,3t]-3h(y,t].
+ \end{aligned}                                                       \tag{8}
+\]
+\emph{Proof.} For \(u\ge0\) and \(k=2,3\), compare two prefixes of indices
+\[
+ \{i:p_i^{(k)}\le ku\}\ \subseteq\ \{i:a_i\le u\}.
+\]
+Indeed \(ka_i\le p_i^{(k)}\le ka_{i+k-1}\). The two prefixes differ in at most \(k-1\) indices. Summing the \emph{true} values \(I_k(p_i^{(k)})\) over each, the two totals differ by at most \((k-1)B\) in absolute value. Take the difference of the comparisons at \(u=t\) and \(u=y\). Only at this point use Lemma 3, giving
+\[
+ O_k(y,t]\le I_k(ky,kt]+2(k-1)B .                                    \tag{9}
+\]
+Using the true values before subtracting is important because the bound in Lemma 3 is one-sided.
+
+The target origins in Lemma 4 lie in \((2y,2t+9]\). Distinctness and nonnegativity give
+\[
+ Q(y,t]\le C_0(2y,2t+9]\le C_0(2y,2t]+10C .                         \tag{10}
+\]
+We allow one extra site for convenience. Add (6) and sum over \((y,t]\). Each difference of \(z_k\) telescopes and costs at most \(2L\). Insert (9) and (10). Adding any constant to \(I_3\) in the resulting difference contributes zero since the dilated interval has three times the length. This proves (8).\hfill\(\square\)
+\leanitem{shortfall, end_error, transport, charge_segment, seg_estimate}
+
+\newpage
+\section{Two bounds at the ends}
+\lead{Finite assertion B}
+For every \(r,U\) with \(0\in U\), the source values satisfy \(O_2\ge0.33D\) and \(O_3\ge-0.008D\). For a spaced \(V\), let \(I_k\) have its previous meaning and set
+\[
+ M_2(r,V)=I_2+\sum_{j\notin V,\ j\in W}\gamma(r,V,j),\qquad M_3(r,V)=I_3 .
+\]
+The second array gives functions \(\Psi_k\) with
+\[
+ \begin{aligned}
+ 0&\le\Psi_k(r,V^-)\le s_kD,\\
+ M_k(r,V)&\le d_kD+\Psi_k(r,V^-)-\Psi_k(r+1,V^+),\\
+ (d_2,d_3)&=(0.256,0.029),\qquad (s_2,s_3)=(1,0.132).
+ \end{aligned}                                                       \tag{11}
+\]
+
+\lead{Verification of B}
+Evaluate the source rule of Section 3 on each of the \(512\) masks containing zero and each residue. Then enumerate each spaced \(V\) and each residue and check (11). The smallest source values for the two lengths are \(3315570195\) and \(-72857239\). The largest potentials are \(9970318685\) and \(1310123551\).
+
+The potentials can also be reconstructed. Start at zero. For each directed edge \(a=(r,V^-)\) to \(b=(r+1,V^+)\), raise \(\Psi_k(a)\) to the maximum of its old value and \(\Psi_k(b)+M_k(r,V)-d_kD\). Repeat until a sweep changes no entry. The array allows (11) to be checked without this iteration.
+
+\lead{Lemma 6}
+We have \(g\ge0.33D\mathbf1_{P_2}\), \(h\ge0\), and for all \(0\le u\le t\),
+\[
+ \begin{aligned}
+ g(u,t]&\le D\bigl(0.256(t-u)+1\bigr),\\
+ h(u,t]&\le D\bigl(0.037(t-u)+0.132\bigr).
+ \end{aligned}                                                       \tag{12}
+\]
+\emph{Proof.} Every nonzero incoming mark comes from a source, so Lemma 3 transfers the lower bounds. The available holes form a subset of \(W\setminus V\), and all their weights are nonnegative. Thus \(g\le M_2\) and \(h=M_3+0.008D\). Summing (11) telescopes to (12).\hfill\(\square\)
+\leanitem{base_mark, pair_mark, h_nonneg, terminal_bound, g_end, h_end}
+\newpage
+\section{Reciprocal weights}
+Write \(\wm{F}{y}{N}=\sum_{y<i\le N}F(i)/i\). If \(F(y,t]\le K\) for every \(y\le t\le N\), then \(\wm{F}{y}{N}\le K/(y+1)\). Indeed, for \(N>y\) summation by parts gives
+\[
+ \wm{F}{y}{N}=\frac{F(y,N]}{N}
+ +\sum_{i=y+1}^{N-1}F(y,i]\left(\frac1i-\frac1{i+1}\right).
+\]
+For \(F\ge0\), group \(k\) successive entries at a time, writing \(B_kF(i)=F(k(i-1),ki]\). Since each index in this block is at most \(ki\),
+\[
+ \wm{B_kF}{y}{N}\le k\wm{F}{ky}{kN}.
+\]
+Apply the first observation to \(Df-R-B_2g+2g-B_3h+3h\), whose partial sums are at most \(E\) by (8). Use the second observation, then cancel common prefixes using
+\[
+ \wm{F}{ky}{kN}-\wm{F}{y}{N}=\wm{F}{N}{kN}-\wm{F}{y}{ky}.
+\]
+Put \(Y=y+1\le N\). Dropping the nonpositive contribution of \(h\) at the lower end yields
+\[
+ \begin{aligned}
+ DH_A(Y,N)+2\wm{g}{y}{2y}
+ \ \le\ &R\wm{1}{y}{N}+E/Y\\
+ &+2\wm{g}{N}{2N}+3\wm{h}{N}{3N}.
+ \end{aligned}                                                       \tag{13}
+\]
+The integral test gives \(\wm{1}{y}{N}\le 1/Y+\log(N/Y)\) and \(\wm{1}{N}{kN}\le\log k\). Apply summation by parts to (12) after subtracting the linear terms. Using \(\log2\le0.694\) and \(\log3\le1.099\) as checked below, the two final terms divided by \(D\) contribute at most
+\[
+ 0.512\log2+0.111\log3+\frac{2.396}{N+1}
+ \le 0.477317+\frac{2.396}{N+1}.
+\]
+For \(Y\ge144\), we have \(0.477317+(E/D+\rho+2.396)/144<0.663\). Thus
+\[
+ H_A(Y,N)+\frac2D\wm{g}{y}{2y}
+ \ \le\ \rho\log(N/Y)+0.663.                                         \tag{14}
+\]
+\leanitem{wh_bound, wh_group, wh_diff, weighted, tab_bound, weighted_long}
+
+\newpage
+\section{Short intervals and the initial segment}
+\lead{Finite assertion C}
+For \(1\le X\le N<144\) other than \((X,N)=(1,2)\) we have
+\[
+ H_A(X,N)\le 1.073+\rho\log(N/X).                                    \tag{15}
+\]
+For \(1\le X<144\), with \(m=\max(X,72)\), we also have
+\[
+ H_A(X,143)-0.33 H_A(m,143)+\frac{0.33}{72}
+ \le 0.402+\rho\log(144/X).                                          \tag{16}
+\]
+
+\lead{Integer rounding}
+Let \(q=2048\), and use the lower and upper sums
+\[
+ l(x,n)=\sum_{qx<i\le qn}\floor{D/i},\qquad
+ u(b)=\sum_{q\le i<qb}\lceil D/i\rceil .
+\]
+Monotonicity of \(1/t\) gives \(l(x,n)\le D\log(n/x)\) and \(u(b)\ge D\log b\). Direct sums give \(u(2)=6932693690\), \(u(3)=10987752729\). Scale (15) and (16) by \(100D\). Charge each selected \(i\) the integer \(100\lceil D/i\rceil\), replacing \(100\) by \(67\) for \(i\ge72\) in (16). The respective budgets are
+\[
+ \begin{aligned}
+ 1073000000000+\floor{100R\,l(X,N)/D},\\
+ 397416666666+\floor{100R\,l(X,144)/D}.
+ \end{aligned}
+\]
+The second constant is \(40.2D-\lceil33D/72\rceil\). Each rounding makes the test stronger.
+
+\lead{Exhaustive check}
+Restrict \(A\) to the test interval. This preserves consecutiveness within it. Start with every position available. Stop a branch when the sum of all remaining weights, including those already selected, is within budget. Otherwise skip or select the next position in increasing order. Selection removes sums with the preceding one, two or three selected entries whenever present. These removals are compulsory. Never select a removed position. Exhausting the interval above budget would fail the test.
+
+All tests pass. For (15) there are \(10295\) intervals, \(35561\) nodes and no split beyond 18. For (16) there are \(143\) tests, \(81733\) nodes and no split beyond 44. Lean allows 50 steps per path.
+\leanitem{lower_log, upper_logarithm, search_sound, small_estimate, adjusted_estimate}
+\newpage
+\section{Sharpness and density}
+\lead{Proof of Theorem 1}
+Suppose \(N\ge144\). For \(X\ge144\), use (14) at \(Y=X\) and drop the nonnegative term. If \(X<144\), take \(Y=144\) and \(m=\max(X,72)\). Consecutive entries \(a<b\) of \(A\cap[m,143]\) give distinct sums \(s=a+b\) in \((143,286]\), with \(2/s\ge1/b\). Each entry after the first contributes once. The omitted reciprocal is at most \(1/72\). By Lemma 6,
+\[
+ \frac2D\wm{g}{143}{286}
+ \ge 0.33\left(H_A(m,143)-\frac1{72}\right).                         \tag{17}
+\]
+Combining (14), (16) and (17) gives
+\[
+ H_A(X,N)\le \rho\log(N/X)+1.065\qquad(N\ge144).
+\]
+By (15) every interval except \([1,2]\) therefore needs a constant at most \(1.073\). Since \(1.073<1.5-0.694\rho\le1.5-\rho\log2\) and \(H_A(1,2)\le1.5\), this proves (1) at \(c=\rho\).
+
+If \(N/X\ge2\), the expression \(1.5+c\log(N/(2X))\) is nondecreasing in \(c\). Otherwise \(X=1\) forces \(N=1\), and for \(X\ge2\) we have
+\[
+ H_A(X,N)-c\log(N/X)
+ \le\frac1X+(1-\rho)\log(N/X)
+ \le\frac12+(1-\rho)\,0.694<1.
+\]
+This proves the upper bound for all \(c\ge\rho\). The admissible set \(\{1,2\}\) and its infinite extension require both terms of the maximum by testing \([1,1]\) and \([1,2]\).\hfill\(\square\)
+
+\lead{Proof of Corollary 2}
+Divide (1) at \(X=1,c=\rho\) by \(\log N\) and take the upper limit. If the lower natural density exceeded \(\rho\), some \(r>\rho\) would satisfy \(\abs{A\cap[1,n]}\ge rn\) eventually. Summation by parts then gives \(H_A(1,N)\ge r\log N-O(1)\), a contradiction.\hfill\(\square\)
+\lead{Equality cases}
+If \(N/X\ge2\) and \([X,N]\ne[1,2]\), the slack is at least \(1.5-0.694\rho-1.073>1/2500\). For \(N/X<2\) and \(X\ge2\) the estimate above leaves even more slack. Thus equality requires one of the following.
+\begin{itemize}
+\item \(X=N=1\), with \(1\in A\) and \(c\log2\ge1/2\).
+\item \(X=1,N=2\), with \(1,2\in A\) and \(c\log2\le1/2\).
+\end{itemize}
+Substitution into (1) proves sufficiency. Both cases are possible at \(c\log2=1/2\).
+\leanitem{high_charge, long_interval, outside, interval_gap, equality_iff}
+
+\newpage
+\section{Reproduction and scope of verification}
+From the project root with Lean 4.37.1 and the pinned Mathlib revision, run
+\begin{quote}\small
+\code{lake -f Proofs.lean build}\\
+\code{lake -f Proofs.lean env lean checks/FollowUp.lean}\\
+\code{lake -f Proofs.lean env lean checks/Harmonic.lean}
+\end{quote}
+The first two commands build the library and list axiom dependencies. The third checks the two arrays. The smaller additive constant requires both. Separate negative controls rejected copies with a modified \(J\), all hole weights removed, or a negative weight.
+
+\lead{Trust boundary}
+The library derives the interval theorems from \code{Verified}, the existence of two arrays passing a specified finite test. The file \code{checks/Harmonic.lean} supplies them and uses \code{decide +native} [8]. Its end-to-end theorems have one additional axiom for native evaluation. The library audit covers the implication. It does not evaluate the concrete arrays inside the kernel.
+
+This research manuscript and its code were prepared with OpenAI Codex. The comparison uses public material located by 29 December 2026. Our literature search may have missed other work. This manuscript has not been peer reviewed.
+
+\notehead{References}
+\begingroup\setlength{\parskip}{3pt}\linespread{1.02}\selectfont
+\hirrefs
+\endgroup
+\end{document}

@@ -1,0 +1,274 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\AAset}{\mathcal A}
+\newcommand{\pc}{\mathcal P}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\mdl}[1]{\pmod{#1}}
+\newcommand{\scaletable}{%
+\(72\,000\)&\(864\)&\(4\,000\)&\(108\,000\)\\
+\(1\,440\,000\)&\(10\,368\)&\(80\,000\)&\(6\,480\,000\)\\
+\(28\,800\,000\)&\(1\,492\,992\)&\(1\,600\,000\)&\(4\,665\,600\,000\)\\
+\(576\,000\,000\)&\(17\,915\,904\)&\(32\,000\,000\)&\(279\,936\,000\,000\)\\}
+\newcommand{\cobhamsrc}{Alan Cobham.
+\href{https://research.ibm.com/publications/uniform-tag-sequences}{Uniform tag sequences}.
+\emph{Mathematical Systems Theory} \textbf{6} (1972), 164–192.}
+\newcommand{\shallitsrc}{Jeffrey Shallit.
+\href{https://cs.uwaterloo.ca/~shallit/Talks/kreg7.pdf\#page=5}{\emph{\(k\)-regular Sequences}}.
+Bordeaux, 12 September 2000, slide 5 (Eilenberg's kernel criterion).}
+\newcommand{\suffixformulas}{%
+\begin{align*}
+ r_i&=(4p)^t\,2\cdot4^N
+       \big[p^{N+1}(1+8w)+16w g^{N+1} i\big],\\
+ x&=2\cdot4^N\cdot16w g^N v,\qquad cv+i=P^{N+1}u,\\
+ Mx+r_j&=2\cdot4^{t+N}p^t g^{N+1} B_j,\qquad
+ B_j=P^{N+1}(1+8w)+16w(cv+j).
+\end{align*}}
+\newcommand{\scaleref}{%
+  \refitem{1}{\basecite}
+  \refitem{2}{\voltwo}
+  \refitem{3}{\cobhamsrc}
+  \refitem{4}{\shallitsrc}}
+
+\newcommand{\residuefigure}[3]{%
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.56cm, every node/.style={font=\small}]
+  \node[anchor=east,align=right,text=muted] at (-.26,0) {#1};
+  \node[text=accent] at (1.5,1) {\strut #2};
+  \foreach \r in {0,...,3}{
+    \node[text=ink] at (\r,0) {\(\r\)};
+    \node[text=ink,anchor=east] at (-.27,{-1-\r}) {\(h=\r\)};
+    \foreach \c in {0,...,3}{
+      \pgfmathtruncatemacro{\valuehere}{mod(\r+\c,4)}
+      \ifnum\c=2
+        \node[text=muted] at (\c,{-1-\r}) {\(\cdot\)};
+      \else
+        \ifnum\valuehere=2
+          \node[fill=rust!13,text=rust,minimum width=8mm,minimum height=4.7mm] at (\c,{-1-\r}) {\(\mathbf{2}\)};
+        \else
+          \node[fill=accent!5,text=ink,minimum width=8mm,minimum height=4.7mm] at (\c,{-1-\r}) {\(\valuehere\)};
+        \fi
+      \fi
+    }
+  }
+  \draw[light] (-.48,-.49)--(3.49,-.49);
+  \node[text=accent,anchor=west] at (3.72,-1) {\(\checkmark\)};
+  \foreach \r in {2,...,4}{\node[text=rust,anchor=west] at (3.72,-\r) {\(\times\)};}
+  \node[align=left,text width=5.9cm,anchor=west,text=ink] at (4.65,-1.85) {#3};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad Several rules}
+\newcommand{\running}{Position recovery and factor complexity}
+\hypersetup{pdftitle={Superlinear factor complexity in greedy sets with two rules},pdflang={en}}
+\linespread{1.17}
+\begin{document}
+\setlength{\parskip}{4pt}
+\notetitle{Superlinear factor complexity in greedy sets\\with two rules}{Recovering the starting position of a factor modulo two growing integers}
+
+\lead{Abstract}
+Two consecutive selected integers \(x<y\) forbid both \(2p(x+y)\) and \(2q(x+y)\). For odd \(p,q\) with neither dividing the other, we show that every sufficiently long factor of the membership word determines its starting position modulo large powers of both coefficient sums, up to a factor of two. This gives a superlinear lower bound for factor complexity and excludes automaticity in every base. The exponents of our lower bounds approach two as the parameters vary. We give a second proof by explicit digit suffixes. Both arguments have been formalized in Lean.
+
+\section{Two rules and a position theorem}
+Start at \(1\). After each choice register the two forbidden outputs of the new adjacent pair, if any. Choose the least larger integer outside all outputs registered so far. The resulting set is \(\AAset\), with membership word \(\chi(1)\chi(2)\cdots\). Write \(\pc(n)\) for the number of different consecutive length-\(n\) words in it. For \(k,l\ge0\) set
+\[
+ A_k=2\cdot4^k p^{k+1}=\tfrac12(4p)^{k+1},\qquad
+ B_l=2\cdot4^l q^{l+1}=\tfrac12(4q)^{l+1}.
+\]
+
+\lead{Theorem 1}
+Suppose \(p,q\) are positive odd integers, \(p\nmid q\) and \(q\nmid p\). If
+\[
+       n\ge18\max(A_k,B_l),\qquad L=\lcm(A_k,B_l),
+\]
+equal factors of length \(n\) start in the same residue class modulo \(L\). In particular any \(L\) consecutive starting positions give \(L\) distinct factors, even arbitrarily far out in the word. Moreover \(\pc(n)/n\to\infty\), and \(\chi\) is not automatic in any integer base \(b\ge2\).
+
+\lead{Scope}
+Thanh asks about nonautomaticity for different coefficient sums [1, §1.9.6, Question 5] and [2, §12.1, Question 11]. The family here has sums \(4p,4q\). For example \(p=3,q=5\) gives \(12,20\). This answers the existence question for strictly positive coefficients. The specific sums \(2,3\) in [2, §4.3] remain outside the theorem. No universal implication for unequal sums is assumed.
+
+\lead{A small example}
+For \(p=3,q=5\), the first eight holes are \(18,30,42,50,54,66,70,78\). The first pair \(1,2\) produces \(18,30\), and \(2,3\) produces \(30,50\). Thus the two output lists can overlap. The proof allows such coincidences throughout the run.
+
+\newpage
+\section{Which positions can be missing?}
+At each step only finitely many values have been forbidden. Both outputs exceed the last member of their defining pair. Consequently the greedy run exists uniquely, and a positive integer is missing exactly when some completed pair produces it. Indeed every skipped integer was already forbidden when the run first passed it. We call these missing positions holes and write \(\HH\) for their set.
+
+All outputs are even. Every odd integer belongs to \(\AAset\), and every gap has length one or two. This restricts the possible inverses of a forbidden output.
+
+\lead{Lemma 2}
+For every positive integer \(z\),
+\[
+     4z\in\HH\quad\Longleftrightarrow\quad
+     z\in p\HH\ \cup\ q\HH.                                      \tag{1}
+\]
+In fact, if \(4z=2p(x+y)\), the oddness of \(p\) forces \(x+y\) even. The adjacent selected integers \(x,y\) must straddle a single hole \(h\), so \(z=ph\). Conversely \(h-1,h+1\) are consecutive selected integers around every hole \(h\). Their first output is \(4ph\). The same argument applies to \(q\).
+
+\lead{Three consequences}
+Let \(d=\gcd(p,q)\), \(p=dR\), \(q=dQ\). Then \(R,Q>1\) and \(\gcd(R,Q)=1\).
+\begin{enumerate}
+\item Every \(4^k z\) with \(z\) odd and positive is selected. Otherwise (1) successively removes all factors of four, leaving an odd hole, since each removed multiplier is odd.
+\item For \(m>0\) one has
+\[
+  2\cdot4^k m\in\HH
+   \quad\Longrightarrow\quad p^{k+1}\mid m
+        \quad\text{or}\quad d^{k+1}Q\mid m.                      \tag{2}
+\]
+Apply (1) \(k\) times, dividing \(m\) by \(p\) or \(q\) at each step. At level zero, a hole \(2w\) is an output, so \(p\mid w\) or \(q\mid w\). Among the \(k+1\) factors removed, either all equal \(p\) or at least one equals \(q\).
+\item For \(t\ge0\) both positions
+\[
+        A_k(7+16t),\qquad A_k(9+16t)                              \tag{3}
+\]
+are holes. Put \(u=4(1+2t)\). By part (1) of this list, \(u\) and its two odd neighbours are selected. At level zero, take the first output from each of the pairs on the two sides of \(u\). Then apply (1) repeatedly.
+\end{enumerate}
+The progressions obtained by exchanging \(p,q\) have the same properties.
+\leanitem{TwoScales.Pair.recurrence, always, alternative, lower, upper}
+
+\newpage
+\section{Reading the shift from two holes}
+Fix \(x,s\ge0\). Suppose that every hole of \((x,x+n]\) stays a hole after translation by \(s\). Equality of the two length-\(n\) factors starting at \(x+1\) and \(x+s+1\) implies this one-sided hypothesis.
+
+\lead{Lemma 3}
+If \(18A_k\le n\), then \(A_k\mid s\).
+
+\begin{proof}
+For every \(j\le k\) the interval contains both positions of (3) at level \(j\) for some common \(t\). Indeed, with \(A=A_j\) take
+\[
+ t=\floor{\frac{x+9A}{16A}}.
+\]
+Then \(x<A(7+16t)<A(9+16t)\le x+18A\). This is where the constant \(18\) enters.
+
+\emph{The power of two.} Since a hole translates to a hole, \(2\mid s\). Suppose \(s=2\cdot4^j h\) with \(j<k\). Divide the marked positions at levels \(j\) and \(j+1\) by \(2\cdot4^j\). The pair at level \(j\) occupies residues \(1,3\bmod4\) in some order, since \(p\) is odd. A position at level \(j+1\) occupies residue zero. None of these three residues can become \(2\bmod4\) after adding \(h\). Such a translate, before division, would be \(4^{j+1}\) times an odd integer and hence selected. Thus \(4\mid h\). Induction gives \(s=2\cdot4^k y\).
+
+\residuefigure{Input}{After adding \(h\) modulo four}{Only \(0,1,3\) occur among the three test residues. Every nonzero shift sends one of them to the forbidden residue \(2\). The dot marks the unused input.}
+
+\emph{The odd part.} Apply (2) to the two translated holes at level \(k\). The two quantities to be tested are
+\[
+             p^{k+1}(7+16t)+y,\qquad p^{k+1}(9+16t)+y.
+\]
+If \(p^{k+1}\nmid y\), both are divisible by \(d^{k+1}Q\). Their difference gives \(Q\mid2R^{k+1}\). This contradicts \(Q>1\), its oddness and its coprimality to \(R\). Thus \(p^{k+1}\mid y\), as required.
+\end{proof}
+
+Exchanging \(p,q\) gives \(B_l\mid s\) under the other length condition. Their least common multiple divides \(s\). In particular two starts less than \(L\) apart cannot agree. This proves the position assertion of Theorem 1. Only \(q\nmid p\) is needed for the \(A_k\) assertion, and only \(p\nmid q\) for the \(B_l\) assertion.
+\leanitem{TwoScales.Pair.shift_four, shift_odd, rigid, distinct_factors, factor_bound}
+
+\newpage
+\section{Growth and automaticity}
+Relabel the two rules so that \(p<q\). For \(n\ge36q\) choose \(l\) largest with \(18 B_l\le n\). Then \(n<72qB_l\). At equal levels the position theorem gives
+\[
+   \pc(n)\ \ge\ \lcm(A_l,B_l)=B_l R^{l+1}.
+\]
+Here \(R=p/d>1\), since \(p\nmid q\). As \(l\to\infty\) with \(n\), the ratio \(\pc(n)/n\) tends to infinity. The estimate holds at all sufficiently large lengths, regardless of common prime factors.
+
+\lead{The automatic upper bound}
+Recall the classical linear bound for automatic words [3]. We include its proof to fix the digit convention. A finite automaton reads a base-\(b\) expansion from most significant digit to least. Leading zeros, including the empty word for zero, may be allowed by adding a waiting state. Extend the word by \(\chi(0)=0\).
+
+For \(n\ge1\), let \(D=b^e\) be the smallest base power at least \(n\), so \(D\le bn\). A factor of length \(n\) lies in two consecutive aligned blocks of length \(D\). If the first block starts at \(Dx\), its contents are determined by the state after reading \(x\). Indeed, append the \(e\)-digit representations of \(0,\ldots,D-1\), padding with zeros. Two states, for \(x\) and \(x+1\), and an offset less than \(D\) determine the factor. With \(s\) states this gives
+\[
+                        \pc(n)\le s^2 D\le b s^2 n.
+\]
+This contradicts the preceding lower bound and proves Theorem 1. Ultimate periodicity is also impossible, since it would bound \(\pc(n)\) by the sum of the preperiod and period.
+
+\lead{Both rules contribute}
+For every \(t\ge0\), the first rule alone produces the forbidden value
+\[
+                      2p\big(1+8q(1+2t)\big).
+\]
+It is a first-rule output by the construction in §2 with the odd parameter \(q(1+2t)\). If the second rule also produced it, reduction modulo \(q\) after dividing by two would give \(q\mid p\). Thus each rule has an infinite arithmetic progression of exclusive outputs. Deleting either changes the run by the coverage property of §2.
+
+The sums have no equal positive powers. Comparing powers of two in \((4p)^i=(4q)^j\) gives \(i=j\), then \(p=q\). Their reciprocals sum to less than one.
+\leanitem{TwoScales.Pair.superlinear, nonautomatic_by_growth, stream. Factors.automatic_linear}
+
+\newpage
+\section{Lower exponents approaching two}
+Take \(k,l\) maximal separately with \(18A_k,18B_l\le n\). If \(p,q\) are coprime, \(A_k\) is coprime to \(q^{l+1}\). Thus
+\[
+        \pc(n)\ge A_k q^{l+1},\qquad n<72p A_k,\qquad
+        n<36q(4q)^{l+1}.                                        \tag{4}
+\]
+For nonnegative integers \(u,v\) with \(v\ge1\) and \((4q)^u\le q^v\), raising and multiplying these inequalities gives the exact integer estimate
+\[
+        n^{u+v}\le (72p)^v(36q)^u\,\pc(n)^v
+                     \qquad(n\ge36q).                            \tag{5}
+\]
+Equivalently, taking logarithms directly in (4) yields
+\(\pc(n)\gg_{p,q} n^{1+\log q/\log(4q)}\).
+Taking \(p=3,\ q=4^u+1,\ u\ge1\) ensures \(q\equiv2\bmod3\) and \((4q)^u\le q^{u+1}\). Formula (5) with \(v=u+1\) gives exponent \(2-1/(u+1)\). These are lower bounds for different fixed pairs. The argument gives no matching upper bound.
+
+\lead{When primes are shared}
+The position theorem gives an exponent for all pairs. For each prime \(r\mid4pq\), write \(\nu_r\) for its valuation. Then \(\pc(n)\gg_{p,q}n^\beta\) where
+\[
+ \beta=\sum_{r\mid4pq,\ r\ {\rm prime}} (\log r)
+   \max\left\{\frac{\nu_r(4p)}{\log(4p)},\frac{\nu_r(4q)}{\log(4q)}\right\}.
+\]
+Indeed, \(k+1=\floor{\log_{4p}(n/9)}\), and likewise for \(l\). Taking the larger valuation at each prime in \(\lcm(A_k,B_l)\) loses only a bounded additive term in its logarithm. This is an analytic consequence of the finite bound. The Lean statements use the integer inequalities directly.
+
+\lead{Example}
+For \(p=3,q=5\), the exponent in (4) is about \(1.53724\). The table gives certified lower bounds, without enumerating any words.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Length \(n\)&\(A_k\)&\(B_l\)&Lower bound on \(\pc(n)\)\\
+\midrule
+\scaletable
+\bottomrule
+\end{tabular}
+\end{center}
+\leanitem{TwoScales.Pair.two_levels, power_bound. TwoScales.near_quadratic}
+
+\newpage
+\appendix
+\section{A direct proof by digit suffixes}
+There is a second route from §2 to nonautomaticity. At any fixed width \(L\), a suffix representing \(r<b^L\) determines the set of states from which it leads to acceptance. A machine with \(s\) states therefore permits at most \(2^s\) distinct functions
+\[
+                x\longmapsto\chi(b^Lx+r),\qquad 0\le r<b^L.
+\]
+This is the elementary direction of Eilenberg's kernel criterion [4]. We construct arbitrarily many such functions at one width.
+
+\lead{Choosing a width}
+Fix \(N\ge1\). Remove whole powers of \(4p\) and \(4q\) from \(b^L\) separately. The two remaining factors cannot both stay bounded as \(L\) varies. Otherwise two widths would have the same pair of remaining factors, and their quotient would give equal positive powers of \(4p\) and \(4q\). Thus, exchanging the rules if necessary, we may take
+\[
+                  M=b^L=(4p)^t C,\qquad 4p\nmid C,
+\]
+with \(C\) as large as needed. To be explicit, take it larger than
+\[
+     4p^{N+2}4^N+ 2\cdot4^N p^{N+1}(1+8q+16qN).
+\]
+This ensures \(0\le r_i<M\) for the offsets below, \(0\le i<N\). For each \(i\) we find a prefix \(x\) with \(Mx+r_i\) a hole and \(Mx+r_j\) selected for every \(j<i\).
+
+\lead{If \(4\nmid C\)}
+Choose \(a,c>0\) with \(Ca=4c\) and \(c\) odd. Put
+\[
+   r_i=(4p)^t\,4p^{N+2}4^i,\qquad x=ap^{N+2}v.
+\]
+Choose \(v,u\ge0\) so that \(cv+4^i=2\cdot4^N(9+16u)\), possible by reducing modulo \(32\cdot4^N\), a power of two. Then
+\[
+    Mx+r_j=4^{t+1}p^{t+N+2}(cv+4^j).
+\]
+At \(j=i\) this is an upper marker in (3) at level \(t+N+1\). If \(j<i\), then \(4^{j+1}\mid cv\). The last parenthesis is \(4^j\) times an odd integer, so this position is selected by §2.
+\lead{A numerical guide}
+In base twelve for the pair \(3,5\) with \(N=3\), exchange the rules and use the next case with \(t=0\) and \(M=12^7\). The offsets are \(2\,000\,000\), \(2\,006\,144\), \(2\,012\,288\). Testing the prefixes \(0,172\,032,344\,064\) gives a different zero in each row.
+\leanitem{Greedy.bounded_suffixes. TwoScales.large_factor, Pair.even_separation}
+
+\newpage
+\section{Finishing the suffix construction}
+\lead{If \(4\mid C\)}
+Now \(p\nmid C\). Write \(p=gP,\ C=gc\), with \(g=\gcd(p,C)\), so \(P>1\) and \(\gcd(P,c)=1\). Keep the notation \(p=dR,\ q=dQ\) of §2. If \(P,Q\) are coprime set \(w=Q,\ D=P\). Otherwise take \(w=1,\ D=\gcd(P,Q)\). In both cases \(D>1,\ D\mid P\), and \(\gcd(D,16w)=1\). Choose
+\suffixformulas
+The congruence for \(v\) is soluble modulo \(P^{N+1}\) because \(c\) is invertible there. At \(j=i\) the value equals \(A_{t+N}(1+8w(1+2u))\), an upper marker since \(w\) is odd.
+
+Suppose the value at \(j<i\) is also a hole. Apply (2) at level \(t+N\). Writing \(K=t+N+1\), it gives
+\[
+             P^{N+1}\mid B_j\quad\text{or}\quad
+             QP^{N+1}\mid R^K B_j .
+\]
+Indeed, multiply the second divisibility in (2) by \(P^{N+1}\) and cancel \(d^K\). The first alternative implies \(D^{N+1}\mid B_j\). In the second, if \(P,Q\) are coprime, then \(Q\mid B_j\), contrary to \(B_j\equiv P^{N+1}\bmod Q\). Otherwise \(D\mid Q\) is coprime to \(R\) and again \(D^{N+1}\mid B_j\).
+
+It follows that \(D^{N+1}\mid cv+j\). But \(D^{N+1}\mid cv+i\) and \(0<i-j<N<D^{N+1}\), a contradiction. This completes the second proof.
+\leanitem{TwoScales.Pair.transfer, force_divisor, odd_separation, nonautomatic}
+
+\lead{Verification}
+Run \code{lake -f Proofs.lean build} from the project root. For the base-twelve example on the preceding page, the three prefixes in the stated order give the membership rows \(011,101,110\).
+
+\noindent{\small AI-assisted manuscript. No peer review or claim of priority.}
+\notehead{References}
+\scaleref
+\end{document}

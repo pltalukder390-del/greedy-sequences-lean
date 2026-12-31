@@ -1,0 +1,370 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\intervalpic}{%
+\begin{center}
+\begin{tikzpicture}[x=.94cm,y=.92cm,font=\small]
+\foreach \row/\lval/\rval/\last/\atleft/\atright in {2/{tx}/{(t+1)x}/{2(t+1)}/{t\alpha}/{(t+1)\alpha},0/y/{y+x}/3/{k\alpha}/{(k+1)\alpha}}{
+  \fill[light!42] (1,\row-.16) rectangle (3,\row+.16);
+  \fill[light!42] (10,\row-.16) rectangle (13.15,\row+.16);
+  \draw[muted] (0,\row)--(14,\row);
+  \draw[ink,line width=.9pt] (1,\row)--(10,\row);
+  \foreach \i in {1,10}{\draw[ink] (\i,\row-.19)--(\i,\row+.19);}
+  \node[ink,below] at (1,\row-.15) {\(\lval\)};
+  \node[ink,below] at (10,\row-.15) {\(\rval\)};
+  \node[muted,below] at (13.15,\row-.15) {\({}+\,\last\)};
+  \draw[accent,line width=1.2pt] (2.1,\row+.14)--(11.55,\row+.14);
+  \foreach \i in {2.1,11.55}{\fill[accent] (\i,\row+.14) circle (2.6pt);}
+  \node[accent,above] at (2.1,\row+.18) {\(\atleft\)};
+  \node[accent,above] at (11.55,\row+.18) {\(\atright\)};
+}
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 22}
+\newcommand{\running}{Rational dilation and automatic sequences}
+\hypersetup{pdftitle={Rational dilation and automatic first differences},pdflang={en}}
+\linespread{1.19}
+\begin{document}
+\setlength{\parskip}{4pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont Rational dilation and automatic\\first differences\par}
+\vspace{3pt}\noindent{\large\color{accent}A classification and a greedy set with no automatic base\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+
+\lead{Abstract}
+Suppose a summatory function nearly multiplies by a fixed rational number when its argument is multiplied by an integer \(s\). We classify the multipliers strictly between \(1\) and \(s\) that occur for unbounded sums of automatic sequences. The proof compares sums over intervals with endpoints at multiples of powers of a base. For independent bases, a single large sum forces many translated intervals to have a large average. For dependent bases, a bounded integer error repeats, forcing divisibility by arbitrarily large powers. We apply the result to a family of simultaneous greedy rules.
+
+\lead{Theorem 1}
+Let \(r,s\ge2\) be integers. Let \(p/q\) be in lowest terms, with \(q>0\) and \(1<p/q<s\). There exists an unbounded function \(D\colon\Nat\to\Int\), with \(D(0)=0\), \(r\)-automatic first differences, and
+\[
+ qD(sn)-pD(n)=O(1)\qquad(n\ge0) \tag{1}
+\]
+if and only if \(q=1\) and there are positive integers \(a,b\) with \(r^a=s^b\).
+\leanitem{Greedy.Drift.classification}
+
+\lead{Corollary 2}
+For each integer \(L\ge5\), the greedy set in [1] with rules \((5L,5L)\) and \((3,-6,0,4)\) has maximum gap five and density \(40L/(100L-15)\). Its characteristic sequence is not automatic in any integer base \(r\ge2\). The example \(L=5\) has density \(40/97\).
+\leanitem{Greedy.Switch.every_base}
+
+The existence clause in Theorem 1 matters. For an integral multiplier and compatible bases, we exhibit one witness. No converse about every individual \(D\) is asserted.
+\newpage
+\section{Automatic outputs and interval sums}
+Take \(\Nat=\{0,1,2,\ldots\}\) and write \(d(n)=D(n+1)-D(n)\). A sequence is \(r\)-automatic if a deterministic finite automaton with output reads the digits of \(n\) in base \(r\), most significant first, and returns the term at \(n\). We allow leading zeros and give the empty word value zero. Thus the output set is finite and the increments are bounded.
+
+Choose a positive integer \(C\) so that, for all \(n\),
+\[
+  |d(n)|\le C,\qquad |qD(sn)-pD(n)|\le C. \tag{2}
+\]
+Finitely many exceptional terms in an asymptotic bound can be absorbed by enlarging \(C\). For \(t,x\ge0\) define the sum over the \(t\)-th block of length \(x\) by
+\[
+ B_t(x)=D((t+1)x)-D(tx)=\sum_{0\le j<x} d(tx+j).
+\]
+
+\lead{Lemma 3}
+If \(d\) is \(r\)-automatic, there is a map \(\kappa\) from \(\Nat\) to a finite set satisfying
+\[
+ \kappa(t)=\kappa(k)\quad\Longrightarrow\quad
+ B_t(r^m)=B_k(r^m)\quad(m\ge0). \tag{3}
+\]
+\begin{proof}
+For each input \(t\), choose one word for \(t\) and let \(\kappa(t)\) be the state reached after reading it. Append the same \(m\)-digit suffix of value \(j\) to the words chosen for \(t\) and \(k\). The resulting values are \(tr^m+j\) and \(kr^m+j\). Equal states give equal outputs for each \(0\le j<r^m\), so the two sums agree.
+\end{proof}
+\leanitem{Greedy.fixed_suffix, same_block, colored_of_output}
+
+\notehead{Stronger necessity statement}
+We work with (3) alone. It places no restriction on the order of the increments within blocks of equal color. For an unbounded \(D\) satisfying (2), we prove that (3) forces both \(q=1\) and a common power of \(r,s\). The two parts of the argument have different roles. If a common power exists, a nontrivial denominator forces repetition. If no common power exists, comparing different lengths forces boundedness for every multiplier in our range.
+
+All unnamed Lean references below are in \code{Greedy.Drift}. Its predicate \code{Law} contains (2), \(D(0)=0\), the coprimality condition and the parameter inequalities.
+\newpage
+\section{Estimates at nearby endpoints}
+Let \(E=(qs+1)C\). Since \(0\le y-s\floor{y/s}<s\), (2) gives
+\[
+  |qD(y)-pD(\floor{y/s})|\le E.
+\]
+\lead{Lemma 4}
+For nonnegative integers \(m,u,y,K\) with \(s^m u\le y\le s^m(u+K)\) we have
+\[
+  |q^mD(y)-p^mD(u)|
+    \le p^m KC+(p^m-q^m)E. \tag{4}
+\]
+\begin{proof}
+The case \(m=0\) follows by summing increments. At level \(m+1\) put \(v=\floor{y/s}\). This belongs to the corresponding level-\(m\) interval. Write
+\[
+ \begin{aligned}
+ q^{m+1}D(y)-p^{m+1}D(u)
+ &=q^m\big(qD(y)-pD(v)\big)\\
+ &\quad+p\big(q^mD(v)-p^m D(u)\big).
+ \end{aligned}
+\]
+Apply the rounded estimate and induction. The coefficient of \(E\) is at most \(q^m+p(p^m-q^m)\le p^{m+1}-q^{m+1}\), using \(p-q\ge1\).
+\end{proof}
+\leanitem{Law.lipschitz, Law.rounded, Law.near, Law.exact_scale}
+
+\lead{Two consequences}
+First take \(K=0\) in (4). For \(m\ge1\), subtract \(q^mD(u)\) and use \(p^m-q^m\ge1\) to obtain
+\[
+ |D(u)|\le q^m|D(s^m u)-D(u)|+(p^m-q^m)E. \tag{5}
+\]
+Second, \(D(n)=o(n)\). Indeed, set \(u=\floor{n/s^m}\), \(K=1\), and use \(|D(u)|\le Cu\). For fixed \(m\),
+\[
+ |D(n)|\le C\left(\frac{p}{qs}\right)^m n+
+                \left(\frac pq\right)^m(C+E).
+\]
+The coefficient of \(n\) can be made arbitrarily small. The formal proof uses \((p+m)p^m\le p(qs)^m\), by induction, to obtain for every positive integer \(A\) a constant \(B\ge0\) with
+\[
+ A|D(n)|\le n+B\quad(n\ge0). \tag{6}
+\]
+\leanitem{Law.control, spread, Law.beat, Law.sublinear}
+\newpage
+\section{Bases with a common power}
+Assume \(R=r^a=s^b\) for positive \(a,b\). We first isolate a consequence of bounded integer values.
+
+\lead{Lemma 5}
+Let \(Y\colon\Nat\to\Int\) be bounded. Suppose there are finitely many colors for \(t\), and the differences \(Y((t+1)R^n)-Y(tR^n)\) depend only on \(n\) and the color. Then for some \(i<j\),
+\[
+ Y(R^ix)=Y(R^jx)\qquad(x\ge0). \tag{7}
+\]
+\begin{proof}
+Record the difference for one representative of each used color at level \(n\). Only finitely many vectors are possible because each entry lies in a bounded integer interval. Equal vectors at two levels give equal differences for every \(t\). Sum from \(t=0\) to \(x-1\), using the common initial term \(Y(0)\).
+\end{proof}
+\leanitem{repeat_bounded}
+
+\lead{Proposition 6}
+If \(D\) is unbounded and (3) holds, then a common power forces \(q=1\).
+\begin{proof}
+Apply Lemma 5 to \(Y(x)=q^bD(Rx)-p^bD(x)\). This is bounded by (4), and its block differences are \(q^b B_t(R^{n+1})-p^b B_t(R^n)\). As both lengths are powers of \(r\), (3) supplies the required coloring.
+
+For \(i,j\) from (7), put \(V(x)=D(R^ix)-D(R^jx)\). Cancellation gives
+\[
+  q^b V(Rx)=p^b V(x),\qquad q^{bh}V(R^hx)=p^{bh}V(x).
+\]
+If \(q\ge2\), coprimality implies \(q^{bh}\mid V(x)\) for every \(h\). Hence \(V\) vanishes identically. With \(u=R^ix\) and \(m=b(j-i)\), (5) bounds \(|D(u)|\) uniformly in \(x\). Every integer is within \(R^i\) of such a multiple, so bounded increments force \(D\) to be bounded everywhere. This is a contradiction.
+\end{proof}
+\leanitem{residue_colored, integral_growth, residue_repeat, Law.no_repeat, Law.common}
+\newpage
+\section{Locating a ratio of powers}
+Suppose from now through Section 6 that \(r^a\ne s^b\) for all positive \(a,b\). The following elementary version of density of ratios is sufficient. It also fixes the direction of rounding.
+
+\lead{Lemma 7}
+If \(1\le k\le y\) are integers, there exist \(a,b\ge0\) such that
+\[
+ y s^b\le k r^a\le(y+1)s^b. \tag{8}
+\]
+\begin{proof}
+For \(i\ge0\), choose \(v_i\) so that \(s^{v_i}\le r^i<s^{v_i+1}\). Write \(z_i=r^i/s^{v_i}\). The integers \(\floor{y z_i}\) are between \(y\) and \(ys-1\). Two of them coincide, say at indices \(i<j\). Then \(|z_i-z_j|<1/y\) and \(z_i,z_j\ge1\). Consequently
+\[
+ U=\frac{z_j}{z_i}=\frac{r^{j-i}}{s^{v_j-v_i}},
+ \qquad U\ne1,\qquad
+ \max(U,U^{-1})\le\frac{y+1}{y}.
+\]
+Here \(v_j\ge v_i\). If the exponent difference is zero, \(U>1\) directly. Otherwise independence rules out equality.
+
+For \(U>1\), start from \(k\) and multiply by \(U\) until the first value at least \(y\). The last value is at most \(y+1\). For \(U<1\), start from \(kr^y\ge y+1\) and multiply by \(U\) until the first value at most \(y+1\). This value is at least \(y\). Both procedures end at a value of the form \(kr^a/s^b\) with nonnegative exponents.
+
+For termination, if \(0<A<B\) are integers, then \((A+m)A^m\le A B^m\) by induction. Thus \((B/A)^m\) eventually exceeds any prescribed constant. This also gives an integer proof after clearing denominators.
+\end{proof}
+\leanitem{bin, pick_close, close, overtake, cross, locate}
+
+The interval in (8) has width \(1/k\) after division by \(ks^b\). We will take \(k\) very large. No bound on \(a\) or \(b\) is needed, because estimate (4) remains uniform after normalization.
+\newpage
+\section{Comparing four endpoints}
+\lead{Lemma 8}
+Suppose \(t,k\) have the same color in (3), \(k,x\ge1\), and \(kx\le y\le kx+k\). Put \(W_t=4((2t+3)C+E)\). Then
+\[
+ \big|B_t(x)-\big(D(y+x)-D(y)\big)\big|\le W_t. \tag{9}
+\]
+\begin{proof}
+Since \(y\ge k\), take \(a,b\) as in (8) and put \(\alpha=r^a/s^b\). We have \(y\le k\alpha\le y+1\), whence \(x\le\alpha\le x+2\). In particular,
+\[
+ \begin{aligned}
+ 0&\le t\alpha-tx\le 2t,&
+ 0&\le(t+1)\alpha-(t+1)x\le2(t+1),\\
+ 0&\le k\alpha-y\le1,&
+ 0&\le(k+1)\alpha-(y+x)\le3.
+ \end{aligned} \tag{10}
+\]
+\intervalpic
+\noindent{\small\color{muted}The dark intervals have length \(x\). After division by \(s^b\) the two green intervals have length \(\alpha\). Shading shows the allowed offsets, schematically.}\par
+
+Multiply (10) by \(s^b\). Each endpoint now fits (4) with \(m=b\) and \(K=2t+3\). For the first endpoint, for example, this gives
+\[
+ |q^bD(tr^a)-p^bD(tx)|\le p^b((2t+3)C+E).
+\]
+Use the same estimate at the other three endpoints. Subtract the endpoint differences in the two rows. The terms with factor \(q^b\) cancel because \(B_t(r^a)=B_k(r^a)\). Dividing the remaining inequality by \(p^b\) proves (9).
+\end{proof}
+\leanitem{Near.times, Near.plus, aligned, Law.transfer}
+
+The important feature of \(W_t\) is that it depends on neither \(x\) nor \(k\). Thus a single pair of same-color indices in (3) can be used at many consecutive positions by changing \(a,b\) each time.
+\newpage
+\section{Averaging the translates}
+\lead{Proposition 9}
+For multiplicatively independent \(r,s\), conditions (2) and (3) imply that \(D\) is bounded.
+\begin{proof}
+There exists \(T\ge1\) such that every \(t\ge T\) has arbitrarily large indices \(k\) of its color. Indeed, discard the finitely many indices in all finite color classes. Fix such a \(t\) and any integer \(x\ge1\). Let \(k\ge x\) have the same color, and set \(N=\floor{k/x}\). Sum (9) over the \(N\) choices \(y=(k+j)x\), \(0\le j<N\). Each satisfies \(kx\le y\le kx+k\). The translated differences telescope, giving
+\[
+ \big|N B_t(x)-D((k+N)x)+D(kx)\big|\le N W_t. \tag{11}
+\]
+We claim that for all sufficiently large \(k\),
+\[
+ |D((k+N)x)-D(kx)|<N.
+\]
+To see this directly, choose \(A=10x^2\) in (6) and take \(k>2B\). The left hand side multiplied by \(A\) is at most \((2k+N)x+2B\). As \(k<(N+1)x\le2Nx\), this is less than \(3kx+Nx\le7Nx^2<AN\). Thus (11) gives \(|B_t(x)|<W_t+1\). Both sides are integers, so
+\[
+ |B_t(x)|\le W_t\qquad(t\ge T,\ x\ge1). \tag{12}
+\]
+Sum over \(T\le t<sT\). This bounds \(|D(sTx)-D(Tx)|\) uniformly in \(x\). Inequality (5) with \(m=1\) bounds \(D\) on all multiples of \(T\). The increment bound in (2) extends this to every argument.
+\end{proof}
+\leanitem{recurrent, Sublinear.small_average, accumulate, small_value, Law.independent}
+
+Combining Propositions 6 and 9 with Lemma 3 proves necessity in Theorem 1. In particular, if \(q\ge2\), the increments of any such unbounded \(D\) are nonautomatic in every integer base.
+\leanitem{Law.no_colors, Law.no_output, Law.rigidity}
+\newpage
+\section{Realizing each allowed pair of bases}
+Suppose \(q=1\), \(1<p<s\), and \(r^a=s^b\) with \(a,b\ge1\). Let \(g(n)\) equal one when every base-\(s\) digit of \(n\) lies in \(\{0,\ldots,p-1\}\), and zero otherwise. Set
+\[
+  D(n)=\sum_{0\le j<n}g(j).
+\]
+Each accepted prefix contributes exactly \(p\) accepted extensions of length one. Thus \(D(sn)=pD(n)\) and \(D(s^j)=p^j\), since \(g(0)=1\). The increments are \(g(n)\) and the function is unbounded.
+\leanitem{Digits.append, Digits.total, Digits.dilation, Digits.powers, Digits.large}
+
+\lead{Reading in base \(r\)}
+For the prefix of value \(n\), keep the finite Boolean table
+\[
+ T_n(j,z)=g(r^j n+z),\qquad 0\le j<a,\quad 0\le z<r^j .
+\]
+Its first entry gives the output \(g(n)\). Appending a digit \(d<r\) changes the entry \((j,z)\) to \(g(r^{j+1}n+r^jd+z)\). When \(j+1<a\), this is an entry of the old table. At \(j+1=a\), put \(u=r^jd+z<s^b\). Then
+\[
+ g(r^a n+u)=g(s^b n+u)=g(n)g(u).
+\]
+This splits the last \(b\) base-\(s\) digits from the rest. Therefore the next table depends only on the current table and digit. Starting at \(T_0\) gives an automaton, proving sufficiency in Theorem 1. \(\square\)
+\leanitem{Digits.split, Digits.row, Digits.follow, Digits.automatic, classification}
+
+\notehead{A binary example}
+For \(s=4,\ p=2,\ r=2\), each pair of binary digits must have first digit zero when grouped from the right, padding on the left when necessary. Below \(4^8\) exactly \(2^8\) numbers qualify. The two rows of the table handle the two possible alignments.
+\newpage
+\section{The size of the largest partial sums}
+The same endpoint estimate describes the growth of the partial sums without assuming anything about automaticity.
+
+\lead{Proposition 10}
+Let \(D\) be unbounded, \(D(0)=0\), and assume (2). There are integers \(K,B>0\) such that for every integer \(m\ge0\),
+\[
+ p^m\le q^m|D(Ks^m)|
+ \le q^m\max_{0\le n\le Ks^m}|D(n)|\le Bp^m. \tag{13}
+\]
+Consequently, for \(\beta=\log_s(p/q)\in(0,1)\),
+\[
+  \max_{0\le n\le X}|D(n)|=\Theta(X^\beta). \tag{14}
+\]
+\begin{proof}
+Choose \(K\) with \(|D(K)|\ge E+1\). Inequality (4) at the exact multiple \(Ks^m\), using zero endpoint error, gives
+\[
+ q^m|D(Ks^m)|\ge p^m|D(K)|-(p^m-q^m)E\ge p^m.
+\]
+For all \(n\le Ks^m\), use (4) with \(u=0\) and interval parameter \(K\). The right side is at most \(p^m(KC+E)\). This proves (13) with \(B=KC+E\).
+
+For \(X\ge K\), take the unique \(m\) with \(Ks^m\le X<Ks^{m+1}\). Monotonicity of the prefix maximum and (13) give
+\[
+ \left(\frac{X}{Ks}\right)^\beta
+ \le \left(\frac pq\right)^m
+ \le \max_{0\le n\le X}|D(n)|
+ \le B\left(\frac pq\right)^{m+1}
+ \le B\left(\frac{sX}{K}\right)^\beta .
+\]
+This proves (14).
+\end{proof}
+\leanitem{Law.upper, Law.lower, Law.peaks}
+
+The Lean statement is the integer estimate (13). The lower bound applies along a specific geometric progression. Small values at intermediate arguments are compatible with (13).
+\newpage
+\section{A simultaneous greedy sequence}
+Fix \(L\ge5\) and write \(s=10L\). Take the sequence \(a_0=1<a_1<\cdots\) for \((5L,5L)\) and \((3,-6,0,4)\) from [1], following [2, Definition 1.2]. A candidate must avoid all completed rule values. Its own trial values may coincide with neither itself nor earlier selected terms. Each rule applies when its own window becomes available, and the least permissible candidate is chosen.
+
+Write \(g_i=a_{i+1}-a_i\), \(M_i=5L(a_i+a_{i+1})\), and define
+\[
+ \begin{aligned}
+ A(n)&=\#\{i:a_i<n\}, & Q&=100L-15,\\
+ D(n)&=Q A(n)-40Ln, & H_i&=(20L-3)i-4L(a_i+a_{i+1}).
+ \end{aligned}
+\]
+Here \(Q\) is the denominator before reducing the density fraction. We use three facts proved in [1]. The maximum gap is five, \(H_i\) is unbounded above, and for each \(i\) there is an index \(J_i\) with
+\[
+ a_{J_i}=M_i+1,\qquad
+ 2H_{J_i}-3H_i=
+ \begin{cases}
+  56L-12 & i\equiv0\pmod2,\\
+  20L-9 & i\equiv1\pmod2.
+ \end{cases} \tag{15}
+\]
+\leanitem{Greedy.Switch.sharp_gap, event, recurrence, unbounded}
+
+\lead{Lemma 11}
+The function \(D\) is unbounded. For every index \(i\) and integer \(n\ge0\),
+\[
+ D(a_i)=5H_i+20L g_i,\qquad
+ |D(n)-5H_i|\le100L\big(|n-a_i|+1\big). \tag{16}
+\]
+\begin{proof}
+At \(n=a_i\) exactly \(i\) earlier terms are counted, so expansion gives the identity. Its second term is positive and at most \(100L\). At a selected \(n\) the increment of \(D\) is \(60L-15\), and at an omitted \(n\) it is \(-40L\). Summing the increments proves the inequality, and unboundedness follows from the identity.
+\end{proof}
+\leanitem{Greedy.Switch.before, hit, miss, travel, at_term, large_disc, near_term}
+
+The strict inequality in \(A(n)\) makes the increment at \(n\) test membership of \(n\) itself.
+\newpage
+\section{No automatic base and a rational density}
+\begin{proof}[Proof of Corollary 2]
+For \(n\ge1\), choose \(i\) with \(a_i\le n<a_{i+1}\). The mark \(M_i\) is \(s\) times the midpoint of these two terms. Hence
+\[
+  |n-a_i|\le5,\qquad |sn-a_{J_i}|\le25L+1.
+\]
+Apply (16) at these two arguments and use the correction bound in (15). This gives
+\[
+ \begin{aligned}
+ |2D(sn)-3D(n)|
+ &\le 2|D(sn)-5H_{J_i}|+3|D(n)-5H_i|\\
+ &\quad+5|2H_{J_i}-3H_i|\\
+ &\le 200L(25L+2)+1800L+280L\\
+ &\le 6000L^2 .
+ \end{aligned} \tag{17}
+\]
+The inequality is immediate at \(n=0\). Thus (2) holds with \(p=3,q=2\). If membership were automatic in any integer base, labeling its accepting and rejecting states by the two increments in Lemma 11 would yield automatic first differences. Theorem 1 excludes this because \(q=2\).
+
+Finally, (6) implies \(D(n)=o(n)\), so \(A(n)/n\to40L/Q\). Counting up to and including \(n\) changes the count by at most one. The gap claim is from [1].
+\end{proof}
+\leanitem{Greedy.Switch.child_distance, scale_disc, law, no_base, density, every_base}
+
+Proposition 10 also yields \(\max_{n\le X}|D(n)|=\Theta(X^{\log_s(3/2)})\). Thus the density is rational even though the error is unbounded. The table gives exact computations for \(L=5\), \(Q=485\).
+\leanitem{Greedy.Switch.sharp_order}
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(X\)&\(A(X)\)& \(D(X)\)&\(\max_{n\le X}|D(n)|\)&First index\\
+\midrule
+100&43&855&1510&7\\
+1\,000&417&2245&3325&432\\
+10\,000&4130&3050&4255&9007\\
+100\,000&41245&3825&6070&21557\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\section{Context and verification}
+The greedy problem comes from Thanh [2, Conjecture 7.9]. Manuscript [1] rules out the base \(s\) specified in the conjecture. Its exact description of the greedy sequence supplies (15). Here a summatory relation rules out every integer base.
+
+Cobham's theorem [3] treats recognition of a single set in different bases. In Theorem 1 only the increments in base \(r\) are assumed automatic. The role of \(s\) is an approximate relation on the sums. Heuberger and Krenn [4] analyze summatory functions of regular sequences using linear representations and periodic fluctuations. See also the survey [5] on proofs of nonautomaticity. Our proof uses finite vectors of block sums, integer divisibility, and uniform endpoint bounds.
+
+Zhan [6] studies the Fibonacci counting fluctuations of another greedy sequence. Here the nonintegral rational multiplier \(3/2\) gives an elementary obstruction. Neither the sharp exponent for that earlier example nor a general theory of regular sequences is needed.
+
+\notehead{Reproduction}
+From the project root, run the following command to check the Lean proofs.
+\begin{quote}\small
+\code{lake -f Proofs.lean build FollowUp.DriftResult}
+\end{quote}
+The formal statements include the integer bounds (6), (13), (17), the classification, and the greedy application. The numerical table is supplementary. The full statement of the rational law is in \code{FollowUp/DriftLaw.lean}.
+\notehead{References}
+\refitem{1}{\emph{Bounded gaps without base-\(s\) automaticity}. Companion manuscript 21, 29 December 2026.}
+\refitem{2}{\voltwo}
+\refitem{3}{A. Cobham. \href{https://research.ibm.com/publications/on-the-base-dependence-of-sets-of-numbers-recognizable-by-finite-automata}{On the base-dependence of sets of numbers recognizable by finite automata}. \emph{Math. Systems Theory} 3 (1969), 186--192.}
+\refitem{4}{C. Heuberger and D. Krenn. \href{https://arxiv.org/abs/1810.13178}{Asymptotic analysis of regular sequences}. arXiv:1810.13178.}
+\refitem{5}{J.-P. Allouche, J. Shallit and R. Yassawi. \href{https://arxiv.org/abs/2104.13072}{How to prove that a sequence is not automatic}. 2021.}
+\refitem{6}{F. Zhan. \href{https://github.com/fstyou/oeis-a403651-proof}{Fibonacci counts and sharp discrepancy for OEIS A403651}. Lean formalization, 2026.}
+\end{document}

@@ -1,0 +1,381 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\cutplot}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[muted!65,line width=.55pt] (-.3,0)--(12.5,0);
+\draw[rust,dashed] (5.7,-.47)--(5.7,1.03);
+\foreach \a/\b in {.3/{n-\alpha-\beta},3.65/{n-\alpha},7.99/{n+R},11.8/{n+R+J}}{
+  \fill[accent] (\a,0) circle(.079);
+  \node[below,ink] at (\a,-.045) {\(\b\)};}
+\node[rust,below] at (5.7,-.47) {\(n\)};
+\foreach \a/\b/\c in {.3/3.65/{\beta},3.65/5.7/{\alpha},5.7/7.99/{R},7.99/11.8/{J}}{
+  \draw[accent,thin,{Stealth[length=1.45mm]}-{Stealth[length=1.45mm]}]
+    (\a+.055,.52)--(\b-.055,.52) node[midway,above] {\(\c\)};}
+\end{tikzpicture}
+\end{center}}
+\newcommand{\bitat}[2]{[#1]_{#2}}
+\newcommand{\taker}{\varepsilon}
+\newcommand{\terntable}{\mathcal T}
+\newcommand{\graphset}{\mathcal E}
+\newcommand{\allow}{\mathcal B}
+\newcommand{\pairplot}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \a/\u/\n in {2.15/u/n,8.95/v/{n+1}}{
+ \node[ink] at (\a,1.40) {\(\u=q(\n)\)};
+ \foreach \d/\j in {-2.05/0,0/1,2.05/2}{
+  \draw[light,thick] (\a,1.09)--(\a+\d,.31);
+  \node[accent] at (\a+\d,0) {\(T_{\j}\u\)};}
+ \draw[accent,line width=.85pt] (\a-2.05,-.31)--(\a-2.05,-.48)--(\a+2.05,-.48)--(\a+2.05,-.31);
+ \draw[accent,line width=.85pt] (\a,-.48)--(\a,-.31);}
+\draw[rust,line width=1.1pt] (4.20,-.58)--(4.20,-.84)--(6.90,-.84)--(6.90,-.58);
+\node[rust] at (5.55,-1.19) {\((T_2u,T_0v)\)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 16}
+\newcommand{\running}{Nine ternary sequences}
+\hypersetup{pdftitle={Nine ternary greedy sequences},pdflang={en}}
+\linespread{1.15}
+\begin{document}
+\setlength{\parskip}{4pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont Nine ternary greedy sequences\par}
+\vspace{3pt}\noindent{\large\color{accent}Sharp gaps, minimal automata and nonperiodicity\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+
+\lead{Abstract}
+We prove Conjecture 7.10 of Hoàng Xuân Thanh [1]. Each of nine pairs of linear avoidance rules gives an infinite 3-automatic set. We determine the largest gap and the minimum size of a deterministic membership automaton in each case. Neither membership nor the gaps are ultimately periodic. The proof checks a finite list of states and adjacent pairs in Lean. It needs no hypothesis that a simulation has reached every possible configuration.
+
+\section{Main result}
+For a positive rule \(P\) of sum three and a signed rule \(Q\) of sum one, choose the least possible next term subject to both rules of Section 2. Put \(A(n)=1\) when \(n\) is selected and \(A(n)=0\) otherwise. In particular \(A(0)=0\).
+
+\lead{Theorem 1}
+Each row gives a unique infinite sequence. Its maximum gap is \(G\). The minimum number of states of a complete deterministic automaton for \(A\) in base three is \(m\). Digits are read most significant first, with leading zeros allowed and the empty word representing zero.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c@{\qquad}r@{\qquad}r}
+i&P&Q&G&m\\\hline
+1&(1,2)&(-2,3)&6&485\\
+2&(2,1)&(4,-3)&17&1414\\
+3&(2,1)&(3,-4,2)&5&147\\
+4&(2,1)&(-1,1,1)&5&782\\
+5&(1,2)&(2,-4,3)&6&518\\
+6&(2,1)&(2,-4,3)&6&510\\
+7&(2,1)&(1,2,-2)&11&1948\\
+8&(2,1)&(2,0,-1)&8&2445\\
+9&(1,1,1)&(3,-2)&8&1515
+\end{array}
+\]
+\lead{Theorem 2}
+For every row, neither \(A\) nor the sequence of successive gaps is ultimately periodic.
+\leanitem{Greedy.Ternary.complete}
+\leanitem{Greedy.Ternary.aperiodic}
+\newpage
+\section{The greedy law and its three tests}
+The first term is \(a_0=1\). Suppose \(a_0<\cdots<a_{n-1}\) have been chosen. Test the integers \(y>a_{n-1}\) in order. For each \(E=(e_0,\ldots,e_\ell)\) in \(\{P,Q\}\) with \(\ell\le n\), use the trial value
+\[
+V_E(y)=\sum_{j<\ell}e_j a_{n-\ell+j}+e_\ell y .
+\]
+Reject \(y\) if any of the following holds for that rule [1, Definition 1.2].
+\begin{enumerate}[label=\textnormal{(R\arabic*)},leftmargin=3.1em]
+\item Some earlier complete window gives \(y=\sum_{j=0}^{\ell} e_j a_{k+j}\) with \(k+\ell<n\).
+\item The trial returns its own input, \(V_E(y)=y\).
+\item The trial returns an earlier term, \(V_E(y)=a_i\) for some \(i<n\).
+\end{enumerate}
+The next term is the first survivor. Each rule becomes active separately. Windows always consist of consecutive selected terms, even when the integers they represent are far apart.
+
+\lead{Example}
+In row 3, after \(1,2\) the signed trial is \(2y-5\). At \(y=3\) it returns \(1\), so (R3) applies. The positive window \(2\cdot1+2=4\) excludes \(4\) by (R1). At \(5\) the signed trial equals \(5\), triggering (R2). The next term is \(6\), whose signed window now excludes \(7\). The sequence begins
+\[
+  1,2,6,8,9,11,12,14,15,17,18,22,27,31,32,\ldots .
+\]
+
+\lead{Scope}
+Thanh gave a local test for a proposed automaton and verified 29 pairs [1, Theorems 6.4 and 6.6]. For the other nine, simulations through \(2^{26}\) gave the gap values in Theorem 1. The first four had incomplete learned transitions. For the last five, even the observed windows of radius \(192\) did not close. We answer Question 8 of his Section 12.1. The general implication proposed in Conjecture 7.9 remains outside our result.
+\leanitem{Greedy.Ternary.parameters}
+
+\lead{Logic of the proof}
+Sections 3–6 prove a sufficient finite test beginning with an arbitrary proposed indicator. Section 7 verifies nine instances. Sections 8 and 9 explain the search and an independent check. Sections 10 and 11 establish sharp state counts and nonperiodicity. A reader checking only the conjecture can go directly from Section 7 to the reproduction instructions.
+\newpage
+\section{A cut at one third of the candidate}
+Consider any proposed infinite set of positive integers starting at 1. We first translate admissibility into equations on its indicator. Write \(y=3n+j>0\) with \(0\le j<3\). Both (R2) and (R3) are impossible for \(P\), since its trial is strictly greater than \(y\). A completed \(P\)-window has value greater than its last term, so every window of value \(y\) is already complete at \(y\).
+
+\lead{Lemma 3}
+A window with positive coefficients summing to three can have value \(3n+j\) only if its first term is at most \(n\) and its last term exceeds \(n\).
+
+Indeed, for first and last terms \(u<v\), the value is strictly between \(3u\) and \(3v\). If \(n=0\), no such window exists. Otherwise denote the four nearest terms, when present, as follows.
+\cutplot
+
+Here \(\alpha\ge0\) is zero exactly when \(n\) is selected. Write \(\beta=0\) if there is no second term on the left. The positive distances on the right are \(R\) to the next term and \(J\) from there to the following term. Let \(C(n,j)\) be false at \(n=0\). Elsewhere define it by the corresponding line below.
+\[
+\begin{array}{c|l}
+ P & C(n,j)\\ \hline
+ (1,2) & j+\alpha=2R\\
+ (2,1) & j+2\alpha=R\\
+ (1,1,1)& j+\alpha=2R+J\quad\lor\quad
+             (\beta>0\ \land\ j+2\alpha+\beta=R)
+\end{array}\tag{1}
+\]
+For the two-term rules the only possible window is the adjacent pair across the cut. A triple can use either two terms on the right or two on the left. Substitution gives (1), with both directions valid. We do not assume a gap bound in this reduction.
+
+\lead{Both triple tests occur}
+Row 9 starts \(1,2,3,5,8,9,14,\ldots\). To exclude \(22=3\cdot7+1\), the triple \(5,8,9\) gives \(\alpha=2,\ R=1,\ J=1\), so \(1+2=2+1\). To exclude \(31=3\cdot10+1\), the triple \(8,9,14\) gives \(\alpha=\beta=1,\ R=4\), so \(1+2+1=4\). The first computation uses two terms on the right, the second uses two on the left.
+\leanitem{Greedy.Ternary.Trace.cross_eq}
+\leanitem{Greedy.Ternary.Trace.positive}
+\newpage
+\newcommand{\othercase}{otherwise}
+\section{Reading the signed rule from a finite record}
+Write \(Q=(d,1-d)\) for a pair and put \(c=0\) in this case. For a triple write \(Q=(c,d-c,1-d)\), so \(c\ne0\). At the instant just before \(y\), let \(h\) be the distance to the last selected term strictly below \(y\), or zero if none exists. Let \(g\) be the preceding gap, zero if absent. The signed rule is active if
+\[
+         h>0\quad\land\quad(c=0\ \lor\ g>0).
+\]
+With \(D=dh+cg\), direct substitution gives
+\[
+  V_Q(y)=y-D.\tag{2}
+\]
+For example, the triple uses \(y-h-g,y-h,y\). The sign of \(D\) determines the direction of every lookup. If \(D=0\), (R2) rejects the candidate. If \(D>0\), (R3) asks whether \(y-D\) has been selected. If \(D<0\) and \(y\) is selected, the new complete window excludes a future integer by (R1).
+
+\lead{Two bit strings}
+Write \(\bitat{v}{i}=\floor{v/2^i}\bmod 2\). At \(y\) let \(H\) store the \(w\) most recent membership bits, bit zero standing for \(y-1\). Let \(F\) mark future exclusions from previously completed signed windows, bit zero standing for \(y\). Require \(D\le w\) whenever the rule is active. The rejection flag is
+\[
+ L(y)=[\bitat{F}{0}=1]\ \lor\
+ \bigl[\mathsf{active}\ \land\
+ (D=0\ \lor\ (D>0\land\bitat{H}{D-1}=1))\bigr].\tag{3}
+\]
+No bit at a negative index is read. The next record, marked by primes, is constrained by \(w'\le w+1\), and with \(\varepsilon=A(y)\) it satisfies
+\[
+\begin{aligned}
+ H'&=(2H+\varepsilon)\bmod 2^{w'},\\
+ F'&=\floor{F/2}\ \mathbin{\mathrm{OR}}\
+ \begin{cases}
+  2^{-D-1}&\varepsilon=1,\ \mathsf{active},\ D<0,\\
+  0&\text{\othercase}.
+ \end{cases}
+\end{aligned}\tag{4}
+\]
+The operation OR is bitwise. It allows multiple windows to exclude the same integer without carries into the next position.
+\leanitem{Greedy.Ternary.Trace.trial_signed}
+
+\lead{An example of the shift}
+In row 3 the prefix sums are \(c=3,d=-1\). At \(y=6\), the two previous terms are \(1,2\), so \(h=4,g=1,D=-1\). Selecting \(6\) sets bit zero of the next mask. The new window has value \(3-8+12=7\), which is precisely the next rejected candidate.
+\newpage
+\section{Why the stored information is exact}
+We now start from an arbitrary stream of records
+\[
+       s_y=(\varepsilon,h,g,R,J,H,F,w)_y .
+\]
+All entries are nonnegative integers and \(\varepsilon\) is a bit. At zero require \(\varepsilon=h=g=H=F=0\) and \(R=1\). Everywhere require \(h\le G\), \(1\le R\le G\), (4) and its width constraints. Between neighbors impose
+\[
+\begin{array}{ll}
+ h'=\begin{cases}1&\varepsilon=1\\0&\varepsilon=h=0\\h+1&\varepsilon=0,\ h>0,\end{cases}
+ & R=\begin{cases}1&\varepsilon'=1\\1+R'&\varepsilon'=0,\end{cases}\\[6pt]
+ g'=\begin{cases}h&\varepsilon=1\\g&\varepsilon=0,\end{cases}
+ & J=\begin{cases}R'&\varepsilon'=1\\J'&\varepsilon'=0.\end{cases}
+\end{array}\tag{5}
+\]
+The \(g\) equation is needed if either rule has three terms. The \(J\) equation is needed only if \(P\) has three. Unused fields are ignored.
+
+\lead{Lemma 4}
+These constraints give the intended meanings to all the fields used in (1) and (3). In particular the selected integers start at 1, continue indefinitely and have gaps at most \(G\).
+
+\lead{Proof}
+Until the next selected integer, \(R\) decreases by one at each step. Positivity forces selection exactly \(R\) steps ahead, and (5) then identifies \(J\). Forward induction identifies \(h,g\). At the cut of Section 3, \(\alpha=0\) and \(\beta=h\) if selected, and \(\alpha=h,\beta=g\) otherwise.
+
+Induct on \(y\) in (4). At index \(i<w\), \(H\) holds the bit at \(y-1-i\), taking all negative positions as zero. The inequality \(w'\le w+1\) ensures that each copied bit was present. Bit \(i\) of \(F\) is one exactly when an earlier signed window had value \(y+i\). The shift retains all old hits, and the new contribution has index \(-D-1\) at \(y+1\). Equation (2) proves (3) for every active trial. Before activation there is no completed signed window either.\hfill\(\square\)
+\leanitem{Greedy.Ternary.Trace.signed}
+\newpage
+\section{A finite certificate for an infinite run}
+A finite state set \(U\) has a root \(0\), transitions \(T_0,T_1,T_2\) and a record \(s(u)\) on each state. Require \(T_0(0)=0\). Thus \(q(0)=0\) and \(q(3n+j)=T_j(q(n))\) define states for all integers \(n\ge0\). Write \(s_n=s(q(n))\).
+
+\lead{Certificate conditions}
+The initial record and each individual record satisfy Section 5. All transitions stay in \(U\). Every nonzero state index has an incoming transition from a smaller index. At least one state has \(\varepsilon=1,\ R=G\). In addition we check two kinds of equations.
+
+\begin{enumerate}
+\item For each state, compare its record with each child using (1) and (3). For \(y=3n+j\) require
+\[
+         \varepsilon_y=1\quad\Longleftrightarrow\quad
+              \neg C(n,j)\ \land\ \neg L(y).\tag{6}
+\]
+Skip this test only for \(j=0\) and a parent with \(\varepsilon=h=0\). By Lemma 4 this happens along the run only at \(n=0\).
+\item A finite list \(\graphset\subseteq U^2\) contains \((T_0u,T_1u)\) and \((T_1u,T_2u)\) for every \(u\). For each pair \((u,v)\) on the list, verify all neighbor equations (4), (5), the width constraint and
+\[
+                  (T_2u,T_0v)\in\graphset.\tag{7}
+\]
+\end{enumerate}
+\pairplot
+
+\lead{Proposition 5}
+Such a certificate proves the existence and automaticity in Theorem 1 and proves that the maximum gap is exactly \(G\).
+
+\lead{Proof}
+Every pair \(q(n),q(n+1)\) is listed. The first two residues modulo three give siblings. For \(n=3k+2\), use induction at \(k\) and (7). Lemma 4 now applies everywhere. At each positive integer, (6) says exactly that the integer survives both rules on the strictly earlier history. Thus between any two successive selected integers all intervening choices fail. This proves minimality of every choice and uniqueness by induction. The predecessor indices prove every state reachable, so the gap witness is genuine. Reading the digits computes \(q(n)\).\hfill\(\square\)
+\leanitem{Greedy.Ternary.Machine.Valid.resolves}
+\newpage
+\section{The nine finite verifications}
+The accompanying modules \code{NineData/T1.lean} through \code{T9.lean} supply the certificates. Their inputs are finite lists packed as integers. The columns below give the number of labelled states, the number of ordered pairs, the largest history width, and the endpoints of the first gap of size \(G\).
+\[
+\begin{array}{c|r@{\quad}r@{\quad}r|r@{\quad}r}
+i&\abs{U}&\abs{\graphset}&\max w& a_k &a_{k+1}\\\hline
+1&917&1030&0&13797&13803\\
+2&5322&5665&68&1638&1655\\
+3&368&420&14&22&27\\
+4&1122&1297&0&2880&2885\\
+5&852&966&10&69&75\\
+6&738&839&10&863&869\\
+7&4558&5062&34&37310&37321\\
+8&4866&5482&24&283107&283115\\
+9&2770&3102&24&16698&16706
+\end{array}
+\]
+\lead{Proof of the gap and automaticity claims}
+For each of the \(21\,513\) states the proof checks the range of each child index, the predecessor pointer, (6) and indices of the two internal pairs. For each of the \(23\,863\) pairs it checks both endpoint indices, the neighbor conditions and an index witnessing (7). In each membership check the indicated pair must equal the required pair in both coordinates. The initial record, initial transition and one attaining state per row are checked separately.
+
+These are closed propositions decided by Lean kernel reduction on intervals with at most \(256\) records. Joining the intervals gives the hypotheses of Proposition 5, which proves all claims of Theorem 1 except the exact state counts. The numbers suggested by the simulations in [1] are therefore sharp on the infinite sequences.\hfill\(\square\)
+
+\lead{Separate numerical check}
+The last two columns give additional information. Breadth first search from the root, trying digits in increasing order, gives the least input for each state. We minimize over attaining states. A literal simulation for \(1\le y<300\,000\) agrees in every row. The formal theorem asserts attainment and does not require these first positions.
+\leanitem{Greedy.Ternary.conjecture_7_10}
+\newpage
+\section{Finding the automata by compressed expansion}
+This section explains how the candidates were found. The search assumes trial gap caps. Proposition 5 checks its proposed output without these assumptions.
+
+\lead{Expansion}
+Take \(W=3^4=81\). Represent a bit string of length \(3^t W\) by a ternary tree, storing identical subtrees only once. At a leaf retain \(W\) bits. At a branch retain three child indices. The computation also stores the first and last \(H_0=(\abs{P}-1)G\) bits at each node, where \(\abs{P}\) is the window length.
+
+The parent bits and these two margins determine the positive exclusions in an output three times as long. Traverse the output left to right by (2)–(4), keeping the full width \(G(\max(c,0)+\max(d,0))\). Cache the new node and the exit record using the input node, its two external margins and the entering signed record as key. At a branch the exit record for one child becomes the entering record for the next.
+
+Initialize two leaves by direct simulation. After every expansion retain an additional leaf to the right of the prefix. Its new value needs only the first \(W\) output bits from the old additional leaf. Since \(W/3+H_0\le W\), no unknown right margin enters this short computation. The search used a compressed prefix of length \(3^{50}\).
+
+\lead{Inferring a transition}
+Let \(B_t(n)\) be the block on \([3^tWn,3^tW(n+1))\). A candidate state is a tuple of node identifiers for \(B_0(n),\ldots,B_{k-1}(n)\). Splitting \(B_{t+1}(n)\) into three gives the blocks \(B_t(3n+j)\). Traverse \(k+1\) tree levels in parallel, identifying duplicate tuples. Require that equal first \(k\) entries always give equal successor triples and that every target is present.
+
+To output single bits, retain the offset \(v<W\) as well. Digit \(j\) uses block transition \(\floor{(3v+j)/W}\) and offset \((3v+j)\bmod W\). Refine the output partition by the three successor classes until stable. This supplies a small machine for the next stage.
+
+\lead{Size of the search}
+Let \(C\) count distinct block states at the chosen depth and \(U_0\) count distinct stored tree nodes, leaves included, across all stages of the search for a single row. The largest such computation stores fewer than \(70\,000\) nodes.
+{\small
+\[
+\begin{array}{c|rrrrrrrrr}
+i&1&2&3&4&5&6&7&8&9\\\hline
+ C&378&927&111&674&405&413&1415&1807&1037\\
+ U_0&15268&35364&4599&26920&16647&16961&54105&69486&40864
+\end{array}
+\]}
+These counts omit cached evaluations, windows and working space. They measure sharing of repeated subtrees only.
+\newpage
+\section{Labelling states and checking windows}
+To label the small machine, form windows of consecutive states around \(n\), padded by a distinct zero-output state for negative positions. Expand each state to its three successors, then take the corresponding centered subwindow at \(3n+j\). Starting at zero, this closes a finite set of windows. Read the record at each center, refine by the three transitions, then project to the resulting classes. Generate the edge list by closing the internal pairs under (7).
+
+The history width can be reduced. Put \(K=G(\max(c,0)+\max(d,0))\). Looking ahead in the proposed machine, choose
+\[
+ w_y=\max\bigl(\{0\}\cup
+    \{D_{y+j}-j:0\le j<K,\ Q\text{ active at }y+j\}\bigr).\tag{8}
+\]
+Only an old bit still needed by a later test must be kept. The term \(j=0\) protects a current read. Dropping it and shifting the other offsets gives \(w_{y+1}\le w_y+1\), because a new term with old offset \(K\) contributes at most zero before shifting. The certificate directly checks these two inequalities.
+
+\lead{Independent check}
+We also apply (R1)–(R3) directly to windows of the unlabelled membership machine. With \(q=\abs{Q}\), a sufficient lookback at the child scale is
+\[
+ L=G\max\bigl\{\max(c,0)+\max(d,0),\,q-1,\,
+        \max(1-d,0)+\ind{q=3}\max(1-c,0)\bigr\}.
+\]
+The three entries cover the trial lookup, the preceding terms, and the oldest point of a previous signed window hitting the candidate. In the triple case the latter distance is \((1-d)h+(1-c)g\) with \(h,g\) the two gaps in that window.
+
+Take \(\max(H_0,\lceil L/3\rceil)\) parent sites on the left and \(H_0\) on the right. The check first enforces the gap cap on the proposed output. The numbers of distinct contexts and the block depths in Section 8 are
+\[
+\begin{array}{c|rrrrrrrrr}
+i&1&2&3&4&5&6&7&8&9\\\hline
+ k&5&7&4&5&5&7&5&8&8\\
+ N&2234&17209&760&3252&2368&2067&18296&17999&15813
+\end{array}
+\]
+There are \(79\,998\) contexts in total. At the left boundary the padding state maps to itself on each digit and is distinct from the state at zero. This prevents the missing negative indices from being interpreted as ordinary earlier terms.
+\newpage
+\section{Exact state counts with 23-bit residues}
+Let \(V\) be a proposed smaller state set with output \(o\), transitions \(t_j\) and a projection \(\pi:U\to V\). For every state \(u\) in the large table we check
+\[
+       o(\pi u)=\varepsilon(u),\qquad
+       t_j(\pi u)=\pi(T_j u)\quad(0\le j<3).\tag{9}
+\]
+A representative of each small state verifies surjectivity. By (9) the machine starting at \(\pi(0)\) reads \(A\) correctly and every small state is reachable. This proves the upper bound \(m=\abs V\).
+
+\lead{Lemma 6}
+Suppose the states have pairwise distinct labels \(z(v)\in[0,2^w)\) satisfying
+\[
+ z(v)\equiv o(v)+2\bigl(z(t_0v)+11z(t_1v)+31z(t_2v)\bigr)
+                \pmod {2^w},\tag{10}
+\]
+then every deterministic recognizer of the same words has at least \(\abs V\) states.
+
+\lead{Proof}
+Consider two words reaching a common state of any other correct recognizer. They give the same output, even after appending any common suffix. We claim their states in \(V\) have congruent labels modulo \(2^k\) for \(0\le k\le w\). The base \(k=0\) is immediate. For the step, append each of the three digits separately. Apply the induction hypothesis to those three pairs. The child differences are divisible by \(2^k\), so (10) gives the claim at \(k+1\). At \(k=w\) the labels agree and hence so do the states in \(V\). One word reaching each state of \(V\) must therefore reach a different state in any correct recognizer.\hfill\(\square\)
+
+\lead{Application}
+Starting at zero, apply the right side of (10) simultaneously, reducing modulo \(2^k\) in round \(k\). Sorting by the labels after 23 rounds makes distinctness a list of adjacent strict inequalities. There is no general assertion that these weights separate all machines. For our nine tables the kernel verifies (9), (10) with \(w=23\), all representatives and the ordering. This completes Theorem 1.
+\leanitem{Greedy.Ternary.Residues.congruent}
+\leanitem{Greedy.Ternary.exact_sizes}
+
+\lead{One record}
+In row 3 the initial state has index \(92\) in the smaller table, output zero and children \(92,61,81\). Its equation is
+\[
+ 5\,435\,532\equiv 2(5\,435\,532+11\cdot3\,949\,905+
+                            31\cdot4\,869\,857)\pmod{2^{23}} .
+\]
+\newpage
+\section{Two equal distances and no eventual period}
+Write \(K(n)=\pi(q(n))\) for the small state reached at \(n\). We use the following sufficient condition for nonperiodicity.
+
+\lead{Lemma 7}
+Take \(0<a\le x\), \(d>0\), \(B=3^b>1\), \(0\le r<B\). Suppose
+\[
+\begin{aligned}
+ K(a)&=K(a+d),& A(x)&\ne A(x+d),\\
+ K(Bx+r)&=K(x),& K(B(x+d)+r)&=K(x+d).
+\end{aligned}\tag{11}
+\]
+Then \(A\) cannot be ultimately periodic.
+
+\lead{Proof}
+After \(t\) repetitions, put \(M=B^t\) and \(R_t=r(1+B+\cdots+B^{t-1})\). Append all words of length \(bt\) to the first equal pair. The two length-\(M\) blocks beginning at \(Ma\) and \(M(a+d)\) agree. But repeating the \(b\)-digit word for \(r\) in the second pair gives
+\[
+       A(Mx+R_t)\ne A(Mx+R_t+Md).
+\]
+For any proposed period \(p>0\) after \(N\), choose \(M>p+N\). Every position at or after \(Ma\) is congruent modulo \(p\) to one in the first block. Thus equality at distance \(Md\) must hold everywhere from \(Ma\) onward, contradicting the displayed inequality.\hfill\(\square\)
+
+\lead{Proof of Theorem 2}
+Direct transition checks give (11) for the following inputs.
+\[
+\begin{array}{c|rrrrrrrrr}
+i&1&2&3&4&5&6&7&8&9\\\hline
+a&92&26&19&616&151&31&815&63&1372\\
+d&4&5&1&6&7&4&3&5&6\\
+x&537&142&168&1892&1202&1642&1743&302&6762\\
+b&3&3&2&5&4&5&6&5&6\\
+r&21&25&4&98&53&215&180&38&153
+\end{array}
+\]
+If the gaps repeated eventually, their sum over one period would translate all sufficiently late terms onto the corresponding later terms, giving an eventual period of \(A\). This contradicts Lemma 7.\hfill\(\square\)
+
+\lead{Checking a witness}
+In row 3, the inputs \(19,20\) both give state \(94\). The inputs \(168,169\) give states \(116,70\) with outputs \(1,0\). Appending the ternary digits \(11\) sends each of the latter states back to itself since \(B=9\) and \(r=4\).
+\leanitem{Greedy.Ternary.Loops.obstruction}
+\newpage
+\section{Reproduction and relation to previous work}
+From the project root, run the following command to build the proofs. The 18 data modules in \code{FollowUp/NineData} encode the nine machines. An independent calculation reproduced the tables and checked \(2\,700\,000\) positions including the zeros.
+\begin{center}
+\code{lake -f Proofs.lean build FollowUp.NineAperiodic}
+\end{center}
+To query a single integer, begin at the initial state, follow the transition for each digit and read the final output. For row 7 and input \(40\,357\,154\,249\), this gives state 140 and output one in the residue ordering of Section 10. No prefix of the greedy sequence is needed.
+
+\lead{Proof dependencies}
+The files \code{NineRule} and \code{NineTrace} specify the rules and the record tests. The file \code{NineRun} proves greedy minimality. Theorems in \code{NineSound}, \code{NineQuotient} and \code{NineObstruction} justify the finite tests. The entry points are \code{NineTheorem}, \code{NineSizes} and \code{NineAperiodic}. All are in \code{FollowUp}. Neither Python nor a native evaluator supplies any theorem to Lean.
+
+\lead{Related work}
+Thanh [1] introduced the problem and the local certificate strategy. Here the infinite checks use a state record with variable memory and a relation on adjacent states. Our minimization uses the classical common-suffix criterion [2]. The 23-bit test is a sufficient certificate for these data. Pan [3] proves a dyadic counting recurrence for a different sequence. Kapre [4] studies signed single rules, including a bounded-gap theorem under a coefficient-sum restriction that the second rule here does not satisfy.
+
+\notehead{References}
+\refitem{1}{\voltwo}
+\refitem{2}{Edward F. Moore. \emph{Gedanken-Experiments on Sequential Machines}. In \emph{Automata Studies}, Princeton University Press, 1956, 129--154. \href{https://doi.org/10.1515/9781400882618-006}{doi:10.1515/9781400882618-006}.}
+\refitem{3}{Duowen Pan. \href{https://github.com/sefvcf/a403651-dyadic-counts}{\emph{A sharp Fibonacci recurrence for dyadic counts of OEIS A403651}}. Research note and Lean code, 26 December 2026.}
+\refitem{4}{Sarvesh Kapre. \href{https://github.com/sarveshkapre/discoveries/tree/54d9999e2db2a6309ca0ebada0e9099acf222edc/solves/signed-greedy}{\emph{Unbounded gaps in greedy sequences avoiding linear expressions}}. Proofs and computation, 28 December 2026. See \code{lean/Bounded.lean}.}
+\end{document}

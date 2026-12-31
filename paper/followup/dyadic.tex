@@ -1,0 +1,289 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\rowsST}{%
+\textcolor{accent}{\textbf{0}} & 0 & 0 & 1 & 0 & 0 & \textcolor{accent}{\textbf{10}} & 27 & 13 & 14 & 0 & 20\\
+\textcolor{accent}{\textbf{1}} & 1 & 2 & 3 & 1 & 128 & \textcolor{accent}{\textbf{11}} & 28 & 4 & 7 & 1 & 12\\
+\textcolor{accent}{\textbf{2}} & 2 & 1 & 4 & 1 & 64 & \textcolor{accent}{\textbf{12}} & 29 & 15 & 14 & 0 & 12\\
+\textcolor{accent}{\textbf{3}} & 3 & 5 & 6 & 0 & 64 & \textcolor{accent}{\textbf{13}} & 54 & 16 & 17 & 0 & 10\\
+\textcolor{accent}{\textbf{4}} & 5 & 1 & 1 & 1 & 57 & \textcolor{accent}{\textbf{14}} & 55 & 7 & 8 & 1 & 16\\
+\textcolor{accent}{\textbf{5}} & 6 & 4 & 7 & 0 & 32 & \textcolor{accent}{\textbf{15}} & 58 & 1 & 4 & 0 & 6\\
+\textcolor{accent}{\textbf{6}} & 7 & 8 & 1 & 0 & 32 & \textcolor{accent}{\textbf{16}} & 108 & 16 & 18 & 0 & 10\\
+\textcolor{accent}{\textbf{7}} & 13 & 9 & 10 & 0 & 30 & \textcolor{accent}{\textbf{17}} & 109 & 10 & 1 & 1 & 5\\
+\textcolor{accent}{\textbf{8}} & 14 & 11 & 12 & 0 & 24 & \textcolor{accent}{\textbf{18}} & 217 & 10 & 9 & 1 & 5\\
+\textcolor{accent}{\textbf{9}} & 26 & 1 & 9 & 1 & 35 &  &  &  &  &  & \\
+}
+\newcommand{\rowsTU}{%
+\textcolor{accent}{\textbf{0}} & 0 & 0 & 1 & 0 & 0 & \textcolor{accent}{\textbf{27}} & 55 & 2 & 37 & 0 & 325120\\
+\textcolor{accent}{\textbf{1}} & 1 & 2 & 3 & 1 & 1187772 & \textcolor{accent}{\textbf{28}} & 56 & 38 & 39 & 0 & 260096\\
+\textcolor{accent}{\textbf{2}} & 2 & 2 & 4 & 1 & 5131552 & \textcolor{accent}{\textbf{29}} & 61 & 23 & 2 & 1 & 696183\\
+\textcolor{accent}{\textbf{3}} & 3 & 5 & 6 & 1 & 597950 & \textcolor{accent}{\textbf{30}} & 62 & 40 & 41 & 0 & 1601024\\
+\textcolor{accent}{\textbf{4}} & 5 & 7 & 8 & 1 & 2565776 & \textcolor{accent}{\textbf{31}} & 63 & 14 & 6 & 1 & 673602\\
+\textcolor{accent}{\textbf{5}} & 6 & 9 & 10 & 1 & 298975 & \textcolor{accent}{\textbf{32}} & 86 & 9 & 2 & 1 & 815433\\
+\textcolor{accent}{\textbf{6}} & 7 & 11 & 12 & 0 & 1033984 & \textcolor{accent}{\textbf{33}} & 88 & 42 & 22 & 1 & 1357984\\
+\textcolor{accent}{\textbf{7}} & 10 & 9 & 13 & 1 & 1282888 & \textcolor{accent}{\textbf{34}} & 92 & 28 & 43 & 0 & 261696\\
+\textcolor{accent}{\textbf{8}} & 11 & 14 & 15 & 0 & 1576576 & \textcolor{accent}{\textbf{35}} & 93 & 29 & 30 & 1 & 1133870\\
+\textcolor{accent}{\textbf{9}} & 12 & 16 & 1 & 0 & 1328696 & \textcolor{accent}{\textbf{36}} & 94 & 33 & 41 & 0 & 1625976\\
+\textcolor{accent}{\textbf{10}} & 13 & 2 & 17 & 1 & 1040384 & \textcolor{accent}{\textbf{37}} & 111 & 44 & 45 & 1 & 162560\\
+\textcolor{accent}{\textbf{11}} & 14 & 18 & 19 & 1 & 516992 & \textcolor{accent}{\textbf{38}} & 112 & 27 & 46 & 1 & 130048\\
+\textcolor{accent}{\textbf{12}} & 15 & 20 & 21 & 0 & 516992 & \textcolor{accent}{\textbf{39}} & 113 & 1 & 2 & 1 & 130048\\
+\textcolor{accent}{\textbf{13}} & 21 & 2 & 22 & 1 & 920356 & \textcolor{accent}{\textbf{40}} & 124 & 44 & 22 & 1 & 820832\\
+\textcolor{accent}{\textbf{14}} & 22 & 23 & 10 & 1 & 1125089 & \textcolor{accent}{\textbf{41}} & 125 & 36 & 35 & 1 & 1613500\\
+\textcolor{accent}{\textbf{15}} & 23 & 24 & 25 & 0 & 788288 & \textcolor{accent}{\textbf{42}} & 176 & 36 & 47 & 1 & 678992\\
+\textcolor{accent}{\textbf{16}} & 24 & 19 & 6 & 1 & 796416 & \textcolor{accent}{\textbf{43}} & 185 & 30 & 35 & 1 & 130848\\
+\textcolor{accent}{\textbf{17}} & 27 & 26 & 27 & 1 & 520192 & \textcolor{accent}{\textbf{44}} & 222 & 48 & 47 & 1 & 495760\\
+\textcolor{accent}{\textbf{18}} & 28 & 28 & 21 & 0 & 258496 & \textcolor{accent}{\textbf{45}} & 223 & 32 & 49 & 1 & 81280\\
+\textcolor{accent}{\textbf{19}} & 29 & 1 & 10 & 1 & 656704 & \textcolor{accent}{\textbf{46}} & 225 & 50 & 23 & 0 & 65024\\
+\textcolor{accent}{\textbf{20}} & 30 & 24 & 29 & 0 & 258496 & \textcolor{accent}{\textbf{47}} & 353 & 51 & 8 & 1 & 587376\\
+\textcolor{accent}{\textbf{21}} & 31 & 30 & 31 & 1 & 387744 & \textcolor{accent}{\textbf{48}} & 444 & 16 & 13 & 0 & 264136\\
+\textcolor{accent}{\textbf{22}} & 43 & 32 & 30 & 1 & 1549586 & \textcolor{accent}{\textbf{49}} & 447 & 40 & 25 & 0 & 40640\\
+\textcolor{accent}{\textbf{23}} & 44 & 33 & 25 & 0 & 1089992 & \textcolor{accent}{\textbf{50}} & 450 & 52 & 48 & 1 & 32512\\
+\textcolor{accent}{\textbf{24}} & 46 & 34 & 35 & 1 & 523392 & \textcolor{accent}{\textbf{51}} & 706 & 23 & 13 & 1 & 293688\\
+\textcolor{accent}{\textbf{25}} & 47 & 36 & 31 & 1 & 959460 & \textcolor{accent}{\textbf{52}} & 900 & 2 & 53 & 0 & 16256\\
+\textcolor{accent}{\textbf{26}} & 54 & 9 & 1 & 1 & 260096 & \textcolor{accent}{\textbf{53}} & 1801 & 44 & 3 & 1 & 8128\\
+}
+\newcommand{\tablehead}{\(q\)&\(v\)&\(L\)&\(R\)&\(o\)&\(w\)&\(q\)&\(v\)&\(L\)&\(R\)&\(o\)&\(w\)\\}
+\newcommand{\statechart}[1]{%
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.4pt}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}r r r r r r @{\hspace{6mm}\color{light}\vrule\hspace{6mm}} r r r r r r@{}}
+\toprule
+\tablehead
+\midrule
+#1
+\bottomrule
+\end{tabular}
+\end{center}}
+\newcommand{\resetrows}{%
+\(A\)&19&56&\texttt{11011011100}&4&\(322/562\)\\
+\(B\)&54&158&\texttt{1001011010}&2&\(30163968/41475456\)\\}
+\newcommand{\smallclasses}{%
+\(2,4,8,16\) & \(\varnothing\) & 0\\
+32 & \(28\) & 1\\
+64 & \(28,56,60\) & 3\\
+128 & \(12,20,28,56,60,92,112,120,124\) & 9\\
+256 & \(12,20,24,28,40,56,60,76,92,112,120,124,\) & 24\\[-1pt]
+& \(140,148,156,184,188,219,220,224,228,240,248,252\)&\\}
+\newcommand{\freqrows}{%
+\(A\)&4&281&\(256,\ 132,\ 132,\ 124\)\\
+\(A\)&8&281&\(256,\ 158,\ 151,\ 129,\ 256,\ 106,\ 113,\ 119\)\\
+\midrule
+\(B\)&4&648054&\(412398,\ 618086,\ 531248,\ 323516\)\\
+\(B\)&8&648054&\(531248,\ 590658,\ 531759,\ 350944,\)\\
+&&&\(293548,\ 645514,\ 530737,\ 296088\)\\}
+\newcommand{\knownsync}{J.-M. Deshouillers, M. Drmota, C. Müllner, A. Shubin and L. Spiegelhofer.
+\emph{Synchronizing automatic sequences along Piatetski--Shapiro sequences}.
+\href{https://doi.org/10.1007/s11856-025-2755-9}{Israel Journal of Mathematics},
+\href{https://arxiv.org/abs/2211.01422}{arXiv:2211.01422}, §2.}
+\newcommand{\locrules}{%
+\begin{align*}
+  1-a_{4x}   &= I_a(2x),&
+  1-a_{4x+1} &= [a_{2x}=a_{2x+1}]\lor[\neg a_{x-1}\land\neg a_x],\\
+  1-a_{4x+2} &= I_a(2x+1)\lor I_a(x),&
+  1-a_{4x+3} &= [a_{2x+1}=a_{2x+2}]\lor[a_x\land a_{x+1}].
+\end{align*}
+\begin{align*}
+  1-b_{4x+1}&=\neg b_{x-1}\land\neg b_x,&
+  1-b_{4x+2}&=I_b(x),&
+  1-b_{4x+3}&=b_x\land b_{x+1},\\
+  1-b_{8x}&=I_b(x),&
+  1-b_{8x+4}&=[b_x=b_{x+1}].&&
+\end{align*}}
+\newcommand{\testsA}{\(\varepsilon,\ \mathtt{0},\ \mathtt{00},\ \mathtt{01},\ \mathtt{10},\ \mathtt{101},\ \mathtt{111}\)}
+\newcommand{\testsB}{\(\mathtt{1},\ \mathtt{00},\ \mathtt{111},\ \mathtt{1011},\ \mathtt{00001},\ \mathtt{11100},\ \mathtt{000001},\ \mathtt{000011},\)\\
+ &\(\mathtt{010011},\ \mathtt{011110},\ \mathtt{111100},\ \mathtt{111111}\)}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad Several rules}
+\newcommand{\running}{Dyadic classes and uniform frequencies}
+\hypersetup{pdftitle={Dyadic classes and uniform frequencies in two greedy sets},pdflang={en}}
+\begin{document}
+\setlength{\parskip}{3.5pt}
+\notetitle{Dyadic classes and uniform frequencies\\in two greedy sets}{A classification for every power of two, with exact density certificates}
+
+\lead{Abstract}
+For two greedy sets we determine which dyadic residue classes are full and which are eventually full. In the latter case only the first nonnegative representative can fail. This distinction first matters for the first set at modulus \(256\), where the class \(9\) misses exactly \(9\). We give a direct check of two minimal binary automata from local membership equations. Both machines synchronize. This yields exact limiting frequencies on arithmetic progressions and a discrepancy bound uniform in all odd steps and starting points.
+
+\section{The two greedy sets}
+Begin at one. Every successive pair \(x<y\) of selected integers generates two forbidden values. Select the least larger integer outside the accumulated forbidden set. We consider the choices
+\[
+        A:\quad x+y,\ x+3y,\qquad B:\quad x+3y,\ 4(x+y).
+\]
+Write \(a_n=[n\in A]\) and \(b_n=[n\in B]\), with \(a_0=b_0=0\). A class \(r\bmod 2^k\), \(0\le r<2^k\), is \emph{full} if every positive member belongs to the set, and \emph{eventually full} if at most finitely many fail.
+
+\lead{Theorem 1}
+For \(A,B\) the minimal binary membership automata have \(19,54\) states. For each set the test in §5 determines both kinds of fullness for all \(k,r\). In an eventually full class, \(2^k n+r\) belongs for every \(n\ge1\). For both sets \(C\) we have
+\[
+ \lim_{N\to\infty}\frac1N\sum_{i=0}^{N-1}[di+c\in C]
+ =\begin{cases}161/281& C=A,\\ 8/11& C=B.\end{cases}
+\]
+Convergence is uniform for all odd \(d\ge1\) and all \(c\ge0\). Section 6 gives the corresponding formula after fixing any low-order bits.
+
+\lead{Scope}
+The sizes and the two fractions are already given computationally in Thanh [1, Table 3.1]. We give independent certificates, derive the full-class test requested in Question 5 and upgrade the frequencies to uniform ordinary limits. This treats two instances of Observation 4.4. The general case remains open here.
+\newpage
+
+\section{Local equations as a certificate}
+For a binary word \(u\) put \(I_u(x)=u_{x-1}\land\neg u_x\land u_{x+1}\). Logical expressions on the right below denote bits. The initial blocks from index zero are \(0110\) for \(a\) and \(01111110\) for \(b\). For \(x\ge1\) the following equations determine the two words.
+{\small\locrules}
+
+\lead{Derivation}
+The gaps in each selected sequence are at most three by [2, §2]. The outputs \(2y+g\) and \(4y+3g\) from successive terms \(y,y+g\) can therefore be inverted using \(g=1,2,3\). An even ordinary sum \(2v\) corresponds to \(I_u(v)\). An odd sum \(2v+1\) corresponds to equal bits at \(v,v+1\), which are either both present or both missing. For \(4y+3g\) the residue modulo four determines \(g\) uniquely. It is never zero modulo four. Thus the multiples of four missing from \(B\) come from four times an ordinary sum, which explains the last two equations. See [2, §3] for the boundary cases.
+
+Every right side uses smaller indices than its own left side. The initial blocks and strong induction therefore give uniqueness. The following test verifies a proposed machine without a bound on the length of the greedy sequence.
+
+\lead{Lemma 2}
+Let \(q_n\) be the state after reading the binary expansion of \(n\), with \(q_0=0\), \(q_{2n}=Lq_n\), \(q_{2n+1}=Rq_n\). We require \(L0=0\). Start with \((q_0,q_1,q_2)\) and close the set of triples under
+\[
+       (l,c,r)\longmapsto (Rl,Lc,Rc),\qquad
+       (l,c,r)\longmapsto (Lc,Rc,Lr).
+\]
+It suffices to check the initial bits and the displayed equations once per triple.
+
+\begin{proof}
+The descendants of the triple centered at \(n\ge1\) are precisely those centered at \(2n,2n+1\). This gives every positive center. Each bit used in the equations is the output of \(l,c,r\) or of a descendant obtained by at most three transitions. In particular \(2x-1\) gives \(Rl\), and \(8x+4\) gives \(L(L(Rc))\). Uniqueness finishes the proof.
+\end{proof}
+\leanitem{Greedy.Binary.Machine.certify, certify8}
+\newpage
+
+\section{The 19-state certificate}
+Each row specifies a state \(q\), an integer \(v\) reaching it, the successors \(L,R\) for digits \(0,1\), its output \(o\), and its stationary weight \(w\). Digits are read most significant first, including any leading zeros. The empty word has value zero.
+
+\statechart{\rowsST}
+
+\lead{Verification of both tables}
+Starting at state zero, apply Lemma 2 to this table and the table on the next page. The closure sizes are shown below. For every triple, substitute its output bits into all four or five equations. There are no failed equations. The last column records the total weight on accepting states divided by the total weight.
+\begin{center}
+\small
+\begin{tabular}{@{}crrccr@{}}
+\toprule
+Set&States&Triples&Reset word&Target&Weight ratio\\
+\midrule
+\resetrows
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Minimality}
+For each row, append each of the following strings to the binary expansion of \(v\) and record the final bit. Use the list indexed by the set. Here \(\varepsilon\) is empty.
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+\(A\)&\testsA\\
+\(B\)&\testsB
+\end{tabular}
+\end{center}
+Within each table all resulting vectors are distinct. Thus no two representatives can end at the same state of any other automaton recognizing the word. Reading the \(v\)'s in the displayed machines verifies reachability. This proves both lower bounds, including the state for zero.
+
+\lead{How the tables were found}
+We grouped short prefixes by their binary subtrees of outputs and numbered groups by least representative. The discovery step is heuristic. The recurrence checks, reachability and separation above make the proof independent of the training length.
+\leanitem{Greedy.Binary.ST.correct, TU.correct, ST.exact_size, TU.exact_size}
+\newpage
+
+\section{The 54-state certificate}
+The columns have the same meanings as on the preceding page. For either machine, a reset word sends every starting state to the same target. The two strings in §3 verify this by direct substitution.
+\statechart{\rowsTU}
+
+\lead{Stationarity check}
+Let \(Q\) be the state set. For each \(j\in Q\), the integers in the last column of each half satisfy
+\[
+             2w_j=\sum_{L i=j}w_i+\sum_{R i=j}w_i .
+\]
+For example, in the first machine state \(13\) has a single incoming edge \(L(10)=13\), giving \(2\cdot10=20\). A state with both outgoing edges to \(j\) contributes twice. These checks use only addition. The weight of zero is zero and all other rows have positive weight.
+\leanitem{Greedy.Binary.ST.stationary, TU.stationary, ST.reset, TU.reset}
+\newpage
+
+\section{Every dyadic class}
+For \(0\le r<2^k\) write \(D_{k,r}(q)\) for the state reached from \(q\) by reading \(r\) as exactly \(k\) binary digits. The empty suffix acts as the identity. Let \(F_{k,r}(q)=o(D_{k,r}(q))\). Concatenation gives
+\[
+          [2^k n+r\in C]=F_{k,r}(q_n).
+\]
+Every positive prefix reaches a nonzero state. Conversely every nonzero state occurs for arbitrarily large prefix values. Each positive representative begins with digit \(1\), leading to state \(1\). At that point one can insert any number of copies of \(\mathtt{00}\) in \(A\) or \(\mathtt{1001}\) in \(B\), since that word returns state \(1\) to itself.
+
+\lead{Proposition 3}
+A class is eventually full exactly when \(F_{k,r}(q)=1\) for all \(q\ne0\). It is full exactly when this test passes and either \(r=0\) or \(F_{k,r}(0)=1\).
+
+\begin{proof}
+A rejected nonzero state gives arbitrarily late failures by the preceding loops. If all such states pass, only \(n=0\) remains to check. Its integer value is \(r\), and positive membership excludes a test at zero.
+\end{proof}
+
+For \(A\) the following are the full classes, with all representatives between zero and the modulus minus one.
+\begin{center}
+\small
+\begin{tabular}{@{}clc@{}}
+\toprule
+Modulus&Representatives&Count\\
+\midrule
+\smallclasses
+\bottomrule
+\end{tabular}
+\end{center}
+
+The only extra eventually full class in these rows is \(9\bmod256\). The suffix \(\mathtt{00001001}\) gives output zero from state zero and one from all other states. Thus \(9\notin A\), while \(256n+9\in A\) for every \(n\ge1\). This explains the count of \(25\) in [1, Observation 9.8(c)], whose test interval omitted the initial exception.
+
+To count classes at larger moduli, start with the vector \(o\). Reading the suffix from right to left replaces a vector \(f\) by \(f\circ L\) or \(f\circ R\). Combine equal vectors and add their multiplicities. The two tests of Proposition 3 can then be applied to the final vectors, with the zero residue checked separately.
+\leanitem{Greedy.Binary.ST.observation_9_8, ST.nine_exception, TU.tail_criterion}
+\newpage
+
+\section{Uniform frequencies from synchronization}
+Let \(W=\sum_q w_q\), \(P_{k,r}=\sum_q w_q F_{k,r}(q)\). For odd \(d\ge1\), \(c\ge0\), put
+\[
+       H(N)=\sum_{i=0}^{N-1}[2^k(di+c)+r\in C] .
+\]
+A reset word of length \(s\) gives \(D=2^s\). For our two machines \(s=11,10\) respectively. We use the periodic approximation for synchronizing automatic sequences described in [3, §2], keeping the error explicit and allowing \(d,c\) to vary.
+
+\lead{Theorem 4}
+For \(j\ge0\) write \(N=mD^j+t\), \(0\le t<D^j\). Then
+\[
+ \boxed{\quad |WH(N)-P_{k,r}N|\le W\bigl(m(D-1)^j+t\bigr).\quad}
+\]
+Hence \(H(N)/N\) tends uniformly to \(P_{k,r}/W\).
+
+\begin{proof}
+Among strings of length \(sj\), split each into \(j\) disjoint blocks of length \(s\). At most \((D-1)^j\) avoid the designated reset word in all aligned blocks. Every other string sends all initial states to a single state. The same remains true after appending the fixed \(k\)-bit suffix.
+
+Write \(f=F_{k,r}\). The stationary equations imply
+\[
+ \sum_q w_q\bigl(g(Lq)+g(Rq)\bigr)=2\sum_q w_qg(q)
+\]
+for any function \(g\). Iterating with \(f\) shows that the sum over all \(sj\)-bit suffixes of their weighted outputs equals \(D^j P_{k,r}\).
+
+In any \(D^j\) consecutive indices \(i\), the integers \(di+c\) visit every residue modulo \(D^j\) once, since \(d\) is odd. For a synchronizing suffix the actual bit times \(W\) equals its weighted output. Each remaining suffix costs at most \(W\) in absolute error. Sum over \(m\) complete blocks and bound the remaining \(t\) terms trivially.
+\end{proof}
+
+After division by \(WN\) the upper bound is at most \((1-1/D)^j+D^j/N\). First choose \(j\) large, then \(N\) large. Both choices are independent of \(d,c\). The empty suffix gives Theorem 1. More generally any positive step is \(2^k d\) with \(d\) odd, and any nonnegative starting value is \(2^k c+r\).
+\leanitem{Greedy.Binary.Machine.Balanced.explicit, ST.all_densities, TU.all_densities}
+\newpage
+
+\section{Exact fractions and a window frequency}
+Here are the numerators in increasing residue order, starting at zero. Each row uses the common denominator in its third column. For example, the fourth residue in the row for \(A\) modulo eight is \(3\bmod8\), with frequency \(129/281\).
+\begin{center}
+\small
+\begin{tabular}{@{}ccrl@{}}
+\toprule
+Set&Modulus&Denominator&Numerators\\
+\midrule
+\freqrows
+\bottomrule
+\end{tabular}
+\end{center}
+These fractions agree with the decimals in [1, §§9.2–9.3]. They are ordinary limiting proportions within the indicated classes.
+
+\lead{Corollary 5}
+Among the even integers \(2,4,\ldots,2N\), the proportion ending a gap of three in \(B\) tends to \(1270/324027\). The same holds for the occurrence of the full eighteen-bit pattern from [2], aligned at those even integers.
+
+\begin{proof}
+For \(b=2i+2\), \(i\ge0\), the position \(4b-3=8i+5\) is absent precisely when \(b-2,b-1\) are holes, by the first equation for \(b_n\) in §2. At \(b=2\) the condition fails because \(1\) is selected. Otherwise the gap bound makes these two holes equivalent to \(b-3,b\) being successive terms. By [2] this is also equivalent to seeing the indicated window. Complementing the entry for residue five gives
+\[
+            1-\frac{645514}{648054}=\frac{1270}{324027} .
+\]
+\end{proof}
+
+\lead{Reproduction}
+Run \code{lake -f Proofs.lean build} from the project root. An independent computation reconstructed both tables by greedy simulation, checked the equations, solved the integer balance conditions and classified the residues. In the Lean files, \code{TU} denotes set \(B\).
+
+\lead{Status}
+AI-assisted manuscript, without peer review or any claim of priority.
+\notehead{References}
+\refitem{1}{\voltwo\ See §§3.3, 4.5, 9.2–9.3 and Question 5.}
+\refitem{2}{\emph{Short gaps and a forced window in greedy sequences}. Companion manuscript, 2026.}
+\refitem{3}{\raggedright\leftskip=1.9em\knownsync}
+\end{document}

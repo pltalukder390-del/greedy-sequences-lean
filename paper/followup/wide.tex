@@ -1,0 +1,433 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{several-en}
+\newcommand{\coreword}{\texttt{00100100011110010010001011}}
+\newcommand{\witnessplot}{%
+\begin{center}
+\begin{tikzpicture}[x=.70cm,y=.48cm,font=\small\sffamily]
+ \foreach \i in {1,...,17}{
+  \node[muted] at (\i,1) {\i};
+  \draw[light!45] (\i-.45,.46) rectangle (\i+.45,-1.46);}
+ \node[ink] at (0,1) {\(h\)};
+ \node[accent] at (0,0) {\(P\)};
+ \node[rust] at (0,-1) {\(Q\)};
+ \foreach \i in {1,3,5,8,12,15}{\fill[accent] (\i,0) circle (2.8pt);}
+ \foreach \i in {1,2,4,6,7,9,10,11,13,14,16}{\fill[rust] (\i,-1) circle (2.8pt);}
+ \draw[ink,line width=.85pt] (16.55,.46) rectangle (17.45,-1.46);
+\end{tikzpicture}
+\end{center}}
+\newcommand{\phaseplot}{%
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.63cm,font=\small\sffamily]
+ \foreach \i in {0,...,12}{
+  \node[muted] at (\i,1) {\i};
+  \foreach \y in {0,-1}{\draw[light!75] (\i-.43,\y-.43) rectangle (\i+.43,\y+.43);}}
+ \foreach \i in {2,5,9,10,11,12}{\fill[accent] (\i-.43,-.43) rectangle (\i+.43,.43);}
+ \foreach \i in {2,5,9,11,12}{\fill[accent] (\i-.43,-1.43) rectangle (\i+.43,-.57);}
+ \foreach \y/\t in {0/i,-1/{13+i}}{\node[ink,left] at (-.55,\y) {\(\t\)};}
+ \draw[rust,line width=1pt] (9.48,.52) rectangle (10.52,-1.52);
+\end{tikzpicture}
+\end{center}}
+\newcommand{\insideplot}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[light!24] (0,0) rectangle (12.6,.57);
+ \fill[accent] (4,0) rectangle (7.3,.57);
+ \node[ink] at (2,.28) {\(x\)};
+ \node[white] at (5.65,.28) {\(y\)};
+ \node[ink] at (9.95,.28) {\(z\)};
+ \draw[muted] (0,-.10)--(0,.68) (12.6,-.10)--(12.6,.68);
+ \draw[ink,thin,{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}] (0,1)--(12.6,1) node[midway,above] {\(n\)};
+ \node[below,muted] at (0,-.08) {\(a\)};
+ \node[below,muted] at (12.6,-.08) {\(a+n\)};
+ \node[below,accent] at (5.65,-.08) {\(y\ge n/(8H)\)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\edgeplot}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.90cm,font=\small]
+ \foreach \x/\u/\y in {2/u/n,8/v/{n+1}}{
+  \node[ink] at (\x,1.33) {\(\u=q(\y)\)};
+  \draw[light,thick] (\x-1.5,.34)--(\x,1.04)--(\x+1.5,.34);
+  \node[accent] at (\x-1.5,0) {\(T_0\u\)};
+  \node[accent] at (\x+1.5,0) {\(T_1\u\)};
+  \draw[accent,thick] (\x-1.5,-.28)--(\x-1.5,-.45)--(\x+1.5,-.45)--(\x+1.5,-.28);}
+ \draw[rust,line width=1.1pt] (3.5,-.59)--(3.5,-.85)--(6.5,-.85)--(6.5,-.59);
+ \node[rust] at (5,-1.18) {\((T_1u,T_0v)\)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\seriesname}{Greedy sequences\quad / \quad 17}
+\newcommand{\running}{A binary greedy sequence}
+\hypersetup{pdftitle={A binary greedy sequence with periodic block frequencies},pdflang={en}}
+\linespread{1.15}
+\begin{document}
+\setlength{\parskip}{4pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont A binary greedy sequence with\\periodic block frequencies\par}
+\vspace{3pt}\noindent{\large\color{accent}The second pair in Thanh's Observation 7.8\par}
+\vspace{3pt}\noindent{\small\sffamily\color{muted}Research manuscript\hfill 29 December 2026\par}
+\vspace{2pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par
+\lead{Abstract}
+We determine the greedy sequence for the two forms \(x+y\) and \(4x-3y\). Its largest gap is 17. Every finite word has the same uniform frequency as in a particular periodic word. Nevertheless the sequence differs from every eventually periodic word on a set of positive lower density. On an arithmetic progression, the mean exists exactly when the step is not divisible by 13.
+
+\section{The main results}
+Write \(A(n)\) for the membership bit, with \(A(0)=0\). The sequence starts at 1. Section 2 gives the precise greedy rule.
+\lead{Theorem A}
+The rule determines a unique infinite sequence. Its maximum gap is 17, attained from \(13\,700\) to \(13\,717\). The smallest deterministic automaton for \(A\) has \(70\,176\) states. It reads binary words from the most significant end, allowing leading zeros and the empty word. Neither membership nor the gaps are ultimately periodic.
+\lead{Theorem B}
+Every finite pattern has the same limiting frequency in \(A\) as in the infinite repetition of
+\[
+ W=\coreword .
+\]
+Convergence is uniform in the start of the counting interval. In particular the natural density is \(11/26\). Every ultimately periodic binary word disagrees with \(A\) on at least \(N/100\,000\) of the first \(N\) sites for all sufficiently large \(N\).
+\leanitem{Greedy.DyadicPair.resolved}
+\leanitem{Greedy.DyadicPair.word_frequencies}
+\lead{Theorem C}
+For integers \(b\ge0\), \(d>0\), the mean of \(A(b+di)\) exists if and only if \(13\nmid d\). In that case its value is \(11/26\) for odd \(d\). For even \(d\) it is \(6/13\) at even \(b\) and \(5/13\) at odd \(b\). For \(13\mid d\) the sampled sequence has constant runs of both kinds whose lengths are comparable with their starting positions.
+\leanitem{Greedy.DyadicPair.progressions}
+\newpage
+\section{Testing a candidate}
+Use Definition 1.2 of [1]. Suppose \(a_0=1<a_1<\cdots<a_m=x\) have been selected. For each form \(E\), a trial \(y>x\) fails if one of three events occurs.
+\begin{enumerate}[label=\textnormal{(R\arabic*)},leftmargin=3.1em]
+\item Some completed pair gives \(E(a_i,a_{i+1})=y\), where \(i<m\).
+\item The new trial gives \(E(x,y)=y\).
+\item The trial gives \(E(x,y)=a_i\) for some \(i\le m\).
+\end{enumerate}
+Select the least \(y\) passing both forms. For \(P(x,y)=x+y\) the trial exceeds \(y\), so only (R1) matters. For \(Q(x,y)=4x-3y\) the trial lies strictly below \(x\), so only (R3) matters. It equals \(y-4(y-x)\). Thus the first terms are
+\[
+ 1,2,4,7,10,14,15,16,22,23,25,27,28,33,34,35,36,40,\ldots
+\]
+\lead{A gap of seventeen}
+Put \(x=13\,700\). The dots mark failures of \(y=x+h\). The last column is empty.
+\witnessplot
+For example, \(6\,850+6\,851=13\,701\) and \(13\,700-3=13\,697\) was selected. Both rules therefore reject \(h=1\). For \(h=2\), only the signed trial \(13\,694\) rejects. The six dots in the first row and eleven in the second cover exactly sixteen columns.
+
+The first row adds consecutive entries of the following list.
+\[
+ 6\,850,\ 6\,851,\ 6\,852,\ 6\,853,\ 6\,855,\ 6\,857,\ 6\,858.
+\]
+In the second row the test is membership of \(13\,700-3h\). At \(h=17\) this is \(13\,649\), which is absent. The diagram illustrates attainment. A bound beyond this example requires the finite argument below.
+
+\lead{The original question}
+Thanh [1, Observation 7.8] reports the observed maximum 17 and residual errors in finite-window tests. The question is whether the gaps grow or a much larger automaton suffices. We settle this pair. The general implication of Conjecture 7.9 remains open here.
+\leanitem{Greedy.DyadicPair.Binary.witness}
+\newpage
+\section{A finite certificate}
+A binary machine has start state \(0\) with \(T_0(0)=0\). Its state at the integer \(n\) is \(q(n)\), so \(q(2n+j)=T_jq(n)\) for \(j=0,1\). Begin with a machine that carries extra information. Each state has a label
+\[
+  (\epsilon,\alpha,R,h,w),\qquad
+  \epsilon\in\{0,1\},\quad 0\le\alpha\le17,\quad
+  1\le R\le17,\quad w\ge4\alpha .
+\]
+The bit \(\epsilon\) selects the current site. We intend \(\alpha\) and \(R\) to be the distances to the strictly preceding and strictly following selected sites. Zero age means that no predecessor exists. The integer \(h\) encodes \(w\) previous bits, the latest in the units place. The initial record has \((\epsilon,\alpha,R,h)=(0,0,1,0)\).
+
+\lead{Neighbor tests}
+Write primes for the next site. On every listed ordered pair require
+\[
+\begin{aligned}
+\alpha'&=\begin{cases}1&\epsilon=1,\\0&\epsilon=\alpha=0,\\
+                    \alpha+1&\epsilon=0<\alpha,\end{cases}
+ & R&=\begin{cases}1&\epsilon'=1,\\1+R'&\epsilon'=0,\end{cases}\\
+w'&\le w+1, &h'&=(2h+\epsilon)\bmod 2^{w'} .
+\end{aligned}
+\]
+\lead{Digit tests}
+At the parent put \(\lambda=0\) if selected, and \(\lambda=\alpha\) otherwise. Use the subscript \(j\) for the child. Unless \(\epsilon=\alpha=j=0\), require
+\[
+\begin{aligned}
+ B_j&=(\epsilon=1\ \lor\ \alpha>0)\ \land\ (j+\lambda=R),\\
+ D_j&=(\alpha_j>0)\ \land\ \bigl([h_j]_{4\alpha_j-1}=1\bigr),\\
+ \epsilon_j=1&\quad\Longleftrightarrow\quad \neg B_j\ \land\ \neg D_j .
+\end{aligned}
+\]
+Here \([h]_t\) denotes the bit of weight \(2^t\). The index in \(D_j\) is used only at positive age.
+\lead{Choosing the width}
+A constant width of 68 would satisfy the inequalities. Shorter records give more opportunities to merge states. In a candidate word with age at most 17 one may use
+\[
+ w(n)=\max_{0\le s<68}\{4\alpha(n+s)-s\}.
+\]
+Moving one step to the right can increase this quantity by at most one. Only the local inequalities are checked in the proof.
+\leanitem{Greedy.DyadicPair.Label.allowed}
+\newpage
+\section{Why the tests suffice}
+\lead{Adjacency}
+The larger graph has \(192\,545\) states. A list \(\mathcal E\) of \(209\,142\) pairs has the following closure properties, verified by explicit pointers.
+\[
+ (T_0u,T_1u)\in\mathcal E,\qquad
+ (u,v)\in\mathcal E\ \Longrightarrow\ (T_1u,T_0v)\in\mathcal E .
+\]
+Thus \((q(n),q(n+1))\) is listed for all \(n\). Even \(n\) use the first clause. Odd \(n=2s+1\) use the pair at \(s\) and the second clause. Induction now makes every neighbor test valid everywhere.
+
+\edgeplot
+The short brackets show the two sibling pairs. The lower bracket marks the only new adjacency between the expanded blocks. No assumption about how frequently a pair occurs is necessary.
+\lead{Meaning of a label}
+The left recurrence propagates the exact age. The equation for \(R\) forces the next selected position to occur exactly \(R\) steps later, by induction on its positive value. In particular 1 is selected and every gap is at most 17. At each transition the inequality on widths ensures that every retained old bit was available. Induction gives
+\[
+ [h(n)]_t=1\quad\Longleftrightarrow\quad t<n\ \land\
+          \epsilon(n-t-1)=1 \qquad(0\le t<w(n)).
+\]
+Consequently \(D_j\) is exactly the signed rejection at \(y=2n+j\).
+
+\lead{The positive form}
+Two distinct positive integers summing to \(2n+j\) straddle the cut after \(n\). If they are consecutive selected terms, they must be \(n-\lambda\) and \(n+R\). Their sum is correct precisely when \(j+\lambda=R\). Both terms are earlier than \(y\). The guard in \(B_j\) handles the empty cut at zero.
+
+The digit tests therefore accept precisely the permitted positive integers. Between two successive ones every trial fails. This proves the least-choice rule. Two runs with a common prefix face the same next trial, hence agree by induction.
+\leanitem{Greedy.DyadicPair.Table.Valid.run}
+\newpage
+\section{Finding the graph}
+The following search is a way to propose finite data. The proof in Sections 3 and 4 checks those data directly. The search can therefore use an unproved gap cap and a finite stopping depth.
+
+\lead{Compressed expansion}
+Start with 128 literal bits. Represent the first 64 by a leaf and reserve the rest as a right margin. Each expansion doubles the main length. Mark equal subtrees by the same identifier. To expand a leaf, use the 17 nearest bits on either side to form the forbidden sums. Sweep its 128 output sites from left to right, remembering the age and the last 68 bits. Store the output and the exit memory for reuse on the same input with the same margins and entry memory.
+
+At length \(2^{72}\) the computation has stored \(2\,224\,008\) distinct nodes. Let \(B_t(n)\) be the block of length \(64\cdot2^t\) starting at \(64\cdot2^t n\). Try the signature
+\[
+  (B_0(n),B_1(n),\ldots,B_{17}(n)).
+\]
+The two halves of \(B_{t+1}(n)\) are \(B_t(2n)\) and \(B_t(2n+1)\). One extra level supplies both proposed transitions. The sampled signatures close, giving \(46\,453\) reachable states with 64-bit outputs. Halve the output blocks successively. At each stage merge states with equal outputs and equivalent children until the partition stabilizes.
+\[
+\begin{array}{c|rrrrrr}
+ \ell &32&16&8&4&2&1\\\hline
+ m_\ell&46\,653&47\,087&48\,320&52\,255&59\,940&70\,176
+\end{array}
+\]
+\lead{Adding the records}
+Expand reachable triples of adjacent states to three 128-bit blocks and label the middle block. A backward sweep keeps enough of the history for each future signed test. Halving the labeled blocks produces the larger graph. Begin the pair list with all sibling pairs and close it under the boundary rule of Section 4.
+\lead{Independent checks}
+We also compute the first \(300\,000\) sites by the literal definition. A second test closes the windows of small-machine states at offsets \(-34,\ldots,17\) around \(n\). Expanding their children supplies the preceding 68 positions at both \(2n\) and \(2n+1\). There are \(1\,140\,635\) such windows, with zero padding on the left. All agree with the two tests.
+\newpage
+\section{The exact cost of recognizing membership}
+Write \(S\) for the smaller machine, \(o\) for its output and \(U_0,U_1\) for its transitions. A map \(\pi\) from the annotated graph to \(S\) satisfies
+\[
+ \pi(0)=0,\qquad o(\pi u)=\epsilon(u),\qquad
+ \pi(T_j u)=U_j(\pi u).
+\]
+Every nonzero state of \(S\) has a recorded incoming transition from a smaller index. Induction gives a reaching word for every state. This proves the upper bound. To prove the reverse inequality we exhibit one integer per state.
+
+\lead{A separating residue}
+For \(s\in S\) let \(x=z(U_0s)\) and \(y=z(U_1s)\). The stored numbers are in \([0,2^{33})\) and satisfy
+\[
+ z(s)\equiv o(s)+2(x+11y+y^2)\pmod {2^{33}} .
+\]
+To construct them, initialize every number to zero. At step \(k=1,\ldots,33\) evaluate the right side simultaneously modulo \(2^k\). The factor two ensures that only the previous precision is needed. For this table a permutation puts all \(70\,176\) numbers in strictly increasing order. The checker verifies the inverse indices, successive comparisons and the recurrence.
+
+\lead{Why distinct values suffice}
+Consider any deterministic recognizer, possibly one that remembers initial zeros. If words \(u,v\) end in the same state there, their outputs agree after every common suffix [2]. Let \(s_u,s_v\) be the states they reach in \(S\). Then
+\[
+ z(s_u)\equiv z(s_v)\pmod{2^k}\qquad(0\le k\le33).
+\]
+The statement is trivial at \(k=0\). For the induction step append one digit, apply the claim to both pairs of children and use the recurrence. Equal outputs supply the constant terms. At \(k=33\) the residues are equal, so \(s_u=s_v\). Choosing one reaching word per state proves the lower bound. No collision estimate enters this argument.
+\leanitem{Greedy.DyadicPair.Fingerprint.optimal}
+\leanitem{Greedy.DyadicPair.exact_size}
+\newpage
+\section{Two pairs of positions at distance 632}
+Let \(K(n)\) be the state of \(S\) after reading \(n\). Equal states give identical output blocks after appending all suffixes of a fixed length. A short computation yields
+\[
+\begin{array}{r|r|r}
+ n& K(n)&K(64n+27)\\\hline
+ 715&684&684\\
+ 1\,347&1\,246&1\,246
+\end{array}
+\qquad
+\begin{aligned}
+ K(642)&=K(1\,274)=633,\\
+ A(715)&=1,\quad A(1\,347)=0 .
+\end{aligned}
+\]
+The affine map \(F(n)=64n+27\) appends the six bits \(011011\). Set \(D=632\cdot64^k\) and \(u=642\cdot64^k\). The first equality implies
+\[
+ A(u+i)=A(u+D+i)\qquad(0\le i<64^k).
+\]
+The returning states in the table yield a later disagreement at exactly the same distance. Indeed \(v=F^k(715)\ge u\), and
+\[
+ F^k(1\,347)=v+D,\qquad A(v)=1,\quad A(v+D)=0.
+\]
+\lead{Excluding an eventual period}
+Suppose \(A\) has period \(p>0\) after position \(t\). Take \(k\) so large that \(u\ge t\) and \(64^k\ge p\). Choose \(i=(v-u)\bmod p\). The asserted period identifies \(A(v)\) with \(A(u+i)\) and \(A(v+D)\) with \(A(u+D+i)\). This contradicts the two displays.
+
+If the gap sequence has an eventual period of \(r\) terms, let \(s>0\) be their sum over one period. Then \(a_{i+r}=a_i+s\) throughout a tail. This gives an eventual membership period \(s\), already excluded. This completes Theorem A.
+\leanitem{Greedy.DyadicPair.Blocks.obstruction}
+\leanitem{Greedy.DyadicPair.nonperiodic}
+\newpage
+\section{A periodic component inside the machine}
+Let \(w(n)=W[n\bmod26]\), numbered from zero. A filled cell represents a one. The two rows agree except in column 10.
+\phaseplot
+A list \(C(i)\), indexed modulo 26, obeys
+\[
+ o(C(i))=w(i),\qquad U_jC(i)=C(2i+j)\qquad(j=0,1).
+\]
+The entries \(C(0),\ldots,C(12)\) are
+\[
+\begin{gathered}
+ 7523,\ 7524,\ 7525,\ 7526,\ 7527,\ 12309,\ 9962,\\
+ 12310,\ 9964,\ 12311,\ 12312,\ 12313,\ 12314 .
+\end{gathered}
+\]
+Copy these thirteen entries for the next row, replacing \(C(23)\) by \(15\,704\). The resulting fourteen distinct states form a closed component. From a phase \(i\), appending \(k\) digits allows every phase \(2^ki+r\) for \(0\le r<2^k\). In particular five digits suffice to reach every phase.
+
+\lead{Access from anywhere}
+For each state the certificate stores a nonnegative distance at most 16 and a digit. At positive distance the digit decreases the distance. At zero it keeps the distance zero and the state equals a listed phase. Put \(H=2^{16}\). Thus for every \(n,k\) there are \(j<H\) and a phase \(t\) with
+\[
+ A(2^k(Hn+j)+i)=w(2^k t+i)\qquad(0\le i<2^k).\tag{1}
+\]
+Indeed, use the digits of the path for sixteen steps and then append the \(k\) digits of \(i\). We shall also need three specific entrances.
+\[
+ K(11\,614)=C(0),\qquad K(11\,617)=C(3),\qquad K(16\,791)=C(6).
+\]
+\leanitem{Greedy.DyadicPair.Binary.scaled}
+\leanitem{Greedy.DyadicPair.Binary.entrance}
+\newpage
+\section{From aligned blocks to all intervals}
+\lead{Lemma}
+Let \(f,w\) be binary words on \(\Nat\), and let \(H\ge1\). Suppose every aligned block of length \(H2^k\) in \(f\) contains one of its \(H\) consecutive pieces of length \(2^k\) equal to a segment of \(w\). For intervals \([a,a+n)\) let \(E(a,n)\) be a nonnegative integer with
+\[
+ E(a,n)\le Bn,\qquad E(a,x+y)\le E(a,x)+E(a+x,y).
+\]
+Assume \(E(a,n)\le M\) whenever the interval agrees with a segment of \(w\). Then \(E(a,n)/n\to0\) uniformly in \(a\).
+\insideplot
+\lead{Proof}
+For large \(n\) choose \(k\) with \(4D\le n<8D\), \(D=H2^k\). The block starting at \(D(\floor{a/D}+2)\) leaves at least \(D\) positions on each side. Its good piece has length \(y=2^k\). Thus \(n=x+y+z\) as above. All three lengths tend uniformly to infinity and \(n\le8Hy\).
+
+Fix \(K\ge1\), set \(J=8HK\), and take the least integer \(c\ge0\) such that \(JE(a,n)\le cn\) for all sufficiently large \(n\), uniformly in \(a\). The bound \(JB\) is available. If \(c>8H\), apply the bound \(c\) to the two outer intervals and use \(JM\le y\) on the middle one. Then
+\[
+ JE(a,n)\le c(x+z)+y=cn-(c-1)y\le(c-1)n.
+\]
+This contradicts minimality. Therefore \(c\le8H\), giving \(KE(a,n)\le n\) eventually. The proof uses no rate of mixing for a Markov chain.
+\leanitem{Greedy.DyadicPair.Patches.middle}
+\leanitem{Greedy.DyadicPair.Patches.uniform}
+\newpage
+\section{All finite pattern frequencies}
+Fix \(r\ge1\). A test is any function \(F:\{0,1\}^r\to\{0,1\}\). It can detect one word, a collection of words, or the event that a selected site has its next selected neighbor exactly \(r-1\) steps away. Put
+\[
+\begin{aligned}
+ F_f(i)&=F(f(i),\ldots,f(i+r-1)),\\
+ S_f(a,n)&=\sum_{i=0}^{n-1} F_f(a+i),\qquad p=S_w(0,26).
+\end{aligned}
+\]
+These sums count window starts. The window may extend beyond the counting interval. Along \(w\), every 26 consecutive starts give exactly \(p\) successes, by a cyclic change of indices. Hence every \(26k\) consecutive starts give \(kp\).
+
+\lead{A uniform error}
+Apply the lemma with the unsigned discrepancy
+\[
+ E(a,n)=\bigl|26 S_A(a,n)-pn\bigr|.
+\]
+It is subadditive across a cut, and \(E(a,n)\le26n\). In a good piece of length \(n\ge r\), take \(k=\floor{(n-r)/26}\). The first \(26k\) windows lie wholly inside the piece, so their discrepancy vanishes. The remaining starts contribute at most \(26(r+26)\), a bound also valid for \(n<r\). By (1) and Section 9,
+\[
+ \lim_{n\to\infty}\ \sup_{a\ge0}
+   \left|\frac{S_A(a,n)}{n}-\frac p{26}\right|=0 .
+\]
+Taking one bit as the test gives \(p=11\). This also determines the limiting density on dyadic octaves \([2^k,2^{k+1})\). Taking the test \(f(i)\ne f(i+26)\) gives \(p=0\). Thus a shift by 26 changes a set of uniform density zero, even though it fails infinitely often.
+\lead{Rare maximal gaps}
+Among consecutive ones in a cycle the lengths \(1,2,3,4\) occur \(4,1,4,2\) times. Hence all larger gaps have frequency zero. Yet gaps of 17 recur arbitrarily far out. Indeed, the small machine verifies
+\[
+ K(2^{12}\cdot428+1693)=K(428).
+\]
+Iterate this affine map and append five bits. The whole 32-site block starting at \(32\cdot428=13\,696\) recurs, including its ones at offsets 4 and 21 separated by sixteen zeros.
+\leanitem{Greedy.DyadicPair.rare_and_unbounded}
+\leanitem{Greedy.DyadicPair.Local.periodic_cost}
+\leanitem{Greedy.DyadicPair.density}
+\newpage
+\section{Disagreement with every periodic approximation}
+Suppose \(g(i+p)=g(i)\) for \(i\ge T\), with \(p>0\). The threshold may depend on \(T,p\). We prove a lower bound for the number \(D(N)\) of disagreements with \(A\) in \([0,N)\) with an absolute constant.
+
+\lead{Align the two blocks}
+Choose \(M=2^k\) with \(16\,792M\le N<33\,584M\). For large \(N\) we have \(M\ge T+1000(p+1)\). At \(u=11\,617M\) and \(v=16\,791M\), Section 8 gives
+\[
+ A(u+i)=w(3M+i),\quad A(v+i)=w(6M+i)\qquad(0\le i<M).
+\]
+As \(v-u=26\cdot199 M\), choose \(z=p-(199 M\bmod p)\). Replacing \(v\) by \(v'=v+26z\) preserves its phase. The difference \(v'-u\) is a multiple of \(p\), so \(g(u+i)=g(v'+i)\) for all \(i\ge0\). We may still compare the first \(26\floor{M/28}\) positions, since \(26p+26\floor{M/28}\le M\).
+
+\lead{Count the forced errors}
+Let \(h(s)\) count disagreements of \(w\) and its shift by \(s\) over 26 positions. We have \(h(26-s)=h(s)\) and
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+s&1&2&3&4&5&6&7&8&9&10&11&12&13\\\hline
+h(s)&14&16&10&14&18&10&10&18&14&10&16&14&2
+\end{array}
+\]
+The phase difference \(3M\) is never divisible by 13. Whenever the two blocks disagree, at least one differs from \(g\). They are disjoint and contained in \([0,N)\). Consequently
+\[
+ D(N)\ge 10\floor{M/28}\ge N/100\,000 .
+\]
+This proves Theorem B. We have made no attempt to optimize the constant.
+\leanitem{Greedy.DyadicPair.far_from_periodic}
+\newpage
+\section{Sampling with step prime to thirteen}
+Write \(f_{b,d}(i)=f(b+di)\) for \(b\ge0\), \(d>0\). Suppose \(13\nmid d\). We transfer the hypothesis of Section 9 from \(A,w,H\) to \(A_{b,d},w_{b,d},8H\). This will also give uniform frequencies for finite patterns along the progression.
+
+\lead{Fitting a sampled block}
+Fix \(L=2^k\). Consider a block of \(8HL\) sampled sites starting at sample index \(8HLn\). Put \(a=b+d\cdot8HLn\), and choose a power of two \(M\) satisfying \(2dL\le M\le4dL\). The interval
+\[
+ [a,a+8HdL)
+\]
+contains an aligned block of length \(HM\), since \(2HM\le8HdL\). By (1) there are a multiple \(U\) of \(M\) and an integer \(t\) such that \([U,U+M)\) lies in the interval and \(A(U+i)=w(Mt+i)\) throughout this piece.
+
+Take \(j=1+\floor{(U-a)/(dL)}\). Then \(j<8H\) and \(V=a+dLj\) satisfies \(U\le V\) and \(V+dL\le U+M\). Hence the next \(L\) sampled sites fit. Write \(V=b+d\ell\).
+
+\lead{Matching the phase}
+Both \(U\) and \(Mt\) are even. Thus \(U+ds\equiv Mt\pmod{26}\) is soluble with \(s\ge0\), since \(\gcd(d,26)\) divides 2. For \(0\le i<L\) we obtain
+\[
+ A_{b,d}(\ell+i)=w(Mt+V+di-U)=w_{b,d}(\ell+s+i).
+\]
+Section 10 now applies with \(w_{b,d}\), a word of period 26. If \(d\) is odd the 26 samples visit every phase once. Otherwise each of the thirteen phases of the prescribed parity occurs twice. Six even phases and five odd phases carry a one. These are the means stated in Theorem C.
+\leanitem{Greedy.DyadicPair.Scaled.transfer}
+\leanitem{Greedy.DyadicPair.sampled_frequencies}
+\newpage
+\section{Failure of the mean when the step contains 13}
+Suppose \(13\mid d\). For every \(M=2^k\), the entrance at \(11\,614\) gives
+\[
+ A(11\,614M+i)=w(i)\qquad(0\le i<M).
+\]
+Every sampled position in this interval has local index \(i\equiv b-11\,614M\pmod{13}\). The powers of 2 cycle through all twelve nonzero residues modulo 13, as
+\[
+ 1,\ 2,\ 4,\ 8,\ 3,\ 6,\ 12,\ 11,\ 9,\ 5,\ 10,\ 7.
+\]
+Since \(11\,614\equiv5\pmod{13}\), all local residues other than \(b\bmod13\) occur at arbitrarily large scales. In the diagram of Section 8, columns 0 and 1 are both empty, and columns 2 and 5 both full. Omitting one column still permits a choice of either kind.
+
+\lead{Quantitative runs}
+Fix \(c\in\{0,1\}\) and \(N\ge1\). Choose a suitable \(M\ge4d(N+1)+b\) and set
+\[
+ J=1+\floor{\frac{11\,614M-b}{d}},\qquad
+ L=\floor{\frac{M}{2d}} .
+\]
+Then \(J,L\ge N\), and \(J\le50\,000L\) since \(M<2d(L+1)\). The \(L\) sampled sites starting at \(J\) all lie in the displayed block. Their bits all equal \(c\).
+
+Let \(S(n)\) be the sum of the first \(n\) sampled bits. If \(S(n)/n\to x\), then the identity \(S(J+L)-S(J)=cL\) implies
+\[
+ |c-x|\le\frac{2J+L}{L}\sup_{n\ge N}|S(n)/n-x|
+ \le100\,001\sup_{n\ge N}|S(n)/n-x|.
+\]
+Letting \(N\) grow forces both \(x=0\) and \(x=1\), a contradiction. This completes Theorem C.
+\leanitem{Greedy.DyadicPair.Irregular.plateaux}
+\leanitem{Greedy.DyadicPair.Irregular.no_limit}
+\newpage
+\section{Reproducing the result}
+The formal statements use the namespace \code{Greedy.DyadicPair}. Run these commands from the project root with Lean 4.37.1 and the pinned Mathlib revision.
+\begin{center}
+\begin{tabular}{l}
+\code{lake -f Proofs.lean build FollowUp.WideProgressions}\\
+\code{lake -f Proofs.lean build FollowUp.WidePeak}
+\end{tabular}
+\end{center}
+For a single query, start at 0, follow the transition for each input bit and finish by reading the output of the resulting state. For inputs \(13700,13701,13717\) this procedure gives states \(8585,8586,8601\), with bits \(1,0,1\).
+
+\lead{The data files}
+The 22 modules of \code{FollowUp/WideData} encode the finite tables. The expanded graph uses 160-bit slots for states and 54-bit slots for pairs. The small graph uses 128-bit slots and a separate 11-bit entry for each route.
+
+\lead{The proof files}
+The rules are in \code{WideRule}. The bounded checks in \code{WideTable}, \code{WideCompact} and \code{WidePhase} are joined over consecutive ranges with no omitted entries. All use kernel reduction. An invalid pointer or a false equation prevents the corresponding theorem from compiling. The assembly files for A, B and C are respectively \code{WideTheorem}, \code{WideDensity} with \code{WideDistance}, and \code{WideProgressions}.
+
+The Lean proof uses only the finite tables and the stated tests. The proof does not depend on the number of sampled positions, the success of a minimization heuristic or a numerical estimate of a limiting frequency.
+\newpage
+\section{Relation to earlier work}
+The problem, the finite observation \(G=17\), and the strategy of checking local conditions on proposed machines come from Thanh [1]. In particular [1, Theorem 6.6] treats 29 other pairs, and [1, Section 7.2] studies densities over complete scales. The present proof uses an ordered adjacency relation and a variable number of previous bits. These allow us to verify a machine even when short windows of the output alone fail to predict its children.
+
+The classical criterion of distinguishability by common suffixes [2] underlies Section 6. Our arithmetic recurrence supplies a finite witness for this instance. For general automatic sequences, the structure of closed components and approximation by periodic sequences appear, for example, in [3]. The transfer of density results from primitive automatic sequences to more general ones is studied in [4], for averages along primes and squares.
+
+Kapre [5] considers greedy sequences for individual signed forms. Here the second form has coefficient sum one and both forms constrain every new term. The results above concern this particular simultaneous rule. The other four pairs in Observation 7.8 require separate analysis.
+
+\notehead{References}
+\refitem{1}{\voltwo}
+\refitem{2}{Edward F. Moore. \emph{Gedanken-Experiments on Sequential Machines}. In \emph{Automata Studies}, Princeton University Press, 1956, 129--154. \href{https://doi.org/10.1515/9781400882618-006}{doi:10.1515/9781400882618-006}.}
+\refitem{3}{Jakub Byszewski, Jakub Konieczny and Clemens Müllner. \emph{Gowers norms for automatic sequences}. \href{https://arxiv.org/abs/2002.09509}{arXiv:2002.09509}.}
+\refitem{4}{Boris Adamczewski, Michael Drmota and Clemens Müllner. \emph{(Logarithmic) densities for automatic sequences along primes and squares}. \href{https://arxiv.org/abs/2009.14773}{arXiv:2009.14773}.}
+\refitem{5}{Sarvesh Kapre. \href{https://github.com/sarveshkapre/discoveries/tree/54d9999e2db2a6309ca0ebada0e9099acf222edc/solves/signed-greedy}{\emph{Unbounded gaps in greedy sequences avoiding linear expressions}}. Repository, December 2026. See \code{lean/Bounded.lean}.}
+\end{document}
